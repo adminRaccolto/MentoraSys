@@ -72,7 +72,9 @@ export async function PATCH(request: Request) {
 
   const { id, versao, minuta } = resultado.data;
   const alterados = await prisma.aratoContrato.updateMany({
-    where: { id, empresa_id: empresa.id, atualizado_em: new Date(versao), assinado_em: null },
+    where: { id, empresa_id: empresa.id, atualizado_em: new Date(versao), assinado_em: null,
+      OR: [{ assinatura_solicitada_em: null }, { assinatura_sandbox: true }],
+    },
     data: { minuta: minuta || null },
   });
 

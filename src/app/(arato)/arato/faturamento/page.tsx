@@ -8,6 +8,7 @@ import { formatarCompetenciaArato } from "@/lib/arato/faturamento";
 import { hojeCuiaba } from "@/lib/arato/financeiro";
 import { prisma } from "@/lib/prisma";
 import EditorMensalidade from "./editor-mensalidade";
+import EmitirCobranca from "./emitir-cobranca";
 
 export const metadata: Metadata = { title: "Faturamento" };
 
@@ -35,7 +36,7 @@ export default async function FaturamentoArato({ searchParams }: {
     prisma.aratoTituloFinanceiro.findMany({
       where: { empresa_id: empresa.id, contrato_id: { not: null }, competencia: mes },
       orderBy: [{ vencimento: "asc" }, { id: "asc" }],
-      select: { id: true, contrato_id: true, contraparte: true, vencimento: true, valor: true, baixado_em: true },
+      select: { id: true, contrato_id: true, contraparte: true, vencimento: true, valor: true, baixado_em: true, asaas_link: true, asaas_pagamento_id: true },
     }),
   ]);
 
@@ -69,7 +70,7 @@ export default async function FaturamentoArato({ searchParams }: {
           <div className="mt-3 overflow-x-auto rounded-xl border border-[#dbe5de] bg-white" tabIndex={0} role="region" aria-label="Mensalidades da competência">
             <table className="w-full min-w-[32rem] text-left text-sm">
               <thead className="bg-[#eaf1eb]">
-                <tr>{["Cliente", "Vencimento", "Valor", "Situação"].map(nome => (
+                <tr>{["Cliente", "Vencimento", "Valor", "Situação", "Cobrança"].map(nome => (
                   <th key={nome} scope="col" className="px-4 py-3 font-semibold">{nome}</th>
                 ))}</tr>
               </thead>
@@ -82,6 +83,11 @@ export default async function FaturamentoArato({ searchParams }: {
                     <td className="whitespace-nowrap px-4 py-3">{formatarDataArato(dia(item.vencimento))}</td>
                     <td className="whitespace-nowrap px-4 py-3">{moedaArato.format(Number(item.valor))}</td>
                     <td className="px-4 py-3">{item.baixado_em ? "Recebida" : dia(item.vencimento) < hoje ? "Vencida" : "Em aberto"}</td>
+                    <td className="px-4 py-3">
+                      {item.asaas_link?.startsWith("https://") ? (
+                        <a href={item.asaas_link} target="_blank" rel="noreferrer" className="underline">Ver cobrança</a>
+                      ) : !item.asaas_pagamento_id && !item.baixado_em ? <EmitirCobranca id={item.id} /> : "—"}
+                    </td>
                   </tr>
                 ))}
               </tbody>

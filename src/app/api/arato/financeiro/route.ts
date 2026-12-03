@@ -31,12 +31,25 @@ export async function PUT(request: Request) {
   if (titulo.versao) {
     const atual = await prisma.aratoTituloFinanceiro.findFirst({
       where: escopo,
-      select: { contrato_id: true },
+      select: { contrato_id: true, baixado_em: true, asaas_pagamento_id: true, asaas_solicitado_em: true, repasse_origem_id: true },
     });
+    if (atual?.asaas_solicitado_em && !atual.asaas_pagamento_id && Date.now() - atual.asaas_solicitado_em.getTime() < 5 * 60000) {
+      return Response.json({ erro: "Aguarde a confirmação da emissão antes de editar a mensalidade." }, { status: 409 });
+    }
+    if (atual?.repasse_origem_id && titulo.baixado_em) {
+      const origem = await prisma.aratoTituloFinanceiro.findFirst({
+        where: { id: atual.repasse_origem_id, empresa_id: empresa.id }, select: { baixado_em: true },
+      });
+      if (!origem?.baixado_em) return Response.json({ erro: "Confira o recebimento da mensalidade de origem antes de baixar este repasse." }, { status: 409 });
+    }
     const alterados = await prisma.aratoTituloFinanceiro.updateMany({
       where: { ...escopo, atualizado_em: new Date(titulo.versao) },
       data: atual?.contrato_id
-        ? { vencimento: dados.vencimento, baixado_em: dados.baixado_em, observacoes: dados.observacoes }
+        ? {
+            vencimento: atual.asaas_pagamento_id ? undefined : dados.vencimento,
+            baixado_em: dados.baixado_em, observacoes: dados.observacoes,
+            asaas_recebimento_confirmado: atual.baixado_em?.getTime() !== dados.baixado_em?.getTime() ? false : undefined,
+          }
         : dados,
     });
     if (alterados.count !== 1) {

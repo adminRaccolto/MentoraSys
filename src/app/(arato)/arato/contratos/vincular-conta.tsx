@@ -11,7 +11,7 @@ import { formatarSituacaoContaArato } from "@/lib/arato/apresentacao";
 import type { CatalogoArato, ContaComercialArato } from "@/lib/arato/catalogo";
 import { esquemaVinculoContaArato, type VinculoContaArato } from "@/lib/arato/contratos";
 
-export default function VincularContaArato({ inicial, cliente, contas, catalogo, contaVinculada, sugestao, pacote, adicionais, aplicadoEm }: {
+export default function VincularContaArato({ inicial, cliente, contas, catalogo, contaVinculada, sugestao, pacote, adicionais, aplicadoEm, acessoAtivo }: {
   inicial: VinculoContaArato;
   cliente: string;
   contas: ContaComercialArato[] | null;
@@ -21,6 +21,7 @@ export default function VincularContaArato({ inicial, cliente, contas, catalogo,
   pacote: { id: string; nome: string };
   adicionais: { id: string; nome: string }[] | null;
   aplicadoEm: string | null;
+  acessoAtivo: boolean;
 }) {
   const router = useRouter();
   const [aplicando, setAplicando] = useState(false);
@@ -109,7 +110,7 @@ export default function VincularContaArato({ inicial, cliente, contas, catalogo,
           {vinculoAusente && <p role="status">A conta vinculada não aparece na carteira atual.</p>}
           <div className="grid gap-1 font-medium">
             <label htmlFor="arato-contrato-conta">Conta no Arato</label>
-            <select id="arato-contrato-conta" className="rounded-md border px-3 py-2" disabled={ocupada}
+            <select id="arato-contrato-conta" className="rounded-md border px-3 py-2" disabled={ocupada || acessoAtivo}
               {...register("conta_arato_id", { setValueAs: valor => valor || null })}>
               <option value="">{contaVinculada ? "Remover vínculo atual" : "Selecione uma conta"}</option>
               {contaVinculada && (contas === null || vinculoAusente) && (
@@ -153,7 +154,7 @@ export default function VincularContaArato({ inicial, cliente, contas, catalogo,
               <Link href={`/arato/implantacao?conta=${contaVinculada}`} className="mr-auto px-2 py-2 text-sm font-medium underline">Abrir implantação</Link>
             )}
             <Button type="button" variant="outline" onClick={fechar} disabled={ocupada}>Fechar</Button>
-            <Button type="submit" disabled={ocupada || (!contaVinculada && !conta) || contaId === contaVinculada}>
+            <Button type="submit" disabled={ocupada || acessoAtivo || (!contaVinculada && !conta) || contaId === contaVinculada}>
               {formState.isSubmitting ? "Salvando…" : contaVinculada && !contaId ? "Remover vínculo" : "Confirmar vínculo"}
             </Button>
           </DialogFooter>

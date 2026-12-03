@@ -98701,6 +98701,11 @@ export namespace Prisma {
     mensalidade: Decimal | null
     total_mensal: Decimal | null
     aceite_registrado_em: Date | null
+    publicada_em: Date | null
+    publicacao_nonce: string | null
+    publica_ate: Date | null
+    email_publicacao: string | null
+    convite_enviado_em: Date | null
     observacoes: string | null
     criado_em: Date | null
     atualizado_em: Date | null
@@ -98715,6 +98720,11 @@ export namespace Prisma {
     mensalidade: Decimal | null
     total_mensal: Decimal | null
     aceite_registrado_em: Date | null
+    publicada_em: Date | null
+    publicacao_nonce: string | null
+    publica_ate: Date | null
+    email_publicacao: string | null
+    convite_enviado_em: Date | null
     observacoes: string | null
     criado_em: Date | null
     atualizado_em: Date | null
@@ -98730,6 +98740,11 @@ export namespace Prisma {
     adicionais: number
     total_mensal: number
     aceite_registrado_em: number
+    publicada_em: number
+    publicacao_nonce: number
+    publica_ate: number
+    email_publicacao: number
+    convite_enviado_em: number
     observacoes: number
     criado_em: number
     atualizado_em: number
@@ -98756,6 +98771,11 @@ export namespace Prisma {
     mensalidade?: true
     total_mensal?: true
     aceite_registrado_em?: true
+    publicada_em?: true
+    publicacao_nonce?: true
+    publica_ate?: true
+    email_publicacao?: true
+    convite_enviado_em?: true
     observacoes?: true
     criado_em?: true
     atualizado_em?: true
@@ -98770,6 +98790,11 @@ export namespace Prisma {
     mensalidade?: true
     total_mensal?: true
     aceite_registrado_em?: true
+    publicada_em?: true
+    publicacao_nonce?: true
+    publica_ate?: true
+    email_publicacao?: true
+    convite_enviado_em?: true
     observacoes?: true
     criado_em?: true
     atualizado_em?: true
@@ -98785,6 +98810,11 @@ export namespace Prisma {
     adicionais?: true
     total_mensal?: true
     aceite_registrado_em?: true
+    publicada_em?: true
+    publicacao_nonce?: true
+    publica_ate?: true
+    email_publicacao?: true
+    convite_enviado_em?: true
     observacoes?: true
     criado_em?: true
     atualizado_em?: true
@@ -98887,6 +98917,11 @@ export namespace Prisma {
     adicionais: JsonValue
     total_mensal: Decimal
     aceite_registrado_em: Date | null
+    publicada_em: Date | null
+    publicacao_nonce: string | null
+    publica_ate: Date | null
+    email_publicacao: string | null
+    convite_enviado_em: Date | null
     observacoes: string | null
     criado_em: Date
     atualizado_em: Date
@@ -98921,6 +98956,11 @@ export namespace Prisma {
     adicionais?: boolean
     total_mensal?: boolean
     aceite_registrado_em?: boolean
+    publicada_em?: boolean
+    publicacao_nonce?: boolean
+    publica_ate?: boolean
+    email_publicacao?: boolean
+    convite_enviado_em?: boolean
     observacoes?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
@@ -98939,6 +98979,11 @@ export namespace Prisma {
     adicionais?: boolean
     total_mensal?: boolean
     aceite_registrado_em?: boolean
+    publicada_em?: boolean
+    publicacao_nonce?: boolean
+    publica_ate?: boolean
+    email_publicacao?: boolean
+    convite_enviado_em?: boolean
     observacoes?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
@@ -98956,6 +99001,11 @@ export namespace Prisma {
     adicionais?: boolean
     total_mensal?: boolean
     aceite_registrado_em?: boolean
+    publicada_em?: boolean
+    publicacao_nonce?: boolean
+    publica_ate?: boolean
+    email_publicacao?: boolean
+    convite_enviado_em?: boolean
     observacoes?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
@@ -98973,12 +99023,17 @@ export namespace Prisma {
     adicionais?: boolean
     total_mensal?: boolean
     aceite_registrado_em?: boolean
+    publicada_em?: boolean
+    publicacao_nonce?: boolean
+    publica_ate?: boolean
+    email_publicacao?: boolean
+    convite_enviado_em?: boolean
     observacoes?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
   }
 
-  export type AratoPropostaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "oportunidade_id" | "pacote_id" | "pacote_nome" | "mensalidade" | "adicionais" | "total_mensal" | "aceite_registrado_em" | "observacoes" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoProposta"]>
+  export type AratoPropostaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "oportunidade_id" | "pacote_id" | "pacote_nome" | "mensalidade" | "adicionais" | "total_mensal" | "aceite_registrado_em" | "publicada_em" | "publicacao_nonce" | "publica_ate" | "email_publicacao" | "convite_enviado_em" | "observacoes" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoProposta"]>
   export type AratoPropostaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     oportunidade?: boolean | AratoOportunidadeDefaultArgs<ExtArgs>
@@ -99010,6 +99065,11 @@ export namespace Prisma {
       adicionais: Prisma.JsonValue
       total_mensal: Prisma.Decimal
       aceite_registrado_em: Date | null
+      publicada_em: Date | null
+      publicacao_nonce: string | null
+      publica_ate: Date | null
+      email_publicacao: string | null
+      convite_enviado_em: Date | null
       observacoes: string | null
       criado_em: Date
       atualizado_em: Date
@@ -99448,6 +99508,11 @@ export namespace Prisma {
     readonly adicionais: FieldRef<"AratoProposta", 'Json'>
     readonly total_mensal: FieldRef<"AratoProposta", 'Decimal'>
     readonly aceite_registrado_em: FieldRef<"AratoProposta", 'DateTime'>
+    readonly publicada_em: FieldRef<"AratoProposta", 'DateTime'>
+    readonly publicacao_nonce: FieldRef<"AratoProposta", 'String'>
+    readonly publica_ate: FieldRef<"AratoProposta", 'DateTime'>
+    readonly email_publicacao: FieldRef<"AratoProposta", 'String'>
+    readonly convite_enviado_em: FieldRef<"AratoProposta", 'DateTime'>
     readonly observacoes: FieldRef<"AratoProposta", 'String'>
     readonly criado_em: FieldRef<"AratoProposta", 'DateTime'>
     readonly atualizado_em: FieldRef<"AratoProposta", 'DateTime'>
@@ -101019,6 +101084,12 @@ export namespace Prisma {
     vencimento: Date | null
     baixado_em: Date | null
     observacoes: string | null
+    asaas_pagamento_id: string | null
+    asaas_link: string | null
+    asaas_solicitado_em: Date | null
+    aviso_cobranca_em: Date | null
+    asaas_recebimento_confirmado: boolean | null
+    repasse_origem_id: string | null
     criado_em: Date | null
     atualizado_em: Date | null
   }
@@ -101035,6 +101106,12 @@ export namespace Prisma {
     vencimento: Date | null
     baixado_em: Date | null
     observacoes: string | null
+    asaas_pagamento_id: string | null
+    asaas_link: string | null
+    asaas_solicitado_em: Date | null
+    aviso_cobranca_em: Date | null
+    asaas_recebimento_confirmado: boolean | null
+    repasse_origem_id: string | null
     criado_em: Date | null
     atualizado_em: Date | null
   }
@@ -101051,6 +101128,12 @@ export namespace Prisma {
     vencimento: number
     baixado_em: number
     observacoes: number
+    asaas_pagamento_id: number
+    asaas_link: number
+    asaas_solicitado_em: number
+    aviso_cobranca_em: number
+    asaas_recebimento_confirmado: number
+    repasse_origem_id: number
     criado_em: number
     atualizado_em: number
     _all: number
@@ -101077,6 +101160,12 @@ export namespace Prisma {
     vencimento?: true
     baixado_em?: true
     observacoes?: true
+    asaas_pagamento_id?: true
+    asaas_link?: true
+    asaas_solicitado_em?: true
+    aviso_cobranca_em?: true
+    asaas_recebimento_confirmado?: true
+    repasse_origem_id?: true
     criado_em?: true
     atualizado_em?: true
   }
@@ -101093,6 +101182,12 @@ export namespace Prisma {
     vencimento?: true
     baixado_em?: true
     observacoes?: true
+    asaas_pagamento_id?: true
+    asaas_link?: true
+    asaas_solicitado_em?: true
+    aviso_cobranca_em?: true
+    asaas_recebimento_confirmado?: true
+    repasse_origem_id?: true
     criado_em?: true
     atualizado_em?: true
   }
@@ -101109,6 +101204,12 @@ export namespace Prisma {
     vencimento?: true
     baixado_em?: true
     observacoes?: true
+    asaas_pagamento_id?: true
+    asaas_link?: true
+    asaas_solicitado_em?: true
+    aviso_cobranca_em?: true
+    asaas_recebimento_confirmado?: true
+    repasse_origem_id?: true
     criado_em?: true
     atualizado_em?: true
     _all?: true
@@ -101212,6 +101313,12 @@ export namespace Prisma {
     vencimento: Date
     baixado_em: Date | null
     observacoes: string | null
+    asaas_pagamento_id: string | null
+    asaas_link: string | null
+    asaas_solicitado_em: Date | null
+    aviso_cobranca_em: Date | null
+    asaas_recebimento_confirmado: boolean
+    repasse_origem_id: string | null
     criado_em: Date
     atualizado_em: Date
     _count: AratoTituloFinanceiroCountAggregateOutputType | null
@@ -101247,6 +101354,12 @@ export namespace Prisma {
     vencimento?: boolean
     baixado_em?: boolean
     observacoes?: boolean
+    asaas_pagamento_id?: boolean
+    asaas_link?: boolean
+    asaas_solicitado_em?: boolean
+    aviso_cobranca_em?: boolean
+    asaas_recebimento_confirmado?: boolean
+    repasse_origem_id?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
@@ -101265,6 +101378,12 @@ export namespace Prisma {
     vencimento?: boolean
     baixado_em?: boolean
     observacoes?: boolean
+    asaas_pagamento_id?: boolean
+    asaas_link?: boolean
+    asaas_solicitado_em?: boolean
+    aviso_cobranca_em?: boolean
+    asaas_recebimento_confirmado?: boolean
+    repasse_origem_id?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
@@ -101283,6 +101402,12 @@ export namespace Prisma {
     vencimento?: boolean
     baixado_em?: boolean
     observacoes?: boolean
+    asaas_pagamento_id?: boolean
+    asaas_link?: boolean
+    asaas_solicitado_em?: boolean
+    aviso_cobranca_em?: boolean
+    asaas_recebimento_confirmado?: boolean
+    repasse_origem_id?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
@@ -101301,11 +101426,17 @@ export namespace Prisma {
     vencimento?: boolean
     baixado_em?: boolean
     observacoes?: boolean
+    asaas_pagamento_id?: boolean
+    asaas_link?: boolean
+    asaas_solicitado_em?: boolean
+    aviso_cobranca_em?: boolean
+    asaas_recebimento_confirmado?: boolean
+    repasse_origem_id?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
   }
 
-  export type AratoTituloFinanceiroOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "tipo" | "contrato_id" | "competencia" | "descricao" | "contraparte" | "valor" | "vencimento" | "baixado_em" | "observacoes" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoTituloFinanceiro"]>
+  export type AratoTituloFinanceiroOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "tipo" | "contrato_id" | "competencia" | "descricao" | "contraparte" | "valor" | "vencimento" | "baixado_em" | "observacoes" | "asaas_pagamento_id" | "asaas_link" | "asaas_solicitado_em" | "aviso_cobranca_em" | "asaas_recebimento_confirmado" | "repasse_origem_id" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoTituloFinanceiro"]>
   export type AratoTituloFinanceiroInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     contrato?: boolean | AratoTituloFinanceiro$contratoArgs<ExtArgs>
@@ -101337,6 +101468,12 @@ export namespace Prisma {
       vencimento: Date
       baixado_em: Date | null
       observacoes: string | null
+      asaas_pagamento_id: string | null
+      asaas_link: string | null
+      asaas_solicitado_em: Date | null
+      aviso_cobranca_em: Date | null
+      asaas_recebimento_confirmado: boolean
+      repasse_origem_id: string | null
       criado_em: Date
       atualizado_em: Date
     }, ExtArgs["result"]["aratoTituloFinanceiro"]>
@@ -101775,6 +101912,12 @@ export namespace Prisma {
     readonly vencimento: FieldRef<"AratoTituloFinanceiro", 'DateTime'>
     readonly baixado_em: FieldRef<"AratoTituloFinanceiro", 'DateTime'>
     readonly observacoes: FieldRef<"AratoTituloFinanceiro", 'String'>
+    readonly asaas_pagamento_id: FieldRef<"AratoTituloFinanceiro", 'String'>
+    readonly asaas_link: FieldRef<"AratoTituloFinanceiro", 'String'>
+    readonly asaas_solicitado_em: FieldRef<"AratoTituloFinanceiro", 'DateTime'>
+    readonly aviso_cobranca_em: FieldRef<"AratoTituloFinanceiro", 'DateTime'>
+    readonly asaas_recebimento_confirmado: FieldRef<"AratoTituloFinanceiro", 'Boolean'>
+    readonly repasse_origem_id: FieldRef<"AratoTituloFinanceiro", 'String'>
     readonly criado_em: FieldRef<"AratoTituloFinanceiro", 'DateTime'>
     readonly atualizado_em: FieldRef<"AratoTituloFinanceiro", 'DateTime'>
   }
@@ -102221,8 +102364,20 @@ export namespace Prisma {
 
   export type AggregateAratoContrato = {
     _count: AratoContratoCountAggregateOutputType | null
+    _avg: AratoContratoAvgAggregateOutputType | null
+    _sum: AratoContratoSumAggregateOutputType | null
     _min: AratoContratoMinAggregateOutputType | null
     _max: AratoContratoMaxAggregateOutputType | null
+  }
+
+  export type AratoContratoAvgAggregateOutputType = {
+    dia_vencimento: number | null
+    bpo_percentual: Decimal | null
+  }
+
+  export type AratoContratoSumAggregateOutputType = {
+    dia_vencimento: number | null
+    bpo_percentual: Decimal | null
   }
 
   export type AratoContratoMinAggregateOutputType = {
@@ -102241,6 +102396,26 @@ export namespace Prisma {
     referencia_assinatura: string | null
     assinatura_registrada_por: string | null
     minuta: string | null
+    cliente_nome: string | null
+    cliente_email: string | null
+    cliente_documento: string | null
+    fazenda_nome: string | null
+    assinatura_externa_id: string | null
+    assinatura_solicitada_em: Date | null
+    assinatura_sandbox: boolean | null
+    assinatura_teste_concluida_em: Date | null
+    arquivo_assinado_url: string | null
+    provisionamento_solicitado_em: Date | null
+    acesso_confirmado_em: Date | null
+    acesso_substituido_em: Date | null
+    cobranca_recorrente: boolean | null
+    primeira_competencia: string | null
+    dia_vencimento: number | null
+    bpo_nome: string | null
+    bpo_percentual: Decimal | null
+    acesso_automatico: boolean | null
+    acesso_bloqueado_em: Date | null
+    acesso_bloqueio_cobranca: boolean | null
     criado_em: Date | null
     atualizado_em: Date | null
   }
@@ -102261,6 +102436,26 @@ export namespace Prisma {
     referencia_assinatura: string | null
     assinatura_registrada_por: string | null
     minuta: string | null
+    cliente_nome: string | null
+    cliente_email: string | null
+    cliente_documento: string | null
+    fazenda_nome: string | null
+    assinatura_externa_id: string | null
+    assinatura_solicitada_em: Date | null
+    assinatura_sandbox: boolean | null
+    assinatura_teste_concluida_em: Date | null
+    arquivo_assinado_url: string | null
+    provisionamento_solicitado_em: Date | null
+    acesso_confirmado_em: Date | null
+    acesso_substituido_em: Date | null
+    cobranca_recorrente: boolean | null
+    primeira_competencia: string | null
+    dia_vencimento: number | null
+    bpo_nome: string | null
+    bpo_percentual: Decimal | null
+    acesso_automatico: boolean | null
+    acesso_bloqueado_em: Date | null
+    acesso_bloqueio_cobranca: boolean | null
     criado_em: Date | null
     atualizado_em: Date | null
   }
@@ -102281,11 +102476,41 @@ export namespace Prisma {
     referencia_assinatura: number
     assinatura_registrada_por: number
     minuta: number
+    cliente_nome: number
+    cliente_email: number
+    cliente_documento: number
+    fazenda_nome: number
+    assinatura_externa_id: number
+    assinatura_solicitada_em: number
+    assinatura_sandbox: number
+    assinatura_teste_concluida_em: number
+    arquivo_assinado_url: number
+    provisionamento_solicitado_em: number
+    acesso_confirmado_em: number
+    acesso_substituido_em: number
+    cobranca_recorrente: number
+    primeira_competencia: number
+    dia_vencimento: number
+    bpo_nome: number
+    bpo_percentual: number
+    acesso_automatico: number
+    acesso_bloqueado_em: number
+    acesso_bloqueio_cobranca: number
     criado_em: number
     atualizado_em: number
     _all: number
   }
 
+
+  export type AratoContratoAvgAggregateInputType = {
+    dia_vencimento?: true
+    bpo_percentual?: true
+  }
+
+  export type AratoContratoSumAggregateInputType = {
+    dia_vencimento?: true
+    bpo_percentual?: true
+  }
 
   export type AratoContratoMinAggregateInputType = {
     id?: true
@@ -102303,6 +102528,26 @@ export namespace Prisma {
     referencia_assinatura?: true
     assinatura_registrada_por?: true
     minuta?: true
+    cliente_nome?: true
+    cliente_email?: true
+    cliente_documento?: true
+    fazenda_nome?: true
+    assinatura_externa_id?: true
+    assinatura_solicitada_em?: true
+    assinatura_sandbox?: true
+    assinatura_teste_concluida_em?: true
+    arquivo_assinado_url?: true
+    provisionamento_solicitado_em?: true
+    acesso_confirmado_em?: true
+    acesso_substituido_em?: true
+    cobranca_recorrente?: true
+    primeira_competencia?: true
+    dia_vencimento?: true
+    bpo_nome?: true
+    bpo_percentual?: true
+    acesso_automatico?: true
+    acesso_bloqueado_em?: true
+    acesso_bloqueio_cobranca?: true
     criado_em?: true
     atualizado_em?: true
   }
@@ -102323,6 +102568,26 @@ export namespace Prisma {
     referencia_assinatura?: true
     assinatura_registrada_por?: true
     minuta?: true
+    cliente_nome?: true
+    cliente_email?: true
+    cliente_documento?: true
+    fazenda_nome?: true
+    assinatura_externa_id?: true
+    assinatura_solicitada_em?: true
+    assinatura_sandbox?: true
+    assinatura_teste_concluida_em?: true
+    arquivo_assinado_url?: true
+    provisionamento_solicitado_em?: true
+    acesso_confirmado_em?: true
+    acesso_substituido_em?: true
+    cobranca_recorrente?: true
+    primeira_competencia?: true
+    dia_vencimento?: true
+    bpo_nome?: true
+    bpo_percentual?: true
+    acesso_automatico?: true
+    acesso_bloqueado_em?: true
+    acesso_bloqueio_cobranca?: true
     criado_em?: true
     atualizado_em?: true
   }
@@ -102343,6 +102608,26 @@ export namespace Prisma {
     referencia_assinatura?: true
     assinatura_registrada_por?: true
     minuta?: true
+    cliente_nome?: true
+    cliente_email?: true
+    cliente_documento?: true
+    fazenda_nome?: true
+    assinatura_externa_id?: true
+    assinatura_solicitada_em?: true
+    assinatura_sandbox?: true
+    assinatura_teste_concluida_em?: true
+    arquivo_assinado_url?: true
+    provisionamento_solicitado_em?: true
+    acesso_confirmado_em?: true
+    acesso_substituido_em?: true
+    cobranca_recorrente?: true
+    primeira_competencia?: true
+    dia_vencimento?: true
+    bpo_nome?: true
+    bpo_percentual?: true
+    acesso_automatico?: true
+    acesso_bloqueado_em?: true
+    acesso_bloqueio_cobranca?: true
     criado_em?: true
     atualizado_em?: true
     _all?: true
@@ -102386,6 +102671,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: AratoContratoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AratoContratoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: AratoContratoMinAggregateInputType
@@ -102416,6 +102713,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: AratoContratoCountAggregateInputType | true
+    _avg?: AratoContratoAvgAggregateInputType
+    _sum?: AratoContratoSumAggregateInputType
     _min?: AratoContratoMinAggregateInputType
     _max?: AratoContratoMaxAggregateInputType
   }
@@ -102436,9 +102735,31 @@ export namespace Prisma {
     referencia_assinatura: string | null
     assinatura_registrada_por: string | null
     minuta: string | null
+    cliente_nome: string | null
+    cliente_email: string | null
+    cliente_documento: string | null
+    fazenda_nome: string | null
+    assinatura_externa_id: string | null
+    assinatura_solicitada_em: Date | null
+    assinatura_sandbox: boolean
+    assinatura_teste_concluida_em: Date | null
+    arquivo_assinado_url: string | null
+    provisionamento_solicitado_em: Date | null
+    acesso_confirmado_em: Date | null
+    acesso_substituido_em: Date | null
+    cobranca_recorrente: boolean
+    primeira_competencia: string | null
+    dia_vencimento: number | null
+    bpo_nome: string | null
+    bpo_percentual: Decimal | null
+    acesso_automatico: boolean
+    acesso_bloqueado_em: Date | null
+    acesso_bloqueio_cobranca: boolean
     criado_em: Date
     atualizado_em: Date
     _count: AratoContratoCountAggregateOutputType | null
+    _avg: AratoContratoAvgAggregateOutputType | null
+    _sum: AratoContratoSumAggregateOutputType | null
     _min: AratoContratoMinAggregateOutputType | null
     _max: AratoContratoMaxAggregateOutputType | null
   }
@@ -102473,6 +102794,26 @@ export namespace Prisma {
     referencia_assinatura?: boolean
     assinatura_registrada_por?: boolean
     minuta?: boolean
+    cliente_nome?: boolean
+    cliente_email?: boolean
+    cliente_documento?: boolean
+    fazenda_nome?: boolean
+    assinatura_externa_id?: boolean
+    assinatura_solicitada_em?: boolean
+    assinatura_sandbox?: boolean
+    assinatura_teste_concluida_em?: boolean
+    arquivo_assinado_url?: boolean
+    provisionamento_solicitado_em?: boolean
+    acesso_confirmado_em?: boolean
+    acesso_substituido_em?: boolean
+    cobranca_recorrente?: boolean
+    primeira_competencia?: boolean
+    dia_vencimento?: boolean
+    bpo_nome?: boolean
+    bpo_percentual?: boolean
+    acesso_automatico?: boolean
+    acesso_bloqueado_em?: boolean
+    acesso_bloqueio_cobranca?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
@@ -102497,6 +102838,26 @@ export namespace Prisma {
     referencia_assinatura?: boolean
     assinatura_registrada_por?: boolean
     minuta?: boolean
+    cliente_nome?: boolean
+    cliente_email?: boolean
+    cliente_documento?: boolean
+    fazenda_nome?: boolean
+    assinatura_externa_id?: boolean
+    assinatura_solicitada_em?: boolean
+    assinatura_sandbox?: boolean
+    assinatura_teste_concluida_em?: boolean
+    arquivo_assinado_url?: boolean
+    provisionamento_solicitado_em?: boolean
+    acesso_confirmado_em?: boolean
+    acesso_substituido_em?: boolean
+    cobranca_recorrente?: boolean
+    primeira_competencia?: boolean
+    dia_vencimento?: boolean
+    bpo_nome?: boolean
+    bpo_percentual?: boolean
+    acesso_automatico?: boolean
+    acesso_bloqueado_em?: boolean
+    acesso_bloqueio_cobranca?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
@@ -102519,6 +102880,26 @@ export namespace Prisma {
     referencia_assinatura?: boolean
     assinatura_registrada_por?: boolean
     minuta?: boolean
+    cliente_nome?: boolean
+    cliente_email?: boolean
+    cliente_documento?: boolean
+    fazenda_nome?: boolean
+    assinatura_externa_id?: boolean
+    assinatura_solicitada_em?: boolean
+    assinatura_sandbox?: boolean
+    assinatura_teste_concluida_em?: boolean
+    arquivo_assinado_url?: boolean
+    provisionamento_solicitado_em?: boolean
+    acesso_confirmado_em?: boolean
+    acesso_substituido_em?: boolean
+    cobranca_recorrente?: boolean
+    primeira_competencia?: boolean
+    dia_vencimento?: boolean
+    bpo_nome?: boolean
+    bpo_percentual?: boolean
+    acesso_automatico?: boolean
+    acesso_bloqueado_em?: boolean
+    acesso_bloqueio_cobranca?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
@@ -102541,11 +102922,31 @@ export namespace Prisma {
     referencia_assinatura?: boolean
     assinatura_registrada_por?: boolean
     minuta?: boolean
+    cliente_nome?: boolean
+    cliente_email?: boolean
+    cliente_documento?: boolean
+    fazenda_nome?: boolean
+    assinatura_externa_id?: boolean
+    assinatura_solicitada_em?: boolean
+    assinatura_sandbox?: boolean
+    assinatura_teste_concluida_em?: boolean
+    arquivo_assinado_url?: boolean
+    provisionamento_solicitado_em?: boolean
+    acesso_confirmado_em?: boolean
+    acesso_substituido_em?: boolean
+    cobranca_recorrente?: boolean
+    primeira_competencia?: boolean
+    dia_vencimento?: boolean
+    bpo_nome?: boolean
+    bpo_percentual?: boolean
+    acesso_automatico?: boolean
+    acesso_bloqueado_em?: boolean
+    acesso_bloqueio_cobranca?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
   }
 
-  export type AratoContratoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "proposta_id" | "conta_arato_id" | "conta_vinculada_em" | "conta_vinculada_por" | "pacote_aplicado_em" | "pacote_aplicado_por" | "data_aceite" | "referencia_aceite" | "registrado_por" | "assinado_em" | "referencia_assinatura" | "assinatura_registrada_por" | "minuta" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoContrato"]>
+  export type AratoContratoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "proposta_id" | "conta_arato_id" | "conta_vinculada_em" | "conta_vinculada_por" | "pacote_aplicado_em" | "pacote_aplicado_por" | "data_aceite" | "referencia_aceite" | "registrado_por" | "assinado_em" | "referencia_assinatura" | "assinatura_registrada_por" | "minuta" | "cliente_nome" | "cliente_email" | "cliente_documento" | "fazenda_nome" | "assinatura_externa_id" | "assinatura_solicitada_em" | "assinatura_sandbox" | "assinatura_teste_concluida_em" | "arquivo_assinado_url" | "provisionamento_solicitado_em" | "acesso_confirmado_em" | "acesso_substituido_em" | "cobranca_recorrente" | "primeira_competencia" | "dia_vencimento" | "bpo_nome" | "bpo_percentual" | "acesso_automatico" | "acesso_bloqueado_em" | "acesso_bloqueio_cobranca" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoContrato"]>
   export type AratoContratoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     proposta?: boolean | AratoPropostaDefaultArgs<ExtArgs>
@@ -102584,6 +102985,26 @@ export namespace Prisma {
       referencia_assinatura: string | null
       assinatura_registrada_por: string | null
       minuta: string | null
+      cliente_nome: string | null
+      cliente_email: string | null
+      cliente_documento: string | null
+      fazenda_nome: string | null
+      assinatura_externa_id: string | null
+      assinatura_solicitada_em: Date | null
+      assinatura_sandbox: boolean
+      assinatura_teste_concluida_em: Date | null
+      arquivo_assinado_url: string | null
+      provisionamento_solicitado_em: Date | null
+      acesso_confirmado_em: Date | null
+      acesso_substituido_em: Date | null
+      cobranca_recorrente: boolean
+      primeira_competencia: string | null
+      dia_vencimento: number | null
+      bpo_nome: string | null
+      bpo_percentual: Prisma.Decimal | null
+      acesso_automatico: boolean
+      acesso_bloqueado_em: Date | null
+      acesso_bloqueio_cobranca: boolean
       criado_em: Date
       atualizado_em: Date
     }, ExtArgs["result"]["aratoContrato"]>
@@ -103027,6 +103448,26 @@ export namespace Prisma {
     readonly referencia_assinatura: FieldRef<"AratoContrato", 'String'>
     readonly assinatura_registrada_por: FieldRef<"AratoContrato", 'String'>
     readonly minuta: FieldRef<"AratoContrato", 'String'>
+    readonly cliente_nome: FieldRef<"AratoContrato", 'String'>
+    readonly cliente_email: FieldRef<"AratoContrato", 'String'>
+    readonly cliente_documento: FieldRef<"AratoContrato", 'String'>
+    readonly fazenda_nome: FieldRef<"AratoContrato", 'String'>
+    readonly assinatura_externa_id: FieldRef<"AratoContrato", 'String'>
+    readonly assinatura_solicitada_em: FieldRef<"AratoContrato", 'DateTime'>
+    readonly assinatura_sandbox: FieldRef<"AratoContrato", 'Boolean'>
+    readonly assinatura_teste_concluida_em: FieldRef<"AratoContrato", 'DateTime'>
+    readonly arquivo_assinado_url: FieldRef<"AratoContrato", 'String'>
+    readonly provisionamento_solicitado_em: FieldRef<"AratoContrato", 'DateTime'>
+    readonly acesso_confirmado_em: FieldRef<"AratoContrato", 'DateTime'>
+    readonly acesso_substituido_em: FieldRef<"AratoContrato", 'DateTime'>
+    readonly cobranca_recorrente: FieldRef<"AratoContrato", 'Boolean'>
+    readonly primeira_competencia: FieldRef<"AratoContrato", 'String'>
+    readonly dia_vencimento: FieldRef<"AratoContrato", 'Int'>
+    readonly bpo_nome: FieldRef<"AratoContrato", 'String'>
+    readonly bpo_percentual: FieldRef<"AratoContrato", 'Decimal'>
+    readonly acesso_automatico: FieldRef<"AratoContrato", 'Boolean'>
+    readonly acesso_bloqueado_em: FieldRef<"AratoContrato", 'DateTime'>
+    readonly acesso_bloqueio_cobranca: FieldRef<"AratoContrato", 'Boolean'>
     readonly criado_em: FieldRef<"AratoContrato", 'DateTime'>
     readonly atualizado_em: FieldRef<"AratoContrato", 'DateTime'>
   }
@@ -104692,6 +105133,11 @@ export namespace Prisma {
     adicionais: 'adicionais',
     total_mensal: 'total_mensal',
     aceite_registrado_em: 'aceite_registrado_em',
+    publicada_em: 'publicada_em',
+    publicacao_nonce: 'publicacao_nonce',
+    publica_ate: 'publica_ate',
+    email_publicacao: 'email_publicacao',
+    convite_enviado_em: 'convite_enviado_em',
     observacoes: 'observacoes',
     criado_em: 'criado_em',
     atualizado_em: 'atualizado_em'
@@ -104726,6 +105172,12 @@ export namespace Prisma {
     vencimento: 'vencimento',
     baixado_em: 'baixado_em',
     observacoes: 'observacoes',
+    asaas_pagamento_id: 'asaas_pagamento_id',
+    asaas_link: 'asaas_link',
+    asaas_solicitado_em: 'asaas_solicitado_em',
+    aviso_cobranca_em: 'aviso_cobranca_em',
+    asaas_recebimento_confirmado: 'asaas_recebimento_confirmado',
+    repasse_origem_id: 'repasse_origem_id',
     criado_em: 'criado_em',
     atualizado_em: 'atualizado_em'
   };
@@ -104749,6 +105201,26 @@ export namespace Prisma {
     referencia_assinatura: 'referencia_assinatura',
     assinatura_registrada_por: 'assinatura_registrada_por',
     minuta: 'minuta',
+    cliente_nome: 'cliente_nome',
+    cliente_email: 'cliente_email',
+    cliente_documento: 'cliente_documento',
+    fazenda_nome: 'fazenda_nome',
+    assinatura_externa_id: 'assinatura_externa_id',
+    assinatura_solicitada_em: 'assinatura_solicitada_em',
+    assinatura_sandbox: 'assinatura_sandbox',
+    assinatura_teste_concluida_em: 'assinatura_teste_concluida_em',
+    arquivo_assinado_url: 'arquivo_assinado_url',
+    provisionamento_solicitado_em: 'provisionamento_solicitado_em',
+    acesso_confirmado_em: 'acesso_confirmado_em',
+    acesso_substituido_em: 'acesso_substituido_em',
+    cobranca_recorrente: 'cobranca_recorrente',
+    primeira_competencia: 'primeira_competencia',
+    dia_vencimento: 'dia_vencimento',
+    bpo_nome: 'bpo_nome',
+    bpo_percentual: 'bpo_percentual',
+    acesso_automatico: 'acesso_automatico',
+    acesso_bloqueado_em: 'acesso_bloqueado_em',
+    acesso_bloqueio_cobranca: 'acesso_bloqueio_cobranca',
     criado_em: 'criado_em',
     atualizado_em: 'atualizado_em'
   };
@@ -112009,6 +112481,11 @@ export namespace Prisma {
     adicionais?: JsonFilter<"AratoProposta">
     total_mensal?: DecimalFilter<"AratoProposta"> | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: DateTimeNullableFilter<"AratoProposta"> | Date | string | null
+    publicada_em?: DateTimeNullableFilter<"AratoProposta"> | Date | string | null
+    publicacao_nonce?: StringNullableFilter<"AratoProposta"> | string | null
+    publica_ate?: DateTimeNullableFilter<"AratoProposta"> | Date | string | null
+    email_publicacao?: StringNullableFilter<"AratoProposta"> | string | null
+    convite_enviado_em?: DateTimeNullableFilter<"AratoProposta"> | Date | string | null
     observacoes?: StringNullableFilter<"AratoProposta"> | string | null
     criado_em?: DateTimeFilter<"AratoProposta"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoProposta"> | Date | string
@@ -112027,6 +112504,11 @@ export namespace Prisma {
     adicionais?: SortOrder
     total_mensal?: SortOrder
     aceite_registrado_em?: SortOrderInput | SortOrder
+    publicada_em?: SortOrderInput | SortOrder
+    publicacao_nonce?: SortOrderInput | SortOrder
+    publica_ate?: SortOrderInput | SortOrder
+    email_publicacao?: SortOrderInput | SortOrder
+    convite_enviado_em?: SortOrderInput | SortOrder
     observacoes?: SortOrderInput | SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
@@ -112049,6 +112531,11 @@ export namespace Prisma {
     adicionais?: JsonFilter<"AratoProposta">
     total_mensal?: DecimalFilter<"AratoProposta"> | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: DateTimeNullableFilter<"AratoProposta"> | Date | string | null
+    publicada_em?: DateTimeNullableFilter<"AratoProposta"> | Date | string | null
+    publicacao_nonce?: StringNullableFilter<"AratoProposta"> | string | null
+    publica_ate?: DateTimeNullableFilter<"AratoProposta"> | Date | string | null
+    email_publicacao?: StringNullableFilter<"AratoProposta"> | string | null
+    convite_enviado_em?: DateTimeNullableFilter<"AratoProposta"> | Date | string | null
     observacoes?: StringNullableFilter<"AratoProposta"> | string | null
     criado_em?: DateTimeFilter<"AratoProposta"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoProposta"> | Date | string
@@ -112067,6 +112554,11 @@ export namespace Prisma {
     adicionais?: SortOrder
     total_mensal?: SortOrder
     aceite_registrado_em?: SortOrderInput | SortOrder
+    publicada_em?: SortOrderInput | SortOrder
+    publicacao_nonce?: SortOrderInput | SortOrder
+    publica_ate?: SortOrderInput | SortOrder
+    email_publicacao?: SortOrderInput | SortOrder
+    convite_enviado_em?: SortOrderInput | SortOrder
     observacoes?: SortOrderInput | SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
@@ -112090,6 +112582,11 @@ export namespace Prisma {
     adicionais?: JsonWithAggregatesFilter<"AratoProposta">
     total_mensal?: DecimalWithAggregatesFilter<"AratoProposta"> | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: DateTimeNullableWithAggregatesFilter<"AratoProposta"> | Date | string | null
+    publicada_em?: DateTimeNullableWithAggregatesFilter<"AratoProposta"> | Date | string | null
+    publicacao_nonce?: StringNullableWithAggregatesFilter<"AratoProposta"> | string | null
+    publica_ate?: DateTimeNullableWithAggregatesFilter<"AratoProposta"> | Date | string | null
+    email_publicacao?: StringNullableWithAggregatesFilter<"AratoProposta"> | string | null
+    convite_enviado_em?: DateTimeNullableWithAggregatesFilter<"AratoProposta"> | Date | string | null
     observacoes?: StringNullableWithAggregatesFilter<"AratoProposta"> | string | null
     criado_em?: DateTimeWithAggregatesFilter<"AratoProposta"> | Date | string
     atualizado_em?: DateTimeWithAggregatesFilter<"AratoProposta"> | Date | string
@@ -112181,6 +112678,12 @@ export namespace Prisma {
     vencimento?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     baixado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
     observacoes?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    asaas_pagamento_id?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    asaas_link?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    asaas_solicitado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    aviso_cobranca_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    asaas_recebimento_confirmado?: BoolFilter<"AratoTituloFinanceiro"> | boolean
+    repasse_origem_id?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
     criado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
@@ -112199,6 +112702,12 @@ export namespace Prisma {
     vencimento?: SortOrder
     baixado_em?: SortOrderInput | SortOrder
     observacoes?: SortOrderInput | SortOrder
+    asaas_pagamento_id?: SortOrderInput | SortOrder
+    asaas_link?: SortOrderInput | SortOrder
+    asaas_solicitado_em?: SortOrderInput | SortOrder
+    aviso_cobranca_em?: SortOrderInput | SortOrder
+    asaas_recebimento_confirmado?: SortOrder
+    repasse_origem_id?: SortOrderInput | SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
     empresa?: EmpresaOrderByWithRelationInput
@@ -112207,6 +112716,8 @@ export namespace Prisma {
 
   export type AratoTituloFinanceiroWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    asaas_pagamento_id?: string
+    repasse_origem_id?: string
     empresa_id_contrato_id_competencia?: AratoTituloFinanceiroEmpresa_idContrato_idCompetenciaCompoundUniqueInput
     AND?: AratoTituloFinanceiroWhereInput | AratoTituloFinanceiroWhereInput[]
     OR?: AratoTituloFinanceiroWhereInput[]
@@ -112221,11 +112732,15 @@ export namespace Prisma {
     vencimento?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     baixado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
     observacoes?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    asaas_link?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    asaas_solicitado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    aviso_cobranca_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    asaas_recebimento_confirmado?: BoolFilter<"AratoTituloFinanceiro"> | boolean
     criado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
     contrato?: XOR<AratoContratoNullableScalarRelationFilter, AratoContratoWhereInput> | null
-  }, "id" | "empresa_id_contrato_id_competencia">
+  }, "id" | "asaas_pagamento_id" | "repasse_origem_id" | "empresa_id_contrato_id_competencia">
 
   export type AratoTituloFinanceiroOrderByWithAggregationInput = {
     id?: SortOrder
@@ -112239,6 +112754,12 @@ export namespace Prisma {
     vencimento?: SortOrder
     baixado_em?: SortOrderInput | SortOrder
     observacoes?: SortOrderInput | SortOrder
+    asaas_pagamento_id?: SortOrderInput | SortOrder
+    asaas_link?: SortOrderInput | SortOrder
+    asaas_solicitado_em?: SortOrderInput | SortOrder
+    aviso_cobranca_em?: SortOrderInput | SortOrder
+    asaas_recebimento_confirmado?: SortOrder
+    repasse_origem_id?: SortOrderInput | SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
     _count?: AratoTituloFinanceiroCountOrderByAggregateInput
@@ -112263,6 +112784,12 @@ export namespace Prisma {
     vencimento?: DateTimeWithAggregatesFilter<"AratoTituloFinanceiro"> | Date | string
     baixado_em?: DateTimeNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | Date | string | null
     observacoes?: StringNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | string | null
+    asaas_pagamento_id?: StringNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | string | null
+    asaas_link?: StringNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | string | null
+    asaas_solicitado_em?: DateTimeNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | Date | string | null
+    aviso_cobranca_em?: DateTimeNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | Date | string | null
+    asaas_recebimento_confirmado?: BoolWithAggregatesFilter<"AratoTituloFinanceiro"> | boolean
+    repasse_origem_id?: StringNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | string | null
     criado_em?: DateTimeWithAggregatesFilter<"AratoTituloFinanceiro"> | Date | string
     atualizado_em?: DateTimeWithAggregatesFilter<"AratoTituloFinanceiro"> | Date | string
   }
@@ -112286,6 +112813,26 @@ export namespace Prisma {
     referencia_assinatura?: StringNullableFilter<"AratoContrato"> | string | null
     assinatura_registrada_por?: StringNullableFilter<"AratoContrato"> | string | null
     minuta?: StringNullableFilter<"AratoContrato"> | string | null
+    cliente_nome?: StringNullableFilter<"AratoContrato"> | string | null
+    cliente_email?: StringNullableFilter<"AratoContrato"> | string | null
+    cliente_documento?: StringNullableFilter<"AratoContrato"> | string | null
+    fazenda_nome?: StringNullableFilter<"AratoContrato"> | string | null
+    assinatura_externa_id?: StringNullableFilter<"AratoContrato"> | string | null
+    assinatura_solicitada_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    assinatura_sandbox?: BoolFilter<"AratoContrato"> | boolean
+    assinatura_teste_concluida_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    arquivo_assinado_url?: StringNullableFilter<"AratoContrato"> | string | null
+    provisionamento_solicitado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    acesso_confirmado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    acesso_substituido_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    cobranca_recorrente?: BoolFilter<"AratoContrato"> | boolean
+    primeira_competencia?: StringNullableFilter<"AratoContrato"> | string | null
+    dia_vencimento?: IntNullableFilter<"AratoContrato"> | number | null
+    bpo_nome?: StringNullableFilter<"AratoContrato"> | string | null
+    bpo_percentual?: DecimalNullableFilter<"AratoContrato"> | Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: BoolFilter<"AratoContrato"> | boolean
+    acesso_bloqueado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    acesso_bloqueio_cobranca?: BoolFilter<"AratoContrato"> | boolean
     criado_em?: DateTimeFilter<"AratoContrato"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoContrato"> | Date | string
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
@@ -112309,6 +112856,26 @@ export namespace Prisma {
     referencia_assinatura?: SortOrderInput | SortOrder
     assinatura_registrada_por?: SortOrderInput | SortOrder
     minuta?: SortOrderInput | SortOrder
+    cliente_nome?: SortOrderInput | SortOrder
+    cliente_email?: SortOrderInput | SortOrder
+    cliente_documento?: SortOrderInput | SortOrder
+    fazenda_nome?: SortOrderInput | SortOrder
+    assinatura_externa_id?: SortOrderInput | SortOrder
+    assinatura_solicitada_em?: SortOrderInput | SortOrder
+    assinatura_sandbox?: SortOrder
+    assinatura_teste_concluida_em?: SortOrderInput | SortOrder
+    arquivo_assinado_url?: SortOrderInput | SortOrder
+    provisionamento_solicitado_em?: SortOrderInput | SortOrder
+    acesso_confirmado_em?: SortOrderInput | SortOrder
+    acesso_substituido_em?: SortOrderInput | SortOrder
+    cobranca_recorrente?: SortOrder
+    primeira_competencia?: SortOrderInput | SortOrder
+    dia_vencimento?: SortOrderInput | SortOrder
+    bpo_nome?: SortOrderInput | SortOrder
+    bpo_percentual?: SortOrderInput | SortOrder
+    acesso_automatico?: SortOrder
+    acesso_bloqueado_em?: SortOrderInput | SortOrder
+    acesso_bloqueio_cobranca?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
     empresa?: EmpresaOrderByWithRelationInput
@@ -112318,6 +112885,7 @@ export namespace Prisma {
 
   export type AratoContratoWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    assinatura_externa_id?: string
     empresa_id_id?: AratoContratoEmpresa_idIdCompoundUniqueInput
     empresa_id_proposta_id?: AratoContratoEmpresa_idProposta_idCompoundUniqueInput
     AND?: AratoContratoWhereInput | AratoContratoWhereInput[]
@@ -112337,12 +112905,31 @@ export namespace Prisma {
     referencia_assinatura?: StringNullableFilter<"AratoContrato"> | string | null
     assinatura_registrada_por?: StringNullableFilter<"AratoContrato"> | string | null
     minuta?: StringNullableFilter<"AratoContrato"> | string | null
+    cliente_nome?: StringNullableFilter<"AratoContrato"> | string | null
+    cliente_email?: StringNullableFilter<"AratoContrato"> | string | null
+    cliente_documento?: StringNullableFilter<"AratoContrato"> | string | null
+    fazenda_nome?: StringNullableFilter<"AratoContrato"> | string | null
+    assinatura_solicitada_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    assinatura_sandbox?: BoolFilter<"AratoContrato"> | boolean
+    assinatura_teste_concluida_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    arquivo_assinado_url?: StringNullableFilter<"AratoContrato"> | string | null
+    provisionamento_solicitado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    acesso_confirmado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    acesso_substituido_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    cobranca_recorrente?: BoolFilter<"AratoContrato"> | boolean
+    primeira_competencia?: StringNullableFilter<"AratoContrato"> | string | null
+    dia_vencimento?: IntNullableFilter<"AratoContrato"> | number | null
+    bpo_nome?: StringNullableFilter<"AratoContrato"> | string | null
+    bpo_percentual?: DecimalNullableFilter<"AratoContrato"> | Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: BoolFilter<"AratoContrato"> | boolean
+    acesso_bloqueado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    acesso_bloqueio_cobranca?: BoolFilter<"AratoContrato"> | boolean
     criado_em?: DateTimeFilter<"AratoContrato"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoContrato"> | Date | string
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
     proposta?: XOR<AratoPropostaScalarRelationFilter, AratoPropostaWhereInput>
     mensalidades?: AratoTituloFinanceiroListRelationFilter
-  }, "id" | "empresa_id_id" | "empresa_id_proposta_id">
+  }, "id" | "assinatura_externa_id" | "empresa_id_id" | "empresa_id_proposta_id">
 
   export type AratoContratoOrderByWithAggregationInput = {
     id?: SortOrder
@@ -112360,11 +112947,33 @@ export namespace Prisma {
     referencia_assinatura?: SortOrderInput | SortOrder
     assinatura_registrada_por?: SortOrderInput | SortOrder
     minuta?: SortOrderInput | SortOrder
+    cliente_nome?: SortOrderInput | SortOrder
+    cliente_email?: SortOrderInput | SortOrder
+    cliente_documento?: SortOrderInput | SortOrder
+    fazenda_nome?: SortOrderInput | SortOrder
+    assinatura_externa_id?: SortOrderInput | SortOrder
+    assinatura_solicitada_em?: SortOrderInput | SortOrder
+    assinatura_sandbox?: SortOrder
+    assinatura_teste_concluida_em?: SortOrderInput | SortOrder
+    arquivo_assinado_url?: SortOrderInput | SortOrder
+    provisionamento_solicitado_em?: SortOrderInput | SortOrder
+    acesso_confirmado_em?: SortOrderInput | SortOrder
+    acesso_substituido_em?: SortOrderInput | SortOrder
+    cobranca_recorrente?: SortOrder
+    primeira_competencia?: SortOrderInput | SortOrder
+    dia_vencimento?: SortOrderInput | SortOrder
+    bpo_nome?: SortOrderInput | SortOrder
+    bpo_percentual?: SortOrderInput | SortOrder
+    acesso_automatico?: SortOrder
+    acesso_bloqueado_em?: SortOrderInput | SortOrder
+    acesso_bloqueio_cobranca?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
     _count?: AratoContratoCountOrderByAggregateInput
+    _avg?: AratoContratoAvgOrderByAggregateInput
     _max?: AratoContratoMaxOrderByAggregateInput
     _min?: AratoContratoMinOrderByAggregateInput
+    _sum?: AratoContratoSumOrderByAggregateInput
   }
 
   export type AratoContratoScalarWhereWithAggregatesInput = {
@@ -112386,6 +112995,26 @@ export namespace Prisma {
     referencia_assinatura?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
     assinatura_registrada_por?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
     minuta?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
+    cliente_nome?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
+    cliente_email?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
+    cliente_documento?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
+    fazenda_nome?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
+    assinatura_externa_id?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
+    assinatura_solicitada_em?: DateTimeNullableWithAggregatesFilter<"AratoContrato"> | Date | string | null
+    assinatura_sandbox?: BoolWithAggregatesFilter<"AratoContrato"> | boolean
+    assinatura_teste_concluida_em?: DateTimeNullableWithAggregatesFilter<"AratoContrato"> | Date | string | null
+    arquivo_assinado_url?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
+    provisionamento_solicitado_em?: DateTimeNullableWithAggregatesFilter<"AratoContrato"> | Date | string | null
+    acesso_confirmado_em?: DateTimeNullableWithAggregatesFilter<"AratoContrato"> | Date | string | null
+    acesso_substituido_em?: DateTimeNullableWithAggregatesFilter<"AratoContrato"> | Date | string | null
+    cobranca_recorrente?: BoolWithAggregatesFilter<"AratoContrato"> | boolean
+    primeira_competencia?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
+    dia_vencimento?: IntNullableWithAggregatesFilter<"AratoContrato"> | number | null
+    bpo_nome?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
+    bpo_percentual?: DecimalNullableWithAggregatesFilter<"AratoContrato"> | Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: BoolWithAggregatesFilter<"AratoContrato"> | boolean
+    acesso_bloqueado_em?: DateTimeNullableWithAggregatesFilter<"AratoContrato"> | Date | string | null
+    acesso_bloqueio_cobranca?: BoolWithAggregatesFilter<"AratoContrato"> | boolean
     criado_em?: DateTimeWithAggregatesFilter<"AratoContrato"> | Date | string
     atualizado_em?: DateTimeWithAggregatesFilter<"AratoContrato"> | Date | string
   }
@@ -119710,6 +120339,11 @@ export namespace Prisma {
     adicionais: JsonNullValueInput | InputJsonValue
     total_mensal: Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: Date | string | null
+    publicada_em?: Date | string | null
+    publicacao_nonce?: string | null
+    publica_ate?: Date | string | null
+    email_publicacao?: string | null
+    convite_enviado_em?: Date | string | null
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
@@ -119728,6 +120362,11 @@ export namespace Prisma {
     adicionais: JsonNullValueInput | InputJsonValue
     total_mensal: Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: Date | string | null
+    publicada_em?: Date | string | null
+    publicacao_nonce?: string | null
+    publica_ate?: Date | string | null
+    email_publicacao?: string | null
+    convite_enviado_em?: Date | string | null
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
@@ -119742,6 +120381,11 @@ export namespace Prisma {
     adicionais?: JsonNullValueInput | InputJsonValue
     total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicacao_nonce?: NullableStringFieldUpdateOperationsInput | string | null
+    publica_ate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email_publicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    convite_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -119760,6 +120404,11 @@ export namespace Prisma {
     adicionais?: JsonNullValueInput | InputJsonValue
     total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicacao_nonce?: NullableStringFieldUpdateOperationsInput | string | null
+    publica_ate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email_publicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    convite_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -119776,6 +120425,11 @@ export namespace Prisma {
     adicionais: JsonNullValueInput | InputJsonValue
     total_mensal: Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: Date | string | null
+    publicada_em?: Date | string | null
+    publicacao_nonce?: string | null
+    publica_ate?: Date | string | null
+    email_publicacao?: string | null
+    convite_enviado_em?: Date | string | null
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
@@ -119789,6 +120443,11 @@ export namespace Prisma {
     adicionais?: JsonNullValueInput | InputJsonValue
     total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicacao_nonce?: NullableStringFieldUpdateOperationsInput | string | null
+    publica_ate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email_publicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    convite_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -119804,6 +120463,11 @@ export namespace Prisma {
     adicionais?: JsonNullValueInput | InputJsonValue
     total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicacao_nonce?: NullableStringFieldUpdateOperationsInput | string | null
+    publica_ate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email_publicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    convite_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -119895,6 +120559,12 @@ export namespace Prisma {
     vencimento: Date | string
     baixado_em?: Date | string | null
     observacoes?: string | null
+    asaas_pagamento_id?: string | null
+    asaas_link?: string | null
+    asaas_solicitado_em?: Date | string | null
+    aviso_cobranca_em?: Date | string | null
+    asaas_recebimento_confirmado?: boolean
+    repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
     empresa: EmpresaCreateNestedOneWithoutArato_titulos_financeirosInput
@@ -119913,6 +120583,12 @@ export namespace Prisma {
     vencimento: Date | string
     baixado_em?: Date | string | null
     observacoes?: string | null
+    asaas_pagamento_id?: string | null
+    asaas_link?: string | null
+    asaas_solicitado_em?: Date | string | null
+    aviso_cobranca_em?: Date | string | null
+    asaas_recebimento_confirmado?: boolean
+    repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
   }
@@ -119927,6 +120603,12 @@ export namespace Prisma {
     vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
     baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_pagamento_id?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_link?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    aviso_cobranca_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    asaas_recebimento_confirmado?: BoolFieldUpdateOperationsInput | boolean
+    repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     empresa?: EmpresaUpdateOneRequiredWithoutArato_titulos_financeirosNestedInput
@@ -119945,6 +120627,12 @@ export namespace Prisma {
     vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
     baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_pagamento_id?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_link?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    aviso_cobranca_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    asaas_recebimento_confirmado?: BoolFieldUpdateOperationsInput | boolean
+    repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -119961,6 +120649,12 @@ export namespace Prisma {
     vencimento: Date | string
     baixado_em?: Date | string | null
     observacoes?: string | null
+    asaas_pagamento_id?: string | null
+    asaas_link?: string | null
+    asaas_solicitado_em?: Date | string | null
+    aviso_cobranca_em?: Date | string | null
+    asaas_recebimento_confirmado?: boolean
+    repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
   }
@@ -119975,6 +120669,12 @@ export namespace Prisma {
     vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
     baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_pagamento_id?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_link?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    aviso_cobranca_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    asaas_recebimento_confirmado?: BoolFieldUpdateOperationsInput | boolean
+    repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -119991,6 +120691,12 @@ export namespace Prisma {
     vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
     baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_pagamento_id?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_link?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    aviso_cobranca_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    asaas_recebimento_confirmado?: BoolFieldUpdateOperationsInput | boolean
+    repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -120009,6 +120715,26 @@ export namespace Prisma {
     referencia_assinatura?: string | null
     assinatura_registrada_por?: string | null
     minuta?: string | null
+    cliente_nome?: string | null
+    cliente_email?: string | null
+    cliente_documento?: string | null
+    fazenda_nome?: string | null
+    assinatura_externa_id?: string | null
+    assinatura_solicitada_em?: Date | string | null
+    assinatura_sandbox?: boolean
+    assinatura_teste_concluida_em?: Date | string | null
+    arquivo_assinado_url?: string | null
+    provisionamento_solicitado_em?: Date | string | null
+    acesso_confirmado_em?: Date | string | null
+    acesso_substituido_em?: Date | string | null
+    cobranca_recorrente?: boolean
+    primeira_competencia?: string | null
+    dia_vencimento?: number | null
+    bpo_nome?: string | null
+    bpo_percentual?: Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: boolean
+    acesso_bloqueado_em?: Date | string | null
+    acesso_bloqueio_cobranca?: boolean
     criado_em?: Date | string
     atualizado_em?: Date | string
     empresa: EmpresaCreateNestedOneWithoutArato_contratosInput
@@ -120032,6 +120758,26 @@ export namespace Prisma {
     referencia_assinatura?: string | null
     assinatura_registrada_por?: string | null
     minuta?: string | null
+    cliente_nome?: string | null
+    cliente_email?: string | null
+    cliente_documento?: string | null
+    fazenda_nome?: string | null
+    assinatura_externa_id?: string | null
+    assinatura_solicitada_em?: Date | string | null
+    assinatura_sandbox?: boolean
+    assinatura_teste_concluida_em?: Date | string | null
+    arquivo_assinado_url?: string | null
+    provisionamento_solicitado_em?: Date | string | null
+    acesso_confirmado_em?: Date | string | null
+    acesso_substituido_em?: Date | string | null
+    cobranca_recorrente?: boolean
+    primeira_competencia?: string | null
+    dia_vencimento?: number | null
+    bpo_nome?: string | null
+    bpo_percentual?: Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: boolean
+    acesso_bloqueado_em?: Date | string | null
+    acesso_bloqueio_cobranca?: boolean
     criado_em?: Date | string
     atualizado_em?: Date | string
     mensalidades?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutContratoInput
@@ -120051,6 +120797,26 @@ export namespace Prisma {
     referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
     assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_email?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_documento?: NullableStringFieldUpdateOperationsInput | string | null
+    fazenda_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_externa_id?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_solicitada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assinatura_sandbox?: BoolFieldUpdateOperationsInput | boolean
+    assinatura_teste_concluida_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arquivo_assinado_url?: NullableStringFieldUpdateOperationsInput | string | null
+    provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
+    primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
+    bpo_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    bpo_percentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: BoolFieldUpdateOperationsInput | boolean
+    acesso_bloqueado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_bloqueio_cobranca?: BoolFieldUpdateOperationsInput | boolean
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     empresa?: EmpresaUpdateOneRequiredWithoutArato_contratosNestedInput
@@ -120074,6 +120840,26 @@ export namespace Prisma {
     referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
     assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_email?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_documento?: NullableStringFieldUpdateOperationsInput | string | null
+    fazenda_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_externa_id?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_solicitada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assinatura_sandbox?: BoolFieldUpdateOperationsInput | boolean
+    assinatura_teste_concluida_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arquivo_assinado_url?: NullableStringFieldUpdateOperationsInput | string | null
+    provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
+    primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
+    bpo_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    bpo_percentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: BoolFieldUpdateOperationsInput | boolean
+    acesso_bloqueado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_bloqueio_cobranca?: BoolFieldUpdateOperationsInput | boolean
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     mensalidades?: AratoTituloFinanceiroUncheckedUpdateManyWithoutContratoNestedInput
@@ -120095,6 +120881,26 @@ export namespace Prisma {
     referencia_assinatura?: string | null
     assinatura_registrada_por?: string | null
     minuta?: string | null
+    cliente_nome?: string | null
+    cliente_email?: string | null
+    cliente_documento?: string | null
+    fazenda_nome?: string | null
+    assinatura_externa_id?: string | null
+    assinatura_solicitada_em?: Date | string | null
+    assinatura_sandbox?: boolean
+    assinatura_teste_concluida_em?: Date | string | null
+    arquivo_assinado_url?: string | null
+    provisionamento_solicitado_em?: Date | string | null
+    acesso_confirmado_em?: Date | string | null
+    acesso_substituido_em?: Date | string | null
+    cobranca_recorrente?: boolean
+    primeira_competencia?: string | null
+    dia_vencimento?: number | null
+    bpo_nome?: string | null
+    bpo_percentual?: Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: boolean
+    acesso_bloqueado_em?: Date | string | null
+    acesso_bloqueio_cobranca?: boolean
     criado_em?: Date | string
     atualizado_em?: Date | string
   }
@@ -120113,6 +120919,26 @@ export namespace Prisma {
     referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
     assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_email?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_documento?: NullableStringFieldUpdateOperationsInput | string | null
+    fazenda_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_externa_id?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_solicitada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assinatura_sandbox?: BoolFieldUpdateOperationsInput | boolean
+    assinatura_teste_concluida_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arquivo_assinado_url?: NullableStringFieldUpdateOperationsInput | string | null
+    provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
+    primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
+    bpo_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    bpo_percentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: BoolFieldUpdateOperationsInput | boolean
+    acesso_bloqueado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_bloqueio_cobranca?: BoolFieldUpdateOperationsInput | boolean
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -120133,6 +120959,26 @@ export namespace Prisma {
     referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
     assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_email?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_documento?: NullableStringFieldUpdateOperationsInput | string | null
+    fazenda_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_externa_id?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_solicitada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assinatura_sandbox?: BoolFieldUpdateOperationsInput | boolean
+    assinatura_teste_concluida_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arquivo_assinado_url?: NullableStringFieldUpdateOperationsInput | string | null
+    provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
+    primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
+    bpo_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    bpo_percentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: BoolFieldUpdateOperationsInput | boolean
+    acesso_bloqueado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_bloqueio_cobranca?: BoolFieldUpdateOperationsInput | boolean
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -125171,6 +126017,11 @@ export namespace Prisma {
     adicionais?: SortOrder
     total_mensal?: SortOrder
     aceite_registrado_em?: SortOrder
+    publicada_em?: SortOrder
+    publicacao_nonce?: SortOrder
+    publica_ate?: SortOrder
+    email_publicacao?: SortOrder
+    convite_enviado_em?: SortOrder
     observacoes?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
@@ -125190,6 +126041,11 @@ export namespace Prisma {
     mensalidade?: SortOrder
     total_mensal?: SortOrder
     aceite_registrado_em?: SortOrder
+    publicada_em?: SortOrder
+    publicacao_nonce?: SortOrder
+    publica_ate?: SortOrder
+    email_publicacao?: SortOrder
+    convite_enviado_em?: SortOrder
     observacoes?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
@@ -125204,6 +126060,11 @@ export namespace Prisma {
     mensalidade?: SortOrder
     total_mensal?: SortOrder
     aceite_registrado_em?: SortOrder
+    publicada_em?: SortOrder
+    publicacao_nonce?: SortOrder
+    publica_ate?: SortOrder
+    email_publicacao?: SortOrder
+    convite_enviado_em?: SortOrder
     observacoes?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
@@ -125275,6 +126136,12 @@ export namespace Prisma {
     vencimento?: SortOrder
     baixado_em?: SortOrder
     observacoes?: SortOrder
+    asaas_pagamento_id?: SortOrder
+    asaas_link?: SortOrder
+    asaas_solicitado_em?: SortOrder
+    aviso_cobranca_em?: SortOrder
+    asaas_recebimento_confirmado?: SortOrder
+    repasse_origem_id?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
   }
@@ -125295,6 +126162,12 @@ export namespace Prisma {
     vencimento?: SortOrder
     baixado_em?: SortOrder
     observacoes?: SortOrder
+    asaas_pagamento_id?: SortOrder
+    asaas_link?: SortOrder
+    asaas_solicitado_em?: SortOrder
+    aviso_cobranca_em?: SortOrder
+    asaas_recebimento_confirmado?: SortOrder
+    repasse_origem_id?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
   }
@@ -125311,6 +126184,12 @@ export namespace Prisma {
     vencimento?: SortOrder
     baixado_em?: SortOrder
     observacoes?: SortOrder
+    asaas_pagamento_id?: SortOrder
+    asaas_link?: SortOrder
+    asaas_solicitado_em?: SortOrder
+    aviso_cobranca_em?: SortOrder
+    asaas_recebimento_confirmado?: SortOrder
+    repasse_origem_id?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
   }
@@ -125360,8 +126239,33 @@ export namespace Prisma {
     referencia_assinatura?: SortOrder
     assinatura_registrada_por?: SortOrder
     minuta?: SortOrder
+    cliente_nome?: SortOrder
+    cliente_email?: SortOrder
+    cliente_documento?: SortOrder
+    fazenda_nome?: SortOrder
+    assinatura_externa_id?: SortOrder
+    assinatura_solicitada_em?: SortOrder
+    assinatura_sandbox?: SortOrder
+    assinatura_teste_concluida_em?: SortOrder
+    arquivo_assinado_url?: SortOrder
+    provisionamento_solicitado_em?: SortOrder
+    acesso_confirmado_em?: SortOrder
+    acesso_substituido_em?: SortOrder
+    cobranca_recorrente?: SortOrder
+    primeira_competencia?: SortOrder
+    dia_vencimento?: SortOrder
+    bpo_nome?: SortOrder
+    bpo_percentual?: SortOrder
+    acesso_automatico?: SortOrder
+    acesso_bloqueado_em?: SortOrder
+    acesso_bloqueio_cobranca?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
+  }
+
+  export type AratoContratoAvgOrderByAggregateInput = {
+    dia_vencimento?: SortOrder
+    bpo_percentual?: SortOrder
   }
 
   export type AratoContratoMaxOrderByAggregateInput = {
@@ -125380,6 +126284,26 @@ export namespace Prisma {
     referencia_assinatura?: SortOrder
     assinatura_registrada_por?: SortOrder
     minuta?: SortOrder
+    cliente_nome?: SortOrder
+    cliente_email?: SortOrder
+    cliente_documento?: SortOrder
+    fazenda_nome?: SortOrder
+    assinatura_externa_id?: SortOrder
+    assinatura_solicitada_em?: SortOrder
+    assinatura_sandbox?: SortOrder
+    assinatura_teste_concluida_em?: SortOrder
+    arquivo_assinado_url?: SortOrder
+    provisionamento_solicitado_em?: SortOrder
+    acesso_confirmado_em?: SortOrder
+    acesso_substituido_em?: SortOrder
+    cobranca_recorrente?: SortOrder
+    primeira_competencia?: SortOrder
+    dia_vencimento?: SortOrder
+    bpo_nome?: SortOrder
+    bpo_percentual?: SortOrder
+    acesso_automatico?: SortOrder
+    acesso_bloqueado_em?: SortOrder
+    acesso_bloqueio_cobranca?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
   }
@@ -125400,8 +126324,33 @@ export namespace Prisma {
     referencia_assinatura?: SortOrder
     assinatura_registrada_por?: SortOrder
     minuta?: SortOrder
+    cliente_nome?: SortOrder
+    cliente_email?: SortOrder
+    cliente_documento?: SortOrder
+    fazenda_nome?: SortOrder
+    assinatura_externa_id?: SortOrder
+    assinatura_solicitada_em?: SortOrder
+    assinatura_sandbox?: SortOrder
+    assinatura_teste_concluida_em?: SortOrder
+    arquivo_assinado_url?: SortOrder
+    provisionamento_solicitado_em?: SortOrder
+    acesso_confirmado_em?: SortOrder
+    acesso_substituido_em?: SortOrder
+    cobranca_recorrente?: SortOrder
+    primeira_competencia?: SortOrder
+    dia_vencimento?: SortOrder
+    bpo_nome?: SortOrder
+    bpo_percentual?: SortOrder
+    acesso_automatico?: SortOrder
+    acesso_bloqueado_em?: SortOrder
+    acesso_bloqueio_cobranca?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
+  }
+
+  export type AratoContratoSumOrderByAggregateInput = {
+    dia_vencimento?: SortOrder
+    bpo_percentual?: SortOrder
   }
 
   export type MembroEmpresaCreateNestedManyWithoutEmpresaInput = {
@@ -135157,6 +136106,11 @@ export namespace Prisma {
     adicionais: JsonNullValueInput | InputJsonValue
     total_mensal: Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: Date | string | null
+    publicada_em?: Date | string | null
+    publicacao_nonce?: string | null
+    publica_ate?: Date | string | null
+    email_publicacao?: string | null
+    convite_enviado_em?: Date | string | null
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
@@ -135173,6 +136127,11 @@ export namespace Prisma {
     adicionais: JsonNullValueInput | InputJsonValue
     total_mensal: Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: Date | string | null
+    publicada_em?: Date | string | null
+    publicacao_nonce?: string | null
+    publica_ate?: Date | string | null
+    email_publicacao?: string | null
+    convite_enviado_em?: Date | string | null
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
@@ -135229,6 +136188,12 @@ export namespace Prisma {
     vencimento: Date | string
     baixado_em?: Date | string | null
     observacoes?: string | null
+    asaas_pagamento_id?: string | null
+    asaas_link?: string | null
+    asaas_solicitado_em?: Date | string | null
+    aviso_cobranca_em?: Date | string | null
+    asaas_recebimento_confirmado?: boolean
+    repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
     contrato?: AratoContratoCreateNestedOneWithoutMensalidadesInput
@@ -135245,6 +136210,12 @@ export namespace Prisma {
     vencimento: Date | string
     baixado_em?: Date | string | null
     observacoes?: string | null
+    asaas_pagamento_id?: string | null
+    asaas_link?: string | null
+    asaas_solicitado_em?: Date | string | null
+    aviso_cobranca_em?: Date | string | null
+    asaas_recebimento_confirmado?: boolean
+    repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
   }
@@ -135273,6 +136244,26 @@ export namespace Prisma {
     referencia_assinatura?: string | null
     assinatura_registrada_por?: string | null
     minuta?: string | null
+    cliente_nome?: string | null
+    cliente_email?: string | null
+    cliente_documento?: string | null
+    fazenda_nome?: string | null
+    assinatura_externa_id?: string | null
+    assinatura_solicitada_em?: Date | string | null
+    assinatura_sandbox?: boolean
+    assinatura_teste_concluida_em?: Date | string | null
+    arquivo_assinado_url?: string | null
+    provisionamento_solicitado_em?: Date | string | null
+    acesso_confirmado_em?: Date | string | null
+    acesso_substituido_em?: Date | string | null
+    cobranca_recorrente?: boolean
+    primeira_competencia?: string | null
+    dia_vencimento?: number | null
+    bpo_nome?: string | null
+    bpo_percentual?: Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: boolean
+    acesso_bloqueado_em?: Date | string | null
+    acesso_bloqueio_cobranca?: boolean
     criado_em?: Date | string
     atualizado_em?: Date | string
     proposta: AratoPropostaCreateNestedOneWithoutContratoInput
@@ -135294,6 +136285,26 @@ export namespace Prisma {
     referencia_assinatura?: string | null
     assinatura_registrada_por?: string | null
     minuta?: string | null
+    cliente_nome?: string | null
+    cliente_email?: string | null
+    cliente_documento?: string | null
+    fazenda_nome?: string | null
+    assinatura_externa_id?: string | null
+    assinatura_solicitada_em?: Date | string | null
+    assinatura_sandbox?: boolean
+    assinatura_teste_concluida_em?: Date | string | null
+    arquivo_assinado_url?: string | null
+    provisionamento_solicitado_em?: Date | string | null
+    acesso_confirmado_em?: Date | string | null
+    acesso_substituido_em?: Date | string | null
+    cobranca_recorrente?: boolean
+    primeira_competencia?: string | null
+    dia_vencimento?: number | null
+    bpo_nome?: string | null
+    bpo_percentual?: Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: boolean
+    acesso_bloqueado_em?: Date | string | null
+    acesso_bloqueio_cobranca?: boolean
     criado_em?: Date | string
     atualizado_em?: Date | string
     mensalidades?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutContratoInput
@@ -136983,6 +137994,11 @@ export namespace Prisma {
     adicionais?: JsonFilter<"AratoProposta">
     total_mensal?: DecimalFilter<"AratoProposta"> | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: DateTimeNullableFilter<"AratoProposta"> | Date | string | null
+    publicada_em?: DateTimeNullableFilter<"AratoProposta"> | Date | string | null
+    publicacao_nonce?: StringNullableFilter<"AratoProposta"> | string | null
+    publica_ate?: DateTimeNullableFilter<"AratoProposta"> | Date | string | null
+    email_publicacao?: StringNullableFilter<"AratoProposta"> | string | null
+    convite_enviado_em?: DateTimeNullableFilter<"AratoProposta"> | Date | string | null
     observacoes?: StringNullableFilter<"AratoProposta"> | string | null
     criado_em?: DateTimeFilter<"AratoProposta"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoProposta"> | Date | string
@@ -137049,6 +138065,12 @@ export namespace Prisma {
     vencimento?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     baixado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
     observacoes?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    asaas_pagamento_id?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    asaas_link?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    asaas_solicitado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    aviso_cobranca_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    asaas_recebimento_confirmado?: BoolFilter<"AratoTituloFinanceiro"> | boolean
+    repasse_origem_id?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
     criado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
   }
@@ -137088,6 +138110,26 @@ export namespace Prisma {
     referencia_assinatura?: StringNullableFilter<"AratoContrato"> | string | null
     assinatura_registrada_por?: StringNullableFilter<"AratoContrato"> | string | null
     minuta?: StringNullableFilter<"AratoContrato"> | string | null
+    cliente_nome?: StringNullableFilter<"AratoContrato"> | string | null
+    cliente_email?: StringNullableFilter<"AratoContrato"> | string | null
+    cliente_documento?: StringNullableFilter<"AratoContrato"> | string | null
+    fazenda_nome?: StringNullableFilter<"AratoContrato"> | string | null
+    assinatura_externa_id?: StringNullableFilter<"AratoContrato"> | string | null
+    assinatura_solicitada_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    assinatura_sandbox?: BoolFilter<"AratoContrato"> | boolean
+    assinatura_teste_concluida_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    arquivo_assinado_url?: StringNullableFilter<"AratoContrato"> | string | null
+    provisionamento_solicitado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    acesso_confirmado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    acesso_substituido_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    cobranca_recorrente?: BoolFilter<"AratoContrato"> | boolean
+    primeira_competencia?: StringNullableFilter<"AratoContrato"> | string | null
+    dia_vencimento?: IntNullableFilter<"AratoContrato"> | number | null
+    bpo_nome?: StringNullableFilter<"AratoContrato"> | string | null
+    bpo_percentual?: DecimalNullableFilter<"AratoContrato"> | Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: BoolFilter<"AratoContrato"> | boolean
+    acesso_bloqueado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    acesso_bloqueio_cobranca?: BoolFilter<"AratoContrato"> | boolean
     criado_em?: DateTimeFilter<"AratoContrato"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoContrato"> | Date | string
   }
@@ -167055,6 +168097,11 @@ export namespace Prisma {
     adicionais: JsonNullValueInput | InputJsonValue
     total_mensal: Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: Date | string | null
+    publicada_em?: Date | string | null
+    publicacao_nonce?: string | null
+    publica_ate?: Date | string | null
+    email_publicacao?: string | null
+    convite_enviado_em?: Date | string | null
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
@@ -167070,6 +168117,11 @@ export namespace Prisma {
     adicionais: JsonNullValueInput | InputJsonValue
     total_mensal: Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: Date | string | null
+    publicada_em?: Date | string | null
+    publicacao_nonce?: string | null
+    publica_ate?: Date | string | null
+    email_publicacao?: string | null
+    convite_enviado_em?: Date | string | null
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
@@ -167381,6 +168433,26 @@ export namespace Prisma {
     referencia_assinatura?: string | null
     assinatura_registrada_por?: string | null
     minuta?: string | null
+    cliente_nome?: string | null
+    cliente_email?: string | null
+    cliente_documento?: string | null
+    fazenda_nome?: string | null
+    assinatura_externa_id?: string | null
+    assinatura_solicitada_em?: Date | string | null
+    assinatura_sandbox?: boolean
+    assinatura_teste_concluida_em?: Date | string | null
+    arquivo_assinado_url?: string | null
+    provisionamento_solicitado_em?: Date | string | null
+    acesso_confirmado_em?: Date | string | null
+    acesso_substituido_em?: Date | string | null
+    cobranca_recorrente?: boolean
+    primeira_competencia?: string | null
+    dia_vencimento?: number | null
+    bpo_nome?: string | null
+    bpo_percentual?: Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: boolean
+    acesso_bloqueado_em?: Date | string | null
+    acesso_bloqueio_cobranca?: boolean
     criado_em?: Date | string
     atualizado_em?: Date | string
     empresa: EmpresaCreateNestedOneWithoutArato_contratosInput
@@ -167401,6 +168473,26 @@ export namespace Prisma {
     referencia_assinatura?: string | null
     assinatura_registrada_por?: string | null
     minuta?: string | null
+    cliente_nome?: string | null
+    cliente_email?: string | null
+    cliente_documento?: string | null
+    fazenda_nome?: string | null
+    assinatura_externa_id?: string | null
+    assinatura_solicitada_em?: Date | string | null
+    assinatura_sandbox?: boolean
+    assinatura_teste_concluida_em?: Date | string | null
+    arquivo_assinado_url?: string | null
+    provisionamento_solicitado_em?: Date | string | null
+    acesso_confirmado_em?: Date | string | null
+    acesso_substituido_em?: Date | string | null
+    cobranca_recorrente?: boolean
+    primeira_competencia?: string | null
+    dia_vencimento?: number | null
+    bpo_nome?: string | null
+    bpo_percentual?: Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: boolean
+    acesso_bloqueado_em?: Date | string | null
+    acesso_bloqueio_cobranca?: boolean
     criado_em?: Date | string
     atualizado_em?: Date | string
     mensalidades?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutContratoInput
@@ -167592,6 +168684,26 @@ export namespace Prisma {
     referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
     assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_email?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_documento?: NullableStringFieldUpdateOperationsInput | string | null
+    fazenda_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_externa_id?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_solicitada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assinatura_sandbox?: BoolFieldUpdateOperationsInput | boolean
+    assinatura_teste_concluida_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arquivo_assinado_url?: NullableStringFieldUpdateOperationsInput | string | null
+    provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
+    primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
+    bpo_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    bpo_percentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: BoolFieldUpdateOperationsInput | boolean
+    acesso_bloqueado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_bloqueio_cobranca?: BoolFieldUpdateOperationsInput | boolean
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     empresa?: EmpresaUpdateOneRequiredWithoutArato_contratosNestedInput
@@ -167612,6 +168724,26 @@ export namespace Prisma {
     referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
     assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_email?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_documento?: NullableStringFieldUpdateOperationsInput | string | null
+    fazenda_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_externa_id?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_solicitada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assinatura_sandbox?: BoolFieldUpdateOperationsInput | boolean
+    assinatura_teste_concluida_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arquivo_assinado_url?: NullableStringFieldUpdateOperationsInput | string | null
+    provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
+    primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
+    bpo_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    bpo_percentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: BoolFieldUpdateOperationsInput | boolean
+    acesso_bloqueado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_bloqueio_cobranca?: BoolFieldUpdateOperationsInput | boolean
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     mensalidades?: AratoTituloFinanceiroUncheckedUpdateManyWithoutContratoNestedInput
@@ -167982,6 +169114,26 @@ export namespace Prisma {
     referencia_assinatura?: string | null
     assinatura_registrada_por?: string | null
     minuta?: string | null
+    cliente_nome?: string | null
+    cliente_email?: string | null
+    cliente_documento?: string | null
+    fazenda_nome?: string | null
+    assinatura_externa_id?: string | null
+    assinatura_solicitada_em?: Date | string | null
+    assinatura_sandbox?: boolean
+    assinatura_teste_concluida_em?: Date | string | null
+    arquivo_assinado_url?: string | null
+    provisionamento_solicitado_em?: Date | string | null
+    acesso_confirmado_em?: Date | string | null
+    acesso_substituido_em?: Date | string | null
+    cobranca_recorrente?: boolean
+    primeira_competencia?: string | null
+    dia_vencimento?: number | null
+    bpo_nome?: string | null
+    bpo_percentual?: Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: boolean
+    acesso_bloqueado_em?: Date | string | null
+    acesso_bloqueio_cobranca?: boolean
     criado_em?: Date | string
     atualizado_em?: Date | string
     empresa: EmpresaCreateNestedOneWithoutArato_contratosInput
@@ -168004,6 +169156,26 @@ export namespace Prisma {
     referencia_assinatura?: string | null
     assinatura_registrada_por?: string | null
     minuta?: string | null
+    cliente_nome?: string | null
+    cliente_email?: string | null
+    cliente_documento?: string | null
+    fazenda_nome?: string | null
+    assinatura_externa_id?: string | null
+    assinatura_solicitada_em?: Date | string | null
+    assinatura_sandbox?: boolean
+    assinatura_teste_concluida_em?: Date | string | null
+    arquivo_assinado_url?: string | null
+    provisionamento_solicitado_em?: Date | string | null
+    acesso_confirmado_em?: Date | string | null
+    acesso_substituido_em?: Date | string | null
+    cobranca_recorrente?: boolean
+    primeira_competencia?: string | null
+    dia_vencimento?: number | null
+    bpo_nome?: string | null
+    bpo_percentual?: Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: boolean
+    acesso_bloqueado_em?: Date | string | null
+    acesso_bloqueio_cobranca?: boolean
     criado_em?: Date | string
     atualizado_em?: Date | string
   }
@@ -168159,6 +169331,26 @@ export namespace Prisma {
     referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
     assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_email?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_documento?: NullableStringFieldUpdateOperationsInput | string | null
+    fazenda_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_externa_id?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_solicitada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assinatura_sandbox?: BoolFieldUpdateOperationsInput | boolean
+    assinatura_teste_concluida_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arquivo_assinado_url?: NullableStringFieldUpdateOperationsInput | string | null
+    provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
+    primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
+    bpo_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    bpo_percentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: BoolFieldUpdateOperationsInput | boolean
+    acesso_bloqueado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_bloqueio_cobranca?: BoolFieldUpdateOperationsInput | boolean
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     empresa?: EmpresaUpdateOneRequiredWithoutArato_contratosNestedInput
@@ -168181,6 +169373,26 @@ export namespace Prisma {
     referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
     assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_email?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_documento?: NullableStringFieldUpdateOperationsInput | string | null
+    fazenda_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_externa_id?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_solicitada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assinatura_sandbox?: BoolFieldUpdateOperationsInput | boolean
+    assinatura_teste_concluida_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arquivo_assinado_url?: NullableStringFieldUpdateOperationsInput | string | null
+    provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
+    primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
+    bpo_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    bpo_percentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: BoolFieldUpdateOperationsInput | boolean
+    acesso_bloqueado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_bloqueio_cobranca?: BoolFieldUpdateOperationsInput | boolean
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -168308,6 +169520,11 @@ export namespace Prisma {
     adicionais: JsonNullValueInput | InputJsonValue
     total_mensal: Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: Date | string | null
+    publicada_em?: Date | string | null
+    publicacao_nonce?: string | null
+    publica_ate?: Date | string | null
+    email_publicacao?: string | null
+    convite_enviado_em?: Date | string | null
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
@@ -168325,6 +169542,11 @@ export namespace Prisma {
     adicionais: JsonNullValueInput | InputJsonValue
     total_mensal: Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: Date | string | null
+    publicada_em?: Date | string | null
+    publicacao_nonce?: string | null
+    publica_ate?: Date | string | null
+    email_publicacao?: string | null
+    convite_enviado_em?: Date | string | null
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
@@ -168345,6 +169567,12 @@ export namespace Prisma {
     vencimento: Date | string
     baixado_em?: Date | string | null
     observacoes?: string | null
+    asaas_pagamento_id?: string | null
+    asaas_link?: string | null
+    asaas_solicitado_em?: Date | string | null
+    aviso_cobranca_em?: Date | string | null
+    asaas_recebimento_confirmado?: boolean
+    repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
     empresa: EmpresaCreateNestedOneWithoutArato_titulos_financeirosInput
@@ -168360,6 +169588,12 @@ export namespace Prisma {
     vencimento: Date | string
     baixado_em?: Date | string | null
     observacoes?: string | null
+    asaas_pagamento_id?: string | null
+    asaas_link?: string | null
+    asaas_solicitado_em?: Date | string | null
+    aviso_cobranca_em?: Date | string | null
+    asaas_recebimento_confirmado?: boolean
+    repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
   }
@@ -168514,6 +169748,11 @@ export namespace Prisma {
     adicionais?: JsonNullValueInput | InputJsonValue
     total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicacao_nonce?: NullableStringFieldUpdateOperationsInput | string | null
+    publica_ate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email_publicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    convite_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -168531,6 +169770,11 @@ export namespace Prisma {
     adicionais?: JsonNullValueInput | InputJsonValue
     total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicacao_nonce?: NullableStringFieldUpdateOperationsInput | string | null
+    publica_ate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email_publicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    convite_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -168677,6 +169921,11 @@ export namespace Prisma {
     adicionais: JsonNullValueInput | InputJsonValue
     total_mensal: Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: Date | string | null
+    publicada_em?: Date | string | null
+    publicacao_nonce?: string | null
+    publica_ate?: Date | string | null
+    email_publicacao?: string | null
+    convite_enviado_em?: Date | string | null
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
@@ -168703,6 +169952,12 @@ export namespace Prisma {
     vencimento: Date | string
     baixado_em?: Date | string | null
     observacoes?: string | null
+    asaas_pagamento_id?: string | null
+    asaas_link?: string | null
+    asaas_solicitado_em?: Date | string | null
+    aviso_cobranca_em?: Date | string | null
+    asaas_recebimento_confirmado?: boolean
+    repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
   }
@@ -168722,6 +169977,26 @@ export namespace Prisma {
     referencia_assinatura?: string | null
     assinatura_registrada_por?: string | null
     minuta?: string | null
+    cliente_nome?: string | null
+    cliente_email?: string | null
+    cliente_documento?: string | null
+    fazenda_nome?: string | null
+    assinatura_externa_id?: string | null
+    assinatura_solicitada_em?: Date | string | null
+    assinatura_sandbox?: boolean
+    assinatura_teste_concluida_em?: Date | string | null
+    arquivo_assinado_url?: string | null
+    provisionamento_solicitado_em?: Date | string | null
+    acesso_confirmado_em?: Date | string | null
+    acesso_substituido_em?: Date | string | null
+    cobranca_recorrente?: boolean
+    primeira_competencia?: string | null
+    dia_vencimento?: number | null
+    bpo_nome?: string | null
+    bpo_percentual?: Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: boolean
+    acesso_bloqueado_em?: Date | string | null
+    acesso_bloqueio_cobranca?: boolean
     criado_em?: Date | string
     atualizado_em?: Date | string
   }
@@ -169627,6 +170902,11 @@ export namespace Prisma {
     adicionais?: JsonNullValueInput | InputJsonValue
     total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicacao_nonce?: NullableStringFieldUpdateOperationsInput | string | null
+    publica_ate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email_publicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    convite_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -169643,6 +170923,11 @@ export namespace Prisma {
     adicionais?: JsonNullValueInput | InputJsonValue
     total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicacao_nonce?: NullableStringFieldUpdateOperationsInput | string | null
+    publica_ate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email_publicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    convite_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -169658,6 +170943,11 @@ export namespace Prisma {
     adicionais?: JsonNullValueInput | InputJsonValue
     total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicacao_nonce?: NullableStringFieldUpdateOperationsInput | string | null
+    publica_ate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email_publicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    convite_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -169703,6 +170993,12 @@ export namespace Prisma {
     vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
     baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_pagamento_id?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_link?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    aviso_cobranca_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    asaas_recebimento_confirmado?: BoolFieldUpdateOperationsInput | boolean
+    repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     contrato?: AratoContratoUpdateOneWithoutMensalidadesNestedInput
@@ -169719,6 +171015,12 @@ export namespace Prisma {
     vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
     baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_pagamento_id?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_link?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    aviso_cobranca_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    asaas_recebimento_confirmado?: BoolFieldUpdateOperationsInput | boolean
+    repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -169734,6 +171036,12 @@ export namespace Prisma {
     vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
     baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_pagamento_id?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_link?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    aviso_cobranca_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    asaas_recebimento_confirmado?: BoolFieldUpdateOperationsInput | boolean
+    repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -169752,6 +171060,26 @@ export namespace Prisma {
     referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
     assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_email?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_documento?: NullableStringFieldUpdateOperationsInput | string | null
+    fazenda_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_externa_id?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_solicitada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assinatura_sandbox?: BoolFieldUpdateOperationsInput | boolean
+    assinatura_teste_concluida_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arquivo_assinado_url?: NullableStringFieldUpdateOperationsInput | string | null
+    provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
+    primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
+    bpo_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    bpo_percentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: BoolFieldUpdateOperationsInput | boolean
+    acesso_bloqueado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_bloqueio_cobranca?: BoolFieldUpdateOperationsInput | boolean
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     proposta?: AratoPropostaUpdateOneRequiredWithoutContratoNestedInput
@@ -169773,6 +171101,26 @@ export namespace Prisma {
     referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
     assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_email?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_documento?: NullableStringFieldUpdateOperationsInput | string | null
+    fazenda_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_externa_id?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_solicitada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assinatura_sandbox?: BoolFieldUpdateOperationsInput | boolean
+    assinatura_teste_concluida_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arquivo_assinado_url?: NullableStringFieldUpdateOperationsInput | string | null
+    provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
+    primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
+    bpo_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    bpo_percentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: BoolFieldUpdateOperationsInput | boolean
+    acesso_bloqueado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_bloqueio_cobranca?: BoolFieldUpdateOperationsInput | boolean
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     mensalidades?: AratoTituloFinanceiroUncheckedUpdateManyWithoutContratoNestedInput
@@ -169793,6 +171141,26 @@ export namespace Prisma {
     referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
     assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_email?: NullableStringFieldUpdateOperationsInput | string | null
+    cliente_documento?: NullableStringFieldUpdateOperationsInput | string | null
+    fazenda_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_externa_id?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_solicitada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assinatura_sandbox?: BoolFieldUpdateOperationsInput | boolean
+    assinatura_teste_concluida_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arquivo_assinado_url?: NullableStringFieldUpdateOperationsInput | string | null
+    provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
+    primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
+    bpo_nome?: NullableStringFieldUpdateOperationsInput | string | null
+    bpo_percentual?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    acesso_automatico?: BoolFieldUpdateOperationsInput | boolean
+    acesso_bloqueado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acesso_bloqueio_cobranca?: BoolFieldUpdateOperationsInput | boolean
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -177784,6 +179152,11 @@ export namespace Prisma {
     adicionais: JsonNullValueInput | InputJsonValue
     total_mensal: Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: Date | string | null
+    publicada_em?: Date | string | null
+    publicacao_nonce?: string | null
+    publica_ate?: Date | string | null
+    email_publicacao?: string | null
+    convite_enviado_em?: Date | string | null
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
@@ -177797,6 +179170,11 @@ export namespace Prisma {
     adicionais?: JsonNullValueInput | InputJsonValue
     total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicacao_nonce?: NullableStringFieldUpdateOperationsInput | string | null
+    publica_ate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email_publicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    convite_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -177812,6 +179190,11 @@ export namespace Prisma {
     adicionais?: JsonNullValueInput | InputJsonValue
     total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicacao_nonce?: NullableStringFieldUpdateOperationsInput | string | null
+    publica_ate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email_publicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    convite_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -177826,6 +179209,11 @@ export namespace Prisma {
     adicionais?: JsonNullValueInput | InputJsonValue
     total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    publicacao_nonce?: NullableStringFieldUpdateOperationsInput | string | null
+    publica_ate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email_publicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    convite_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -177841,6 +179229,12 @@ export namespace Prisma {
     vencimento: Date | string
     baixado_em?: Date | string | null
     observacoes?: string | null
+    asaas_pagamento_id?: string | null
+    asaas_link?: string | null
+    asaas_solicitado_em?: Date | string | null
+    aviso_cobranca_em?: Date | string | null
+    asaas_recebimento_confirmado?: boolean
+    repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
   }
@@ -177855,6 +179249,12 @@ export namespace Prisma {
     vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
     baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_pagamento_id?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_link?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    aviso_cobranca_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    asaas_recebimento_confirmado?: BoolFieldUpdateOperationsInput | boolean
+    repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     empresa?: EmpresaUpdateOneRequiredWithoutArato_titulos_financeirosNestedInput
@@ -177870,6 +179270,12 @@ export namespace Prisma {
     vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
     baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_pagamento_id?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_link?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    aviso_cobranca_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    asaas_recebimento_confirmado?: BoolFieldUpdateOperationsInput | boolean
+    repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -177884,6 +179290,12 @@ export namespace Prisma {
     vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
     baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_pagamento_id?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_link?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    aviso_cobranca_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    asaas_recebimento_confirmado?: BoolFieldUpdateOperationsInput | boolean
+    repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }

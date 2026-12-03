@@ -12,38 +12,42 @@ import { prisma } from "@/lib/prisma";
 import { hojeCuiaba } from "@/lib/arato/financeiro";
 import EditorProposta from "./editor-proposta";
 import RegistrarAceite from "./registrar-aceite";
+import PublicarProposta from "./publicar-proposta";
+import { linkPublicoArato } from "@/lib/arato/publicacao";
 
 export const metadata: Metadata = { title: "Propostas" };
 
 export default async function PropostasArato({ searchParams }: {
-  searchParams: Promise<{ nova?: string; rascunho?: string; aceite?: string }>;
+  searchParams: Promise<{ nova?: string; rascunho?: string; aceite?: string; publicar?: string }>;
 }) {
   const empresa = await exigirAcessoArato();
   const params = await searchParams;
-  const idRascunho = z.uuid().safeParse(params.aceite ?? params.rascunho);
+  const idRascunho = z.uuid().safeParse(params.publicar ?? params.aceite ?? params.rascunho);
   const idOportunidade = z.string().regex(/^[a-f0-9]{64}$/).safeParse(params.nova);
   const [propostas, rascunho, oportunidade] = await Promise.all([
     prisma.aratoProposta.findMany({
       where: { empresa_id: empresa.id },
       orderBy: { atualizado_em: "desc" },
-      include: { oportunidade: { select: { nome: true, fazenda: true } }, contrato: { select: { id: true } } },
+      include: { oportunidade: { select: { nome: true, fazenda: true, email: true } }, contrato: { select: { id: true } } },
     }),
     idRascunho.success ? prisma.aratoProposta.findFirst({
       where: { id: idRascunho.data, empresa_id: empresa.id },
-      include: { oportunidade: { select: { nome: true, fazenda: true } }, contrato: { select: { id: true } } },
+      include: { oportunidade: { select: { nome: true, fazenda: true, email: true } }, contrato: { select: { id: true } } },
     }) : null,
     idOportunidade.success ? prisma.aratoOportunidade.findFirst({
       where: { id: idOportunidade.data, empresa_id: empresa.id },
-      select: { id: true, nome: true, fazenda: true },
+      select: { id: true, nome: true, fazenda: true, email: true },
     }) : null,
   ]);
 
-  if (((params.rascunho || params.aceite) && !rascunho) || (params.nova && !oportunidade)) notFound();
+  if (((params.rascunho || params.aceite || params.publicar) && !rascunho) || (params.nova && !oportunidade)) notFound();
   if (rascunho?.contrato) redirect(`/arato/contratos?rascunho=${rascunho.contrato.id}`);
   if (rascunho?.aceite_registrado_em) notFound();
+  if (params.rascunho && !params.publicar && !params.aceite && rascunho?.publicada_em) redirect(`/arato/propostas?publicar=${rascunho.id}`);
 
-  const mostrarAceite = Boolean(params.aceite && rascunho);
-  const resposta = !mostrarAceite && (rascunho || oportunidade) ? await consultarCatalogoArato() : null;
+  const publicar = Boolean(params.publicar && rascunho);
+  const mostrarAceite = Boolean(!publicar && params.aceite && rascunho);
+  const resposta = !publicar && !mostrarAceite && (rascunho || oportunidade) ? await consultarCatalogoArato() : null;
   const catalogo = resposta?.estado === "ok" ? resposta.dados : null;
   const primeiroPacote = catalogo?.pacotes[0];
   const extrasAnteriores = adicionaisPropostaArato.safeParse(rascunho?.adicionais);
@@ -78,13 +82,14 @@ export default async function PropostasArato({ searchParams }: {
                   </th>
                   <td className="px-4 py-3">{proposta.pacote_nome}</td>
                   <td className="whitespace-nowrap px-4 py-3">{moedaArato.format(Number(proposta.total_mensal))}</td>
-                  <td className="whitespace-nowrap px-4 py-3">{proposta.aceite_registrado_em ? "Aceita" : "Rascunho"}</td>
+                  <td className="whitespace-nowrap px-4 py-3">{proposta.aceite_registrado_em ? "Aceita" : proposta.publicada_em ? "Publicada" : "Rascunho"}</td>
                   <td className="px-4 py-3">
                     {proposta.contrato ? (
                       <Link href={`/arato/contratos?rascunho=${proposta.contrato.id}`} className="underline">Ver contrato</Link>
                     ) : !proposta.aceite_registrado_em && (
                       <div className="flex flex-wrap gap-x-3 gap-y-1">
-                        <Link href={`/arato/propostas?rascunho=${proposta.id}`} className="underline">Abrir rascunho</Link>
+                        {!proposta.publicada_em && <Link href={`/arato/propostas?rascunho=${proposta.id}`} className="underline">Abrir rascunho</Link>}
+                        <Link href={`/arato/propostas?publicar=${proposta.id}`} className="underline">{proposta.publicada_em ? "Gerenciar link" : "Publicar"}</Link>
                         <Link href={`/arato/propostas?aceite=${proposta.id}`} className="underline">Registrar aceite</Link>
                       </div>
                     )}
@@ -94,6 +99,15 @@ export default async function PropostasArato({ searchParams }: {
             </tbody>
           </table>
         </div>
+      )}
+      {rascunho && publicar && (
+        <PublicarProposta id={rascunho.id} versao={rascunho.atualizado_em.toISOString()} publicada={Boolean(rascunho.publicada_em)}
+          destinatario={rascunho.oportunidade.fazenda || rascunho.oportunidade.nome}
+          emailInicial={rascunho.publicada_em ? rascunho.email_publicacao ?? "" : rascunho.oportunidade.email ?? ""}
+          linkSalvo={rascunho.publicacao_nonce && rascunho.publica_ate && rascunho.publica_ate > new Date()
+            ? linkPublicoArato(rascunho.id, rascunho.publicacao_nonce)
+            : null}
+        />
       )}
       {rascunho && mostrarAceite && (
         <RegistrarAceite key={rascunho.id} cliente={rascunho.oportunidade.fazenda || rascunho.oportunidade.nome}
@@ -105,7 +119,7 @@ export default async function PropostasArato({ searchParams }: {
           }}
         />
       )}
-      {rascunho && !mostrarAceite && (
+      {rascunho && !mostrarAceite && !publicar && (
         <EditorProposta key={rascunho.id} lead={rascunho.oportunidade.fazenda ?? rascunho.oportunidade.nome} catalogo={catalogo}
           editando pacoteSalvo={rascunho.pacote_nome}
           nomesAdicionais={extrasAnteriores.success ? Object.fromEntries(extrasAnteriores.data.map(item => [item.id, item.nome])) : undefined}

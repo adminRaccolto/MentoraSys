@@ -1801,6 +1801,11 @@ model AratoProposta {
   adicionais      Json
   total_mensal    Decimal  @db.Decimal(12, 2)
   aceite_registrado_em DateTime?
+  publicada_em DateTime?
+  publicacao_nonce String?
+  publica_ate DateTime?
+  email_publicacao String?
+  convite_enviado_em DateTime?
   observacoes     String?
   criado_em       DateTime @default(now())
   atualizado_em   DateTime @updatedAt
@@ -1850,6 +1855,12 @@ model AratoTituloFinanceiro {
   vencimento    DateTime        @db.Date
   baixado_em    DateTime?       @db.Date
   observacoes   String?
+  asaas_pagamento_id String? @unique
+  asaas_link String?
+  asaas_solicitado_em DateTime?
+  aviso_cobranca_em DateTime?
+  asaas_recebimento_confirmado Boolean @default(false)
+  repasse_origem_id String? @unique
   criado_em     DateTime        @default(now())
   atualizado_em DateTime        @updatedAt
 
@@ -1878,6 +1889,26 @@ model AratoContrato {
   referencia_assinatura String?
   assinatura_registrada_por String?
   minuta            String?
+  cliente_nome      String?
+  cliente_email     String?
+  cliente_documento String?
+  fazenda_nome      String?
+  assinatura_externa_id String? @unique
+  assinatura_solicitada_em DateTime?
+  assinatura_sandbox Boolean @default(true)
+  assinatura_teste_concluida_em DateTime?
+  arquivo_assinado_url String?
+  provisionamento_solicitado_em DateTime?
+  acesso_confirmado_em DateTime?
+  acesso_substituido_em DateTime?
+  cobranca_recorrente Boolean @default(false)
+  primeira_competencia String?
+  dia_vencimento Int?
+  bpo_nome String?
+  bpo_percentual Decimal? @db.Decimal(5, 2)
+  acesso_automatico Boolean @default(false)
+  acesso_bloqueado_em DateTime?
+  acesso_bloqueio_cobranca Boolean @default(false)
   criado_em         DateTime @default(now())
   atualizado_em     DateTime @updatedAt
 

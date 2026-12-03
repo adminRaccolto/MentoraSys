@@ -95,7 +95,15 @@ export default async function ImplantacaoArato({ searchParams }: {
       )}
       {novaConta && (
         <EditorImplantacao key={novaConta.id} conta={novaConta.nome} inicial={{
-          id: randomUUID(), conta_arato_id: novaConta.id, versao: null, etapas: [], observacoes: "",
+          id: randomUUID(), conta_arato_id: novaConta.id, versao: null, observacoes: "",
+          etapas: [
+            "Confirmar acesso da equipe",
+            "Configurar fazenda e cadastros",
+            "Conferir estoque e saldos iniciais",
+            "Revisar configuração fiscal, se aplicável",
+            "Treinar a equipe na rotina prioritária",
+            "Acompanhar a primeira operação",
+          ].map(nome => ({ id: randomUUID(), nome, responsavel: "", prazo: "", concluida: false })),
         }} />
       )}
     </>

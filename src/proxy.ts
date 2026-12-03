@@ -37,6 +37,7 @@ export async function proxy(request: NextRequest) {
     pathname.startsWith("/recuperar-senha") ||
     pathname.startsWith("/auth/") ||
     pathname.startsWith("/p/") ||
+    pathname.startsWith("/arato-proposta/") ||
     pathname.startsWith("/portal") ||
     pathname.startsWith("/convite/") ||
     pathname.startsWith("/membro/") ||

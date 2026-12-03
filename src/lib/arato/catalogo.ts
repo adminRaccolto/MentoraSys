@@ -42,7 +42,7 @@ const schemaClientes = z.object({
 
 type RespostaArato<T> = { estado: "ok"; dados: T } | { estado: "sem_configuracao" | "indisponivel" | "recusado" | "nao_encontrado" };
 
-async function consultarArato<S extends z.ZodType>(caminho: string, schema: S, corpo?: object): Promise<RespostaArato<z.output<S>>> {
+async function consultarArato<S extends z.ZodType>(caminho: string, schema: S, corpo?: object, metodo: "PUT" | "POST" = "PUT"): Promise<RespostaArato<z.output<S>>> {
   const chave = process.env.GESTAO_ARATO_API_KEY?.trim();
   if (!chave || chave.length < 32) return { estado: "sem_configuracao" };
 
@@ -50,7 +50,7 @@ async function consultarArato<S extends z.ZodType>(caminho: string, schema: S, c
     const url = new URL(caminho, "https://web.arato.agr.br/api/gestao/v1/");
     const resposta = await fetch(url, {
       cache: "no-store",
-      method: corpo ? "PUT" : "GET",
+      method: corpo ? metodo : "GET",
       headers: {
         Accept: "application/json", "x-gestao-key": chave,
         ...(corpo ? { "Content-Type": "application/json" } : {}),
@@ -60,7 +60,7 @@ async function consultarArato<S extends z.ZodType>(caminho: string, schema: S, c
       signal: AbortSignal.timeout(7000),
     });
     if (!resposta.ok) {
-      if (corpo && resposta.status === 422) return { estado: "recusado" };
+      if (corpo && [400, 409, 422].includes(resposta.status)) return { estado: "recusado" };
       if (corpo && resposta.status === 404) {
         const erro = await resposta.json().catch(() => null);
         if (erro?.ok === false) return { estado: "nao_encontrado" };
@@ -92,4 +92,25 @@ export function aplicarPacoteContratadoArato(contaId: string, pacote: string, ad
   return consultarArato(`contas/${encodeURIComponent(contaId)}/pacote-contratado`, schemaAplicacaoPacote, {
     pacote, add_ons: adicionais,
   });
+}
+
+const schemaNovaConta = z.object({ ok: z.literal(true), conta_id: z.string().uuid() });
+const schemaAcesso = z.object({ ok: z.literal(true), status: z.string() });
+
+export function provisionarContaArato(dados: {
+  contrato: string; nome: string; email: string; documento: string; fazenda: string; pacote: string;
+}) {
+  return consultarArato("contas", schemaNovaConta, {
+    provisionamento_id: dados.contrato,
+    tipo: dados.documento.length === 14 ? "pj" : "pf",
+    nome: dados.fazenda, cpf_cnpj: dados.documento, email_cliente: dados.email,
+    fazenda_nome: dados.fazenda, user_nome: dados.nome, user_email: dados.email, pacote: dados.pacote,
+  }, "POST");
+}
+
+export function alterarAcessoContratoArato(conta: string, dados: {
+  contrato_id: string; acao: "ATIVAR" | "BLOQUEAR" | "REATIVAR";
+  pacote?: string; add_ons?: string[]; pro_bono?: boolean;
+}) {
+  return consultarArato(`contas/${encodeURIComponent(conta)}/acesso-contrato`, schemaAcesso, dados);
 }

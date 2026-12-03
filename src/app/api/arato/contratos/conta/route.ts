@@ -17,12 +17,15 @@ export async function PUT(request: Request) {
   const escopo = { id, empresa_id: empresa.id };
   const contrato = await prisma.aratoContrato.findFirst({
     where: escopo,
-    select: { assinado_em: true, conta_arato_id: true, atualizado_em: true },
+    select: { assinado_em: true, conta_arato_id: true, atualizado_em: true, acesso_confirmado_em: true },
   });
 
   if (!contrato) return Response.json({ erro: "Contrato não encontrado." }, { status: 404 });
   if (!contrato.assinado_em) return Response.json({ erro: "Registre a assinatura do contrato para vincular uma conta." }, { status: 422 });
   if (contrato.conta_arato_id === conta_arato_id) return Response.json({ ok: true, id });
+  if (contrato.acesso_confirmado_em) {
+    return Response.json({ erro: "Este contrato já controla o acesso da conta vinculada." }, { status: 409 });
+  }
   if (contrato.atualizado_em.getTime() !== new Date(versao).getTime()) {
     return Response.json({ erro: "O contrato mudou. Reabra o vínculo para carregar a versão atual." }, { status: 409 });
   }
@@ -36,7 +39,7 @@ export async function PUT(request: Request) {
   }
 
   const atualizados = await prisma.aratoContrato.updateMany({
-    where: { ...escopo, atualizado_em: contrato.atualizado_em, assinado_em: { not: null } },
+    where: { ...escopo, atualizado_em: contrato.atualizado_em, assinado_em: { not: null }, acesso_confirmado_em: null },
     data: {
       conta_arato_id,
       conta_vinculada_em: conta_arato_id ? new Date() : null,

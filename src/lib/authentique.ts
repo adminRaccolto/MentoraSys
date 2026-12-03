@@ -21,8 +21,9 @@ const CREATE_DOCUMENT_MUTATION = `
     $document: DocumentInput!
     $signers: [SignerInput!]!
     $file: Upload!
+    $sandbox: Boolean!
   ) {
-    createDocument(document: $document, signers: $signers, file: $file) {
+    createDocument(sandbox: $sandbox, document: $document, signers: $signers, file: $file) {
       id
       name
       signatures {
@@ -40,7 +41,6 @@ const GET_DOCUMENT_QUERY = `
     document(id: $id) {
       id
       name
-      status { name }
       files {
         original
         signed
@@ -50,7 +50,7 @@ const GET_DOCUMENT_QUERY = `
         public_id
         email
         link { short_link }
-        signed
+        signed { created_at }
         action { name }
       }
     }
@@ -85,6 +85,7 @@ export async function criarDocumentoAuthentique(params: {
       },
       signers,
       file: null,
+      sandbox,
     },
   });
 
@@ -107,6 +108,7 @@ export async function criarDocumentoAuthentique(params: {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}` },
     body: formData,
+    signal: AbortSignal.timeout(10000),
   });
 
   const json = await res.json();
@@ -130,7 +132,9 @@ export async function criarDocumentoAuthentique(params: {
 export async function buscarDocumentoAuthentique(id: string): Promise<{
   id: string;
   status: string;
+  nome: string;
   pdf_assinado_url: string | null;
+  assinado_em: string | null;
 } | null> {
   const apiKey = process.env.AUTHENTIQUE_API_KEY;
   if (!apiKey) throw new Error("AUTHENTIQUE_API_KEY não configurada");
@@ -145,15 +149,20 @@ export async function buscarDocumentoAuthentique(id: string): Promise<{
       query: GET_DOCUMENT_QUERY,
       variables: { id },
     }),
+    signal: AbortSignal.timeout(8000),
   });
 
   const json = await res.json();
   const doc = json.data?.document;
   if (!doc) return null;
 
+  const assinaturas: { signed?: { created_at?: string } }[] = Array.isArray(doc.signatures) ? doc.signatures : [];
+  const todasAssinadas = assinaturas.length > 0 && assinaturas.every(item => Boolean(item.signed?.created_at));
   return {
     id: doc.id,
-    status: doc.status?.name ?? "UNKNOWN",
+    nome: doc.name,
+    status: todasAssinadas ? "SIGNED" : "PENDING",
     pdf_assinado_url: doc.files?.signed ?? null,
+    assinado_em: todasAssinadas ? assinaturas.map(item => item.signed!.created_at!).sort().at(-1) ?? null : null,
   };
 }

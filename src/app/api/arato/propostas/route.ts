@@ -51,7 +51,7 @@ async function salvarProposta(request: Request, editar: boolean) {
 
   if (editar) {
     const alteradas = await prisma.aratoProposta.updateMany({
-      where: { ...escopo, atualizado_em: new Date(proposta.versao!), aceite_registrado_em: null },
+      where: { ...escopo, atualizado_em: new Date(proposta.versao!), aceite_registrado_em: null, publicada_em: null },
       data: dados,
     });
     if (alteradas.count !== 1) {

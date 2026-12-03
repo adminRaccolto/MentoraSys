@@ -42,3 +42,22 @@ A migração `20261203000007_gestao_arato_vinculo_conta` adiciona o vínculo ent
 A migração `20261203000008_gestao_arato_aplicacao_pacote` guarda a última aplicação confirmada no MentoraSys. No AgroField, a seção 470 de `supabase_migrations.sql` cria a operação atômica usada por `PUT /api/gestao/v1/contas/{id}/pacote-contratado`. A mesma chave de gestão do catálogo autentica a integração entre servidores.
 
 Para homologar, vincule um contrato assinado a uma conta de teste, abra **Revisar vínculo** e confirme **Aplicar pacote contratado**. Confira a atualização de pacote e adicionais no Arato e a confirmação exibida no contrato. A operação atua sobre o pacote e os adicionais solicitados pela proposta aceita.
+
+## Aceite externo, assinatura, ativação e cobrança
+
+A migração `20261203000009_gestao_arato_fluxo_cliente` acrescenta publicação e aceite, assinatura, ativação, recorrência e repasse BPO. As seções 471 e 472 do AgroField criam o vínculo técnico da conta ao contrato, a operação de acesso e a proteção contra alterações por eventos da cobrança legada. Aplique as migrações antes de subir as versões que usam essas colunas. A rotina antiga de cobrança do Arato reconhece a conta gerida pela Gestão Arato por esse vínculo.
+
+| Configuração no MentoraSys | Uso |
+| --- | --- |
+| `ARATO_PROPOSTA_TOKEN_SECRET` | Segredo aleatório de pelo menos 32 caracteres para validar links de proposta. A troca invalida links anteriores. |
+| `ARATO_GESTAO_PUBLIC_URL` | Origem HTTPS dos links enviados. Padrão `https://app.raccolto.com.br`. |
+| `ARATO_RESEND_API_KEY` e `ARATO_RESEND_FROM` | Envio de proposta e aviso de cobrança. O link da proposta também pode ser copiado pela equipe. |
+| `ARATO_PROPOSTAS_AUTOMATICAS=true` | Habilita a oferta Gestão para testes ainda sem proposta. |
+| `AUTHENTIQUE_API_KEY`, `ARATO_SIGNATARIO_AGB_NOME` e `ARATO_SIGNATARIO_AGB_EMAIL` | Solicitação de assinatura eletrônica. |
+| `ARATO_AUTHENTIQUE_WEBHOOK_SECRET` | Segredo da Autentique para `/api/webhooks/arato/autentique`. A consulta diária também sincroniza as assinaturas. |
+| `ARATO_AUTHENTIQUE_PRODUCAO=true` | Seleciona a assinatura definitiva. O padrão usa sandbox. |
+| `ARATO_ASAAS_API_KEY` e `ARATO_ASAAS_WEBHOOK_TOKEN` | Emissão Pix e autenticação de `/api/webhooks/arato/asaas`. |
+| `ARATO_ASAAS_PRODUCAO=true` | Seleciona a API definitiva do Asaas, envio por e-mail e bloqueio automático. O padrão usa sandbox. |
+| `CRON_SECRET` | Autenticação da rotina diária de Gestão Arato, agendada para 08h em Cuiabá. |
+
+Use um banco de homologação, e-mails controlados e credenciais de sandbox. Para revisar a operação, cadastre um lead sintético, publique a proposta, registre o aceite e teste a assinatura. Uma assinatura de sandbox gera confirmação de teste. Em seguida, para testar ativação e cobrança em banco isolado, use um contrato de teste com assinatura registrada manualmente. Confira a vinculação da conta, a mensalidade única da competência, a baixa antes do repasse e o registro de um valor zero sem recebível.

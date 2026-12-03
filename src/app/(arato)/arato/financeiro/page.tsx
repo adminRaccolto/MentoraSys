@@ -48,6 +48,11 @@ export default async function FinanceiroArato({ searchParams }: {
     skip: (pagina - 1) * porPagina,
     take: porPagina,
   });
+  const origens = await prisma.aratoTituloFinanceiro.findMany({
+    where: { empresa_id: empresa.id, id: { in: titulos.flatMap(titulo => titulo.repasse_origem_id ?? []) }, baixado_em: { not: null } },
+    select: { id: true },
+  });
+  const repassesConfirmados = new Set(origens.map(item => item.id));
   const link = (destino: number) => `/arato/financeiro?tipo=${tipo}&pagina=${destino}`;
 
   return (
@@ -95,6 +100,7 @@ export default async function FinanceiroArato({ searchParams }: {
                   <td className="whitespace-nowrap px-4 py-3">{moedaArato.format(Number(titulo.valor))}</td>
                   <td className="px-4 py-3">{titulo.baixado_em
                     ? (titulo.tipo === "RECEBER" ? "Recebido" : "Pago")
+                    : titulo.repasse_origem_id && !repassesConfirmados.has(titulo.repasse_origem_id) ? "Revisar repasse"
                     : dia(titulo.vencimento) < hoje ? "Vencido" : "Em aberto"}</td>
                   <td className="whitespace-nowrap px-4 py-3">{formatarDataArato(titulo.baixado_em ? dia(titulo.baixado_em) : null)}</td>
                 </tr>

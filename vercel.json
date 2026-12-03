@@ -1,6 +1,7 @@
 {
   "alias": ["app.raccolto.com.br"],
   "crons": [
+    { "path": "/api/cron/gestao-arato", "schedule": "0 12 * * *" },
     {
       "path": "/api/cron/lembretes",
       "schedule": "0 8 * * *"

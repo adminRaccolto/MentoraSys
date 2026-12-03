@@ -1,64 +1,30 @@
 # Tarefas pendentes da Gestão Arato
 
-## Ambiente e acesso
+## Entregas para revisão
 
-- [x] Criar o ambiente próprio da Gestão Arato em `/arato`, no repositório e domínio do MentoraSys, usando o login existente.
-- [x] Restringir o link do menu e o acesso ao ambiente aos membros ativos da empresa ativa de CNPJ 49.578.526/0001-42.
-- [x] Criar o CRM e as oportunidades em estrutura própria da Gestão Arato.
+- [x] Ambiente próprio da Gestão Arato em `/arato`, com login do MentoraSys e acesso limitado à AGB (CNPJ 49.578.526/0001-42).
+- [x] Cadastro direto para teste e CRM independente com entradas de teste e demonstração.
+- [x] Vídeo de demonstração com narração e legendas, entregue na confirmação do pedido no site.
+- [x] Propostas próprias com catálogo oficial, link privado, envio por e-mail, aceite do cliente e criação da minuta.
+- [x] Envio de minuta pelo Autentique e confirmação por consulta ou webhook.
+- [x] Vínculo e conferência da conta do Arato, aplicação do pacote e ativação por contrato assinado. Para cliente sem conta, provisionamento pelo Arato.
+- [x] Checklist inicial editável na implantação.
+- [x] Financeiro próprio, mensalidade manual e recorrente, emissão Pix pelo Asaas e baixa por confirmação do provedor.
+- [x] Regra inicial para contratos sem mensalidade e repasse BPO após recebimento.
 
-A decisão de 03/12/2026 substitui a proposta anterior de reaproveitar o CRM, os projetos e o financeiro do MentoraSys. A Gestão Arato terá módulos próprios. Os sistemas compartilham o ambiente e o login.
+## Regras iniciais para avaliação
 
-## Site e acesso ao Arato
+- O teste dura 14 dias e libera o plano Gestão, sem seleção de plano no cadastro. A automação de proposta, quando ligada, usa o valor oficial do Gestão e envia do 11º ao 14º dia para testes sem proposta.
+- O vídeo aparece logo após o pedido. A pessoa pode começar o teste e conversar com a Olívia dentro do Arato.
+- O link de aceite vale por sete dias. A equipe pode encerrar o link ou registrar um aceite recebido por outro canal.
+- O aceite gera minuta. A equipe pode preencher o modelo inicial, revisar o texto e solicitar a assinatura. O Autentique usa cliente e representante da AGB como signatários; a assinatura de sandbox fica identificada como teste.
+- A ativação é manual ou automática por contrato assinado. O valor zero entra como pro bono. A cobrança recorrente começa após a ativação e é configurada por contrato, com vencimento inicial no dia 10, ajustável. A regra inicial gera a competência corrente, sem lançar meses anteriores.
+- O Asaas emite Pix. Após confirmação, o Financeiro registra o recebimento. Se o controle de acesso estiver ligado, cobranças Asaas em aberto há mais de três dias geram bloqueio. A regularização desfaz o bloqueio gerado pela cobrança.
+- O repasse BPO é percentual por contrato e vira Conta a Pagar apenas após o recebimento da mensalidade correspondente.
 
-- [x] No código local, fazer o botão **Começar teste de 14 dias** abrir diretamente o formulário de cadastro, sem etapa de plano.
-- [x] No código local, criar a conta de teste por 14 dias e liberar o acesso ao Arato sem gerar cobrança. A definição da oferta comercial acontece depois, na proposta.
-- [ ] Publicar e conferir o fluxo completo nos domínios do site e do sistema.
+## Homologação e publicação
 
-## Comercial e CRM
-
-- [x] Implementar o envio do cadastro concluído para **Quer testar** no CRM próprio da Gestão Arato. A integração reenvia cadastros pendentes em caso de falha.
-- [x] No site local, receber pedidos de demonstração em vídeo por formulário. O formulário usa a integração de contato quando configurada e oferece WhatsApp como alternativa.
-- [x] Implementar o recebimento de pedidos na etapa **Quer agendar uma demonstração** no CRM próprio da Gestão Arato.
-- [ ] Configurar a integração nos três projetos e homologar o recebimento dos dois tipos de oportunidade.
-- [ ] Preparar o vídeo e definir o envio ao lead.
-- [x] No site e na confirmação do cadastro de teste, indicar a Olívia para dúvidas de uso.
-- [ ] Incluir a orientação sobre a Olívia na mensagem de envio do vídeo.
-
-## Clientes
-
-- [x] Implementar a consulta à carteira comercial do Arato em Clientes, com pacote, situação, vencimento, adicionais e mensalidade cadastrada.
-- [x] Confirmar a disponibilidade da rota de carteira comercial no Arato.
-- [x] Vincular contratos assinados a contas existentes, sugerir a conta de teste e conferir o pacote e os adicionais antes de abrir a implantação.
-- [ ] Homologar a carteira e o vínculo no ambiente da AGB.
-
-## Automação comercial para uma etapa posterior
-
-- [ ] Automatizar o envio da proposta pelo CRM próprio da Gestão Arato. A proposta apresenta a oferta de plano e eventuais adicionais. O gatilho de envio e as regras para definir a oferta serão combinados nessa etapa.
-
-## Implantação
-
-- [x] Implementar o acompanhamento da implantação por cliente. A equipe pode cadastrar etapas, responsáveis e prazos e marcar conclusões.
-- [ ] Definir se haverá um checklist padrão e quais etapas devem ser incluídas.
-
-## Financeiro e faturamento
-
-- [x] Implementar contas a receber e a pagar no financeiro próprio da Gestão Arato, com lançamentos e baixas manuais.
-- [x] Lançar mensalidades de contratos assinados no Faturamento. Cada competência gera um título em Contas a Receber pelo valor aceito na proposta.
-- [ ] Definir a emissão de cobrança e a geração automática de mensalidades a partir dos contratos.
-- [ ] Definir o fluxo de cobrança, o tratamento dos clientes pro bono e os repasses aos parceiros BPO.
-
-## Pacotes e contratos
-
-- [x] Consultar o catálogo oficial e comparar pacotes, módulos e adicionais no ambiente próprio.
-- [x] Criar e editar rascunhos de proposta a partir do CRM. A mensalidade do plano começa pelo valor de referência do catálogo e os adicionais recebem valor informado pela equipe.
-- [x] Registrar o aceite já recebido do cliente e criar um rascunho de contrato próprio com os valores da proposta aceita.
-- [x] Registrar no contrato a data e a referência de uma assinatura concluída. A minuta assinada fica disponível para consulta.
-- [ ] Definir o canal de aceite do cliente, os modelos de contrato e a integração para assinatura.
-- [x] Aplicar manualmente o pacote e os adicionais contratados à conta vinculada, com confirmação do Arato.
-- [ ] Confirmar preços, regras de contratação e quando ativar ou bloquear o acesso à conta.
-- [ ] Homologar a aplicação do pacote em uma conta de teste.
-
-## Decisões em aberto
-
-- **Acesso ao Arato** — confirmar quais módulos ficam disponíveis nos 14 dias. O código local parte dos módulos do plano Gestão para o teste.
-- **Comercial** — confirmar o canal e a automação para entregar o vídeo e a orientação sobre a Olívia. O formulário público solicita o WhatsApp do lead.
+- [ ] Aplicar as migrações em ambiente de homologação e configurar as credenciais de teste do Arato, Resend, Autentique e Asaas.
+- [ ] Homologar em ambiente conectado o caminho completo do site ao CRM, aceite, assinatura, acesso, cobrança, baixa e repasse.
+- [ ] Revisar vídeo, modelo de contrato, preço dos adicionais e regras iniciais com a AGB.
+- [ ] Publicar as versões revisadas e configurar as integrações externas nos ambientes de produção.
