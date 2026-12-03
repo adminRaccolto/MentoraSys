@@ -39,5 +39,5 @@ export const exigirAcessoArato = cache(async () => {
   const empresa = await verificarVinculoArato(user.id, empresaAtiva);
   if (!empresa) notFound();
 
-  return empresa;
+  return { ...empresa, usuarioId: user.id };
 });

@@ -48,7 +48,8 @@ A decisão de 03/12/2026 substitui a proposta anterior de reaproveitar o CRM, os
 
 - [x] Consultar o catálogo oficial e comparar pacotes, módulos e adicionais no ambiente próprio.
 - [x] Criar e editar rascunhos de proposta a partir do CRM. A mensalidade do plano começa pelo valor de referência do catálogo e os adicionais recebem valor informado pela equipe.
-- [ ] Implementar aceite e contratos próprios a partir das propostas aprovadas.
+- [x] Registrar o aceite já recebido do cliente e criar um rascunho de contrato próprio com os valores da proposta aceita.
+- [ ] Definir o canal de aceite do cliente, os modelos de contrato e o processo de assinatura.
 - [ ] Confirmar preços, regras de contratação e a integração que libera o acesso após o aceite.
 
 ## Decisões em aberto

@@ -51,12 +51,15 @@ async function salvarProposta(request: Request, editar: boolean) {
 
   if (editar) {
     const alteradas = await prisma.aratoProposta.updateMany({
-      where: { ...escopo, atualizado_em: new Date(proposta.versao!) },
+      where: { ...escopo, atualizado_em: new Date(proposta.versao!), aceite_registrado_em: null },
       data: dados,
     });
     if (alteradas.count !== 1) {
-      const existe = await prisma.aratoProposta.findFirst({ where: escopo, select: { id: true } });
-      return existe
+      const atual = await prisma.aratoProposta.findFirst({ where: escopo, select: { aceite_registrado_em: true } });
+      if (atual?.aceite_registrado_em) {
+        return Response.json({ erro: "A proposta aceita está disponível para consulta em Contratos." }, { status: 409 });
+      }
+      return atual
         ? Response.json({ erro: "O rascunho mudou. Feche e reabra para editar a versão atual." }, { status: 409 })
         : Response.json({ erro: "Proposta não encontrada." }, { status: 404 });
     }

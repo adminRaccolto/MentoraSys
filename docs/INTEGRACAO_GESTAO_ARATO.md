@@ -20,3 +20,8 @@ Depois de configurar, confira se o cadastro cria a conta de teste e uma oportuni
 Configure `GESTAO_ARATO_API_KEY` no MentoraSys com a mesma chave da API de gestão do Arato. O MentoraSys consulta o catálogo em `GET /api/gestao/v1/catalogo` e a carteira em `GET /api/gestao/v1/contas/comercial` no domínio do Arato. A rota da carteira precisa estar disponível antes da homologação de Clientes e da abertura de novas implantações.
 
 As migrações `20261203000002_gestao_arato_propostas`, `20261203000003_gestao_arato_implantacao` e `20261203000004_gestao_arato_financeiro` criam as tabelas próprias da AGB. Depois de aplicá-las, confira a criação de um rascunho pelo CRM, a abertura da implantação pela carteira e um lançamento com baixa manual no financeiro.
+
+
+## Aceite e contratos
+
+A migração `20261203000005_gestao_arato_contratos` acrescenta o registro de aceite em Propostas e a área de Contratos. Na homologação, use uma oportunidade de teste para criar uma proposta, registrar a referência de um aceite simulado e salvar a minuta. Confira que um novo envio da mesma operação abre o rascunho existente, com os valores originais da proposta.

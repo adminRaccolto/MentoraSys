@@ -7,6 +7,7 @@ const destinos = [
   { href: "/arato", nome: "Visão geral" },
   { href: "/arato/crm", nome: "CRM" },
   { href: "/arato/propostas", nome: "Propostas" },
+  { href: "/arato/contratos", nome: "Contratos" },
   { href: "/arato/pacotes", nome: "Pacotes" },
   { href: "/arato/clientes", nome: "Clientes" },
   { href: "/arato/implantacao", nome: "Implantação" },

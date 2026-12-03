@@ -1109,6 +1109,7 @@ exports.Prisma.AratoPropostaScalarFieldEnum = {
   mensalidade: 'mensalidade',
   adicionais: 'adicionais',
   total_mensal: 'total_mensal',
+  aceite_registrado_em: 'aceite_registrado_em',
   observacoes: 'observacoes',
   criado_em: 'criado_em',
   atualizado_em: 'atualizado_em'
@@ -1135,6 +1136,18 @@ exports.Prisma.AratoTituloFinanceiroScalarFieldEnum = {
   vencimento: 'vencimento',
   baixado_em: 'baixado_em',
   observacoes: 'observacoes',
+  criado_em: 'criado_em',
+  atualizado_em: 'atualizado_em'
+};
+
+exports.Prisma.AratoContratoScalarFieldEnum = {
+  id: 'id',
+  empresa_id: 'empresa_id',
+  proposta_id: 'proposta_id',
+  data_aceite: 'data_aceite',
+  referencia_aceite: 'referencia_aceite',
+  registrado_por: 'registrado_por',
+  minuta: 'minuta',
   criado_em: 'criado_em',
   atualizado_em: 'atualizado_em'
 };
@@ -1424,7 +1437,8 @@ exports.Prisma.ModelName = {
   AratoOportunidade: 'AratoOportunidade',
   AratoProposta: 'AratoProposta',
   AratoImplantacao: 'AratoImplantacao',
-  AratoTituloFinanceiro: 'AratoTituloFinanceiro'
+  AratoTituloFinanceiro: 'AratoTituloFinanceiro',
+  AratoContrato: 'AratoContrato'
 };
 
 /**
