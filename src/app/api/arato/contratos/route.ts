@@ -72,12 +72,12 @@ export async function PATCH(request: Request) {
 
   const { id, versao, minuta } = resultado.data;
   const alterados = await prisma.aratoContrato.updateMany({
-    where: { id, empresa_id: empresa.id, atualizado_em: new Date(versao) },
+    where: { id, empresa_id: empresa.id, atualizado_em: new Date(versao), assinado_em: null },
     data: { minuta: minuta || null },
   });
 
   if (alterados.count !== 1) {
-    return Response.json({ erro: "O rascunho mudou. Reabra a minuta para carregar a versão atual." }, { status: 409 });
+    return Response.json({ erro: "O contrato mudou ou a assinatura já foi registrada. Reabra para consultar a versão atual." }, { status: 409 });
   }
 
   revalidatePath("/arato/contratos");

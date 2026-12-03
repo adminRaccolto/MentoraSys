@@ -15,3 +15,12 @@ export const esquemaMinutaArato = z.object({
 
 export type AceiteArato = z.infer<typeof esquemaAceiteArato>;
 export type MinutaArato = z.infer<typeof esquemaMinutaArato>;
+
+export const esquemaAssinaturaArato = z.object({
+  id: z.uuid(),
+  versao: z.iso.datetime(),
+  assinado_em: z.iso.date(),
+  referencia_assinatura: z.string().trim().min(1).max(500),
+});
+
+export type AssinaturaArato = z.infer<typeof esquemaAssinaturaArato>;

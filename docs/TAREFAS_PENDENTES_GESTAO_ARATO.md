@@ -41,7 +41,8 @@ A decisão de 03/12/2026 substitui a proposta anterior de reaproveitar o CRM, os
 ## Financeiro e faturamento
 
 - [x] Implementar contas a receber e a pagar no financeiro próprio da Gestão Arato, com lançamentos e baixas manuais.
-- [ ] Implementar faturamento e a geração de mensalidades a partir dos contratos, após as decisões de cobrança.
+- [x] Lançar mensalidades de contratos assinados no Faturamento. Cada competência gera um título em Contas a Receber pelo valor aceito na proposta.
+- [ ] Definir a emissão de cobrança e a geração automática de mensalidades a partir dos contratos.
 - [ ] Definir o fluxo de cobrança, o tratamento dos clientes pro bono e os repasses aos parceiros BPO.
 
 ## Pacotes e contratos
@@ -49,7 +50,8 @@ A decisão de 03/12/2026 substitui a proposta anterior de reaproveitar o CRM, os
 - [x] Consultar o catálogo oficial e comparar pacotes, módulos e adicionais no ambiente próprio.
 - [x] Criar e editar rascunhos de proposta a partir do CRM. A mensalidade do plano começa pelo valor de referência do catálogo e os adicionais recebem valor informado pela equipe.
 - [x] Registrar o aceite já recebido do cliente e criar um rascunho de contrato próprio com os valores da proposta aceita.
-- [ ] Definir o canal de aceite do cliente, os modelos de contrato e o processo de assinatura.
+- [x] Registrar no contrato a data e a referência de uma assinatura concluída. A minuta assinada fica disponível para consulta.
+- [ ] Definir o canal de aceite do cliente, os modelos de contrato e a integração para assinatura.
 - [ ] Confirmar preços, regras de contratação e a integração que libera o acesso após o aceite.
 
 ## Decisões em aberto

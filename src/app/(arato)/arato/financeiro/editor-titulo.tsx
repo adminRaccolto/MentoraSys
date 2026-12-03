@@ -11,7 +11,7 @@ import { esquemaTituloArato, type TituloArato } from "@/lib/arato/financeiro";
 const campo = "w-full rounded-md border border-[#cedbd1] bg-white px-3 py-2";
 const rotulo = "grid gap-1 font-medium";
 
-export default function EditorTitulo({ inicial, hoje }: { inicial: TituloArato; hoje: string }) {
+export default function EditorTitulo({ inicial, hoje, mensalidade = false }: { inicial: TituloArato; hoje: string; mensalidade?: boolean }) {
   const router = useRouter();
   const [aberto, setAberto] = useState(true);
   const { register, control, handleSubmit, formState, setError } = useForm({
@@ -54,24 +54,28 @@ export default function EditorTitulo({ inicial, hoje }: { inicial: TituloArato; 
         <form className="grid gap-4" onSubmit={handleSubmit(salvar, () => setError("root", { message: "Confira a descrição, o valor e as datas do lançamento." }))}>
           <div className={rotulo}>
             <label htmlFor="arato-titulo-tipo">Tipo</label>
-            <select id="arato-titulo-tipo" className={campo} {...register("tipo")}>
-              <option value="RECEBER">A receber</option>
-              <option value="PAGAR">A pagar</option>
-            </select>
+            {mensalidade ? (
+              <input id="arato-titulo-tipo" className={campo} value="A receber · Mensalidade de contrato" readOnly />
+            ) : (
+              <select id="arato-titulo-tipo" className={campo} {...register("tipo")}>
+                <option value="RECEBER">A receber</option>
+                <option value="PAGAR">A pagar</option>
+              </select>
+            )}
           </div>
           <label className={rotulo}>
             Descrição
-            <input className={campo} required maxLength={150} {...register("descricao")} />
+            <input className={campo} readOnly={mensalidade} required maxLength={150} {...register("descricao")} />
           </label>
           <label className={rotulo}>
             {tipo === "RECEBER" ? "Cliente" : "Fornecedor"}
-            <input className={campo} required maxLength={150} {...register("contraparte")} />
+            <input className={campo} readOnly={mensalidade} required maxLength={150} {...register("contraparte")} />
           </label>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className={rotulo}>
               Valor (R$)
               <input className={campo} type="number" inputMode="decimal" step="0.01" min="0.01" max="100000000"
-                required {...register("valor", { valueAsNumber: true })} />
+                readOnly={mensalidade} required {...register("valor", { valueAsNumber: true })} />
             </label>
             <label className={rotulo}>
               Vencimento

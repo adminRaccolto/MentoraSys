@@ -111,7 +111,7 @@ export default async function FinanceiroArato({ searchParams }: {
         </nav>
       )}
       {registro && (
-        <EditorTitulo key={registro.id} hoje={hoje} inicial={{
+        <EditorTitulo key={registro.id} hoje={hoje} mensalidade={Boolean(registro.contrato_id)} inicial={{
           id: registro.id, versao: registro.atualizado_em.toISOString(), tipo: registro.tipo,
           descricao: registro.descricao, contraparte: registro.contraparte, valor: Number(registro.valor),
           vencimento: dia(registro.vencimento), baixado_em: registro.baixado_em ? dia(registro.baixado_em) : "",

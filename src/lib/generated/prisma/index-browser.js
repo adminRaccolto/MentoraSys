@@ -1130,6 +1130,8 @@ exports.Prisma.AratoTituloFinanceiroScalarFieldEnum = {
   id: 'id',
   empresa_id: 'empresa_id',
   tipo: 'tipo',
+  contrato_id: 'contrato_id',
+  competencia: 'competencia',
   descricao: 'descricao',
   contraparte: 'contraparte',
   valor: 'valor',
@@ -1147,6 +1149,9 @@ exports.Prisma.AratoContratoScalarFieldEnum = {
   data_aceite: 'data_aceite',
   referencia_aceite: 'referencia_aceite',
   registrado_por: 'registrado_por',
+  assinado_em: 'assinado_em',
+  referencia_assinatura: 'referencia_assinatura',
+  assinatura_registrada_por: 'assinatura_registrada_por',
   minuta: 'minuta',
   criado_em: 'criado_em',
   atualizado_em: 'atualizado_em'

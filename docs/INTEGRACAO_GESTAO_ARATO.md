@@ -25,3 +25,8 @@ As migrações `20261203000002_gestao_arato_propostas`, `20261203000003_gestao_a
 ## Aceite e contratos
 
 A migração `20261203000005_gestao_arato_contratos` acrescenta o registro de aceite em Propostas e a área de Contratos. Na homologação, use uma oportunidade de teste para criar uma proposta, registrar a referência de um aceite simulado e salvar a minuta. Confira que um novo envio da mesma operação abre o rascunho existente, com os valores originais da proposta.
+
+
+## Assinatura registrada e faturamento manual
+
+A migração `20261203000006_gestao_arato_faturamento` acrescenta o registro da assinatura já concluída e vincula as mensalidades do Faturamento aos títulos de Contas a Receber. Na homologação, registre uma assinatura simulada, lance a mensalidade correspondente e confira sua baixa pelo Financeiro. Repita o lançamento com o mesmo contrato e mês para conferir a proteção contra duplicidade. A emissão de cobrança e a assinatura eletrônica permanecem etapas separadas.

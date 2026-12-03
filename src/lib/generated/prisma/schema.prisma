@@ -1841,6 +1841,8 @@ model AratoTituloFinanceiro {
   id            String          @id
   empresa_id    String
   tipo          AratoTipoTitulo
+  contrato_id   String?
+  competencia   String?
   descricao     String
   contraparte   String
   valor         Decimal         @db.Decimal(12, 2)
@@ -1852,24 +1854,33 @@ model AratoTituloFinanceiro {
 
   empresa Empresa @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
 
+  contrato AratoContrato? @relation(fields: [empresa_id, contrato_id], references: [empresa_id, id], onDelete: Restrict)
+
+  @@unique([empresa_id, contrato_id, competencia], map: "arato_mensalidades_empresa_contrato_competencia_key")
   @@index([empresa_id, tipo, vencimento])
   @@map("arato_titulos_financeiros")
 }
 
 model AratoContrato {
-  id                String   @id @default(uuid())
-  empresa_id        String
-  proposta_id       String
-  data_aceite       DateTime @db.Date
-  referencia_aceite String
-  registrado_por    String
-  minuta            String?
-  criado_em         DateTime @default(now())
-  atualizado_em     DateTime @updatedAt
+  id                        String    @id @default(uuid())
+  empresa_id                String
+  proposta_id               String
+  data_aceite               DateTime  @db.Date
+  referencia_aceite         String
+  registrado_por            String
+  assinado_em               DateTime? @db.Date
+  referencia_assinatura     String?
+  assinatura_registrada_por String?
+  minuta                    String?
+  criado_em                 DateTime  @default(now())
+  atualizado_em             DateTime  @updatedAt
 
   empresa  Empresa       @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
   proposta AratoProposta @relation(fields: [empresa_id, proposta_id], references: [empresa_id, id], onDelete: Restrict)
 
+  mensalidades AratoTituloFinanceiro[]
+
+  @@unique([empresa_id, id])
   @@unique([empresa_id, proposta_id])
   @@index([empresa_id, atualizado_em])
   @@map("arato_contratos")

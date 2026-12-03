@@ -12,6 +12,7 @@ const destinos = [
   { href: "/arato/clientes", nome: "Clientes" },
   { href: "/arato/implantacao", nome: "Implantação" },
   { href: "/arato/financeiro", nome: "Financeiro" },
+  { href: "/arato/faturamento", nome: "Faturamento" },
 ];
 
 export default function NavegacaoArato() {

@@ -29,9 +29,15 @@ export async function PUT(request: Request) {
   };
 
   if (titulo.versao) {
+    const atual = await prisma.aratoTituloFinanceiro.findFirst({
+      where: escopo,
+      select: { contrato_id: true },
+    });
     const alterados = await prisma.aratoTituloFinanceiro.updateMany({
       where: { ...escopo, atualizado_em: new Date(titulo.versao) },
-      data: dados,
+      data: atual?.contrato_id
+        ? { vencimento: dados.vencimento, baixado_em: dados.baixado_em, observacoes: dados.observacoes }
+        : dados,
     });
     if (alterados.count !== 1) {
       return Response.json({ erro: "O lançamento mudou. Feche e reabra para editar a versão atual." }, { status: 409 });
@@ -47,5 +53,6 @@ export async function PUT(request: Request) {
   }
 
   revalidatePath("/arato/financeiro");
+  revalidatePath("/arato/faturamento");
   return Response.json({ ok: true, id: titulo.id });
 }

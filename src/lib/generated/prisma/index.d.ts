@@ -9907,6 +9907,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type AratoContratoCountOutputType
+   */
+
+  export type AratoContratoCountOutputType = {
+    mensalidades: number
+  }
+
+  export type AratoContratoCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    mensalidades?: boolean | AratoContratoCountOutputTypeCountMensalidadesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * AratoContratoCountOutputType without action
+   */
+  export type AratoContratoCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoContratoCountOutputType
+     */
+    select?: AratoContratoCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AratoContratoCountOutputType without action
+   */
+  export type AratoContratoCountOutputTypeCountMensalidadesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AratoTituloFinanceiroWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -100980,6 +101011,8 @@ export namespace Prisma {
     id: string | null
     empresa_id: string | null
     tipo: $Enums.AratoTipoTitulo | null
+    contrato_id: string | null
+    competencia: string | null
     descricao: string | null
     contraparte: string | null
     valor: Decimal | null
@@ -100994,6 +101027,8 @@ export namespace Prisma {
     id: string | null
     empresa_id: string | null
     tipo: $Enums.AratoTipoTitulo | null
+    contrato_id: string | null
+    competencia: string | null
     descricao: string | null
     contraparte: string | null
     valor: Decimal | null
@@ -101008,6 +101043,8 @@ export namespace Prisma {
     id: number
     empresa_id: number
     tipo: number
+    contrato_id: number
+    competencia: number
     descricao: number
     contraparte: number
     valor: number
@@ -101032,6 +101069,8 @@ export namespace Prisma {
     id?: true
     empresa_id?: true
     tipo?: true
+    contrato_id?: true
+    competencia?: true
     descricao?: true
     contraparte?: true
     valor?: true
@@ -101046,6 +101085,8 @@ export namespace Prisma {
     id?: true
     empresa_id?: true
     tipo?: true
+    contrato_id?: true
+    competencia?: true
     descricao?: true
     contraparte?: true
     valor?: true
@@ -101060,6 +101101,8 @@ export namespace Prisma {
     id?: true
     empresa_id?: true
     tipo?: true
+    contrato_id?: true
+    competencia?: true
     descricao?: true
     contraparte?: true
     valor?: true
@@ -101161,6 +101204,8 @@ export namespace Prisma {
     id: string
     empresa_id: string
     tipo: $Enums.AratoTipoTitulo
+    contrato_id: string | null
+    competencia: string | null
     descricao: string
     contraparte: string
     valor: Decimal
@@ -101194,6 +101239,8 @@ export namespace Prisma {
     id?: boolean
     empresa_id?: boolean
     tipo?: boolean
+    contrato_id?: boolean
+    competencia?: boolean
     descricao?: boolean
     contraparte?: boolean
     valor?: boolean
@@ -101203,12 +101250,15 @@ export namespace Prisma {
     criado_em?: boolean
     atualizado_em?: boolean
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    contrato?: boolean | AratoTituloFinanceiro$contratoArgs<ExtArgs>
   }, ExtArgs["result"]["aratoTituloFinanceiro"]>
 
   export type AratoTituloFinanceiroSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     empresa_id?: boolean
     tipo?: boolean
+    contrato_id?: boolean
+    competencia?: boolean
     descricao?: boolean
     contraparte?: boolean
     valor?: boolean
@@ -101218,12 +101268,15 @@ export namespace Prisma {
     criado_em?: boolean
     atualizado_em?: boolean
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    contrato?: boolean | AratoTituloFinanceiro$contratoArgs<ExtArgs>
   }, ExtArgs["result"]["aratoTituloFinanceiro"]>
 
   export type AratoTituloFinanceiroSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     empresa_id?: boolean
     tipo?: boolean
+    contrato_id?: boolean
+    competencia?: boolean
     descricao?: boolean
     contraparte?: boolean
     valor?: boolean
@@ -101233,12 +101286,15 @@ export namespace Prisma {
     criado_em?: boolean
     atualizado_em?: boolean
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    contrato?: boolean | AratoTituloFinanceiro$contratoArgs<ExtArgs>
   }, ExtArgs["result"]["aratoTituloFinanceiro"]>
 
   export type AratoTituloFinanceiroSelectScalar = {
     id?: boolean
     empresa_id?: boolean
     tipo?: boolean
+    contrato_id?: boolean
+    competencia?: boolean
     descricao?: boolean
     contraparte?: boolean
     valor?: boolean
@@ -101249,26 +101305,32 @@ export namespace Prisma {
     atualizado_em?: boolean
   }
 
-  export type AratoTituloFinanceiroOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "tipo" | "descricao" | "contraparte" | "valor" | "vencimento" | "baixado_em" | "observacoes" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoTituloFinanceiro"]>
+  export type AratoTituloFinanceiroOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "tipo" | "contrato_id" | "competencia" | "descricao" | "contraparte" | "valor" | "vencimento" | "baixado_em" | "observacoes" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoTituloFinanceiro"]>
   export type AratoTituloFinanceiroInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    contrato?: boolean | AratoTituloFinanceiro$contratoArgs<ExtArgs>
   }
   export type AratoTituloFinanceiroIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    contrato?: boolean | AratoTituloFinanceiro$contratoArgs<ExtArgs>
   }
   export type AratoTituloFinanceiroIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    contrato?: boolean | AratoTituloFinanceiro$contratoArgs<ExtArgs>
   }
 
   export type $AratoTituloFinanceiroPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "AratoTituloFinanceiro"
     objects: {
       empresa: Prisma.$EmpresaPayload<ExtArgs>
+      contrato: Prisma.$AratoContratoPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       empresa_id: string
       tipo: $Enums.AratoTipoTitulo
+      contrato_id: string | null
+      competencia: string | null
       descricao: string
       contraparte: string
       valor: Prisma.Decimal
@@ -101672,6 +101734,7 @@ export namespace Prisma {
   export interface Prisma__AratoTituloFinanceiroClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     empresa<T extends EmpresaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmpresaDefaultArgs<ExtArgs>>): Prisma__EmpresaClient<$Result.GetResult<Prisma.$EmpresaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    contrato<T extends AratoTituloFinanceiro$contratoArgs<ExtArgs> = {}>(args?: Subset<T, AratoTituloFinanceiro$contratoArgs<ExtArgs>>): Prisma__AratoContratoClient<$Result.GetResult<Prisma.$AratoContratoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -101704,6 +101767,8 @@ export namespace Prisma {
     readonly id: FieldRef<"AratoTituloFinanceiro", 'String'>
     readonly empresa_id: FieldRef<"AratoTituloFinanceiro", 'String'>
     readonly tipo: FieldRef<"AratoTituloFinanceiro", 'AratoTipoTitulo'>
+    readonly contrato_id: FieldRef<"AratoTituloFinanceiro", 'String'>
+    readonly competencia: FieldRef<"AratoTituloFinanceiro", 'String'>
     readonly descricao: FieldRef<"AratoTituloFinanceiro", 'String'>
     readonly contraparte: FieldRef<"AratoTituloFinanceiro", 'String'>
     readonly valor: FieldRef<"AratoTituloFinanceiro", 'Decimal'>
@@ -102113,6 +102178,25 @@ export namespace Prisma {
   }
 
   /**
+   * AratoTituloFinanceiro.contrato
+   */
+  export type AratoTituloFinanceiro$contratoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoContrato
+     */
+    select?: AratoContratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoContrato
+     */
+    omit?: AratoContratoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoContratoInclude<ExtArgs> | null
+    where?: AratoContratoWhereInput
+  }
+
+  /**
    * AratoTituloFinanceiro without action
    */
   export type AratoTituloFinanceiroDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -102148,6 +102232,9 @@ export namespace Prisma {
     data_aceite: Date | null
     referencia_aceite: string | null
     registrado_por: string | null
+    assinado_em: Date | null
+    referencia_assinatura: string | null
+    assinatura_registrada_por: string | null
     minuta: string | null
     criado_em: Date | null
     atualizado_em: Date | null
@@ -102160,6 +102247,9 @@ export namespace Prisma {
     data_aceite: Date | null
     referencia_aceite: string | null
     registrado_por: string | null
+    assinado_em: Date | null
+    referencia_assinatura: string | null
+    assinatura_registrada_por: string | null
     minuta: string | null
     criado_em: Date | null
     atualizado_em: Date | null
@@ -102172,6 +102262,9 @@ export namespace Prisma {
     data_aceite: number
     referencia_aceite: number
     registrado_por: number
+    assinado_em: number
+    referencia_assinatura: number
+    assinatura_registrada_por: number
     minuta: number
     criado_em: number
     atualizado_em: number
@@ -102186,6 +102279,9 @@ export namespace Prisma {
     data_aceite?: true
     referencia_aceite?: true
     registrado_por?: true
+    assinado_em?: true
+    referencia_assinatura?: true
+    assinatura_registrada_por?: true
     minuta?: true
     criado_em?: true
     atualizado_em?: true
@@ -102198,6 +102294,9 @@ export namespace Prisma {
     data_aceite?: true
     referencia_aceite?: true
     registrado_por?: true
+    assinado_em?: true
+    referencia_assinatura?: true
+    assinatura_registrada_por?: true
     minuta?: true
     criado_em?: true
     atualizado_em?: true
@@ -102210,6 +102309,9 @@ export namespace Prisma {
     data_aceite?: true
     referencia_aceite?: true
     registrado_por?: true
+    assinado_em?: true
+    referencia_assinatura?: true
+    assinatura_registrada_por?: true
     minuta?: true
     criado_em?: true
     atualizado_em?: true
@@ -102295,6 +102397,9 @@ export namespace Prisma {
     data_aceite: Date
     referencia_aceite: string
     registrado_por: string
+    assinado_em: Date | null
+    referencia_assinatura: string | null
+    assinatura_registrada_por: string | null
     minuta: string | null
     criado_em: Date
     atualizado_em: Date
@@ -102324,11 +102429,16 @@ export namespace Prisma {
     data_aceite?: boolean
     referencia_aceite?: boolean
     registrado_por?: boolean
+    assinado_em?: boolean
+    referencia_assinatura?: boolean
+    assinatura_registrada_por?: boolean
     minuta?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     proposta?: boolean | AratoPropostaDefaultArgs<ExtArgs>
+    mensalidades?: boolean | AratoContrato$mensalidadesArgs<ExtArgs>
+    _count?: boolean | AratoContratoCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["aratoContrato"]>
 
   export type AratoContratoSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -102338,6 +102448,9 @@ export namespace Prisma {
     data_aceite?: boolean
     referencia_aceite?: boolean
     registrado_por?: boolean
+    assinado_em?: boolean
+    referencia_assinatura?: boolean
+    assinatura_registrada_por?: boolean
     minuta?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
@@ -102352,6 +102465,9 @@ export namespace Prisma {
     data_aceite?: boolean
     referencia_aceite?: boolean
     registrado_por?: boolean
+    assinado_em?: boolean
+    referencia_assinatura?: boolean
+    assinatura_registrada_por?: boolean
     minuta?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
@@ -102366,15 +102482,20 @@ export namespace Prisma {
     data_aceite?: boolean
     referencia_aceite?: boolean
     registrado_por?: boolean
+    assinado_em?: boolean
+    referencia_assinatura?: boolean
+    assinatura_registrada_por?: boolean
     minuta?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
   }
 
-  export type AratoContratoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "proposta_id" | "data_aceite" | "referencia_aceite" | "registrado_por" | "minuta" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoContrato"]>
+  export type AratoContratoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "proposta_id" | "data_aceite" | "referencia_aceite" | "registrado_por" | "assinado_em" | "referencia_assinatura" | "assinatura_registrada_por" | "minuta" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoContrato"]>
   export type AratoContratoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     proposta?: boolean | AratoPropostaDefaultArgs<ExtArgs>
+    mensalidades?: boolean | AratoContrato$mensalidadesArgs<ExtArgs>
+    _count?: boolean | AratoContratoCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AratoContratoIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
@@ -102390,6 +102511,7 @@ export namespace Prisma {
     objects: {
       empresa: Prisma.$EmpresaPayload<ExtArgs>
       proposta: Prisma.$AratoPropostaPayload<ExtArgs>
+      mensalidades: Prisma.$AratoTituloFinanceiroPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -102398,6 +102520,9 @@ export namespace Prisma {
       data_aceite: Date
       referencia_aceite: string
       registrado_por: string
+      assinado_em: Date | null
+      referencia_assinatura: string | null
+      assinatura_registrada_por: string | null
       minuta: string | null
       criado_em: Date
       atualizado_em: Date
@@ -102797,6 +102922,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     empresa<T extends EmpresaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmpresaDefaultArgs<ExtArgs>>): Prisma__EmpresaClient<$Result.GetResult<Prisma.$EmpresaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     proposta<T extends AratoPropostaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AratoPropostaDefaultArgs<ExtArgs>>): Prisma__AratoPropostaClient<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    mensalidades<T extends AratoContrato$mensalidadesArgs<ExtArgs> = {}>(args?: Subset<T, AratoContrato$mensalidadesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoTituloFinanceiroPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -102832,6 +102958,9 @@ export namespace Prisma {
     readonly data_aceite: FieldRef<"AratoContrato", 'DateTime'>
     readonly referencia_aceite: FieldRef<"AratoContrato", 'String'>
     readonly registrado_por: FieldRef<"AratoContrato", 'String'>
+    readonly assinado_em: FieldRef<"AratoContrato", 'DateTime'>
+    readonly referencia_assinatura: FieldRef<"AratoContrato", 'String'>
+    readonly assinatura_registrada_por: FieldRef<"AratoContrato", 'String'>
     readonly minuta: FieldRef<"AratoContrato", 'String'>
     readonly criado_em: FieldRef<"AratoContrato", 'DateTime'>
     readonly atualizado_em: FieldRef<"AratoContrato", 'DateTime'>
@@ -103233,6 +103362,30 @@ export namespace Prisma {
      * Limit how many AratoContratoes to delete.
      */
     limit?: number
+  }
+
+  /**
+   * AratoContrato.mensalidades
+   */
+  export type AratoContrato$mensalidadesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoTituloFinanceiro
+     */
+    select?: AratoTituloFinanceiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoTituloFinanceiro
+     */
+    omit?: AratoTituloFinanceiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoTituloFinanceiroInclude<ExtArgs> | null
+    where?: AratoTituloFinanceiroWhereInput
+    orderBy?: AratoTituloFinanceiroOrderByWithRelationInput | AratoTituloFinanceiroOrderByWithRelationInput[]
+    cursor?: AratoTituloFinanceiroWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AratoTituloFinanceiroScalarFieldEnum | AratoTituloFinanceiroScalarFieldEnum[]
   }
 
   /**
@@ -104500,6 +104653,8 @@ export namespace Prisma {
     id: 'id',
     empresa_id: 'empresa_id',
     tipo: 'tipo',
+    contrato_id: 'contrato_id',
+    competencia: 'competencia',
     descricao: 'descricao',
     contraparte: 'contraparte',
     valor: 'valor',
@@ -104520,6 +104675,9 @@ export namespace Prisma {
     data_aceite: 'data_aceite',
     referencia_aceite: 'referencia_aceite',
     registrado_por: 'registrado_por',
+    assinado_em: 'assinado_em',
+    referencia_assinatura: 'referencia_assinatura',
+    assinatura_registrada_por: 'assinatura_registrada_por',
     minuta: 'minuta',
     criado_em: 'criado_em',
     atualizado_em: 'atualizado_em'
@@ -111945,6 +112103,8 @@ export namespace Prisma {
     id?: StringFilter<"AratoTituloFinanceiro"> | string
     empresa_id?: StringFilter<"AratoTituloFinanceiro"> | string
     tipo?: EnumAratoTipoTituloFilter<"AratoTituloFinanceiro"> | $Enums.AratoTipoTitulo
+    contrato_id?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    competencia?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
     descricao?: StringFilter<"AratoTituloFinanceiro"> | string
     contraparte?: StringFilter<"AratoTituloFinanceiro"> | string
     valor?: DecimalFilter<"AratoTituloFinanceiro"> | Decimal | DecimalJsLike | number | string
@@ -111954,12 +112114,15 @@ export namespace Prisma {
     criado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
+    contrato?: XOR<AratoContratoNullableScalarRelationFilter, AratoContratoWhereInput> | null
   }
 
   export type AratoTituloFinanceiroOrderByWithRelationInput = {
     id?: SortOrder
     empresa_id?: SortOrder
     tipo?: SortOrder
+    contrato_id?: SortOrderInput | SortOrder
+    competencia?: SortOrderInput | SortOrder
     descricao?: SortOrder
     contraparte?: SortOrder
     valor?: SortOrder
@@ -111969,15 +112132,19 @@ export namespace Prisma {
     criado_em?: SortOrder
     atualizado_em?: SortOrder
     empresa?: EmpresaOrderByWithRelationInput
+    contrato?: AratoContratoOrderByWithRelationInput
   }
 
   export type AratoTituloFinanceiroWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    empresa_id_contrato_id_competencia?: AratoTituloFinanceiroEmpresa_idContrato_idCompetenciaCompoundUniqueInput
     AND?: AratoTituloFinanceiroWhereInput | AratoTituloFinanceiroWhereInput[]
     OR?: AratoTituloFinanceiroWhereInput[]
     NOT?: AratoTituloFinanceiroWhereInput | AratoTituloFinanceiroWhereInput[]
     empresa_id?: StringFilter<"AratoTituloFinanceiro"> | string
     tipo?: EnumAratoTipoTituloFilter<"AratoTituloFinanceiro"> | $Enums.AratoTipoTitulo
+    contrato_id?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    competencia?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
     descricao?: StringFilter<"AratoTituloFinanceiro"> | string
     contraparte?: StringFilter<"AratoTituloFinanceiro"> | string
     valor?: DecimalFilter<"AratoTituloFinanceiro"> | Decimal | DecimalJsLike | number | string
@@ -111987,12 +112154,15 @@ export namespace Prisma {
     criado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
-  }, "id">
+    contrato?: XOR<AratoContratoNullableScalarRelationFilter, AratoContratoWhereInput> | null
+  }, "id" | "empresa_id_contrato_id_competencia">
 
   export type AratoTituloFinanceiroOrderByWithAggregationInput = {
     id?: SortOrder
     empresa_id?: SortOrder
     tipo?: SortOrder
+    contrato_id?: SortOrderInput | SortOrder
+    competencia?: SortOrderInput | SortOrder
     descricao?: SortOrder
     contraparte?: SortOrder
     valor?: SortOrder
@@ -112015,6 +112185,8 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"AratoTituloFinanceiro"> | string
     empresa_id?: StringWithAggregatesFilter<"AratoTituloFinanceiro"> | string
     tipo?: EnumAratoTipoTituloWithAggregatesFilter<"AratoTituloFinanceiro"> | $Enums.AratoTipoTitulo
+    contrato_id?: StringNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | string | null
+    competencia?: StringNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | string | null
     descricao?: StringWithAggregatesFilter<"AratoTituloFinanceiro"> | string
     contraparte?: StringWithAggregatesFilter<"AratoTituloFinanceiro"> | string
     valor?: DecimalWithAggregatesFilter<"AratoTituloFinanceiro"> | Decimal | DecimalJsLike | number | string
@@ -112035,11 +112207,15 @@ export namespace Prisma {
     data_aceite?: DateTimeFilter<"AratoContrato"> | Date | string
     referencia_aceite?: StringFilter<"AratoContrato"> | string
     registrado_por?: StringFilter<"AratoContrato"> | string
+    assinado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    referencia_assinatura?: StringNullableFilter<"AratoContrato"> | string | null
+    assinatura_registrada_por?: StringNullableFilter<"AratoContrato"> | string | null
     minuta?: StringNullableFilter<"AratoContrato"> | string | null
     criado_em?: DateTimeFilter<"AratoContrato"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoContrato"> | Date | string
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
     proposta?: XOR<AratoPropostaScalarRelationFilter, AratoPropostaWhereInput>
+    mensalidades?: AratoTituloFinanceiroListRelationFilter
   }
 
   export type AratoContratoOrderByWithRelationInput = {
@@ -112049,15 +112225,20 @@ export namespace Prisma {
     data_aceite?: SortOrder
     referencia_aceite?: SortOrder
     registrado_por?: SortOrder
+    assinado_em?: SortOrderInput | SortOrder
+    referencia_assinatura?: SortOrderInput | SortOrder
+    assinatura_registrada_por?: SortOrderInput | SortOrder
     minuta?: SortOrderInput | SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
     empresa?: EmpresaOrderByWithRelationInput
     proposta?: AratoPropostaOrderByWithRelationInput
+    mensalidades?: AratoTituloFinanceiroOrderByRelationAggregateInput
   }
 
   export type AratoContratoWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    empresa_id_id?: AratoContratoEmpresa_idIdCompoundUniqueInput
     empresa_id_proposta_id?: AratoContratoEmpresa_idProposta_idCompoundUniqueInput
     AND?: AratoContratoWhereInput | AratoContratoWhereInput[]
     OR?: AratoContratoWhereInput[]
@@ -112067,12 +112248,16 @@ export namespace Prisma {
     data_aceite?: DateTimeFilter<"AratoContrato"> | Date | string
     referencia_aceite?: StringFilter<"AratoContrato"> | string
     registrado_por?: StringFilter<"AratoContrato"> | string
+    assinado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    referencia_assinatura?: StringNullableFilter<"AratoContrato"> | string | null
+    assinatura_registrada_por?: StringNullableFilter<"AratoContrato"> | string | null
     minuta?: StringNullableFilter<"AratoContrato"> | string | null
     criado_em?: DateTimeFilter<"AratoContrato"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoContrato"> | Date | string
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
     proposta?: XOR<AratoPropostaScalarRelationFilter, AratoPropostaWhereInput>
-  }, "id" | "empresa_id_proposta_id">
+    mensalidades?: AratoTituloFinanceiroListRelationFilter
+  }, "id" | "empresa_id_id" | "empresa_id_proposta_id">
 
   export type AratoContratoOrderByWithAggregationInput = {
     id?: SortOrder
@@ -112081,6 +112266,9 @@ export namespace Prisma {
     data_aceite?: SortOrder
     referencia_aceite?: SortOrder
     registrado_por?: SortOrder
+    assinado_em?: SortOrderInput | SortOrder
+    referencia_assinatura?: SortOrderInput | SortOrder
+    assinatura_registrada_por?: SortOrderInput | SortOrder
     minuta?: SortOrderInput | SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
@@ -112099,6 +112287,9 @@ export namespace Prisma {
     data_aceite?: DateTimeWithAggregatesFilter<"AratoContrato"> | Date | string
     referencia_aceite?: StringWithAggregatesFilter<"AratoContrato"> | string
     registrado_por?: StringWithAggregatesFilter<"AratoContrato"> | string
+    assinado_em?: DateTimeNullableWithAggregatesFilter<"AratoContrato"> | Date | string | null
+    referencia_assinatura?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
+    assinatura_registrada_por?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
     minuta?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
     criado_em?: DateTimeWithAggregatesFilter<"AratoContrato"> | Date | string
     atualizado_em?: DateTimeWithAggregatesFilter<"AratoContrato"> | Date | string
@@ -119602,6 +119793,7 @@ export namespace Prisma {
   export type AratoTituloFinanceiroCreateInput = {
     id: string
     tipo: $Enums.AratoTipoTitulo
+    competencia?: string | null
     descricao: string
     contraparte: string
     valor: Decimal | DecimalJsLike | number | string
@@ -119611,12 +119803,15 @@ export namespace Prisma {
     criado_em?: Date | string
     atualizado_em?: Date | string
     empresa: EmpresaCreateNestedOneWithoutArato_titulos_financeirosInput
+    contrato?: AratoContratoCreateNestedOneWithoutMensalidadesInput
   }
 
   export type AratoTituloFinanceiroUncheckedCreateInput = {
     id: string
     empresa_id: string
     tipo: $Enums.AratoTipoTitulo
+    contrato_id?: string | null
+    competencia?: string | null
     descricao: string
     contraparte: string
     valor: Decimal | DecimalJsLike | number | string
@@ -119630,6 +119825,7 @@ export namespace Prisma {
   export type AratoTituloFinanceiroUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    competencia?: NullableStringFieldUpdateOperationsInput | string | null
     descricao?: StringFieldUpdateOperationsInput | string
     contraparte?: StringFieldUpdateOperationsInput | string
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -119639,12 +119835,15 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     empresa?: EmpresaUpdateOneRequiredWithoutArato_titulos_financeirosNestedInput
+    contrato?: AratoContratoUpdateOneWithoutMensalidadesNestedInput
   }
 
   export type AratoTituloFinanceiroUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     empresa_id?: StringFieldUpdateOperationsInput | string
     tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    contrato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    competencia?: NullableStringFieldUpdateOperationsInput | string | null
     descricao?: StringFieldUpdateOperationsInput | string
     contraparte?: StringFieldUpdateOperationsInput | string
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -119659,6 +119858,8 @@ export namespace Prisma {
     id: string
     empresa_id: string
     tipo: $Enums.AratoTipoTitulo
+    contrato_id?: string | null
+    competencia?: string | null
     descricao: string
     contraparte: string
     valor: Decimal | DecimalJsLike | number | string
@@ -119672,6 +119873,7 @@ export namespace Prisma {
   export type AratoTituloFinanceiroUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    competencia?: NullableStringFieldUpdateOperationsInput | string | null
     descricao?: StringFieldUpdateOperationsInput | string
     contraparte?: StringFieldUpdateOperationsInput | string
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -119686,6 +119888,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     empresa_id?: StringFieldUpdateOperationsInput | string
     tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    contrato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    competencia?: NullableStringFieldUpdateOperationsInput | string | null
     descricao?: StringFieldUpdateOperationsInput | string
     contraparte?: StringFieldUpdateOperationsInput | string
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -119701,11 +119905,15 @@ export namespace Prisma {
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
+    assinado_em?: Date | string | null
+    referencia_assinatura?: string | null
+    assinatura_registrada_por?: string | null
     minuta?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
     empresa: EmpresaCreateNestedOneWithoutArato_contratosInput
     proposta: AratoPropostaCreateNestedOneWithoutContratoInput
+    mensalidades?: AratoTituloFinanceiroCreateNestedManyWithoutContratoInput
   }
 
   export type AratoContratoUncheckedCreateInput = {
@@ -119715,9 +119923,13 @@ export namespace Prisma {
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
+    assinado_em?: Date | string | null
+    referencia_assinatura?: string | null
+    assinatura_registrada_por?: string | null
     minuta?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    mensalidades?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutContratoInput
   }
 
   export type AratoContratoUpdateInput = {
@@ -119725,11 +119937,15 @@ export namespace Prisma {
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
+    assinado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     empresa?: EmpresaUpdateOneRequiredWithoutArato_contratosNestedInput
     proposta?: AratoPropostaUpdateOneRequiredWithoutContratoNestedInput
+    mensalidades?: AratoTituloFinanceiroUpdateManyWithoutContratoNestedInput
   }
 
   export type AratoContratoUncheckedUpdateInput = {
@@ -119739,9 +119955,13 @@ export namespace Prisma {
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
+    assinado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    mensalidades?: AratoTituloFinanceiroUncheckedUpdateManyWithoutContratoNestedInput
   }
 
   export type AratoContratoCreateManyInput = {
@@ -119751,6 +119971,9 @@ export namespace Prisma {
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
+    assinado_em?: Date | string | null
+    referencia_assinatura?: string | null
+    assinatura_registrada_por?: string | null
     minuta?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
@@ -119761,6 +119984,9 @@ export namespace Prisma {
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
+    assinado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -119773,6 +119999,9 @@ export namespace Prisma {
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
+    assinado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -124898,10 +125127,18 @@ export namespace Prisma {
     not?: NestedEnumAratoTipoTituloFilter<$PrismaModel> | $Enums.AratoTipoTitulo
   }
 
+  export type AratoTituloFinanceiroEmpresa_idContrato_idCompetenciaCompoundUniqueInput = {
+    empresa_id: string
+    contrato_id: string
+    competencia: string
+  }
+
   export type AratoTituloFinanceiroCountOrderByAggregateInput = {
     id?: SortOrder
     empresa_id?: SortOrder
     tipo?: SortOrder
+    contrato_id?: SortOrder
+    competencia?: SortOrder
     descricao?: SortOrder
     contraparte?: SortOrder
     valor?: SortOrder
@@ -124920,6 +125157,8 @@ export namespace Prisma {
     id?: SortOrder
     empresa_id?: SortOrder
     tipo?: SortOrder
+    contrato_id?: SortOrder
+    competencia?: SortOrder
     descricao?: SortOrder
     contraparte?: SortOrder
     valor?: SortOrder
@@ -124934,6 +125173,8 @@ export namespace Prisma {
     id?: SortOrder
     empresa_id?: SortOrder
     tipo?: SortOrder
+    contrato_id?: SortOrder
+    competencia?: SortOrder
     descricao?: SortOrder
     contraparte?: SortOrder
     valor?: SortOrder
@@ -124963,6 +125204,11 @@ export namespace Prisma {
     isNot?: AratoPropostaWhereInput
   }
 
+  export type AratoContratoEmpresa_idIdCompoundUniqueInput = {
+    empresa_id: string
+    id: string
+  }
+
   export type AratoContratoEmpresa_idProposta_idCompoundUniqueInput = {
     empresa_id: string
     proposta_id: string
@@ -124975,6 +125221,9 @@ export namespace Prisma {
     data_aceite?: SortOrder
     referencia_aceite?: SortOrder
     registrado_por?: SortOrder
+    assinado_em?: SortOrder
+    referencia_assinatura?: SortOrder
+    assinatura_registrada_por?: SortOrder
     minuta?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
@@ -124987,6 +125236,9 @@ export namespace Prisma {
     data_aceite?: SortOrder
     referencia_aceite?: SortOrder
     registrado_por?: SortOrder
+    assinado_em?: SortOrder
+    referencia_assinatura?: SortOrder
+    assinatura_registrada_por?: SortOrder
     minuta?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
@@ -124999,6 +125251,9 @@ export namespace Prisma {
     data_aceite?: SortOrder
     referencia_aceite?: SortOrder
     registrado_por?: SortOrder
+    assinado_em?: SortOrder
+    referencia_assinatura?: SortOrder
+    assinatura_registrada_por?: SortOrder
     minuta?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
@@ -133512,6 +133767,12 @@ export namespace Prisma {
     connect?: EmpresaWhereUniqueInput
   }
 
+  export type AratoContratoCreateNestedOneWithoutMensalidadesInput = {
+    create?: XOR<AratoContratoCreateWithoutMensalidadesInput, AratoContratoUncheckedCreateWithoutMensalidadesInput>
+    connectOrCreate?: AratoContratoCreateOrConnectWithoutMensalidadesInput
+    connect?: AratoContratoWhereUniqueInput
+  }
+
   export type EnumAratoTipoTituloFieldUpdateOperationsInput = {
     set?: $Enums.AratoTipoTitulo
   }
@@ -133524,6 +133785,16 @@ export namespace Prisma {
     update?: XOR<XOR<EmpresaUpdateToOneWithWhereWithoutArato_titulos_financeirosInput, EmpresaUpdateWithoutArato_titulos_financeirosInput>, EmpresaUncheckedUpdateWithoutArato_titulos_financeirosInput>
   }
 
+  export type AratoContratoUpdateOneWithoutMensalidadesNestedInput = {
+    create?: XOR<AratoContratoCreateWithoutMensalidadesInput, AratoContratoUncheckedCreateWithoutMensalidadesInput>
+    connectOrCreate?: AratoContratoCreateOrConnectWithoutMensalidadesInput
+    upsert?: AratoContratoUpsertWithoutMensalidadesInput
+    disconnect?: AratoContratoWhereInput | boolean
+    delete?: AratoContratoWhereInput | boolean
+    connect?: AratoContratoWhereUniqueInput
+    update?: XOR<XOR<AratoContratoUpdateToOneWithWhereWithoutMensalidadesInput, AratoContratoUpdateWithoutMensalidadesInput>, AratoContratoUncheckedUpdateWithoutMensalidadesInput>
+  }
+
   export type EmpresaCreateNestedOneWithoutArato_contratosInput = {
     create?: XOR<EmpresaCreateWithoutArato_contratosInput, EmpresaUncheckedCreateWithoutArato_contratosInput>
     connectOrCreate?: EmpresaCreateOrConnectWithoutArato_contratosInput
@@ -133534,6 +133805,20 @@ export namespace Prisma {
     create?: XOR<AratoPropostaCreateWithoutContratoInput, AratoPropostaUncheckedCreateWithoutContratoInput>
     connectOrCreate?: AratoPropostaCreateOrConnectWithoutContratoInput
     connect?: AratoPropostaWhereUniqueInput
+  }
+
+  export type AratoTituloFinanceiroCreateNestedManyWithoutContratoInput = {
+    create?: XOR<AratoTituloFinanceiroCreateWithoutContratoInput, AratoTituloFinanceiroUncheckedCreateWithoutContratoInput> | AratoTituloFinanceiroCreateWithoutContratoInput[] | AratoTituloFinanceiroUncheckedCreateWithoutContratoInput[]
+    connectOrCreate?: AratoTituloFinanceiroCreateOrConnectWithoutContratoInput | AratoTituloFinanceiroCreateOrConnectWithoutContratoInput[]
+    createMany?: AratoTituloFinanceiroCreateManyContratoInputEnvelope
+    connect?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+  }
+
+  export type AratoTituloFinanceiroUncheckedCreateNestedManyWithoutContratoInput = {
+    create?: XOR<AratoTituloFinanceiroCreateWithoutContratoInput, AratoTituloFinanceiroUncheckedCreateWithoutContratoInput> | AratoTituloFinanceiroCreateWithoutContratoInput[] | AratoTituloFinanceiroUncheckedCreateWithoutContratoInput[]
+    connectOrCreate?: AratoTituloFinanceiroCreateOrConnectWithoutContratoInput | AratoTituloFinanceiroCreateOrConnectWithoutContratoInput[]
+    createMany?: AratoTituloFinanceiroCreateManyContratoInputEnvelope
+    connect?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
   }
 
   export type EmpresaUpdateOneRequiredWithoutArato_contratosNestedInput = {
@@ -133550,6 +133835,34 @@ export namespace Prisma {
     upsert?: AratoPropostaUpsertWithoutContratoInput
     connect?: AratoPropostaWhereUniqueInput
     update?: XOR<XOR<AratoPropostaUpdateToOneWithWhereWithoutContratoInput, AratoPropostaUpdateWithoutContratoInput>, AratoPropostaUncheckedUpdateWithoutContratoInput>
+  }
+
+  export type AratoTituloFinanceiroUpdateManyWithoutContratoNestedInput = {
+    create?: XOR<AratoTituloFinanceiroCreateWithoutContratoInput, AratoTituloFinanceiroUncheckedCreateWithoutContratoInput> | AratoTituloFinanceiroCreateWithoutContratoInput[] | AratoTituloFinanceiroUncheckedCreateWithoutContratoInput[]
+    connectOrCreate?: AratoTituloFinanceiroCreateOrConnectWithoutContratoInput | AratoTituloFinanceiroCreateOrConnectWithoutContratoInput[]
+    upsert?: AratoTituloFinanceiroUpsertWithWhereUniqueWithoutContratoInput | AratoTituloFinanceiroUpsertWithWhereUniqueWithoutContratoInput[]
+    createMany?: AratoTituloFinanceiroCreateManyContratoInputEnvelope
+    set?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    disconnect?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    delete?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    connect?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    update?: AratoTituloFinanceiroUpdateWithWhereUniqueWithoutContratoInput | AratoTituloFinanceiroUpdateWithWhereUniqueWithoutContratoInput[]
+    updateMany?: AratoTituloFinanceiroUpdateManyWithWhereWithoutContratoInput | AratoTituloFinanceiroUpdateManyWithWhereWithoutContratoInput[]
+    deleteMany?: AratoTituloFinanceiroScalarWhereInput | AratoTituloFinanceiroScalarWhereInput[]
+  }
+
+  export type AratoTituloFinanceiroUncheckedUpdateManyWithoutContratoNestedInput = {
+    create?: XOR<AratoTituloFinanceiroCreateWithoutContratoInput, AratoTituloFinanceiroUncheckedCreateWithoutContratoInput> | AratoTituloFinanceiroCreateWithoutContratoInput[] | AratoTituloFinanceiroUncheckedCreateWithoutContratoInput[]
+    connectOrCreate?: AratoTituloFinanceiroCreateOrConnectWithoutContratoInput | AratoTituloFinanceiroCreateOrConnectWithoutContratoInput[]
+    upsert?: AratoTituloFinanceiroUpsertWithWhereUniqueWithoutContratoInput | AratoTituloFinanceiroUpsertWithWhereUniqueWithoutContratoInput[]
+    createMany?: AratoTituloFinanceiroCreateManyContratoInputEnvelope
+    set?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    disconnect?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    delete?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    connect?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    update?: AratoTituloFinanceiroUpdateWithWhereUniqueWithoutContratoInput | AratoTituloFinanceiroUpdateWithWhereUniqueWithoutContratoInput[]
+    updateMany?: AratoTituloFinanceiroUpdateManyWithWhereWithoutContratoInput | AratoTituloFinanceiroUpdateManyWithWhereWithoutContratoInput[]
+    deleteMany?: AratoTituloFinanceiroScalarWhereInput | AratoTituloFinanceiroScalarWhereInput[]
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -134764,6 +135077,7 @@ export namespace Prisma {
   export type AratoTituloFinanceiroCreateWithoutEmpresaInput = {
     id: string
     tipo: $Enums.AratoTipoTitulo
+    competencia?: string | null
     descricao: string
     contraparte: string
     valor: Decimal | DecimalJsLike | number | string
@@ -134772,11 +135086,14 @@ export namespace Prisma {
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    contrato?: AratoContratoCreateNestedOneWithoutMensalidadesInput
   }
 
   export type AratoTituloFinanceiroUncheckedCreateWithoutEmpresaInput = {
     id: string
     tipo: $Enums.AratoTipoTitulo
+    contrato_id?: string | null
+    competencia?: string | null
     descricao: string
     contraparte: string
     valor: Decimal | DecimalJsLike | number | string
@@ -134802,10 +135119,14 @@ export namespace Prisma {
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
+    assinado_em?: Date | string | null
+    referencia_assinatura?: string | null
+    assinatura_registrada_por?: string | null
     minuta?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
     proposta: AratoPropostaCreateNestedOneWithoutContratoInput
+    mensalidades?: AratoTituloFinanceiroCreateNestedManyWithoutContratoInput
   }
 
   export type AratoContratoUncheckedCreateWithoutEmpresaInput = {
@@ -134814,9 +135135,13 @@ export namespace Prisma {
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
+    assinado_em?: Date | string | null
+    referencia_assinatura?: string | null
+    assinatura_registrada_por?: string | null
     minuta?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    mensalidades?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutContratoInput
   }
 
   export type AratoContratoCreateOrConnectWithoutEmpresaInput = {
@@ -136561,6 +136886,8 @@ export namespace Prisma {
     id?: StringFilter<"AratoTituloFinanceiro"> | string
     empresa_id?: StringFilter<"AratoTituloFinanceiro"> | string
     tipo?: EnumAratoTipoTituloFilter<"AratoTituloFinanceiro"> | $Enums.AratoTipoTitulo
+    contrato_id?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    competencia?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
     descricao?: StringFilter<"AratoTituloFinanceiro"> | string
     contraparte?: StringFilter<"AratoTituloFinanceiro"> | string
     valor?: DecimalFilter<"AratoTituloFinanceiro"> | Decimal | DecimalJsLike | number | string
@@ -136597,6 +136924,9 @@ export namespace Prisma {
     data_aceite?: DateTimeFilter<"AratoContrato"> | Date | string
     referencia_aceite?: StringFilter<"AratoContrato"> | string
     registrado_por?: StringFilter<"AratoContrato"> | string
+    assinado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    referencia_assinatura?: StringNullableFilter<"AratoContrato"> | string | null
+    assinatura_registrada_por?: StringNullableFilter<"AratoContrato"> | string | null
     minuta?: StringNullableFilter<"AratoContrato"> | string | null
     criado_em?: DateTimeFilter<"AratoContrato"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoContrato"> | Date | string
@@ -166882,10 +167212,14 @@ export namespace Prisma {
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
+    assinado_em?: Date | string | null
+    referencia_assinatura?: string | null
+    assinatura_registrada_por?: string | null
     minuta?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
     empresa: EmpresaCreateNestedOneWithoutArato_contratosInput
+    mensalidades?: AratoTituloFinanceiroCreateNestedManyWithoutContratoInput
   }
 
   export type AratoContratoUncheckedCreateWithoutPropostaInput = {
@@ -166893,9 +167227,13 @@ export namespace Prisma {
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
+    assinado_em?: Date | string | null
+    referencia_assinatura?: string | null
+    assinatura_registrada_por?: string | null
     minuta?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    mensalidades?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutContratoInput
   }
 
   export type AratoContratoCreateOrConnectWithoutPropostaInput = {
@@ -167075,10 +167413,14 @@ export namespace Prisma {
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
+    assinado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     empresa?: EmpresaUpdateOneRequiredWithoutArato_contratosNestedInput
+    mensalidades?: AratoTituloFinanceiroUpdateManyWithoutContratoNestedInput
   }
 
   export type AratoContratoUncheckedUpdateWithoutPropostaInput = {
@@ -167086,9 +167428,13 @@ export namespace Prisma {
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
+    assinado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    mensalidades?: AratoTituloFinanceiroUncheckedUpdateManyWithoutContratoNestedInput
   }
 
   export type EmpresaCreateWithoutArato_implantacoesInput = {
@@ -167442,6 +167788,41 @@ export namespace Prisma {
     create: XOR<EmpresaCreateWithoutArato_titulos_financeirosInput, EmpresaUncheckedCreateWithoutArato_titulos_financeirosInput>
   }
 
+  export type AratoContratoCreateWithoutMensalidadesInput = {
+    id?: string
+    data_aceite: Date | string
+    referencia_aceite: string
+    registrado_por: string
+    assinado_em?: Date | string | null
+    referencia_assinatura?: string | null
+    assinatura_registrada_por?: string | null
+    minuta?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    empresa: EmpresaCreateNestedOneWithoutArato_contratosInput
+    proposta: AratoPropostaCreateNestedOneWithoutContratoInput
+  }
+
+  export type AratoContratoUncheckedCreateWithoutMensalidadesInput = {
+    id?: string
+    empresa_id: string
+    proposta_id: string
+    data_aceite: Date | string
+    referencia_aceite: string
+    registrado_por: string
+    assinado_em?: Date | string | null
+    referencia_assinatura?: string | null
+    assinatura_registrada_por?: string | null
+    minuta?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoContratoCreateOrConnectWithoutMensalidadesInput = {
+    where: AratoContratoWhereUniqueInput
+    create: XOR<AratoContratoCreateWithoutMensalidadesInput, AratoContratoUncheckedCreateWithoutMensalidadesInput>
+  }
+
   export type EmpresaUpsertWithoutArato_titulos_financeirosInput = {
     update: XOR<EmpresaUpdateWithoutArato_titulos_financeirosInput, EmpresaUncheckedUpdateWithoutArato_titulos_financeirosInput>
     create: XOR<EmpresaCreateWithoutArato_titulos_financeirosInput, EmpresaUncheckedCreateWithoutArato_titulos_financeirosInput>
@@ -167561,6 +167942,47 @@ export namespace Prisma {
     reembolsos?: ReembolsoUncheckedUpdateManyWithoutEmpresaNestedInput
     zoom_mentorias?: IntegracaoZoomMentoriaUncheckedUpdateOneWithoutEmpresaNestedInput
     mentorias?: MentoriaUncheckedUpdateManyWithoutEmpresaNestedInput
+  }
+
+  export type AratoContratoUpsertWithoutMensalidadesInput = {
+    update: XOR<AratoContratoUpdateWithoutMensalidadesInput, AratoContratoUncheckedUpdateWithoutMensalidadesInput>
+    create: XOR<AratoContratoCreateWithoutMensalidadesInput, AratoContratoUncheckedCreateWithoutMensalidadesInput>
+    where?: AratoContratoWhereInput
+  }
+
+  export type AratoContratoUpdateToOneWithWhereWithoutMensalidadesInput = {
+    where?: AratoContratoWhereInput
+    data: XOR<AratoContratoUpdateWithoutMensalidadesInput, AratoContratoUncheckedUpdateWithoutMensalidadesInput>
+  }
+
+  export type AratoContratoUpdateWithoutMensalidadesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
+    referencia_aceite?: StringFieldUpdateOperationsInput | string
+    registrado_por?: StringFieldUpdateOperationsInput | string
+    assinado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
+    minuta?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    empresa?: EmpresaUpdateOneRequiredWithoutArato_contratosNestedInput
+    proposta?: AratoPropostaUpdateOneRequiredWithoutContratoNestedInput
+  }
+
+  export type AratoContratoUncheckedUpdateWithoutMensalidadesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    proposta_id?: StringFieldUpdateOperationsInput | string
+    data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
+    referencia_aceite?: StringFieldUpdateOperationsInput | string
+    registrado_por?: StringFieldUpdateOperationsInput | string
+    assinado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
+    minuta?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type EmpresaCreateWithoutArato_contratosInput = {
@@ -167711,6 +168133,45 @@ export namespace Prisma {
   export type AratoPropostaCreateOrConnectWithoutContratoInput = {
     where: AratoPropostaWhereUniqueInput
     create: XOR<AratoPropostaCreateWithoutContratoInput, AratoPropostaUncheckedCreateWithoutContratoInput>
+  }
+
+  export type AratoTituloFinanceiroCreateWithoutContratoInput = {
+    id: string
+    tipo: $Enums.AratoTipoTitulo
+    competencia?: string | null
+    descricao: string
+    contraparte: string
+    valor: Decimal | DecimalJsLike | number | string
+    vencimento: Date | string
+    baixado_em?: Date | string | null
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    empresa: EmpresaCreateNestedOneWithoutArato_titulos_financeirosInput
+  }
+
+  export type AratoTituloFinanceiroUncheckedCreateWithoutContratoInput = {
+    id: string
+    tipo: $Enums.AratoTipoTitulo
+    competencia?: string | null
+    descricao: string
+    contraparte: string
+    valor: Decimal | DecimalJsLike | number | string
+    vencimento: Date | string
+    baixado_em?: Date | string | null
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoTituloFinanceiroCreateOrConnectWithoutContratoInput = {
+    where: AratoTituloFinanceiroWhereUniqueInput
+    create: XOR<AratoTituloFinanceiroCreateWithoutContratoInput, AratoTituloFinanceiroUncheckedCreateWithoutContratoInput>
+  }
+
+  export type AratoTituloFinanceiroCreateManyContratoInputEnvelope = {
+    data: AratoTituloFinanceiroCreateManyContratoInput | AratoTituloFinanceiroCreateManyContratoInput[]
+    skipDuplicates?: boolean
   }
 
   export type EmpresaUpsertWithoutArato_contratosInput = {
@@ -167875,6 +168336,22 @@ export namespace Prisma {
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AratoTituloFinanceiroUpsertWithWhereUniqueWithoutContratoInput = {
+    where: AratoTituloFinanceiroWhereUniqueInput
+    update: XOR<AratoTituloFinanceiroUpdateWithoutContratoInput, AratoTituloFinanceiroUncheckedUpdateWithoutContratoInput>
+    create: XOR<AratoTituloFinanceiroCreateWithoutContratoInput, AratoTituloFinanceiroUncheckedCreateWithoutContratoInput>
+  }
+
+  export type AratoTituloFinanceiroUpdateWithWhereUniqueWithoutContratoInput = {
+    where: AratoTituloFinanceiroWhereUniqueInput
+    data: XOR<AratoTituloFinanceiroUpdateWithoutContratoInput, AratoTituloFinanceiroUncheckedUpdateWithoutContratoInput>
+  }
+
+  export type AratoTituloFinanceiroUpdateManyWithWhereWithoutContratoInput = {
+    where: AratoTituloFinanceiroScalarWhereInput
+    data: XOR<AratoTituloFinanceiroUpdateManyMutationInput, AratoTituloFinanceiroUncheckedUpdateManyWithoutContratoInput>
+  }
+
   export type MembroEmpresaCreateManyEmpresaInput = {
     id?: string
     usuario_id: string
@@ -168018,6 +168495,8 @@ export namespace Prisma {
   export type AratoTituloFinanceiroCreateManyEmpresaInput = {
     id: string
     tipo: $Enums.AratoTipoTitulo
+    contrato_id?: string | null
+    competencia?: string | null
     descricao: string
     contraparte: string
     valor: Decimal | DecimalJsLike | number | string
@@ -168034,6 +168513,9 @@ export namespace Prisma {
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
+    assinado_em?: Date | string | null
+    referencia_assinatura?: string | null
+    assinatura_registrada_por?: string | null
     minuta?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
@@ -169009,6 +169491,7 @@ export namespace Prisma {
   export type AratoTituloFinanceiroUpdateWithoutEmpresaInput = {
     id?: StringFieldUpdateOperationsInput | string
     tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    competencia?: NullableStringFieldUpdateOperationsInput | string | null
     descricao?: StringFieldUpdateOperationsInput | string
     contraparte?: StringFieldUpdateOperationsInput | string
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -169017,11 +169500,14 @@ export namespace Prisma {
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    contrato?: AratoContratoUpdateOneWithoutMensalidadesNestedInput
   }
 
   export type AratoTituloFinanceiroUncheckedUpdateWithoutEmpresaInput = {
     id?: StringFieldUpdateOperationsInput | string
     tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    contrato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    competencia?: NullableStringFieldUpdateOperationsInput | string | null
     descricao?: StringFieldUpdateOperationsInput | string
     contraparte?: StringFieldUpdateOperationsInput | string
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -169035,6 +169521,8 @@ export namespace Prisma {
   export type AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaInput = {
     id?: StringFieldUpdateOperationsInput | string
     tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    contrato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    competencia?: NullableStringFieldUpdateOperationsInput | string | null
     descricao?: StringFieldUpdateOperationsInput | string
     contraparte?: StringFieldUpdateOperationsInput | string
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -169050,10 +169538,14 @@ export namespace Prisma {
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
+    assinado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     proposta?: AratoPropostaUpdateOneRequiredWithoutContratoNestedInput
+    mensalidades?: AratoTituloFinanceiroUpdateManyWithoutContratoNestedInput
   }
 
   export type AratoContratoUncheckedUpdateWithoutEmpresaInput = {
@@ -169062,9 +169554,13 @@ export namespace Prisma {
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
+    assinado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    mensalidades?: AratoTituloFinanceiroUncheckedUpdateManyWithoutContratoNestedInput
   }
 
   export type AratoContratoUncheckedUpdateManyWithoutEmpresaInput = {
@@ -169073,6 +169569,9 @@ export namespace Prisma {
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
+    assinado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    referencia_assinatura?: NullableStringFieldUpdateOperationsInput | string | null
+    assinatura_registrada_por?: NullableStringFieldUpdateOperationsInput | string | null
     minuta?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -177107,6 +177606,63 @@ export namespace Prisma {
     adicionais?: JsonNullValueInput | InputJsonValue
     total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     aceite_registrado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoTituloFinanceiroCreateManyContratoInput = {
+    id: string
+    tipo: $Enums.AratoTipoTitulo
+    competencia?: string | null
+    descricao: string
+    contraparte: string
+    valor: Decimal | DecimalJsLike | number | string
+    vencimento: Date | string
+    baixado_em?: Date | string | null
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoTituloFinanceiroUpdateWithoutContratoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: StringFieldUpdateOperationsInput | string
+    contraparte?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    empresa?: EmpresaUpdateOneRequiredWithoutArato_titulos_financeirosNestedInput
+  }
+
+  export type AratoTituloFinanceiroUncheckedUpdateWithoutContratoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: StringFieldUpdateOperationsInput | string
+    contraparte?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoTituloFinanceiroUncheckedUpdateManyWithoutContratoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: StringFieldUpdateOperationsInput | string
+    contraparte?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
