@@ -1088,6 +1088,18 @@ exports.Prisma.PortalAlunoConviteScalarFieldEnum = {
   usado_em: 'usado_em'
 };
 
+exports.Prisma.AratoOportunidadeScalarFieldEnum = {
+  id: 'id',
+  empresa_id: 'empresa_id',
+  interesse: 'interesse',
+  conta_arato_id: 'conta_arato_id',
+  nome: 'nome',
+  fazenda: 'fazenda',
+  email: 'email',
+  telefone: 'telefone',
+  criado_em: 'criado_em'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1288,6 +1300,11 @@ exports.TipoPostMentoria = exports.$Enums.TipoPostMentoria = {
   PUBLICACAO: 'PUBLICACAO'
 };
 
+exports.AratoInteresse = exports.$Enums.AratoInteresse = {
+  TESTE: 'TESTE',
+  DEMONSTRACAO: 'DEMONSTRACAO'
+};
+
 exports.Prisma.ModelName = {
   Empresa: 'Empresa',
   Usuario: 'Usuario',
@@ -1359,7 +1376,8 @@ exports.Prisma.ModelName = {
   PortalAlunoAcesso: 'PortalAlunoAcesso',
   PortalAlunoSessao: 'PortalAlunoSessao',
   PortalAlunoLimite: 'PortalAlunoLimite',
-  PortalAlunoConvite: 'PortalAlunoConvite'
+  PortalAlunoConvite: 'PortalAlunoConvite',
+  AratoOportunidade: 'AratoOportunidade'
 };
 
 /**

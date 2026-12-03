@@ -54,6 +54,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 
 const NAV_GERAL = [
   { label: "Visão geral", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Gestão Arato", href: "/arato", icon: Sprout },
 ];
 
 const NAV_COMERCIAL = [
@@ -115,6 +116,7 @@ interface Props {
   empresaId: string;
   usuarioId: string;
   acessoMentorias: boolean;
+  acessoArato: boolean;
   children: ReactNode;
 }
 
@@ -151,7 +153,7 @@ function AvatarUsuario({ nomeUsuario, avatarUrl }: Pick<Props, "nomeUsuario" | "
 }
 
 export default function AppShell({
-  nomeUsuario, nomeEmpresa, logoUrl, avatarUrl, notificacoesIniciais, empresaId, usuarioId, acessoMentorias, children,
+  nomeUsuario, nomeEmpresa, logoUrl, avatarUrl, notificacoesIniciais, empresaId, usuarioId, acessoMentorias, acessoArato, children,
 }: Props) {
   const pathname = usePathname();
   const router = useRouter();
@@ -161,7 +163,9 @@ export default function AppShell({
   const [grupoSelecionado, setGrupoSelecionado] = useState<{ caminho: string; nome: string | null }>();
   const menu = grupos.map((grupo) => ({
     ...grupo,
-    itens: grupo.itens.filter((item) => item.href !== "/mentorias" || acessoMentorias),
+    itens: grupo.itens.filter(item => (
+      (item.href !== "/mentorias" || acessoMentorias) && (item.href !== "/arato" || acessoArato)
+    )),
   }));
   const atual = menu.flatMap(({ nome, itens }) => itens.map((item) => ({ ...item, grupo: nome })))
     .filter(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
@@ -210,12 +214,12 @@ export default function AppShell({
         <nav aria-label="Menu principal" className="app-nav min-h-0 flex-1 overflow-y-auto">
           {menu.map(({ nome, icone: IconeArea, itens }) => {
             if (nome === "Início") {
-              return (
-                <Link key={nome} href="/dashboard" onClick={aoNavegar} aria-current={atual?.href === "/dashboard" ? "page" : undefined}
+              return itens.map(({ href, icon: Icone, label }) => (
+                <Link key={href} href={href} onClick={aoNavegar} aria-current={atual?.href === href ? "page" : undefined}
                   className="app-nav-area app-nav-link">
-                  <IconeArea aria-hidden className="size-4 shrink-0" /> Visão geral
+                  <Icone aria-hidden className="size-4 shrink-0" /> {label}
                 </Link>
-              );
+              ));
             }
             const aberto = grupoAberto === nome;
             return (

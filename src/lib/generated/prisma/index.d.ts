@@ -295,79 +295,84 @@ export type Reembolso = $Result.DefaultSelection<Prisma.$ReembolsoPayload>
 export type ReembolsoItem = $Result.DefaultSelection<Prisma.$ReembolsoItemPayload>
 /**
  * Model Mentoria
- *
+ * 
  */
 export type Mentoria = $Result.DefaultSelection<Prisma.$MentoriaPayload>
 /**
  * Model MentoriaAluno
- *
+ * 
  */
 export type MentoriaAluno = $Result.DefaultSelection<Prisma.$MentoriaAlunoPayload>
 /**
  * Model MentoriaEncontro
- *
+ * 
  */
 export type MentoriaEncontro = $Result.DefaultSelection<Prisma.$MentoriaEncontroPayload>
 /**
  * Model MentoriaPost
- *
+ * 
  */
 export type MentoriaPost = $Result.DefaultSelection<Prisma.$MentoriaPostPayload>
 /**
  * Model MentoriaPresenca
- *
+ * 
  */
 export type MentoriaPresenca = $Result.DefaultSelection<Prisma.$MentoriaPresencaPayload>
 /**
  * Model MentoriaTarefa
- *
+ * 
  */
 export type MentoriaTarefa = $Result.DefaultSelection<Prisma.$MentoriaTarefaPayload>
 /**
  * Model MentoriaArquivo
- *
+ * 
  */
 export type MentoriaArquivo = $Result.DefaultSelection<Prisma.$MentoriaArquivoPayload>
 /**
  * Model MentoriaPagina
- *
+ * 
  */
 export type MentoriaPagina = $Result.DefaultSelection<Prisma.$MentoriaPaginaPayload>
 /**
  * Model MentoriaItem
- *
+ * 
  */
 export type MentoriaItem = $Result.DefaultSelection<Prisma.$MentoriaItemPayload>
 /**
  * Model MentoriaMaterial
- *
+ * 
  */
 export type MentoriaMaterial = $Result.DefaultSelection<Prisma.$MentoriaMaterialPayload>
 /**
  * Model IntegracaoZoomMentoria
- *
+ * 
  */
 export type IntegracaoZoomMentoria = $Result.DefaultSelection<Prisma.$IntegracaoZoomMentoriaPayload>
 /**
  * Model PortalAlunoAcesso
- *
+ * 
  */
 export type PortalAlunoAcesso = $Result.DefaultSelection<Prisma.$PortalAlunoAcessoPayload>
 /**
  * Model PortalAlunoSessao
- *
+ * 
  */
 export type PortalAlunoSessao = $Result.DefaultSelection<Prisma.$PortalAlunoSessaoPayload>
 /**
  * Model PortalAlunoLimite
- *
+ * 
  */
 export type PortalAlunoLimite = $Result.DefaultSelection<Prisma.$PortalAlunoLimitePayload>
 /**
  * Model PortalAlunoConvite
- *
+ * 
  */
 export type PortalAlunoConvite = $Result.DefaultSelection<Prisma.$PortalAlunoConvitePayload>
+/**
+ * Model AratoOportunidade
+ * 
+ */
+export type AratoOportunidade = $Result.DefaultSelection<Prisma.$AratoOportunidadePayload>
 
 /**
  * Enums
@@ -618,6 +623,14 @@ export const TipoPostMentoria: {
 
 export type TipoPostMentoria = (typeof TipoPostMentoria)[keyof typeof TipoPostMentoria]
 
+
+export const AratoInteresse: {
+  TESTE: 'TESTE',
+  DEMONSTRACAO: 'DEMONSTRACAO'
+};
+
+export type AratoInteresse = (typeof AratoInteresse)[keyof typeof AratoInteresse]
+
 }
 
 export type PlanoTipo = $Enums.PlanoTipo
@@ -719,6 +732,10 @@ export const StatusEncontroMentoria: typeof $Enums.StatusEncontroMentoria
 export type TipoPostMentoria = $Enums.TipoPostMentoria
 
 export const TipoPostMentoria: typeof $Enums.TipoPostMentoria
+
+export type AratoInteresse = $Enums.AratoInteresse
+
+export const AratoInteresse: typeof $Enums.AratoInteresse
 
 /**
  * ##  Prisma Client ʲˢ
@@ -1550,6 +1567,16 @@ export class PrismaClient<
     * ```
     */
   get portalAlunoConvite(): Prisma.PortalAlunoConviteDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.aratoOportunidade`: Exposes CRUD operations for the **AratoOportunidade** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AratoOportunidades
+    * const aratoOportunidades = await prisma.aratoOportunidade.findMany()
+    * ```
+    */
+  get aratoOportunidade(): Prisma.AratoOportunidadeDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -2054,7 +2081,8 @@ export namespace Prisma {
     PortalAlunoAcesso: 'PortalAlunoAcesso',
     PortalAlunoSessao: 'PortalAlunoSessao',
     PortalAlunoLimite: 'PortalAlunoLimite',
-    PortalAlunoConvite: 'PortalAlunoConvite'
+    PortalAlunoConvite: 'PortalAlunoConvite',
+    AratoOportunidade: 'AratoOportunidade'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -2070,7 +2098,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "empresa" | "usuario" | "membroEmpresa" | "perfil" | "permissao" | "perfilPermissao" | "conviteEmpresa" | "conviteCliente" | "cliente" | "contato" | "servico" | "etapaCrm" | "comentarioCrm" | "lead" | "proposta" | "aceiteOtp" | "itemProposta" | "contrato" | "contratoAditivo" | "projeto" | "etapa" | "tarefa" | "tarefaResponsavel" | "comentarioTarefa" | "anexoTarefa" | "atividadeTarefa" | "aprovacaoTarefa" | "itemChecklist" | "etiquetaTarefa" | "tarefaEtiqueta" | "pastaDocumento" | "documento" | "planoDeContas" | "banco" | "contaBancaria" | "transferenciaTesouraria" | "centroCusto" | "recebivel" | "contaPagar" | "fornecedor" | "modeloDocumento" | "evento" | "registroAuditoria" | "notificacao" | "notaFiscal" | "boleto" | "diagnostico" | "tokenPortal" | "aplicacaoDiagnostico" | "campanhaDiagnostico" | "diagnosticoParticipante" | "diagnosticoTemplate" | "campanhaCupom" | "assinatura" | "reembolso" | "reembolsoItem" | "mentoria" | "mentoriaAluno" | "mentoriaEncontro" | "mentoriaPost" | "mentoriaPresenca" | "mentoriaTarefa" | "mentoriaArquivo" | "mentoriaPagina" | "mentoriaItem" | "mentoriaMaterial" | "integracaoZoomMentoria" | "portalAlunoAcesso" | "portalAlunoSessao" | "portalAlunoLimite" | "portalAlunoConvite"
+      modelProps: "empresa" | "usuario" | "membroEmpresa" | "perfil" | "permissao" | "perfilPermissao" | "conviteEmpresa" | "conviteCliente" | "cliente" | "contato" | "servico" | "etapaCrm" | "comentarioCrm" | "lead" | "proposta" | "aceiteOtp" | "itemProposta" | "contrato" | "contratoAditivo" | "projeto" | "etapa" | "tarefa" | "tarefaResponsavel" | "comentarioTarefa" | "anexoTarefa" | "atividadeTarefa" | "aprovacaoTarefa" | "itemChecklist" | "etiquetaTarefa" | "tarefaEtiqueta" | "pastaDocumento" | "documento" | "planoDeContas" | "banco" | "contaBancaria" | "transferenciaTesouraria" | "centroCusto" | "recebivel" | "contaPagar" | "fornecedor" | "modeloDocumento" | "evento" | "registroAuditoria" | "notificacao" | "notaFiscal" | "boleto" | "diagnostico" | "tokenPortal" | "aplicacaoDiagnostico" | "campanhaDiagnostico" | "diagnosticoParticipante" | "diagnosticoTemplate" | "campanhaCupom" | "assinatura" | "reembolso" | "reembolsoItem" | "mentoria" | "mentoriaAluno" | "mentoriaEncontro" | "mentoriaPost" | "mentoriaPresenca" | "mentoriaTarefa" | "mentoriaArquivo" | "mentoriaPagina" | "mentoriaItem" | "mentoriaMaterial" | "integracaoZoomMentoria" | "portalAlunoAcesso" | "portalAlunoSessao" | "portalAlunoLimite" | "portalAlunoConvite" | "aratoOportunidade"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -7328,6 +7356,80 @@ export namespace Prisma {
           }
         }
       }
+      AratoOportunidade: {
+        payload: Prisma.$AratoOportunidadePayload<ExtArgs>
+        fields: Prisma.AratoOportunidadeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AratoOportunidadeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoOportunidadePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AratoOportunidadeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoOportunidadePayload>
+          }
+          findFirst: {
+            args: Prisma.AratoOportunidadeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoOportunidadePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AratoOportunidadeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoOportunidadePayload>
+          }
+          findMany: {
+            args: Prisma.AratoOportunidadeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoOportunidadePayload>[]
+          }
+          create: {
+            args: Prisma.AratoOportunidadeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoOportunidadePayload>
+          }
+          createMany: {
+            args: Prisma.AratoOportunidadeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AratoOportunidadeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoOportunidadePayload>[]
+          }
+          delete: {
+            args: Prisma.AratoOportunidadeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoOportunidadePayload>
+          }
+          update: {
+            args: Prisma.AratoOportunidadeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoOportunidadePayload>
+          }
+          deleteMany: {
+            args: Prisma.AratoOportunidadeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AratoOportunidadeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AratoOportunidadeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoOportunidadePayload>[]
+          }
+          upsert: {
+            args: Prisma.AratoOportunidadeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoOportunidadePayload>
+          }
+          aggregate: {
+            args: Prisma.AratoOportunidadeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAratoOportunidade>
+          }
+          groupBy: {
+            args: Prisma.AratoOportunidadeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AratoOportunidadeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AratoOportunidadeCountArgs<ExtArgs>
+            result: $Utils.Optional<AratoOportunidadeCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -7507,6 +7609,7 @@ export namespace Prisma {
     portalAlunoSessao?: PortalAlunoSessaoOmit
     portalAlunoLimite?: PortalAlunoLimiteOmit
     portalAlunoConvite?: PortalAlunoConviteOmit
+    aratoOportunidade?: AratoOportunidadeOmit
   }
 
   /* Types for Logging */
@@ -7594,6 +7697,7 @@ export namespace Prisma {
     clientes: number
     servicos: number
     leads: number
+    arato_oportunidades: number
     propostas: number
     contratos: number
     contrato_aditivos: number
@@ -7633,6 +7737,7 @@ export namespace Prisma {
     clientes?: boolean | EmpresaCountOutputTypeCountClientesArgs
     servicos?: boolean | EmpresaCountOutputTypeCountServicosArgs
     leads?: boolean | EmpresaCountOutputTypeCountLeadsArgs
+    arato_oportunidades?: boolean | EmpresaCountOutputTypeCountArato_oportunidadesArgs
     propostas?: boolean | EmpresaCountOutputTypeCountPropostasArgs
     contratos?: boolean | EmpresaCountOutputTypeCountContratosArgs
     contrato_aditivos?: boolean | EmpresaCountOutputTypeCountContrato_aditivosArgs
@@ -7722,6 +7827,13 @@ export namespace Prisma {
    */
   export type EmpresaCountOutputTypeCountLeadsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LeadWhereInput
+  }
+
+  /**
+   * EmpresaCountOutputType without action
+   */
+  export type EmpresaCountOutputTypeCountArato_oportunidadesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AratoOportunidadeWhereInput
   }
 
   /**
@@ -9570,6 +9682,7 @@ export namespace Prisma {
     clientes?: boolean | Empresa$clientesArgs<ExtArgs>
     servicos?: boolean | Empresa$servicosArgs<ExtArgs>
     leads?: boolean | Empresa$leadsArgs<ExtArgs>
+    arato_oportunidades?: boolean | Empresa$arato_oportunidadesArgs<ExtArgs>
     propostas?: boolean | Empresa$propostasArgs<ExtArgs>
     contratos?: boolean | Empresa$contratosArgs<ExtArgs>
     contrato_aditivos?: boolean | Empresa$contrato_aditivosArgs<ExtArgs>
@@ -9654,6 +9767,7 @@ export namespace Prisma {
     clientes?: boolean | Empresa$clientesArgs<ExtArgs>
     servicos?: boolean | Empresa$servicosArgs<ExtArgs>
     leads?: boolean | Empresa$leadsArgs<ExtArgs>
+    arato_oportunidades?: boolean | Empresa$arato_oportunidadesArgs<ExtArgs>
     propostas?: boolean | Empresa$propostasArgs<ExtArgs>
     contratos?: boolean | Empresa$contratosArgs<ExtArgs>
     contrato_aditivos?: boolean | Empresa$contrato_aditivosArgs<ExtArgs>
@@ -9699,6 +9813,7 @@ export namespace Prisma {
       clientes: Prisma.$ClientePayload<ExtArgs>[]
       servicos: Prisma.$ServicoPayload<ExtArgs>[]
       leads: Prisma.$LeadPayload<ExtArgs>[]
+      arato_oportunidades: Prisma.$AratoOportunidadePayload<ExtArgs>[]
       propostas: Prisma.$PropostaPayload<ExtArgs>[]
       contratos: Prisma.$ContratoPayload<ExtArgs>[]
       contrato_aditivos: Prisma.$ContratoAditivoPayload<ExtArgs>[]
@@ -10143,6 +10258,7 @@ export namespace Prisma {
     clientes<T extends Empresa$clientesArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$clientesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     servicos<T extends Empresa$servicosArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$servicosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServicoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     leads<T extends Empresa$leadsArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$leadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    arato_oportunidades<T extends Empresa$arato_oportunidadesArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$arato_oportunidadesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     propostas<T extends Empresa$propostasArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$propostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contratos<T extends Empresa$contratosArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$contratosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contrato_aditivos<T extends Empresa$contrato_aditivosArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$contrato_aditivosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContratoAditivoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -10771,6 +10887,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: LeadScalarFieldEnum | LeadScalarFieldEnum[]
+  }
+
+  /**
+   * Empresa.arato_oportunidades
+   */
+  export type Empresa$arato_oportunidadesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoOportunidade
+     */
+    select?: AratoOportunidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoOportunidade
+     */
+    omit?: AratoOportunidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoOportunidadeInclude<ExtArgs> | null
+    where?: AratoOportunidadeWhereInput
+    orderBy?: AratoOportunidadeOrderByWithRelationInput | AratoOportunidadeOrderByWithRelationInput[]
+    cursor?: AratoOportunidadeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AratoOportunidadeScalarFieldEnum | AratoOportunidadeScalarFieldEnum[]
   }
 
   /**
@@ -79712,7 +79852,7 @@ export namespace Prisma {
     readonly clientes_ids: FieldRef<"ReembolsoItem", 'String[]'>
     readonly criado_em: FieldRef<"ReembolsoItem", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -79781,31 +79921,31 @@ export namespace Prisma {
     where?: ReembolsoItemWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of ReembolsoItems to fetch.
      */
     orderBy?: ReembolsoItemOrderByWithRelationInput | ReembolsoItemOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for ReembolsoItems.
      */
     cursor?: ReembolsoItemWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` ReembolsoItems from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` ReembolsoItems.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of ReembolsoItems.
      */
     distinct?: ReembolsoItemScalarFieldEnum | ReembolsoItemScalarFieldEnum[]
@@ -79833,31 +79973,31 @@ export namespace Prisma {
     where?: ReembolsoItemWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of ReembolsoItems to fetch.
      */
     orderBy?: ReembolsoItemOrderByWithRelationInput | ReembolsoItemOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for ReembolsoItems.
      */
     cursor?: ReembolsoItemWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` ReembolsoItems from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` ReembolsoItems.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of ReembolsoItems.
      */
     distinct?: ReembolsoItemScalarFieldEnum | ReembolsoItemScalarFieldEnum[]
@@ -79885,31 +80025,31 @@ export namespace Prisma {
     where?: ReembolsoItemWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of ReembolsoItems to fetch.
      */
     orderBy?: ReembolsoItemOrderByWithRelationInput | ReembolsoItemOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing ReembolsoItems.
      */
     cursor?: ReembolsoItemWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` ReembolsoItems from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` ReembolsoItems.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of ReembolsoItems.
      */
     distinct?: ReembolsoItemScalarFieldEnum | ReembolsoItemScalarFieldEnum[]
@@ -80210,43 +80350,43 @@ export namespace Prisma {
     where?: MentoriaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Mentorias to fetch.
      */
     orderBy?: MentoriaOrderByWithRelationInput | MentoriaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: MentoriaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Mentorias from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Mentorias.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned Mentorias
     **/
     _count?: true | MentoriaCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: MentoriaMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: MentoriaMaxAggregateInputType
@@ -80471,13 +80611,13 @@ export namespace Prisma {
      * @example
      * // Get all Mentorias
      * const mentorias = await prisma.mentoria.findMany()
-     *
+     * 
      * // Get first 10 Mentorias
      * const mentorias = await prisma.mentoria.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const mentoriaWithIdOnly = await prisma.mentoria.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends MentoriaFindManyArgs>(args?: SelectSubset<T, MentoriaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -80491,7 +80631,7 @@ export namespace Prisma {
      *     // ... data to create a Mentoria
      *   }
      * })
-     *
+     * 
      */
     create<T extends MentoriaCreateArgs>(args: SelectSubset<T, MentoriaCreateArgs<ExtArgs>>): Prisma__MentoriaClient<$Result.GetResult<Prisma.$MentoriaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -80505,7 +80645,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends MentoriaCreateManyArgs>(args?: SelectSubset<T, MentoriaCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -80519,7 +80659,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many Mentorias and only return the `id`
      * const mentoriaWithIdOnly = await prisma.mentoria.createManyAndReturn({
      *   select: { id: true },
@@ -80529,7 +80669,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends MentoriaCreateManyAndReturnArgs>(args?: SelectSubset<T, MentoriaCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -80543,7 +80683,7 @@ export namespace Prisma {
      *     // ... filter to delete one Mentoria
      *   }
      * })
-     *
+     * 
      */
     delete<T extends MentoriaDeleteArgs>(args: SelectSubset<T, MentoriaDeleteArgs<ExtArgs>>): Prisma__MentoriaClient<$Result.GetResult<Prisma.$MentoriaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -80560,7 +80700,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends MentoriaUpdateArgs>(args: SelectSubset<T, MentoriaUpdateArgs<ExtArgs>>): Prisma__MentoriaClient<$Result.GetResult<Prisma.$MentoriaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -80574,7 +80714,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends MentoriaDeleteManyArgs>(args?: SelectSubset<T, MentoriaDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -80593,7 +80733,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends MentoriaUpdateManyArgs>(args: SelectSubset<T, MentoriaUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -80610,7 +80750,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more Mentorias and only return the `id`
      * const mentoriaWithIdOnly = await prisma.mentoria.updateManyAndReturn({
      *   select: { id: true },
@@ -80623,7 +80763,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends MentoriaUpdateManyAndReturnArgs>(args: SelectSubset<T, MentoriaUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -80712,7 +80852,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends MentoriaGroupByArgs,
@@ -80831,7 +80971,7 @@ export namespace Prisma {
     readonly tipo: FieldRef<"Mentoria", 'TipoMentoria'>
     readonly criado_em: FieldRef<"Mentoria", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -80900,31 +81040,31 @@ export namespace Prisma {
     where?: MentoriaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Mentorias to fetch.
      */
     orderBy?: MentoriaOrderByWithRelationInput | MentoriaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for Mentorias.
      */
     cursor?: MentoriaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Mentorias from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Mentorias.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Mentorias.
      */
     distinct?: MentoriaScalarFieldEnum | MentoriaScalarFieldEnum[]
@@ -80952,31 +81092,31 @@ export namespace Prisma {
     where?: MentoriaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Mentorias to fetch.
      */
     orderBy?: MentoriaOrderByWithRelationInput | MentoriaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for Mentorias.
      */
     cursor?: MentoriaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Mentorias from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Mentorias.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Mentorias.
      */
     distinct?: MentoriaScalarFieldEnum | MentoriaScalarFieldEnum[]
@@ -81004,31 +81144,31 @@ export namespace Prisma {
     where?: MentoriaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Mentorias to fetch.
      */
     orderBy?: MentoriaOrderByWithRelationInput | MentoriaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing Mentorias.
      */
     cursor?: MentoriaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Mentorias from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Mentorias.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Mentorias.
      */
     distinct?: MentoriaScalarFieldEnum | MentoriaScalarFieldEnum[]
@@ -81485,43 +81625,43 @@ export namespace Prisma {
     where?: MentoriaAlunoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaAlunos to fetch.
      */
     orderBy?: MentoriaAlunoOrderByWithRelationInput | MentoriaAlunoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: MentoriaAlunoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaAlunos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaAlunos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned MentoriaAlunos
     **/
     _count?: true | MentoriaAlunoCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: MentoriaAlunoMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: MentoriaAlunoMaxAggregateInputType
@@ -81732,13 +81872,13 @@ export namespace Prisma {
      * @example
      * // Get all MentoriaAlunos
      * const mentoriaAlunos = await prisma.mentoriaAluno.findMany()
-     *
+     * 
      * // Get first 10 MentoriaAlunos
      * const mentoriaAlunos = await prisma.mentoriaAluno.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const mentoriaAlunoWithIdOnly = await prisma.mentoriaAluno.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends MentoriaAlunoFindManyArgs>(args?: SelectSubset<T, MentoriaAlunoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaAlunoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -81752,7 +81892,7 @@ export namespace Prisma {
      *     // ... data to create a MentoriaAluno
      *   }
      * })
-     *
+     * 
      */
     create<T extends MentoriaAlunoCreateArgs>(args: SelectSubset<T, MentoriaAlunoCreateArgs<ExtArgs>>): Prisma__MentoriaAlunoClient<$Result.GetResult<Prisma.$MentoriaAlunoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -81766,7 +81906,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends MentoriaAlunoCreateManyArgs>(args?: SelectSubset<T, MentoriaAlunoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -81780,7 +81920,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many MentoriaAlunos and only return the `id`
      * const mentoriaAlunoWithIdOnly = await prisma.mentoriaAluno.createManyAndReturn({
      *   select: { id: true },
@@ -81790,7 +81930,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends MentoriaAlunoCreateManyAndReturnArgs>(args?: SelectSubset<T, MentoriaAlunoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaAlunoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -81804,7 +81944,7 @@ export namespace Prisma {
      *     // ... filter to delete one MentoriaAluno
      *   }
      * })
-     *
+     * 
      */
     delete<T extends MentoriaAlunoDeleteArgs>(args: SelectSubset<T, MentoriaAlunoDeleteArgs<ExtArgs>>): Prisma__MentoriaAlunoClient<$Result.GetResult<Prisma.$MentoriaAlunoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -81821,7 +81961,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends MentoriaAlunoUpdateArgs>(args: SelectSubset<T, MentoriaAlunoUpdateArgs<ExtArgs>>): Prisma__MentoriaAlunoClient<$Result.GetResult<Prisma.$MentoriaAlunoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -81835,7 +81975,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends MentoriaAlunoDeleteManyArgs>(args?: SelectSubset<T, MentoriaAlunoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -81854,7 +81994,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends MentoriaAlunoUpdateManyArgs>(args: SelectSubset<T, MentoriaAlunoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -81871,7 +82011,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more MentoriaAlunos and only return the `id`
      * const mentoriaAlunoWithIdOnly = await prisma.mentoriaAluno.updateManyAndReturn({
      *   select: { id: true },
@@ -81884,7 +82024,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends MentoriaAlunoUpdateManyAndReturnArgs>(args: SelectSubset<T, MentoriaAlunoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaAlunoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -81973,7 +82113,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends MentoriaAlunoGroupByArgs,
@@ -82088,7 +82228,7 @@ export namespace Prisma {
     readonly ativo: FieldRef<"MentoriaAluno", 'Boolean'>
     readonly criado_em: FieldRef<"MentoriaAluno", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -82157,31 +82297,31 @@ export namespace Prisma {
     where?: MentoriaAlunoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaAlunos to fetch.
      */
     orderBy?: MentoriaAlunoOrderByWithRelationInput | MentoriaAlunoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaAlunos.
      */
     cursor?: MentoriaAlunoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaAlunos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaAlunos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaAlunos.
      */
     distinct?: MentoriaAlunoScalarFieldEnum | MentoriaAlunoScalarFieldEnum[]
@@ -82209,31 +82349,31 @@ export namespace Prisma {
     where?: MentoriaAlunoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaAlunos to fetch.
      */
     orderBy?: MentoriaAlunoOrderByWithRelationInput | MentoriaAlunoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaAlunos.
      */
     cursor?: MentoriaAlunoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaAlunos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaAlunos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaAlunos.
      */
     distinct?: MentoriaAlunoScalarFieldEnum | MentoriaAlunoScalarFieldEnum[]
@@ -82261,31 +82401,31 @@ export namespace Prisma {
     where?: MentoriaAlunoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaAlunos to fetch.
      */
     orderBy?: MentoriaAlunoOrderByWithRelationInput | MentoriaAlunoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing MentoriaAlunos.
      */
     cursor?: MentoriaAlunoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaAlunos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaAlunos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaAlunos.
      */
     distinct?: MentoriaAlunoScalarFieldEnum | MentoriaAlunoScalarFieldEnum[]
@@ -82730,55 +82870,55 @@ export namespace Prisma {
     where?: MentoriaEncontroWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaEncontros to fetch.
      */
     orderBy?: MentoriaEncontroOrderByWithRelationInput | MentoriaEncontroOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: MentoriaEncontroWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaEncontros from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaEncontros.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned MentoriaEncontros
     **/
     _count?: true | MentoriaEncontroCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to average
     **/
     _avg?: MentoriaEncontroAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to sum
     **/
     _sum?: MentoriaEncontroSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: MentoriaEncontroMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: MentoriaEncontroMaxAggregateInputType
@@ -83019,13 +83159,13 @@ export namespace Prisma {
      * @example
      * // Get all MentoriaEncontros
      * const mentoriaEncontros = await prisma.mentoriaEncontro.findMany()
-     *
+     * 
      * // Get first 10 MentoriaEncontros
      * const mentoriaEncontros = await prisma.mentoriaEncontro.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const mentoriaEncontroWithIdOnly = await prisma.mentoriaEncontro.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends MentoriaEncontroFindManyArgs>(args?: SelectSubset<T, MentoriaEncontroFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaEncontroPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -83039,7 +83179,7 @@ export namespace Prisma {
      *     // ... data to create a MentoriaEncontro
      *   }
      * })
-     *
+     * 
      */
     create<T extends MentoriaEncontroCreateArgs>(args: SelectSubset<T, MentoriaEncontroCreateArgs<ExtArgs>>): Prisma__MentoriaEncontroClient<$Result.GetResult<Prisma.$MentoriaEncontroPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -83053,7 +83193,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends MentoriaEncontroCreateManyArgs>(args?: SelectSubset<T, MentoriaEncontroCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -83067,7 +83207,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many MentoriaEncontros and only return the `id`
      * const mentoriaEncontroWithIdOnly = await prisma.mentoriaEncontro.createManyAndReturn({
      *   select: { id: true },
@@ -83077,7 +83217,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends MentoriaEncontroCreateManyAndReturnArgs>(args?: SelectSubset<T, MentoriaEncontroCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaEncontroPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -83091,7 +83231,7 @@ export namespace Prisma {
      *     // ... filter to delete one MentoriaEncontro
      *   }
      * })
-     *
+     * 
      */
     delete<T extends MentoriaEncontroDeleteArgs>(args: SelectSubset<T, MentoriaEncontroDeleteArgs<ExtArgs>>): Prisma__MentoriaEncontroClient<$Result.GetResult<Prisma.$MentoriaEncontroPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -83108,7 +83248,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends MentoriaEncontroUpdateArgs>(args: SelectSubset<T, MentoriaEncontroUpdateArgs<ExtArgs>>): Prisma__MentoriaEncontroClient<$Result.GetResult<Prisma.$MentoriaEncontroPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -83122,7 +83262,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends MentoriaEncontroDeleteManyArgs>(args?: SelectSubset<T, MentoriaEncontroDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -83141,7 +83281,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends MentoriaEncontroUpdateManyArgs>(args: SelectSubset<T, MentoriaEncontroUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -83158,7 +83298,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more MentoriaEncontros and only return the `id`
      * const mentoriaEncontroWithIdOnly = await prisma.mentoriaEncontro.updateManyAndReturn({
      *   select: { id: true },
@@ -83171,7 +83311,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends MentoriaEncontroUpdateManyAndReturnArgs>(args: SelectSubset<T, MentoriaEncontroUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaEncontroPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -83260,7 +83400,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends MentoriaEncontroGroupByArgs,
@@ -83378,7 +83518,7 @@ export namespace Prisma {
     readonly zoom_gravacao: FieldRef<"MentoriaEncontro", 'String'>
     readonly zoom_pendente: FieldRef<"MentoriaEncontro", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -83447,31 +83587,31 @@ export namespace Prisma {
     where?: MentoriaEncontroWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaEncontros to fetch.
      */
     orderBy?: MentoriaEncontroOrderByWithRelationInput | MentoriaEncontroOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaEncontros.
      */
     cursor?: MentoriaEncontroWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaEncontros from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaEncontros.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaEncontros.
      */
     distinct?: MentoriaEncontroScalarFieldEnum | MentoriaEncontroScalarFieldEnum[]
@@ -83499,31 +83639,31 @@ export namespace Prisma {
     where?: MentoriaEncontroWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaEncontros to fetch.
      */
     orderBy?: MentoriaEncontroOrderByWithRelationInput | MentoriaEncontroOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaEncontros.
      */
     cursor?: MentoriaEncontroWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaEncontros from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaEncontros.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaEncontros.
      */
     distinct?: MentoriaEncontroScalarFieldEnum | MentoriaEncontroScalarFieldEnum[]
@@ -83551,31 +83691,31 @@ export namespace Prisma {
     where?: MentoriaEncontroWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaEncontros to fetch.
      */
     orderBy?: MentoriaEncontroOrderByWithRelationInput | MentoriaEncontroOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing MentoriaEncontros.
      */
     cursor?: MentoriaEncontroWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaEncontros from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaEncontros.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaEncontros.
      */
     distinct?: MentoriaEncontroScalarFieldEnum | MentoriaEncontroScalarFieldEnum[]
@@ -83906,43 +84046,43 @@ export namespace Prisma {
     where?: MentoriaPostWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaPosts to fetch.
      */
     orderBy?: MentoriaPostOrderByWithRelationInput | MentoriaPostOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: MentoriaPostWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaPosts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaPosts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned MentoriaPosts
     **/
     _count?: true | MentoriaPostCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: MentoriaPostMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: MentoriaPostMaxAggregateInputType
@@ -84150,13 +84290,13 @@ export namespace Prisma {
      * @example
      * // Get all MentoriaPosts
      * const mentoriaPosts = await prisma.mentoriaPost.findMany()
-     *
+     * 
      * // Get first 10 MentoriaPosts
      * const mentoriaPosts = await prisma.mentoriaPost.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const mentoriaPostWithIdOnly = await prisma.mentoriaPost.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends MentoriaPostFindManyArgs>(args?: SelectSubset<T, MentoriaPostFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaPostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -84170,7 +84310,7 @@ export namespace Prisma {
      *     // ... data to create a MentoriaPost
      *   }
      * })
-     *
+     * 
      */
     create<T extends MentoriaPostCreateArgs>(args: SelectSubset<T, MentoriaPostCreateArgs<ExtArgs>>): Prisma__MentoriaPostClient<$Result.GetResult<Prisma.$MentoriaPostPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -84184,7 +84324,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends MentoriaPostCreateManyArgs>(args?: SelectSubset<T, MentoriaPostCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -84198,7 +84338,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many MentoriaPosts and only return the `id`
      * const mentoriaPostWithIdOnly = await prisma.mentoriaPost.createManyAndReturn({
      *   select: { id: true },
@@ -84208,7 +84348,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends MentoriaPostCreateManyAndReturnArgs>(args?: SelectSubset<T, MentoriaPostCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaPostPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -84222,7 +84362,7 @@ export namespace Prisma {
      *     // ... filter to delete one MentoriaPost
      *   }
      * })
-     *
+     * 
      */
     delete<T extends MentoriaPostDeleteArgs>(args: SelectSubset<T, MentoriaPostDeleteArgs<ExtArgs>>): Prisma__MentoriaPostClient<$Result.GetResult<Prisma.$MentoriaPostPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -84239,7 +84379,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends MentoriaPostUpdateArgs>(args: SelectSubset<T, MentoriaPostUpdateArgs<ExtArgs>>): Prisma__MentoriaPostClient<$Result.GetResult<Prisma.$MentoriaPostPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -84253,7 +84393,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends MentoriaPostDeleteManyArgs>(args?: SelectSubset<T, MentoriaPostDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -84272,7 +84412,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends MentoriaPostUpdateManyArgs>(args: SelectSubset<T, MentoriaPostUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -84289,7 +84429,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more MentoriaPosts and only return the `id`
      * const mentoriaPostWithIdOnly = await prisma.mentoriaPost.updateManyAndReturn({
      *   select: { id: true },
@@ -84302,7 +84442,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends MentoriaPostUpdateManyAndReturnArgs>(args: SelectSubset<T, MentoriaPostUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaPostPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -84391,7 +84531,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends MentoriaPostGroupByArgs,
@@ -84504,7 +84644,7 @@ export namespace Prisma {
     readonly url: FieldRef<"MentoriaPost", 'String'>
     readonly criado_em: FieldRef<"MentoriaPost", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -84573,31 +84713,31 @@ export namespace Prisma {
     where?: MentoriaPostWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaPosts to fetch.
      */
     orderBy?: MentoriaPostOrderByWithRelationInput | MentoriaPostOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaPosts.
      */
     cursor?: MentoriaPostWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaPosts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaPosts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaPosts.
      */
     distinct?: MentoriaPostScalarFieldEnum | MentoriaPostScalarFieldEnum[]
@@ -84625,31 +84765,31 @@ export namespace Prisma {
     where?: MentoriaPostWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaPosts to fetch.
      */
     orderBy?: MentoriaPostOrderByWithRelationInput | MentoriaPostOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaPosts.
      */
     cursor?: MentoriaPostWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaPosts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaPosts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaPosts.
      */
     distinct?: MentoriaPostScalarFieldEnum | MentoriaPostScalarFieldEnum[]
@@ -84677,31 +84817,31 @@ export namespace Prisma {
     where?: MentoriaPostWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaPosts to fetch.
      */
     orderBy?: MentoriaPostOrderByWithRelationInput | MentoriaPostOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing MentoriaPosts.
      */
     cursor?: MentoriaPostWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaPosts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaPosts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaPosts.
      */
     distinct?: MentoriaPostScalarFieldEnum | MentoriaPostScalarFieldEnum[]
@@ -84990,43 +85130,43 @@ export namespace Prisma {
     where?: MentoriaPresencaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaPresencas to fetch.
      */
     orderBy?: MentoriaPresencaOrderByWithRelationInput | MentoriaPresencaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: MentoriaPresencaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaPresencas from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaPresencas.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned MentoriaPresencas
     **/
     _count?: true | MentoriaPresencaCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: MentoriaPresencaMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: MentoriaPresencaMaxAggregateInputType
@@ -85223,13 +85363,13 @@ export namespace Prisma {
      * @example
      * // Get all MentoriaPresencas
      * const mentoriaPresencas = await prisma.mentoriaPresenca.findMany()
-     *
+     * 
      * // Get first 10 MentoriaPresencas
      * const mentoriaPresencas = await prisma.mentoriaPresenca.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `encontro_id`
      * const mentoriaPresencaWithEncontro_idOnly = await prisma.mentoriaPresenca.findMany({ select: { encontro_id: true } })
-     *
+     * 
      */
     findMany<T extends MentoriaPresencaFindManyArgs>(args?: SelectSubset<T, MentoriaPresencaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaPresencaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -85243,7 +85383,7 @@ export namespace Prisma {
      *     // ... data to create a MentoriaPresenca
      *   }
      * })
-     *
+     * 
      */
     create<T extends MentoriaPresencaCreateArgs>(args: SelectSubset<T, MentoriaPresencaCreateArgs<ExtArgs>>): Prisma__MentoriaPresencaClient<$Result.GetResult<Prisma.$MentoriaPresencaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -85257,7 +85397,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends MentoriaPresencaCreateManyArgs>(args?: SelectSubset<T, MentoriaPresencaCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -85271,7 +85411,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many MentoriaPresencas and only return the `encontro_id`
      * const mentoriaPresencaWithEncontro_idOnly = await prisma.mentoriaPresenca.createManyAndReturn({
      *   select: { encontro_id: true },
@@ -85281,7 +85421,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends MentoriaPresencaCreateManyAndReturnArgs>(args?: SelectSubset<T, MentoriaPresencaCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaPresencaPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -85295,7 +85435,7 @@ export namespace Prisma {
      *     // ... filter to delete one MentoriaPresenca
      *   }
      * })
-     *
+     * 
      */
     delete<T extends MentoriaPresencaDeleteArgs>(args: SelectSubset<T, MentoriaPresencaDeleteArgs<ExtArgs>>): Prisma__MentoriaPresencaClient<$Result.GetResult<Prisma.$MentoriaPresencaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -85312,7 +85452,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends MentoriaPresencaUpdateArgs>(args: SelectSubset<T, MentoriaPresencaUpdateArgs<ExtArgs>>): Prisma__MentoriaPresencaClient<$Result.GetResult<Prisma.$MentoriaPresencaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -85326,7 +85466,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends MentoriaPresencaDeleteManyArgs>(args?: SelectSubset<T, MentoriaPresencaDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -85345,7 +85485,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends MentoriaPresencaUpdateManyArgs>(args: SelectSubset<T, MentoriaPresencaUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -85362,7 +85502,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more MentoriaPresencas and only return the `encontro_id`
      * const mentoriaPresencaWithEncontro_idOnly = await prisma.mentoriaPresenca.updateManyAndReturn({
      *   select: { encontro_id: true },
@@ -85375,7 +85515,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends MentoriaPresencaUpdateManyAndReturnArgs>(args: SelectSubset<T, MentoriaPresencaUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaPresencaPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -85464,7 +85604,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends MentoriaPresencaGroupByArgs,
@@ -85575,7 +85715,7 @@ export namespace Prisma {
     readonly entrada_zoom_em: FieldRef<"MentoriaPresenca", 'DateTime'>
     readonly presente_manual: FieldRef<"MentoriaPresenca", 'Boolean'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -85644,31 +85784,31 @@ export namespace Prisma {
     where?: MentoriaPresencaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaPresencas to fetch.
      */
     orderBy?: MentoriaPresencaOrderByWithRelationInput | MentoriaPresencaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaPresencas.
      */
     cursor?: MentoriaPresencaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaPresencas from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaPresencas.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaPresencas.
      */
     distinct?: MentoriaPresencaScalarFieldEnum | MentoriaPresencaScalarFieldEnum[]
@@ -85696,31 +85836,31 @@ export namespace Prisma {
     where?: MentoriaPresencaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaPresencas to fetch.
      */
     orderBy?: MentoriaPresencaOrderByWithRelationInput | MentoriaPresencaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaPresencas.
      */
     cursor?: MentoriaPresencaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaPresencas from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaPresencas.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaPresencas.
      */
     distinct?: MentoriaPresencaScalarFieldEnum | MentoriaPresencaScalarFieldEnum[]
@@ -85748,31 +85888,31 @@ export namespace Prisma {
     where?: MentoriaPresencaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaPresencas to fetch.
      */
     orderBy?: MentoriaPresencaOrderByWithRelationInput | MentoriaPresencaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing MentoriaPresencas.
      */
     cursor?: MentoriaPresencaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaPresencas from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaPresencas.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaPresencas.
      */
     distinct?: MentoriaPresencaScalarFieldEnum | MentoriaPresencaScalarFieldEnum[]
@@ -86073,43 +86213,43 @@ export namespace Prisma {
     where?: MentoriaTarefaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaTarefas to fetch.
      */
     orderBy?: MentoriaTarefaOrderByWithRelationInput | MentoriaTarefaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: MentoriaTarefaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaTarefas from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaTarefas.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned MentoriaTarefas
     **/
     _count?: true | MentoriaTarefaCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: MentoriaTarefaMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: MentoriaTarefaMaxAggregateInputType
@@ -86311,13 +86451,13 @@ export namespace Prisma {
      * @example
      * // Get all MentoriaTarefas
      * const mentoriaTarefas = await prisma.mentoriaTarefa.findMany()
-     *
+     * 
      * // Get first 10 MentoriaTarefas
      * const mentoriaTarefas = await prisma.mentoriaTarefa.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const mentoriaTarefaWithIdOnly = await prisma.mentoriaTarefa.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends MentoriaTarefaFindManyArgs>(args?: SelectSubset<T, MentoriaTarefaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaTarefaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -86331,7 +86471,7 @@ export namespace Prisma {
      *     // ... data to create a MentoriaTarefa
      *   }
      * })
-     *
+     * 
      */
     create<T extends MentoriaTarefaCreateArgs>(args: SelectSubset<T, MentoriaTarefaCreateArgs<ExtArgs>>): Prisma__MentoriaTarefaClient<$Result.GetResult<Prisma.$MentoriaTarefaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -86345,7 +86485,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends MentoriaTarefaCreateManyArgs>(args?: SelectSubset<T, MentoriaTarefaCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -86359,7 +86499,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many MentoriaTarefas and only return the `id`
      * const mentoriaTarefaWithIdOnly = await prisma.mentoriaTarefa.createManyAndReturn({
      *   select: { id: true },
@@ -86369,7 +86509,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends MentoriaTarefaCreateManyAndReturnArgs>(args?: SelectSubset<T, MentoriaTarefaCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaTarefaPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -86383,7 +86523,7 @@ export namespace Prisma {
      *     // ... filter to delete one MentoriaTarefa
      *   }
      * })
-     *
+     * 
      */
     delete<T extends MentoriaTarefaDeleteArgs>(args: SelectSubset<T, MentoriaTarefaDeleteArgs<ExtArgs>>): Prisma__MentoriaTarefaClient<$Result.GetResult<Prisma.$MentoriaTarefaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -86400,7 +86540,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends MentoriaTarefaUpdateArgs>(args: SelectSubset<T, MentoriaTarefaUpdateArgs<ExtArgs>>): Prisma__MentoriaTarefaClient<$Result.GetResult<Prisma.$MentoriaTarefaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -86414,7 +86554,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends MentoriaTarefaDeleteManyArgs>(args?: SelectSubset<T, MentoriaTarefaDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -86433,7 +86573,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends MentoriaTarefaUpdateManyArgs>(args: SelectSubset<T, MentoriaTarefaUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -86450,7 +86590,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more MentoriaTarefas and only return the `id`
      * const mentoriaTarefaWithIdOnly = await prisma.mentoriaTarefa.updateManyAndReturn({
      *   select: { id: true },
@@ -86463,7 +86603,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends MentoriaTarefaUpdateManyAndReturnArgs>(args: SelectSubset<T, MentoriaTarefaUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaTarefaPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -86552,7 +86692,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends MentoriaTarefaGroupByArgs,
@@ -86664,7 +86804,7 @@ export namespace Prisma {
     readonly concluida_em: FieldRef<"MentoriaTarefa", 'DateTime'>
     readonly criado_em: FieldRef<"MentoriaTarefa", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -86733,31 +86873,31 @@ export namespace Prisma {
     where?: MentoriaTarefaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaTarefas to fetch.
      */
     orderBy?: MentoriaTarefaOrderByWithRelationInput | MentoriaTarefaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaTarefas.
      */
     cursor?: MentoriaTarefaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaTarefas from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaTarefas.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaTarefas.
      */
     distinct?: MentoriaTarefaScalarFieldEnum | MentoriaTarefaScalarFieldEnum[]
@@ -86785,31 +86925,31 @@ export namespace Prisma {
     where?: MentoriaTarefaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaTarefas to fetch.
      */
     orderBy?: MentoriaTarefaOrderByWithRelationInput | MentoriaTarefaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaTarefas.
      */
     cursor?: MentoriaTarefaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaTarefas from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaTarefas.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaTarefas.
      */
     distinct?: MentoriaTarefaScalarFieldEnum | MentoriaTarefaScalarFieldEnum[]
@@ -86837,31 +86977,31 @@ export namespace Prisma {
     where?: MentoriaTarefaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaTarefas to fetch.
      */
     orderBy?: MentoriaTarefaOrderByWithRelationInput | MentoriaTarefaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing MentoriaTarefas.
      */
     cursor?: MentoriaTarefaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaTarefas from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaTarefas.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaTarefas.
      */
     distinct?: MentoriaTarefaScalarFieldEnum | MentoriaTarefaScalarFieldEnum[]
@@ -87174,55 +87314,55 @@ export namespace Prisma {
     where?: MentoriaArquivoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaArquivos to fetch.
      */
     orderBy?: MentoriaArquivoOrderByWithRelationInput | MentoriaArquivoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: MentoriaArquivoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaArquivos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaArquivos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned MentoriaArquivos
     **/
     _count?: true | MentoriaArquivoCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to average
     **/
     _avg?: MentoriaArquivoAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to sum
     **/
     _sum?: MentoriaArquivoSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: MentoriaArquivoMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: MentoriaArquivoMaxAggregateInputType
@@ -87422,13 +87562,13 @@ export namespace Prisma {
      * @example
      * // Get all MentoriaArquivos
      * const mentoriaArquivos = await prisma.mentoriaArquivo.findMany()
-     *
+     * 
      * // Get first 10 MentoriaArquivos
      * const mentoriaArquivos = await prisma.mentoriaArquivo.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const mentoriaArquivoWithIdOnly = await prisma.mentoriaArquivo.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends MentoriaArquivoFindManyArgs>(args?: SelectSubset<T, MentoriaArquivoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaArquivoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -87442,7 +87582,7 @@ export namespace Prisma {
      *     // ... data to create a MentoriaArquivo
      *   }
      * })
-     *
+     * 
      */
     create<T extends MentoriaArquivoCreateArgs>(args: SelectSubset<T, MentoriaArquivoCreateArgs<ExtArgs>>): Prisma__MentoriaArquivoClient<$Result.GetResult<Prisma.$MentoriaArquivoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -87456,7 +87596,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends MentoriaArquivoCreateManyArgs>(args?: SelectSubset<T, MentoriaArquivoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -87470,7 +87610,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many MentoriaArquivos and only return the `id`
      * const mentoriaArquivoWithIdOnly = await prisma.mentoriaArquivo.createManyAndReturn({
      *   select: { id: true },
@@ -87480,7 +87620,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends MentoriaArquivoCreateManyAndReturnArgs>(args?: SelectSubset<T, MentoriaArquivoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaArquivoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -87494,7 +87634,7 @@ export namespace Prisma {
      *     // ... filter to delete one MentoriaArquivo
      *   }
      * })
-     *
+     * 
      */
     delete<T extends MentoriaArquivoDeleteArgs>(args: SelectSubset<T, MentoriaArquivoDeleteArgs<ExtArgs>>): Prisma__MentoriaArquivoClient<$Result.GetResult<Prisma.$MentoriaArquivoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -87511,7 +87651,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends MentoriaArquivoUpdateArgs>(args: SelectSubset<T, MentoriaArquivoUpdateArgs<ExtArgs>>): Prisma__MentoriaArquivoClient<$Result.GetResult<Prisma.$MentoriaArquivoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -87525,7 +87665,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends MentoriaArquivoDeleteManyArgs>(args?: SelectSubset<T, MentoriaArquivoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -87544,7 +87684,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends MentoriaArquivoUpdateManyArgs>(args: SelectSubset<T, MentoriaArquivoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -87561,7 +87701,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more MentoriaArquivos and only return the `id`
      * const mentoriaArquivoWithIdOnly = await prisma.mentoriaArquivo.updateManyAndReturn({
      *   select: { id: true },
@@ -87574,7 +87714,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends MentoriaArquivoUpdateManyAndReturnArgs>(args: SelectSubset<T, MentoriaArquivoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaArquivoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -87663,7 +87803,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends MentoriaArquivoGroupByArgs,
@@ -87774,7 +87914,7 @@ export namespace Prisma {
     readonly tamanho: FieldRef<"MentoriaArquivo", 'Int'>
     readonly criado_em: FieldRef<"MentoriaArquivo", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -87843,31 +87983,31 @@ export namespace Prisma {
     where?: MentoriaArquivoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaArquivos to fetch.
      */
     orderBy?: MentoriaArquivoOrderByWithRelationInput | MentoriaArquivoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaArquivos.
      */
     cursor?: MentoriaArquivoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaArquivos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaArquivos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaArquivos.
      */
     distinct?: MentoriaArquivoScalarFieldEnum | MentoriaArquivoScalarFieldEnum[]
@@ -87895,31 +88035,31 @@ export namespace Prisma {
     where?: MentoriaArquivoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaArquivos to fetch.
      */
     orderBy?: MentoriaArquivoOrderByWithRelationInput | MentoriaArquivoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaArquivos.
      */
     cursor?: MentoriaArquivoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaArquivos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaArquivos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaArquivos.
      */
     distinct?: MentoriaArquivoScalarFieldEnum | MentoriaArquivoScalarFieldEnum[]
@@ -87947,31 +88087,31 @@ export namespace Prisma {
     where?: MentoriaArquivoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaArquivos to fetch.
      */
     orderBy?: MentoriaArquivoOrderByWithRelationInput | MentoriaArquivoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing MentoriaArquivos.
      */
     cursor?: MentoriaArquivoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaArquivos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaArquivos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaArquivos.
      */
     distinct?: MentoriaArquivoScalarFieldEnum | MentoriaArquivoScalarFieldEnum[]
@@ -88266,43 +88406,43 @@ export namespace Prisma {
     where?: MentoriaPaginaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaPaginas to fetch.
      */
     orderBy?: MentoriaPaginaOrderByWithRelationInput | MentoriaPaginaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: MentoriaPaginaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaPaginas from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaPaginas.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned MentoriaPaginas
     **/
     _count?: true | MentoriaPaginaCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: MentoriaPaginaMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: MentoriaPaginaMaxAggregateInputType
@@ -88498,13 +88638,13 @@ export namespace Prisma {
      * @example
      * // Get all MentoriaPaginas
      * const mentoriaPaginas = await prisma.mentoriaPagina.findMany()
-     *
+     * 
      * // Get first 10 MentoriaPaginas
      * const mentoriaPaginas = await prisma.mentoriaPagina.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const mentoriaPaginaWithIdOnly = await prisma.mentoriaPagina.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends MentoriaPaginaFindManyArgs>(args?: SelectSubset<T, MentoriaPaginaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaPaginaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -88518,7 +88658,7 @@ export namespace Prisma {
      *     // ... data to create a MentoriaPagina
      *   }
      * })
-     *
+     * 
      */
     create<T extends MentoriaPaginaCreateArgs>(args: SelectSubset<T, MentoriaPaginaCreateArgs<ExtArgs>>): Prisma__MentoriaPaginaClient<$Result.GetResult<Prisma.$MentoriaPaginaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -88532,7 +88672,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends MentoriaPaginaCreateManyArgs>(args?: SelectSubset<T, MentoriaPaginaCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -88546,7 +88686,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many MentoriaPaginas and only return the `id`
      * const mentoriaPaginaWithIdOnly = await prisma.mentoriaPagina.createManyAndReturn({
      *   select: { id: true },
@@ -88556,7 +88696,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends MentoriaPaginaCreateManyAndReturnArgs>(args?: SelectSubset<T, MentoriaPaginaCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaPaginaPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -88570,7 +88710,7 @@ export namespace Prisma {
      *     // ... filter to delete one MentoriaPagina
      *   }
      * })
-     *
+     * 
      */
     delete<T extends MentoriaPaginaDeleteArgs>(args: SelectSubset<T, MentoriaPaginaDeleteArgs<ExtArgs>>): Prisma__MentoriaPaginaClient<$Result.GetResult<Prisma.$MentoriaPaginaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -88587,7 +88727,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends MentoriaPaginaUpdateArgs>(args: SelectSubset<T, MentoriaPaginaUpdateArgs<ExtArgs>>): Prisma__MentoriaPaginaClient<$Result.GetResult<Prisma.$MentoriaPaginaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -88601,7 +88741,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends MentoriaPaginaDeleteManyArgs>(args?: SelectSubset<T, MentoriaPaginaDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -88620,7 +88760,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends MentoriaPaginaUpdateManyArgs>(args: SelectSubset<T, MentoriaPaginaUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -88637,7 +88777,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more MentoriaPaginas and only return the `id`
      * const mentoriaPaginaWithIdOnly = await prisma.mentoriaPagina.updateManyAndReturn({
      *   select: { id: true },
@@ -88650,7 +88790,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends MentoriaPaginaUpdateManyAndReturnArgs>(args: SelectSubset<T, MentoriaPaginaUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaPaginaPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -88739,7 +88879,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends MentoriaPaginaGroupByArgs,
@@ -88850,7 +88990,7 @@ export namespace Prisma {
     readonly criada_em: FieldRef<"MentoriaPagina", 'DateTime'>
     readonly alterada_em: FieldRef<"MentoriaPagina", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -88919,31 +89059,31 @@ export namespace Prisma {
     where?: MentoriaPaginaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaPaginas to fetch.
      */
     orderBy?: MentoriaPaginaOrderByWithRelationInput | MentoriaPaginaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaPaginas.
      */
     cursor?: MentoriaPaginaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaPaginas from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaPaginas.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaPaginas.
      */
     distinct?: MentoriaPaginaScalarFieldEnum | MentoriaPaginaScalarFieldEnum[]
@@ -88971,31 +89111,31 @@ export namespace Prisma {
     where?: MentoriaPaginaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaPaginas to fetch.
      */
     orderBy?: MentoriaPaginaOrderByWithRelationInput | MentoriaPaginaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaPaginas.
      */
     cursor?: MentoriaPaginaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaPaginas from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaPaginas.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaPaginas.
      */
     distinct?: MentoriaPaginaScalarFieldEnum | MentoriaPaginaScalarFieldEnum[]
@@ -89023,31 +89163,31 @@ export namespace Prisma {
     where?: MentoriaPaginaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaPaginas to fetch.
      */
     orderBy?: MentoriaPaginaOrderByWithRelationInput | MentoriaPaginaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing MentoriaPaginas.
      */
     cursor?: MentoriaPaginaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaPaginas from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaPaginas.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaPaginas.
      */
     distinct?: MentoriaPaginaScalarFieldEnum | MentoriaPaginaScalarFieldEnum[]
@@ -89354,43 +89494,43 @@ export namespace Prisma {
     where?: MentoriaItemWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaItems to fetch.
      */
     orderBy?: MentoriaItemOrderByWithRelationInput | MentoriaItemOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: MentoriaItemWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaItems from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaItems.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned MentoriaItems
     **/
     _count?: true | MentoriaItemCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: MentoriaItemMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: MentoriaItemMaxAggregateInputType
@@ -89598,13 +89738,13 @@ export namespace Prisma {
      * @example
      * // Get all MentoriaItems
      * const mentoriaItems = await prisma.mentoriaItem.findMany()
-     *
+     * 
      * // Get first 10 MentoriaItems
      * const mentoriaItems = await prisma.mentoriaItem.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const mentoriaItemWithIdOnly = await prisma.mentoriaItem.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends MentoriaItemFindManyArgs>(args?: SelectSubset<T, MentoriaItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -89618,7 +89758,7 @@ export namespace Prisma {
      *     // ... data to create a MentoriaItem
      *   }
      * })
-     *
+     * 
      */
     create<T extends MentoriaItemCreateArgs>(args: SelectSubset<T, MentoriaItemCreateArgs<ExtArgs>>): Prisma__MentoriaItemClient<$Result.GetResult<Prisma.$MentoriaItemPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -89632,7 +89772,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends MentoriaItemCreateManyArgs>(args?: SelectSubset<T, MentoriaItemCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -89646,7 +89786,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many MentoriaItems and only return the `id`
      * const mentoriaItemWithIdOnly = await prisma.mentoriaItem.createManyAndReturn({
      *   select: { id: true },
@@ -89656,7 +89796,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends MentoriaItemCreateManyAndReturnArgs>(args?: SelectSubset<T, MentoriaItemCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaItemPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -89670,7 +89810,7 @@ export namespace Prisma {
      *     // ... filter to delete one MentoriaItem
      *   }
      * })
-     *
+     * 
      */
     delete<T extends MentoriaItemDeleteArgs>(args: SelectSubset<T, MentoriaItemDeleteArgs<ExtArgs>>): Prisma__MentoriaItemClient<$Result.GetResult<Prisma.$MentoriaItemPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -89687,7 +89827,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends MentoriaItemUpdateArgs>(args: SelectSubset<T, MentoriaItemUpdateArgs<ExtArgs>>): Prisma__MentoriaItemClient<$Result.GetResult<Prisma.$MentoriaItemPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -89701,7 +89841,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends MentoriaItemDeleteManyArgs>(args?: SelectSubset<T, MentoriaItemDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -89720,7 +89860,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends MentoriaItemUpdateManyArgs>(args: SelectSubset<T, MentoriaItemUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -89737,7 +89877,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more MentoriaItems and only return the `id`
      * const mentoriaItemWithIdOnly = await prisma.mentoriaItem.updateManyAndReturn({
      *   select: { id: true },
@@ -89750,7 +89890,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends MentoriaItemUpdateManyAndReturnArgs>(args: SelectSubset<T, MentoriaItemUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaItemPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -89839,7 +89979,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends MentoriaItemGroupByArgs,
@@ -89952,7 +90092,7 @@ export namespace Prisma {
     readonly concluida_em: FieldRef<"MentoriaItem", 'DateTime'>
     readonly criado_em: FieldRef<"MentoriaItem", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -90021,31 +90161,31 @@ export namespace Prisma {
     where?: MentoriaItemWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaItems to fetch.
      */
     orderBy?: MentoriaItemOrderByWithRelationInput | MentoriaItemOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaItems.
      */
     cursor?: MentoriaItemWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaItems from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaItems.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaItems.
      */
     distinct?: MentoriaItemScalarFieldEnum | MentoriaItemScalarFieldEnum[]
@@ -90073,31 +90213,31 @@ export namespace Prisma {
     where?: MentoriaItemWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaItems to fetch.
      */
     orderBy?: MentoriaItemOrderByWithRelationInput | MentoriaItemOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaItems.
      */
     cursor?: MentoriaItemWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaItems from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaItems.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaItems.
      */
     distinct?: MentoriaItemScalarFieldEnum | MentoriaItemScalarFieldEnum[]
@@ -90125,31 +90265,31 @@ export namespace Prisma {
     where?: MentoriaItemWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaItems to fetch.
      */
     orderBy?: MentoriaItemOrderByWithRelationInput | MentoriaItemOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing MentoriaItems.
      */
     cursor?: MentoriaItemWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaItems from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaItems.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaItems.
      */
     distinct?: MentoriaItemScalarFieldEnum | MentoriaItemScalarFieldEnum[]
@@ -90468,55 +90608,55 @@ export namespace Prisma {
     where?: MentoriaMaterialWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaMaterials to fetch.
      */
     orderBy?: MentoriaMaterialOrderByWithRelationInput | MentoriaMaterialOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: MentoriaMaterialWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaMaterials from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaMaterials.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned MentoriaMaterials
     **/
     _count?: true | MentoriaMaterialCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to average
     **/
     _avg?: MentoriaMaterialAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to sum
     **/
     _sum?: MentoriaMaterialSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: MentoriaMaterialMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: MentoriaMaterialMaxAggregateInputType
@@ -90722,13 +90862,13 @@ export namespace Prisma {
      * @example
      * // Get all MentoriaMaterials
      * const mentoriaMaterials = await prisma.mentoriaMaterial.findMany()
-     *
+     * 
      * // Get first 10 MentoriaMaterials
      * const mentoriaMaterials = await prisma.mentoriaMaterial.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const mentoriaMaterialWithIdOnly = await prisma.mentoriaMaterial.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends MentoriaMaterialFindManyArgs>(args?: SelectSubset<T, MentoriaMaterialFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaMaterialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -90742,7 +90882,7 @@ export namespace Prisma {
      *     // ... data to create a MentoriaMaterial
      *   }
      * })
-     *
+     * 
      */
     create<T extends MentoriaMaterialCreateArgs>(args: SelectSubset<T, MentoriaMaterialCreateArgs<ExtArgs>>): Prisma__MentoriaMaterialClient<$Result.GetResult<Prisma.$MentoriaMaterialPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -90756,7 +90896,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends MentoriaMaterialCreateManyArgs>(args?: SelectSubset<T, MentoriaMaterialCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -90770,7 +90910,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many MentoriaMaterials and only return the `id`
      * const mentoriaMaterialWithIdOnly = await prisma.mentoriaMaterial.createManyAndReturn({
      *   select: { id: true },
@@ -90780,7 +90920,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends MentoriaMaterialCreateManyAndReturnArgs>(args?: SelectSubset<T, MentoriaMaterialCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaMaterialPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -90794,7 +90934,7 @@ export namespace Prisma {
      *     // ... filter to delete one MentoriaMaterial
      *   }
      * })
-     *
+     * 
      */
     delete<T extends MentoriaMaterialDeleteArgs>(args: SelectSubset<T, MentoriaMaterialDeleteArgs<ExtArgs>>): Prisma__MentoriaMaterialClient<$Result.GetResult<Prisma.$MentoriaMaterialPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -90811,7 +90951,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends MentoriaMaterialUpdateArgs>(args: SelectSubset<T, MentoriaMaterialUpdateArgs<ExtArgs>>): Prisma__MentoriaMaterialClient<$Result.GetResult<Prisma.$MentoriaMaterialPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -90825,7 +90965,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends MentoriaMaterialDeleteManyArgs>(args?: SelectSubset<T, MentoriaMaterialDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -90844,7 +90984,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends MentoriaMaterialUpdateManyArgs>(args: SelectSubset<T, MentoriaMaterialUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -90861,7 +91001,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more MentoriaMaterials and only return the `id`
      * const mentoriaMaterialWithIdOnly = await prisma.mentoriaMaterial.updateManyAndReturn({
      *   select: { id: true },
@@ -90874,7 +91014,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends MentoriaMaterialUpdateManyAndReturnArgs>(args: SelectSubset<T, MentoriaMaterialUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MentoriaMaterialPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -90963,7 +91103,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends MentoriaMaterialGroupByArgs,
@@ -91075,7 +91215,7 @@ export namespace Prisma {
     readonly tamanho: FieldRef<"MentoriaMaterial", 'Int'>
     readonly criado_em: FieldRef<"MentoriaMaterial", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -91144,31 +91284,31 @@ export namespace Prisma {
     where?: MentoriaMaterialWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaMaterials to fetch.
      */
     orderBy?: MentoriaMaterialOrderByWithRelationInput | MentoriaMaterialOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaMaterials.
      */
     cursor?: MentoriaMaterialWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaMaterials from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaMaterials.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaMaterials.
      */
     distinct?: MentoriaMaterialScalarFieldEnum | MentoriaMaterialScalarFieldEnum[]
@@ -91196,31 +91336,31 @@ export namespace Prisma {
     where?: MentoriaMaterialWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaMaterials to fetch.
      */
     orderBy?: MentoriaMaterialOrderByWithRelationInput | MentoriaMaterialOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for MentoriaMaterials.
      */
     cursor?: MentoriaMaterialWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaMaterials from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaMaterials.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaMaterials.
      */
     distinct?: MentoriaMaterialScalarFieldEnum | MentoriaMaterialScalarFieldEnum[]
@@ -91248,31 +91388,31 @@ export namespace Prisma {
     where?: MentoriaMaterialWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of MentoriaMaterials to fetch.
      */
     orderBy?: MentoriaMaterialOrderByWithRelationInput | MentoriaMaterialOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing MentoriaMaterials.
      */
     cursor?: MentoriaMaterialWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` MentoriaMaterials from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` MentoriaMaterials.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of MentoriaMaterials.
      */
     distinct?: MentoriaMaterialScalarFieldEnum | MentoriaMaterialScalarFieldEnum[]
@@ -91543,43 +91683,43 @@ export namespace Prisma {
     where?: IntegracaoZoomMentoriaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of IntegracaoZoomMentorias to fetch.
      */
     orderBy?: IntegracaoZoomMentoriaOrderByWithRelationInput | IntegracaoZoomMentoriaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: IntegracaoZoomMentoriaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` IntegracaoZoomMentorias from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` IntegracaoZoomMentorias.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned IntegracaoZoomMentorias
     **/
     _count?: true | IntegracaoZoomMentoriaCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: IntegracaoZoomMentoriaMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: IntegracaoZoomMentoriaMaxAggregateInputType
@@ -91751,13 +91891,13 @@ export namespace Prisma {
      * @example
      * // Get all IntegracaoZoomMentorias
      * const integracaoZoomMentorias = await prisma.integracaoZoomMentoria.findMany()
-     *
+     * 
      * // Get first 10 IntegracaoZoomMentorias
      * const integracaoZoomMentorias = await prisma.integracaoZoomMentoria.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `empresa_id`
      * const integracaoZoomMentoriaWithEmpresa_idOnly = await prisma.integracaoZoomMentoria.findMany({ select: { empresa_id: true } })
-     *
+     * 
      */
     findMany<T extends IntegracaoZoomMentoriaFindManyArgs>(args?: SelectSubset<T, IntegracaoZoomMentoriaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegracaoZoomMentoriaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -91771,7 +91911,7 @@ export namespace Prisma {
      *     // ... data to create a IntegracaoZoomMentoria
      *   }
      * })
-     *
+     * 
      */
     create<T extends IntegracaoZoomMentoriaCreateArgs>(args: SelectSubset<T, IntegracaoZoomMentoriaCreateArgs<ExtArgs>>): Prisma__IntegracaoZoomMentoriaClient<$Result.GetResult<Prisma.$IntegracaoZoomMentoriaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -91785,7 +91925,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends IntegracaoZoomMentoriaCreateManyArgs>(args?: SelectSubset<T, IntegracaoZoomMentoriaCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -91799,7 +91939,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many IntegracaoZoomMentorias and only return the `empresa_id`
      * const integracaoZoomMentoriaWithEmpresa_idOnly = await prisma.integracaoZoomMentoria.createManyAndReturn({
      *   select: { empresa_id: true },
@@ -91809,7 +91949,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends IntegracaoZoomMentoriaCreateManyAndReturnArgs>(args?: SelectSubset<T, IntegracaoZoomMentoriaCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegracaoZoomMentoriaPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -91823,7 +91963,7 @@ export namespace Prisma {
      *     // ... filter to delete one IntegracaoZoomMentoria
      *   }
      * })
-     *
+     * 
      */
     delete<T extends IntegracaoZoomMentoriaDeleteArgs>(args: SelectSubset<T, IntegracaoZoomMentoriaDeleteArgs<ExtArgs>>): Prisma__IntegracaoZoomMentoriaClient<$Result.GetResult<Prisma.$IntegracaoZoomMentoriaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -91840,7 +91980,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends IntegracaoZoomMentoriaUpdateArgs>(args: SelectSubset<T, IntegracaoZoomMentoriaUpdateArgs<ExtArgs>>): Prisma__IntegracaoZoomMentoriaClient<$Result.GetResult<Prisma.$IntegracaoZoomMentoriaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -91854,7 +91994,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends IntegracaoZoomMentoriaDeleteManyArgs>(args?: SelectSubset<T, IntegracaoZoomMentoriaDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -91873,7 +92013,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends IntegracaoZoomMentoriaUpdateManyArgs>(args: SelectSubset<T, IntegracaoZoomMentoriaUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -91890,7 +92030,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more IntegracaoZoomMentorias and only return the `empresa_id`
      * const integracaoZoomMentoriaWithEmpresa_idOnly = await prisma.integracaoZoomMentoria.updateManyAndReturn({
      *   select: { empresa_id: true },
@@ -91903,7 +92043,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends IntegracaoZoomMentoriaUpdateManyAndReturnArgs>(args: SelectSubset<T, IntegracaoZoomMentoriaUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegracaoZoomMentoriaPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -91992,7 +92132,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends IntegracaoZoomMentoriaGroupByArgs,
@@ -92099,7 +92239,7 @@ export namespace Prisma {
     readonly empresa_id: FieldRef<"IntegracaoZoomMentoria", 'String'>
     readonly dados: FieldRef<"IntegracaoZoomMentoria", 'String'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -92168,31 +92308,31 @@ export namespace Prisma {
     where?: IntegracaoZoomMentoriaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of IntegracaoZoomMentorias to fetch.
      */
     orderBy?: IntegracaoZoomMentoriaOrderByWithRelationInput | IntegracaoZoomMentoriaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for IntegracaoZoomMentorias.
      */
     cursor?: IntegracaoZoomMentoriaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` IntegracaoZoomMentorias from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` IntegracaoZoomMentorias.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of IntegracaoZoomMentorias.
      */
     distinct?: IntegracaoZoomMentoriaScalarFieldEnum | IntegracaoZoomMentoriaScalarFieldEnum[]
@@ -92220,31 +92360,31 @@ export namespace Prisma {
     where?: IntegracaoZoomMentoriaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of IntegracaoZoomMentorias to fetch.
      */
     orderBy?: IntegracaoZoomMentoriaOrderByWithRelationInput | IntegracaoZoomMentoriaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for IntegracaoZoomMentorias.
      */
     cursor?: IntegracaoZoomMentoriaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` IntegracaoZoomMentorias from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` IntegracaoZoomMentorias.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of IntegracaoZoomMentorias.
      */
     distinct?: IntegracaoZoomMentoriaScalarFieldEnum | IntegracaoZoomMentoriaScalarFieldEnum[]
@@ -92272,31 +92412,31 @@ export namespace Prisma {
     where?: IntegracaoZoomMentoriaWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of IntegracaoZoomMentorias to fetch.
      */
     orderBy?: IntegracaoZoomMentoriaOrderByWithRelationInput | IntegracaoZoomMentoriaOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing IntegracaoZoomMentorias.
      */
     cursor?: IntegracaoZoomMentoriaWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` IntegracaoZoomMentorias from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` IntegracaoZoomMentorias.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of IntegracaoZoomMentorias.
      */
     distinct?: IntegracaoZoomMentoriaScalarFieldEnum | IntegracaoZoomMentoriaScalarFieldEnum[]
@@ -92603,55 +92743,55 @@ export namespace Prisma {
     where?: PortalAlunoAcessoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoAcessos to fetch.
      */
     orderBy?: PortalAlunoAcessoOrderByWithRelationInput | PortalAlunoAcessoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: PortalAlunoAcessoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoAcessos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoAcessos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned PortalAlunoAcessos
     **/
     _count?: true | PortalAlunoAcessoCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to average
     **/
     _avg?: PortalAlunoAcessoAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to sum
     **/
     _sum?: PortalAlunoAcessoSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: PortalAlunoAcessoMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: PortalAlunoAcessoMaxAggregateInputType
@@ -92850,13 +92990,13 @@ export namespace Prisma {
      * @example
      * // Get all PortalAlunoAcessos
      * const portalAlunoAcessos = await prisma.portalAlunoAcesso.findMany()
-     *
+     * 
      * // Get first 10 PortalAlunoAcessos
      * const portalAlunoAcessos = await prisma.portalAlunoAcesso.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `cliente_id`
      * const portalAlunoAcessoWithCliente_idOnly = await prisma.portalAlunoAcesso.findMany({ select: { cliente_id: true } })
-     *
+     * 
      */
     findMany<T extends PortalAlunoAcessoFindManyArgs>(args?: SelectSubset<T, PortalAlunoAcessoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalAlunoAcessoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -92870,7 +93010,7 @@ export namespace Prisma {
      *     // ... data to create a PortalAlunoAcesso
      *   }
      * })
-     *
+     * 
      */
     create<T extends PortalAlunoAcessoCreateArgs>(args: SelectSubset<T, PortalAlunoAcessoCreateArgs<ExtArgs>>): Prisma__PortalAlunoAcessoClient<$Result.GetResult<Prisma.$PortalAlunoAcessoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -92884,7 +93024,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends PortalAlunoAcessoCreateManyArgs>(args?: SelectSubset<T, PortalAlunoAcessoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -92898,7 +93038,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many PortalAlunoAcessos and only return the `cliente_id`
      * const portalAlunoAcessoWithCliente_idOnly = await prisma.portalAlunoAcesso.createManyAndReturn({
      *   select: { cliente_id: true },
@@ -92908,7 +93048,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends PortalAlunoAcessoCreateManyAndReturnArgs>(args?: SelectSubset<T, PortalAlunoAcessoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalAlunoAcessoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -92922,7 +93062,7 @@ export namespace Prisma {
      *     // ... filter to delete one PortalAlunoAcesso
      *   }
      * })
-     *
+     * 
      */
     delete<T extends PortalAlunoAcessoDeleteArgs>(args: SelectSubset<T, PortalAlunoAcessoDeleteArgs<ExtArgs>>): Prisma__PortalAlunoAcessoClient<$Result.GetResult<Prisma.$PortalAlunoAcessoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -92939,7 +93079,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends PortalAlunoAcessoUpdateArgs>(args: SelectSubset<T, PortalAlunoAcessoUpdateArgs<ExtArgs>>): Prisma__PortalAlunoAcessoClient<$Result.GetResult<Prisma.$PortalAlunoAcessoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -92953,7 +93093,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends PortalAlunoAcessoDeleteManyArgs>(args?: SelectSubset<T, PortalAlunoAcessoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -92972,7 +93112,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends PortalAlunoAcessoUpdateManyArgs>(args: SelectSubset<T, PortalAlunoAcessoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -92989,7 +93129,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more PortalAlunoAcessos and only return the `cliente_id`
      * const portalAlunoAcessoWithCliente_idOnly = await prisma.portalAlunoAcesso.updateManyAndReturn({
      *   select: { cliente_id: true },
@@ -93002,7 +93142,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends PortalAlunoAcessoUpdateManyAndReturnArgs>(args: SelectSubset<T, PortalAlunoAcessoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalAlunoAcessoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -93091,7 +93231,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends PortalAlunoAcessoGroupByArgs,
@@ -93202,7 +93342,7 @@ export namespace Prisma {
     readonly provisoria_expira_em: FieldRef<"PortalAlunoAcesso", 'DateTime'>
     readonly versao: FieldRef<"PortalAlunoAcesso", 'Int'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -93271,31 +93411,31 @@ export namespace Prisma {
     where?: PortalAlunoAcessoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoAcessos to fetch.
      */
     orderBy?: PortalAlunoAcessoOrderByWithRelationInput | PortalAlunoAcessoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for PortalAlunoAcessos.
      */
     cursor?: PortalAlunoAcessoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoAcessos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoAcessos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of PortalAlunoAcessos.
      */
     distinct?: PortalAlunoAcessoScalarFieldEnum | PortalAlunoAcessoScalarFieldEnum[]
@@ -93323,31 +93463,31 @@ export namespace Prisma {
     where?: PortalAlunoAcessoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoAcessos to fetch.
      */
     orderBy?: PortalAlunoAcessoOrderByWithRelationInput | PortalAlunoAcessoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for PortalAlunoAcessos.
      */
     cursor?: PortalAlunoAcessoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoAcessos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoAcessos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of PortalAlunoAcessos.
      */
     distinct?: PortalAlunoAcessoScalarFieldEnum | PortalAlunoAcessoScalarFieldEnum[]
@@ -93375,31 +93515,31 @@ export namespace Prisma {
     where?: PortalAlunoAcessoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoAcessos to fetch.
      */
     orderBy?: PortalAlunoAcessoOrderByWithRelationInput | PortalAlunoAcessoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing PortalAlunoAcessos.
      */
     cursor?: PortalAlunoAcessoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoAcessos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoAcessos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of PortalAlunoAcessos.
      */
     distinct?: PortalAlunoAcessoScalarFieldEnum | PortalAlunoAcessoScalarFieldEnum[]
@@ -93724,55 +93864,55 @@ export namespace Prisma {
     where?: PortalAlunoSessaoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoSessaos to fetch.
      */
     orderBy?: PortalAlunoSessaoOrderByWithRelationInput | PortalAlunoSessaoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: PortalAlunoSessaoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoSessaos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoSessaos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned PortalAlunoSessaos
     **/
     _count?: true | PortalAlunoSessaoCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to average
     **/
     _avg?: PortalAlunoSessaoAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to sum
     **/
     _sum?: PortalAlunoSessaoSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: PortalAlunoSessaoMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: PortalAlunoSessaoMaxAggregateInputType
@@ -93960,13 +94100,13 @@ export namespace Prisma {
      * @example
      * // Get all PortalAlunoSessaos
      * const portalAlunoSessaos = await prisma.portalAlunoSessao.findMany()
-     *
+     * 
      * // Get first 10 PortalAlunoSessaos
      * const portalAlunoSessaos = await prisma.portalAlunoSessao.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `token_hash`
      * const portalAlunoSessaoWithToken_hashOnly = await prisma.portalAlunoSessao.findMany({ select: { token_hash: true } })
-     *
+     * 
      */
     findMany<T extends PortalAlunoSessaoFindManyArgs>(args?: SelectSubset<T, PortalAlunoSessaoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalAlunoSessaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -93980,7 +94120,7 @@ export namespace Prisma {
      *     // ... data to create a PortalAlunoSessao
      *   }
      * })
-     *
+     * 
      */
     create<T extends PortalAlunoSessaoCreateArgs>(args: SelectSubset<T, PortalAlunoSessaoCreateArgs<ExtArgs>>): Prisma__PortalAlunoSessaoClient<$Result.GetResult<Prisma.$PortalAlunoSessaoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -93994,7 +94134,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends PortalAlunoSessaoCreateManyArgs>(args?: SelectSubset<T, PortalAlunoSessaoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -94008,7 +94148,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many PortalAlunoSessaos and only return the `token_hash`
      * const portalAlunoSessaoWithToken_hashOnly = await prisma.portalAlunoSessao.createManyAndReturn({
      *   select: { token_hash: true },
@@ -94018,7 +94158,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends PortalAlunoSessaoCreateManyAndReturnArgs>(args?: SelectSubset<T, PortalAlunoSessaoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalAlunoSessaoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -94032,7 +94172,7 @@ export namespace Prisma {
      *     // ... filter to delete one PortalAlunoSessao
      *   }
      * })
-     *
+     * 
      */
     delete<T extends PortalAlunoSessaoDeleteArgs>(args: SelectSubset<T, PortalAlunoSessaoDeleteArgs<ExtArgs>>): Prisma__PortalAlunoSessaoClient<$Result.GetResult<Prisma.$PortalAlunoSessaoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -94049,7 +94189,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends PortalAlunoSessaoUpdateArgs>(args: SelectSubset<T, PortalAlunoSessaoUpdateArgs<ExtArgs>>): Prisma__PortalAlunoSessaoClient<$Result.GetResult<Prisma.$PortalAlunoSessaoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -94063,7 +94203,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends PortalAlunoSessaoDeleteManyArgs>(args?: SelectSubset<T, PortalAlunoSessaoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -94082,7 +94222,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends PortalAlunoSessaoUpdateManyArgs>(args: SelectSubset<T, PortalAlunoSessaoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -94099,7 +94239,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more PortalAlunoSessaos and only return the `token_hash`
      * const portalAlunoSessaoWithToken_hashOnly = await prisma.portalAlunoSessao.updateManyAndReturn({
      *   select: { token_hash: true },
@@ -94112,7 +94252,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends PortalAlunoSessaoUpdateManyAndReturnArgs>(args: SelectSubset<T, PortalAlunoSessaoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalAlunoSessaoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -94201,7 +94341,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends PortalAlunoSessaoGroupByArgs,
@@ -94310,7 +94450,7 @@ export namespace Prisma {
     readonly versao: FieldRef<"PortalAlunoSessao", 'Int'>
     readonly expira_em: FieldRef<"PortalAlunoSessao", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -94379,31 +94519,31 @@ export namespace Prisma {
     where?: PortalAlunoSessaoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoSessaos to fetch.
      */
     orderBy?: PortalAlunoSessaoOrderByWithRelationInput | PortalAlunoSessaoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for PortalAlunoSessaos.
      */
     cursor?: PortalAlunoSessaoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoSessaos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoSessaos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of PortalAlunoSessaos.
      */
     distinct?: PortalAlunoSessaoScalarFieldEnum | PortalAlunoSessaoScalarFieldEnum[]
@@ -94431,31 +94571,31 @@ export namespace Prisma {
     where?: PortalAlunoSessaoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoSessaos to fetch.
      */
     orderBy?: PortalAlunoSessaoOrderByWithRelationInput | PortalAlunoSessaoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for PortalAlunoSessaos.
      */
     cursor?: PortalAlunoSessaoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoSessaos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoSessaos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of PortalAlunoSessaos.
      */
     distinct?: PortalAlunoSessaoScalarFieldEnum | PortalAlunoSessaoScalarFieldEnum[]
@@ -94483,31 +94623,31 @@ export namespace Prisma {
     where?: PortalAlunoSessaoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoSessaos to fetch.
      */
     orderBy?: PortalAlunoSessaoOrderByWithRelationInput | PortalAlunoSessaoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing PortalAlunoSessaos.
      */
     cursor?: PortalAlunoSessaoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoSessaos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoSessaos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of PortalAlunoSessaos.
      */
     distinct?: PortalAlunoSessaoScalarFieldEnum | PortalAlunoSessaoScalarFieldEnum[]
@@ -94802,55 +94942,55 @@ export namespace Prisma {
     where?: PortalAlunoLimiteWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoLimites to fetch.
      */
     orderBy?: PortalAlunoLimiteOrderByWithRelationInput | PortalAlunoLimiteOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: PortalAlunoLimiteWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoLimites from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoLimites.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned PortalAlunoLimites
     **/
     _count?: true | PortalAlunoLimiteCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to average
     **/
     _avg?: PortalAlunoLimiteAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to sum
     **/
     _sum?: PortalAlunoLimiteSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: PortalAlunoLimiteMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: PortalAlunoLimiteMaxAggregateInputType
@@ -95018,13 +95158,13 @@ export namespace Prisma {
      * @example
      * // Get all PortalAlunoLimites
      * const portalAlunoLimites = await prisma.portalAlunoLimite.findMany()
-     *
+     * 
      * // Get first 10 PortalAlunoLimites
      * const portalAlunoLimites = await prisma.portalAlunoLimite.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `chave`
      * const portalAlunoLimiteWithChaveOnly = await prisma.portalAlunoLimite.findMany({ select: { chave: true } })
-     *
+     * 
      */
     findMany<T extends PortalAlunoLimiteFindManyArgs>(args?: SelectSubset<T, PortalAlunoLimiteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalAlunoLimitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -95038,7 +95178,7 @@ export namespace Prisma {
      *     // ... data to create a PortalAlunoLimite
      *   }
      * })
-     *
+     * 
      */
     create<T extends PortalAlunoLimiteCreateArgs>(args: SelectSubset<T, PortalAlunoLimiteCreateArgs<ExtArgs>>): Prisma__PortalAlunoLimiteClient<$Result.GetResult<Prisma.$PortalAlunoLimitePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -95052,7 +95192,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends PortalAlunoLimiteCreateManyArgs>(args?: SelectSubset<T, PortalAlunoLimiteCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -95066,7 +95206,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many PortalAlunoLimites and only return the `chave`
      * const portalAlunoLimiteWithChaveOnly = await prisma.portalAlunoLimite.createManyAndReturn({
      *   select: { chave: true },
@@ -95076,7 +95216,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends PortalAlunoLimiteCreateManyAndReturnArgs>(args?: SelectSubset<T, PortalAlunoLimiteCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalAlunoLimitePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -95090,7 +95230,7 @@ export namespace Prisma {
      *     // ... filter to delete one PortalAlunoLimite
      *   }
      * })
-     *
+     * 
      */
     delete<T extends PortalAlunoLimiteDeleteArgs>(args: SelectSubset<T, PortalAlunoLimiteDeleteArgs<ExtArgs>>): Prisma__PortalAlunoLimiteClient<$Result.GetResult<Prisma.$PortalAlunoLimitePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -95107,7 +95247,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends PortalAlunoLimiteUpdateArgs>(args: SelectSubset<T, PortalAlunoLimiteUpdateArgs<ExtArgs>>): Prisma__PortalAlunoLimiteClient<$Result.GetResult<Prisma.$PortalAlunoLimitePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -95121,7 +95261,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends PortalAlunoLimiteDeleteManyArgs>(args?: SelectSubset<T, PortalAlunoLimiteDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -95140,7 +95280,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends PortalAlunoLimiteUpdateManyArgs>(args: SelectSubset<T, PortalAlunoLimiteUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -95157,7 +95297,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more PortalAlunoLimites and only return the `chave`
      * const portalAlunoLimiteWithChaveOnly = await prisma.portalAlunoLimite.updateManyAndReturn({
      *   select: { chave: true },
@@ -95170,7 +95310,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends PortalAlunoLimiteUpdateManyAndReturnArgs>(args: SelectSubset<T, PortalAlunoLimiteUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalAlunoLimitePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -95259,7 +95399,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends PortalAlunoLimiteGroupByArgs,
@@ -95366,7 +95506,7 @@ export namespace Prisma {
     readonly tentativas: FieldRef<"PortalAlunoLimite", 'Int'>
     readonly expira_em: FieldRef<"PortalAlunoLimite", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -95423,31 +95563,31 @@ export namespace Prisma {
     where?: PortalAlunoLimiteWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoLimites to fetch.
      */
     orderBy?: PortalAlunoLimiteOrderByWithRelationInput | PortalAlunoLimiteOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for PortalAlunoLimites.
      */
     cursor?: PortalAlunoLimiteWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoLimites from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoLimites.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of PortalAlunoLimites.
      */
     distinct?: PortalAlunoLimiteScalarFieldEnum | PortalAlunoLimiteScalarFieldEnum[]
@@ -95471,31 +95611,31 @@ export namespace Prisma {
     where?: PortalAlunoLimiteWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoLimites to fetch.
      */
     orderBy?: PortalAlunoLimiteOrderByWithRelationInput | PortalAlunoLimiteOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for PortalAlunoLimites.
      */
     cursor?: PortalAlunoLimiteWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoLimites from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoLimites.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of PortalAlunoLimites.
      */
     distinct?: PortalAlunoLimiteScalarFieldEnum | PortalAlunoLimiteScalarFieldEnum[]
@@ -95519,31 +95659,31 @@ export namespace Prisma {
     where?: PortalAlunoLimiteWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoLimites to fetch.
      */
     orderBy?: PortalAlunoLimiteOrderByWithRelationInput | PortalAlunoLimiteOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing PortalAlunoLimites.
      */
     cursor?: PortalAlunoLimiteWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoLimites from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoLimites.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of PortalAlunoLimites.
      */
     distinct?: PortalAlunoLimiteScalarFieldEnum | PortalAlunoLimiteScalarFieldEnum[]
@@ -95804,43 +95944,43 @@ export namespace Prisma {
     where?: PortalAlunoConviteWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoConvites to fetch.
      */
     orderBy?: PortalAlunoConviteOrderByWithRelationInput | PortalAlunoConviteOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: PortalAlunoConviteWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoConvites from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoConvites.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned PortalAlunoConvites
     **/
     _count?: true | PortalAlunoConviteCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: PortalAlunoConviteMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: PortalAlunoConviteMaxAggregateInputType
@@ -96030,13 +96170,13 @@ export namespace Prisma {
      * @example
      * // Get all PortalAlunoConvites
      * const portalAlunoConvites = await prisma.portalAlunoConvite.findMany()
-     *
+     * 
      * // Get first 10 PortalAlunoConvites
      * const portalAlunoConvites = await prisma.portalAlunoConvite.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `token_hash`
      * const portalAlunoConviteWithToken_hashOnly = await prisma.portalAlunoConvite.findMany({ select: { token_hash: true } })
-     *
+     * 
      */
     findMany<T extends PortalAlunoConviteFindManyArgs>(args?: SelectSubset<T, PortalAlunoConviteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalAlunoConvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -96050,7 +96190,7 @@ export namespace Prisma {
      *     // ... data to create a PortalAlunoConvite
      *   }
      * })
-     *
+     * 
      */
     create<T extends PortalAlunoConviteCreateArgs>(args: SelectSubset<T, PortalAlunoConviteCreateArgs<ExtArgs>>): Prisma__PortalAlunoConviteClient<$Result.GetResult<Prisma.$PortalAlunoConvitePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -96064,7 +96204,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends PortalAlunoConviteCreateManyArgs>(args?: SelectSubset<T, PortalAlunoConviteCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -96078,7 +96218,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many PortalAlunoConvites and only return the `token_hash`
      * const portalAlunoConviteWithToken_hashOnly = await prisma.portalAlunoConvite.createManyAndReturn({
      *   select: { token_hash: true },
@@ -96088,7 +96228,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends PortalAlunoConviteCreateManyAndReturnArgs>(args?: SelectSubset<T, PortalAlunoConviteCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalAlunoConvitePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -96102,7 +96242,7 @@ export namespace Prisma {
      *     // ... filter to delete one PortalAlunoConvite
      *   }
      * })
-     *
+     * 
      */
     delete<T extends PortalAlunoConviteDeleteArgs>(args: SelectSubset<T, PortalAlunoConviteDeleteArgs<ExtArgs>>): Prisma__PortalAlunoConviteClient<$Result.GetResult<Prisma.$PortalAlunoConvitePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -96119,7 +96259,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends PortalAlunoConviteUpdateArgs>(args: SelectSubset<T, PortalAlunoConviteUpdateArgs<ExtArgs>>): Prisma__PortalAlunoConviteClient<$Result.GetResult<Prisma.$PortalAlunoConvitePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -96133,7 +96273,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends PortalAlunoConviteDeleteManyArgs>(args?: SelectSubset<T, PortalAlunoConviteDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -96152,7 +96292,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends PortalAlunoConviteUpdateManyArgs>(args: SelectSubset<T, PortalAlunoConviteUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -96169,7 +96309,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more PortalAlunoConvites and only return the `token_hash`
      * const portalAlunoConviteWithToken_hashOnly = await prisma.portalAlunoConvite.updateManyAndReturn({
      *   select: { token_hash: true },
@@ -96182,7 +96322,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends PortalAlunoConviteUpdateManyAndReturnArgs>(args: SelectSubset<T, PortalAlunoConviteUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalAlunoConvitePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -96271,7 +96411,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends PortalAlunoConviteGroupByArgs,
@@ -96381,7 +96521,7 @@ export namespace Prisma {
     readonly expira_em: FieldRef<"PortalAlunoConvite", 'DateTime'>
     readonly usado_em: FieldRef<"PortalAlunoConvite", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -96450,31 +96590,31 @@ export namespace Prisma {
     where?: PortalAlunoConviteWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoConvites to fetch.
      */
     orderBy?: PortalAlunoConviteOrderByWithRelationInput | PortalAlunoConviteOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for PortalAlunoConvites.
      */
     cursor?: PortalAlunoConviteWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoConvites from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoConvites.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of PortalAlunoConvites.
      */
     distinct?: PortalAlunoConviteScalarFieldEnum | PortalAlunoConviteScalarFieldEnum[]
@@ -96502,31 +96642,31 @@ export namespace Prisma {
     where?: PortalAlunoConviteWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoConvites to fetch.
      */
     orderBy?: PortalAlunoConviteOrderByWithRelationInput | PortalAlunoConviteOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for PortalAlunoConvites.
      */
     cursor?: PortalAlunoConviteWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoConvites from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoConvites.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of PortalAlunoConvites.
      */
     distinct?: PortalAlunoConviteScalarFieldEnum | PortalAlunoConviteScalarFieldEnum[]
@@ -96554,31 +96694,31 @@ export namespace Prisma {
     where?: PortalAlunoConviteWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of PortalAlunoConvites to fetch.
      */
     orderBy?: PortalAlunoConviteOrderByWithRelationInput | PortalAlunoConviteOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing PortalAlunoConvites.
      */
     cursor?: PortalAlunoConviteWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` PortalAlunoConvites from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` PortalAlunoConvites.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of PortalAlunoConvites.
      */
     distinct?: PortalAlunoConviteScalarFieldEnum | PortalAlunoConviteScalarFieldEnum[]
@@ -96796,6 +96936,1121 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: PortalAlunoConviteInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AratoOportunidade
+   */
+
+  export type AggregateAratoOportunidade = {
+    _count: AratoOportunidadeCountAggregateOutputType | null
+    _min: AratoOportunidadeMinAggregateOutputType | null
+    _max: AratoOportunidadeMaxAggregateOutputType | null
+  }
+
+  export type AratoOportunidadeMinAggregateOutputType = {
+    id: string | null
+    empresa_id: string | null
+    interesse: $Enums.AratoInteresse | null
+    conta_arato_id: string | null
+    nome: string | null
+    fazenda: string | null
+    email: string | null
+    telefone: string | null
+    criado_em: Date | null
+  }
+
+  export type AratoOportunidadeMaxAggregateOutputType = {
+    id: string | null
+    empresa_id: string | null
+    interesse: $Enums.AratoInteresse | null
+    conta_arato_id: string | null
+    nome: string | null
+    fazenda: string | null
+    email: string | null
+    telefone: string | null
+    criado_em: Date | null
+  }
+
+  export type AratoOportunidadeCountAggregateOutputType = {
+    id: number
+    empresa_id: number
+    interesse: number
+    conta_arato_id: number
+    nome: number
+    fazenda: number
+    email: number
+    telefone: number
+    criado_em: number
+    _all: number
+  }
+
+
+  export type AratoOportunidadeMinAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    interesse?: true
+    conta_arato_id?: true
+    nome?: true
+    fazenda?: true
+    email?: true
+    telefone?: true
+    criado_em?: true
+  }
+
+  export type AratoOportunidadeMaxAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    interesse?: true
+    conta_arato_id?: true
+    nome?: true
+    fazenda?: true
+    email?: true
+    telefone?: true
+    criado_em?: true
+  }
+
+  export type AratoOportunidadeCountAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    interesse?: true
+    conta_arato_id?: true
+    nome?: true
+    fazenda?: true
+    email?: true
+    telefone?: true
+    criado_em?: true
+    _all?: true
+  }
+
+  export type AratoOportunidadeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AratoOportunidade to aggregate.
+     */
+    where?: AratoOportunidadeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoOportunidades to fetch.
+     */
+    orderBy?: AratoOportunidadeOrderByWithRelationInput | AratoOportunidadeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AratoOportunidadeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoOportunidades from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoOportunidades.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AratoOportunidades
+    **/
+    _count?: true | AratoOportunidadeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AratoOportunidadeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AratoOportunidadeMaxAggregateInputType
+  }
+
+  export type GetAratoOportunidadeAggregateType<T extends AratoOportunidadeAggregateArgs> = {
+        [P in keyof T & keyof AggregateAratoOportunidade]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAratoOportunidade[P]>
+      : GetScalarType<T[P], AggregateAratoOportunidade[P]>
+  }
+
+
+
+
+  export type AratoOportunidadeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AratoOportunidadeWhereInput
+    orderBy?: AratoOportunidadeOrderByWithAggregationInput | AratoOportunidadeOrderByWithAggregationInput[]
+    by: AratoOportunidadeScalarFieldEnum[] | AratoOportunidadeScalarFieldEnum
+    having?: AratoOportunidadeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AratoOportunidadeCountAggregateInputType | true
+    _min?: AratoOportunidadeMinAggregateInputType
+    _max?: AratoOportunidadeMaxAggregateInputType
+  }
+
+  export type AratoOportunidadeGroupByOutputType = {
+    id: string
+    empresa_id: string
+    interesse: $Enums.AratoInteresse
+    conta_arato_id: string | null
+    nome: string
+    fazenda: string | null
+    email: string | null
+    telefone: string | null
+    criado_em: Date
+    _count: AratoOportunidadeCountAggregateOutputType | null
+    _min: AratoOportunidadeMinAggregateOutputType | null
+    _max: AratoOportunidadeMaxAggregateOutputType | null
+  }
+
+  type GetAratoOportunidadeGroupByPayload<T extends AratoOportunidadeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AratoOportunidadeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AratoOportunidadeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AratoOportunidadeGroupByOutputType[P]>
+            : GetScalarType<T[P], AratoOportunidadeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AratoOportunidadeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    interesse?: boolean
+    conta_arato_id?: boolean
+    nome?: boolean
+    fazenda?: boolean
+    email?: boolean
+    telefone?: boolean
+    criado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoOportunidade"]>
+
+  export type AratoOportunidadeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    interesse?: boolean
+    conta_arato_id?: boolean
+    nome?: boolean
+    fazenda?: boolean
+    email?: boolean
+    telefone?: boolean
+    criado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoOportunidade"]>
+
+  export type AratoOportunidadeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    interesse?: boolean
+    conta_arato_id?: boolean
+    nome?: boolean
+    fazenda?: boolean
+    email?: boolean
+    telefone?: boolean
+    criado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoOportunidade"]>
+
+  export type AratoOportunidadeSelectScalar = {
+    id?: boolean
+    empresa_id?: boolean
+    interesse?: boolean
+    conta_arato_id?: boolean
+    nome?: boolean
+    fazenda?: boolean
+    email?: boolean
+    telefone?: boolean
+    criado_em?: boolean
+  }
+
+  export type AratoOportunidadeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "interesse" | "conta_arato_id" | "nome" | "fazenda" | "email" | "telefone" | "criado_em", ExtArgs["result"]["aratoOportunidade"]>
+  export type AratoOportunidadeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }
+  export type AratoOportunidadeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }
+  export type AratoOportunidadeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }
+
+  export type $AratoOportunidadePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AratoOportunidade"
+    objects: {
+      empresa: Prisma.$EmpresaPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      empresa_id: string
+      interesse: $Enums.AratoInteresse
+      conta_arato_id: string | null
+      nome: string
+      fazenda: string | null
+      email: string | null
+      telefone: string | null
+      criado_em: Date
+    }, ExtArgs["result"]["aratoOportunidade"]>
+    composites: {}
+  }
+
+  type AratoOportunidadeGetPayload<S extends boolean | null | undefined | AratoOportunidadeDefaultArgs> = $Result.GetResult<Prisma.$AratoOportunidadePayload, S>
+
+  type AratoOportunidadeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AratoOportunidadeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AratoOportunidadeCountAggregateInputType | true
+    }
+
+  export interface AratoOportunidadeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AratoOportunidade'], meta: { name: 'AratoOportunidade' } }
+    /**
+     * Find zero or one AratoOportunidade that matches the filter.
+     * @param {AratoOportunidadeFindUniqueArgs} args - Arguments to find a AratoOportunidade
+     * @example
+     * // Get one AratoOportunidade
+     * const aratoOportunidade = await prisma.aratoOportunidade.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AratoOportunidadeFindUniqueArgs>(args: SelectSubset<T, AratoOportunidadeFindUniqueArgs<ExtArgs>>): Prisma__AratoOportunidadeClient<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AratoOportunidade that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AratoOportunidadeFindUniqueOrThrowArgs} args - Arguments to find a AratoOportunidade
+     * @example
+     * // Get one AratoOportunidade
+     * const aratoOportunidade = await prisma.aratoOportunidade.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AratoOportunidadeFindUniqueOrThrowArgs>(args: SelectSubset<T, AratoOportunidadeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AratoOportunidadeClient<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AratoOportunidade that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoOportunidadeFindFirstArgs} args - Arguments to find a AratoOportunidade
+     * @example
+     * // Get one AratoOportunidade
+     * const aratoOportunidade = await prisma.aratoOportunidade.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AratoOportunidadeFindFirstArgs>(args?: SelectSubset<T, AratoOportunidadeFindFirstArgs<ExtArgs>>): Prisma__AratoOportunidadeClient<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AratoOportunidade that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoOportunidadeFindFirstOrThrowArgs} args - Arguments to find a AratoOportunidade
+     * @example
+     * // Get one AratoOportunidade
+     * const aratoOportunidade = await prisma.aratoOportunidade.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AratoOportunidadeFindFirstOrThrowArgs>(args?: SelectSubset<T, AratoOportunidadeFindFirstOrThrowArgs<ExtArgs>>): Prisma__AratoOportunidadeClient<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AratoOportunidades that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoOportunidadeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AratoOportunidades
+     * const aratoOportunidades = await prisma.aratoOportunidade.findMany()
+     * 
+     * // Get first 10 AratoOportunidades
+     * const aratoOportunidades = await prisma.aratoOportunidade.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aratoOportunidadeWithIdOnly = await prisma.aratoOportunidade.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AratoOportunidadeFindManyArgs>(args?: SelectSubset<T, AratoOportunidadeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AratoOportunidade.
+     * @param {AratoOportunidadeCreateArgs} args - Arguments to create a AratoOportunidade.
+     * @example
+     * // Create one AratoOportunidade
+     * const AratoOportunidade = await prisma.aratoOportunidade.create({
+     *   data: {
+     *     // ... data to create a AratoOportunidade
+     *   }
+     * })
+     * 
+     */
+    create<T extends AratoOportunidadeCreateArgs>(args: SelectSubset<T, AratoOportunidadeCreateArgs<ExtArgs>>): Prisma__AratoOportunidadeClient<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AratoOportunidades.
+     * @param {AratoOportunidadeCreateManyArgs} args - Arguments to create many AratoOportunidades.
+     * @example
+     * // Create many AratoOportunidades
+     * const aratoOportunidade = await prisma.aratoOportunidade.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AratoOportunidadeCreateManyArgs>(args?: SelectSubset<T, AratoOportunidadeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AratoOportunidades and returns the data saved in the database.
+     * @param {AratoOportunidadeCreateManyAndReturnArgs} args - Arguments to create many AratoOportunidades.
+     * @example
+     * // Create many AratoOportunidades
+     * const aratoOportunidade = await prisma.aratoOportunidade.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AratoOportunidades and only return the `id`
+     * const aratoOportunidadeWithIdOnly = await prisma.aratoOportunidade.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AratoOportunidadeCreateManyAndReturnArgs>(args?: SelectSubset<T, AratoOportunidadeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AratoOportunidade.
+     * @param {AratoOportunidadeDeleteArgs} args - Arguments to delete one AratoOportunidade.
+     * @example
+     * // Delete one AratoOportunidade
+     * const AratoOportunidade = await prisma.aratoOportunidade.delete({
+     *   where: {
+     *     // ... filter to delete one AratoOportunidade
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AratoOportunidadeDeleteArgs>(args: SelectSubset<T, AratoOportunidadeDeleteArgs<ExtArgs>>): Prisma__AratoOportunidadeClient<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AratoOportunidade.
+     * @param {AratoOportunidadeUpdateArgs} args - Arguments to update one AratoOportunidade.
+     * @example
+     * // Update one AratoOportunidade
+     * const aratoOportunidade = await prisma.aratoOportunidade.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AratoOportunidadeUpdateArgs>(args: SelectSubset<T, AratoOportunidadeUpdateArgs<ExtArgs>>): Prisma__AratoOportunidadeClient<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AratoOportunidades.
+     * @param {AratoOportunidadeDeleteManyArgs} args - Arguments to filter AratoOportunidades to delete.
+     * @example
+     * // Delete a few AratoOportunidades
+     * const { count } = await prisma.aratoOportunidade.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AratoOportunidadeDeleteManyArgs>(args?: SelectSubset<T, AratoOportunidadeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AratoOportunidades.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoOportunidadeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AratoOportunidades
+     * const aratoOportunidade = await prisma.aratoOportunidade.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AratoOportunidadeUpdateManyArgs>(args: SelectSubset<T, AratoOportunidadeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AratoOportunidades and returns the data updated in the database.
+     * @param {AratoOportunidadeUpdateManyAndReturnArgs} args - Arguments to update many AratoOportunidades.
+     * @example
+     * // Update many AratoOportunidades
+     * const aratoOportunidade = await prisma.aratoOportunidade.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AratoOportunidades and only return the `id`
+     * const aratoOportunidadeWithIdOnly = await prisma.aratoOportunidade.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AratoOportunidadeUpdateManyAndReturnArgs>(args: SelectSubset<T, AratoOportunidadeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AratoOportunidade.
+     * @param {AratoOportunidadeUpsertArgs} args - Arguments to update or create a AratoOportunidade.
+     * @example
+     * // Update or create a AratoOportunidade
+     * const aratoOportunidade = await prisma.aratoOportunidade.upsert({
+     *   create: {
+     *     // ... data to create a AratoOportunidade
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AratoOportunidade we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AratoOportunidadeUpsertArgs>(args: SelectSubset<T, AratoOportunidadeUpsertArgs<ExtArgs>>): Prisma__AratoOportunidadeClient<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AratoOportunidades.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoOportunidadeCountArgs} args - Arguments to filter AratoOportunidades to count.
+     * @example
+     * // Count the number of AratoOportunidades
+     * const count = await prisma.aratoOportunidade.count({
+     *   where: {
+     *     // ... the filter for the AratoOportunidades we want to count
+     *   }
+     * })
+    **/
+    count<T extends AratoOportunidadeCountArgs>(
+      args?: Subset<T, AratoOportunidadeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AratoOportunidadeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AratoOportunidade.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoOportunidadeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AratoOportunidadeAggregateArgs>(args: Subset<T, AratoOportunidadeAggregateArgs>): Prisma.PrismaPromise<GetAratoOportunidadeAggregateType<T>>
+
+    /**
+     * Group by AratoOportunidade.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoOportunidadeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AratoOportunidadeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AratoOportunidadeGroupByArgs['orderBy'] }
+        : { orderBy?: AratoOportunidadeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AratoOportunidadeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAratoOportunidadeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AratoOportunidade model
+   */
+  readonly fields: AratoOportunidadeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AratoOportunidade.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AratoOportunidadeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    empresa<T extends EmpresaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmpresaDefaultArgs<ExtArgs>>): Prisma__EmpresaClient<$Result.GetResult<Prisma.$EmpresaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AratoOportunidade model
+   */
+  interface AratoOportunidadeFieldRefs {
+    readonly id: FieldRef<"AratoOportunidade", 'String'>
+    readonly empresa_id: FieldRef<"AratoOportunidade", 'String'>
+    readonly interesse: FieldRef<"AratoOportunidade", 'AratoInteresse'>
+    readonly conta_arato_id: FieldRef<"AratoOportunidade", 'String'>
+    readonly nome: FieldRef<"AratoOportunidade", 'String'>
+    readonly fazenda: FieldRef<"AratoOportunidade", 'String'>
+    readonly email: FieldRef<"AratoOportunidade", 'String'>
+    readonly telefone: FieldRef<"AratoOportunidade", 'String'>
+    readonly criado_em: FieldRef<"AratoOportunidade", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AratoOportunidade findUnique
+   */
+  export type AratoOportunidadeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoOportunidade
+     */
+    select?: AratoOportunidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoOportunidade
+     */
+    omit?: AratoOportunidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoOportunidadeInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoOportunidade to fetch.
+     */
+    where: AratoOportunidadeWhereUniqueInput
+  }
+
+  /**
+   * AratoOportunidade findUniqueOrThrow
+   */
+  export type AratoOportunidadeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoOportunidade
+     */
+    select?: AratoOportunidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoOportunidade
+     */
+    omit?: AratoOportunidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoOportunidadeInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoOportunidade to fetch.
+     */
+    where: AratoOportunidadeWhereUniqueInput
+  }
+
+  /**
+   * AratoOportunidade findFirst
+   */
+  export type AratoOportunidadeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoOportunidade
+     */
+    select?: AratoOportunidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoOportunidade
+     */
+    omit?: AratoOportunidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoOportunidadeInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoOportunidade to fetch.
+     */
+    where?: AratoOportunidadeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoOportunidades to fetch.
+     */
+    orderBy?: AratoOportunidadeOrderByWithRelationInput | AratoOportunidadeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AratoOportunidades.
+     */
+    cursor?: AratoOportunidadeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoOportunidades from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoOportunidades.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoOportunidades.
+     */
+    distinct?: AratoOportunidadeScalarFieldEnum | AratoOportunidadeScalarFieldEnum[]
+  }
+
+  /**
+   * AratoOportunidade findFirstOrThrow
+   */
+  export type AratoOportunidadeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoOportunidade
+     */
+    select?: AratoOportunidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoOportunidade
+     */
+    omit?: AratoOportunidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoOportunidadeInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoOportunidade to fetch.
+     */
+    where?: AratoOportunidadeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoOportunidades to fetch.
+     */
+    orderBy?: AratoOportunidadeOrderByWithRelationInput | AratoOportunidadeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AratoOportunidades.
+     */
+    cursor?: AratoOportunidadeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoOportunidades from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoOportunidades.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoOportunidades.
+     */
+    distinct?: AratoOportunidadeScalarFieldEnum | AratoOportunidadeScalarFieldEnum[]
+  }
+
+  /**
+   * AratoOportunidade findMany
+   */
+  export type AratoOportunidadeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoOportunidade
+     */
+    select?: AratoOportunidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoOportunidade
+     */
+    omit?: AratoOportunidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoOportunidadeInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoOportunidades to fetch.
+     */
+    where?: AratoOportunidadeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoOportunidades to fetch.
+     */
+    orderBy?: AratoOportunidadeOrderByWithRelationInput | AratoOportunidadeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AratoOportunidades.
+     */
+    cursor?: AratoOportunidadeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoOportunidades from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoOportunidades.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoOportunidades.
+     */
+    distinct?: AratoOportunidadeScalarFieldEnum | AratoOportunidadeScalarFieldEnum[]
+  }
+
+  /**
+   * AratoOportunidade create
+   */
+  export type AratoOportunidadeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoOportunidade
+     */
+    select?: AratoOportunidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoOportunidade
+     */
+    omit?: AratoOportunidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoOportunidadeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AratoOportunidade.
+     */
+    data: XOR<AratoOportunidadeCreateInput, AratoOportunidadeUncheckedCreateInput>
+  }
+
+  /**
+   * AratoOportunidade createMany
+   */
+  export type AratoOportunidadeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AratoOportunidades.
+     */
+    data: AratoOportunidadeCreateManyInput | AratoOportunidadeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AratoOportunidade createManyAndReturn
+   */
+  export type AratoOportunidadeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoOportunidade
+     */
+    select?: AratoOportunidadeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoOportunidade
+     */
+    omit?: AratoOportunidadeOmit<ExtArgs> | null
+    /**
+     * The data used to create many AratoOportunidades.
+     */
+    data: AratoOportunidadeCreateManyInput | AratoOportunidadeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoOportunidadeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AratoOportunidade update
+   */
+  export type AratoOportunidadeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoOportunidade
+     */
+    select?: AratoOportunidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoOportunidade
+     */
+    omit?: AratoOportunidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoOportunidadeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AratoOportunidade.
+     */
+    data: XOR<AratoOportunidadeUpdateInput, AratoOportunidadeUncheckedUpdateInput>
+    /**
+     * Choose, which AratoOportunidade to update.
+     */
+    where: AratoOportunidadeWhereUniqueInput
+  }
+
+  /**
+   * AratoOportunidade updateMany
+   */
+  export type AratoOportunidadeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AratoOportunidades.
+     */
+    data: XOR<AratoOportunidadeUpdateManyMutationInput, AratoOportunidadeUncheckedUpdateManyInput>
+    /**
+     * Filter which AratoOportunidades to update
+     */
+    where?: AratoOportunidadeWhereInput
+    /**
+     * Limit how many AratoOportunidades to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AratoOportunidade updateManyAndReturn
+   */
+  export type AratoOportunidadeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoOportunidade
+     */
+    select?: AratoOportunidadeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoOportunidade
+     */
+    omit?: AratoOportunidadeOmit<ExtArgs> | null
+    /**
+     * The data used to update AratoOportunidades.
+     */
+    data: XOR<AratoOportunidadeUpdateManyMutationInput, AratoOportunidadeUncheckedUpdateManyInput>
+    /**
+     * Filter which AratoOportunidades to update
+     */
+    where?: AratoOportunidadeWhereInput
+    /**
+     * Limit how many AratoOportunidades to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoOportunidadeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AratoOportunidade upsert
+   */
+  export type AratoOportunidadeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoOportunidade
+     */
+    select?: AratoOportunidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoOportunidade
+     */
+    omit?: AratoOportunidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoOportunidadeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AratoOportunidade to update in case it exists.
+     */
+    where: AratoOportunidadeWhereUniqueInput
+    /**
+     * In case the AratoOportunidade found by the `where` argument doesn't exist, create a new AratoOportunidade with this data.
+     */
+    create: XOR<AratoOportunidadeCreateInput, AratoOportunidadeUncheckedCreateInput>
+    /**
+     * In case the AratoOportunidade was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AratoOportunidadeUpdateInput, AratoOportunidadeUncheckedUpdateInput>
+  }
+
+  /**
+   * AratoOportunidade delete
+   */
+  export type AratoOportunidadeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoOportunidade
+     */
+    select?: AratoOportunidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoOportunidade
+     */
+    omit?: AratoOportunidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoOportunidadeInclude<ExtArgs> | null
+    /**
+     * Filter which AratoOportunidade to delete.
+     */
+    where: AratoOportunidadeWhereUniqueInput
+  }
+
+  /**
+   * AratoOportunidade deleteMany
+   */
+  export type AratoOportunidadeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AratoOportunidades to delete
+     */
+    where?: AratoOportunidadeWhereInput
+    /**
+     * Limit how many AratoOportunidades to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AratoOportunidade without action
+   */
+  export type AratoOportunidadeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoOportunidade
+     */
+    select?: AratoOportunidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoOportunidade
+     */
+    omit?: AratoOportunidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoOportunidadeInclude<ExtArgs> | null
   }
 
 
@@ -97994,6 +99249,21 @@ export namespace Prisma {
   export type PortalAlunoConviteScalarFieldEnum = (typeof PortalAlunoConviteScalarFieldEnum)[keyof typeof PortalAlunoConviteScalarFieldEnum]
 
 
+  export const AratoOportunidadeScalarFieldEnum: {
+    id: 'id',
+    empresa_id: 'empresa_id',
+    interesse: 'interesse',
+    conta_arato_id: 'conta_arato_id',
+    nome: 'nome',
+    fazenda: 'fazenda',
+    email: 'email',
+    telefone: 'telefone',
+    criado_em: 'criado_em'
+  };
+
+  export type AratoOportunidadeScalarFieldEnum = (typeof AratoOportunidadeScalarFieldEnum)[keyof typeof AratoOportunidadeScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -98429,48 +99699,62 @@ export namespace Prisma {
    * Reference to a field of type 'TipoDesconto[]'
    */
   export type ListEnumTipoDescontoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoDesconto[]'>
-
+    
 
 
   /**
    * Reference to a field of type 'TipoMentoria'
    */
   export type EnumTipoMentoriaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoMentoria'>
-
+    
 
 
   /**
    * Reference to a field of type 'TipoMentoria[]'
    */
   export type ListEnumTipoMentoriaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoMentoria[]'>
-
+    
 
 
   /**
    * Reference to a field of type 'StatusEncontroMentoria'
    */
   export type EnumStatusEncontroMentoriaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusEncontroMentoria'>
-
+    
 
 
   /**
    * Reference to a field of type 'StatusEncontroMentoria[]'
    */
   export type ListEnumStatusEncontroMentoriaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusEncontroMentoria[]'>
-
+    
 
 
   /**
    * Reference to a field of type 'TipoPostMentoria'
    */
   export type EnumTipoPostMentoriaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoPostMentoria'>
-
+    
 
 
   /**
    * Reference to a field of type 'TipoPostMentoria[]'
    */
   export type ListEnumTipoPostMentoriaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoPostMentoria[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'AratoInteresse'
+   */
+  export type EnumAratoInteresseFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AratoInteresse'>
+    
+
+
+  /**
+   * Reference to a field of type 'AratoInteresse[]'
+   */
+  export type ListEnumAratoInteresseFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AratoInteresse[]'>
     
 
 
@@ -98513,6 +99797,7 @@ export namespace Prisma {
     clientes?: ClienteListRelationFilter
     servicos?: ServicoListRelationFilter
     leads?: LeadListRelationFilter
+    arato_oportunidades?: AratoOportunidadeListRelationFilter
     propostas?: PropostaListRelationFilter
     contratos?: ContratoListRelationFilter
     contrato_aditivos?: ContratoAditivoListRelationFilter
@@ -98564,6 +99849,7 @@ export namespace Prisma {
     clientes?: ClienteOrderByRelationAggregateInput
     servicos?: ServicoOrderByRelationAggregateInput
     leads?: LeadOrderByRelationAggregateInput
+    arato_oportunidades?: AratoOportunidadeOrderByRelationAggregateInput
     propostas?: PropostaOrderByRelationAggregateInput
     contratos?: ContratoOrderByRelationAggregateInput
     contrato_aditivos?: ContratoAditivoOrderByRelationAggregateInput
@@ -98618,6 +99904,7 @@ export namespace Prisma {
     clientes?: ClienteListRelationFilter
     servicos?: ServicoListRelationFilter
     leads?: LeadListRelationFilter
+    arato_oportunidades?: AratoOportunidadeListRelationFilter
     propostas?: PropostaListRelationFilter
     contratos?: ContratoListRelationFilter
     contrato_aditivos?: ContratoAditivoListRelationFilter
@@ -105112,6 +106399,81 @@ export namespace Prisma {
     usado_em?: DateTimeNullableWithAggregatesFilter<"PortalAlunoConvite"> | Date | string | null
   }
 
+  export type AratoOportunidadeWhereInput = {
+    AND?: AratoOportunidadeWhereInput | AratoOportunidadeWhereInput[]
+    OR?: AratoOportunidadeWhereInput[]
+    NOT?: AratoOportunidadeWhereInput | AratoOportunidadeWhereInput[]
+    id?: StringFilter<"AratoOportunidade"> | string
+    empresa_id?: StringFilter<"AratoOportunidade"> | string
+    interesse?: EnumAratoInteresseFilter<"AratoOportunidade"> | $Enums.AratoInteresse
+    conta_arato_id?: StringNullableFilter<"AratoOportunidade"> | string | null
+    nome?: StringFilter<"AratoOportunidade"> | string
+    fazenda?: StringNullableFilter<"AratoOportunidade"> | string | null
+    email?: StringNullableFilter<"AratoOportunidade"> | string | null
+    telefone?: StringNullableFilter<"AratoOportunidade"> | string | null
+    criado_em?: DateTimeFilter<"AratoOportunidade"> | Date | string
+    empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
+  }
+
+  export type AratoOportunidadeOrderByWithRelationInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    interesse?: SortOrder
+    conta_arato_id?: SortOrderInput | SortOrder
+    nome?: SortOrder
+    fazenda?: SortOrderInput | SortOrder
+    email?: SortOrderInput | SortOrder
+    telefone?: SortOrderInput | SortOrder
+    criado_em?: SortOrder
+    empresa?: EmpresaOrderByWithRelationInput
+  }
+
+  export type AratoOportunidadeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AratoOportunidadeWhereInput | AratoOportunidadeWhereInput[]
+    OR?: AratoOportunidadeWhereInput[]
+    NOT?: AratoOportunidadeWhereInput | AratoOportunidadeWhereInput[]
+    empresa_id?: StringFilter<"AratoOportunidade"> | string
+    interesse?: EnumAratoInteresseFilter<"AratoOportunidade"> | $Enums.AratoInteresse
+    conta_arato_id?: StringNullableFilter<"AratoOportunidade"> | string | null
+    nome?: StringFilter<"AratoOportunidade"> | string
+    fazenda?: StringNullableFilter<"AratoOportunidade"> | string | null
+    email?: StringNullableFilter<"AratoOportunidade"> | string | null
+    telefone?: StringNullableFilter<"AratoOportunidade"> | string | null
+    criado_em?: DateTimeFilter<"AratoOportunidade"> | Date | string
+    empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
+  }, "id">
+
+  export type AratoOportunidadeOrderByWithAggregationInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    interesse?: SortOrder
+    conta_arato_id?: SortOrderInput | SortOrder
+    nome?: SortOrder
+    fazenda?: SortOrderInput | SortOrder
+    email?: SortOrderInput | SortOrder
+    telefone?: SortOrderInput | SortOrder
+    criado_em?: SortOrder
+    _count?: AratoOportunidadeCountOrderByAggregateInput
+    _max?: AratoOportunidadeMaxOrderByAggregateInput
+    _min?: AratoOportunidadeMinOrderByAggregateInput
+  }
+
+  export type AratoOportunidadeScalarWhereWithAggregatesInput = {
+    AND?: AratoOportunidadeScalarWhereWithAggregatesInput | AratoOportunidadeScalarWhereWithAggregatesInput[]
+    OR?: AratoOportunidadeScalarWhereWithAggregatesInput[]
+    NOT?: AratoOportunidadeScalarWhereWithAggregatesInput | AratoOportunidadeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AratoOportunidade"> | string
+    empresa_id?: StringWithAggregatesFilter<"AratoOportunidade"> | string
+    interesse?: EnumAratoInteresseWithAggregatesFilter<"AratoOportunidade"> | $Enums.AratoInteresse
+    conta_arato_id?: StringNullableWithAggregatesFilter<"AratoOportunidade"> | string | null
+    nome?: StringWithAggregatesFilter<"AratoOportunidade"> | string
+    fazenda?: StringNullableWithAggregatesFilter<"AratoOportunidade"> | string | null
+    email?: StringNullableWithAggregatesFilter<"AratoOportunidade"> | string | null
+    telefone?: StringNullableWithAggregatesFilter<"AratoOportunidade"> | string | null
+    criado_em?: DateTimeWithAggregatesFilter<"AratoOportunidade"> | Date | string
+  }
+
   export type EmpresaCreateInput = {
     id?: string
     nome: string
@@ -105131,6 +106493,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -105182,6 +106545,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -105233,6 +106597,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -105284,6 +106649,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -112317,6 +113683,89 @@ export namespace Prisma {
     usado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type AratoOportunidadeCreateInput = {
+    id: string
+    interesse: $Enums.AratoInteresse
+    conta_arato_id?: string | null
+    nome: string
+    fazenda?: string | null
+    email?: string | null
+    telefone?: string | null
+    criado_em?: Date | string
+    empresa: EmpresaCreateNestedOneWithoutArato_oportunidadesInput
+  }
+
+  export type AratoOportunidadeUncheckedCreateInput = {
+    id: string
+    empresa_id: string
+    interesse: $Enums.AratoInteresse
+    conta_arato_id?: string | null
+    nome: string
+    fazenda?: string | null
+    email?: string | null
+    telefone?: string | null
+    criado_em?: Date | string
+  }
+
+  export type AratoOportunidadeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    fazenda?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    empresa?: EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput
+  }
+
+  export type AratoOportunidadeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    fazenda?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoOportunidadeCreateManyInput = {
+    id: string
+    empresa_id: string
+    interesse: $Enums.AratoInteresse
+    conta_arato_id?: string | null
+    nome: string
+    fazenda?: string | null
+    email?: string | null
+    telefone?: string | null
+    criado_em?: Date | string
+  }
+
+  export type AratoOportunidadeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    fazenda?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoOportunidadeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    fazenda?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -112435,6 +113884,12 @@ export namespace Prisma {
     every?: LeadWhereInput
     some?: LeadWhereInput
     none?: LeadWhereInput
+  }
+
+  export type AratoOportunidadeListRelationFilter = {
+    every?: AratoOportunidadeWhereInput
+    some?: AratoOportunidadeWhereInput
+    none?: AratoOportunidadeWhereInput
   }
 
   export type PropostaListRelationFilter = {
@@ -112646,6 +114101,10 @@ export namespace Prisma {
   }
 
   export type LeadOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AratoOportunidadeOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -117218,6 +118677,59 @@ export namespace Prisma {
     usado_em?: SortOrder
   }
 
+  export type EnumAratoInteresseFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoInteresse | EnumAratoInteresseFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoInteresse[] | ListEnumAratoInteresseFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoInteresse[] | ListEnumAratoInteresseFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoInteresseFilter<$PrismaModel> | $Enums.AratoInteresse
+  }
+
+  export type AratoOportunidadeCountOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    interesse?: SortOrder
+    conta_arato_id?: SortOrder
+    nome?: SortOrder
+    fazenda?: SortOrder
+    email?: SortOrder
+    telefone?: SortOrder
+    criado_em?: SortOrder
+  }
+
+  export type AratoOportunidadeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    interesse?: SortOrder
+    conta_arato_id?: SortOrder
+    nome?: SortOrder
+    fazenda?: SortOrder
+    email?: SortOrder
+    telefone?: SortOrder
+    criado_em?: SortOrder
+  }
+
+  export type AratoOportunidadeMinOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    interesse?: SortOrder
+    conta_arato_id?: SortOrder
+    nome?: SortOrder
+    fazenda?: SortOrder
+    email?: SortOrder
+    telefone?: SortOrder
+    criado_em?: SortOrder
+  }
+
+  export type EnumAratoInteresseWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoInteresse | EnumAratoInteresseFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoInteresse[] | ListEnumAratoInteresseFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoInteresse[] | ListEnumAratoInteresseFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoInteresseWithAggregatesFilter<$PrismaModel> | $Enums.AratoInteresse
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAratoInteresseFilter<$PrismaModel>
+    _max?: NestedEnumAratoInteresseFilter<$PrismaModel>
+  }
+
   export type MembroEmpresaCreateNestedManyWithoutEmpresaInput = {
     create?: XOR<MembroEmpresaCreateWithoutEmpresaInput, MembroEmpresaUncheckedCreateWithoutEmpresaInput> | MembroEmpresaCreateWithoutEmpresaInput[] | MembroEmpresaUncheckedCreateWithoutEmpresaInput[]
     connectOrCreate?: MembroEmpresaCreateOrConnectWithoutEmpresaInput | MembroEmpresaCreateOrConnectWithoutEmpresaInput[]
@@ -117265,6 +118777,13 @@ export namespace Prisma {
     connectOrCreate?: LeadCreateOrConnectWithoutEmpresaInput | LeadCreateOrConnectWithoutEmpresaInput[]
     createMany?: LeadCreateManyEmpresaInputEnvelope
     connect?: LeadWhereUniqueInput | LeadWhereUniqueInput[]
+  }
+
+  export type AratoOportunidadeCreateNestedManyWithoutEmpresaInput = {
+    create?: XOR<AratoOportunidadeCreateWithoutEmpresaInput, AratoOportunidadeUncheckedCreateWithoutEmpresaInput> | AratoOportunidadeCreateWithoutEmpresaInput[] | AratoOportunidadeUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutEmpresaInput | AratoOportunidadeCreateOrConnectWithoutEmpresaInput[]
+    createMany?: AratoOportunidadeCreateManyEmpresaInputEnvelope
+    connect?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
   }
 
   export type PropostaCreateNestedManyWithoutEmpresaInput = {
@@ -117523,6 +119042,13 @@ export namespace Prisma {
     connectOrCreate?: LeadCreateOrConnectWithoutEmpresaInput | LeadCreateOrConnectWithoutEmpresaInput[]
     createMany?: LeadCreateManyEmpresaInputEnvelope
     connect?: LeadWhereUniqueInput | LeadWhereUniqueInput[]
+  }
+
+  export type AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput = {
+    create?: XOR<AratoOportunidadeCreateWithoutEmpresaInput, AratoOportunidadeUncheckedCreateWithoutEmpresaInput> | AratoOportunidadeCreateWithoutEmpresaInput[] | AratoOportunidadeUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutEmpresaInput | AratoOportunidadeCreateOrConnectWithoutEmpresaInput[]
+    createMany?: AratoOportunidadeCreateManyEmpresaInputEnvelope
+    connect?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
   }
 
   export type PropostaUncheckedCreateNestedManyWithoutEmpresaInput = {
@@ -117850,6 +119376,20 @@ export namespace Prisma {
     update?: LeadUpdateWithWhereUniqueWithoutEmpresaInput | LeadUpdateWithWhereUniqueWithoutEmpresaInput[]
     updateMany?: LeadUpdateManyWithWhereWithoutEmpresaInput | LeadUpdateManyWithWhereWithoutEmpresaInput[]
     deleteMany?: LeadScalarWhereInput | LeadScalarWhereInput[]
+  }
+
+  export type AratoOportunidadeUpdateManyWithoutEmpresaNestedInput = {
+    create?: XOR<AratoOportunidadeCreateWithoutEmpresaInput, AratoOportunidadeUncheckedCreateWithoutEmpresaInput> | AratoOportunidadeCreateWithoutEmpresaInput[] | AratoOportunidadeUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutEmpresaInput | AratoOportunidadeCreateOrConnectWithoutEmpresaInput[]
+    upsert?: AratoOportunidadeUpsertWithWhereUniqueWithoutEmpresaInput | AratoOportunidadeUpsertWithWhereUniqueWithoutEmpresaInput[]
+    createMany?: AratoOportunidadeCreateManyEmpresaInputEnvelope
+    set?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    disconnect?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    delete?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    connect?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    update?: AratoOportunidadeUpdateWithWhereUniqueWithoutEmpresaInput | AratoOportunidadeUpdateWithWhereUniqueWithoutEmpresaInput[]
+    updateMany?: AratoOportunidadeUpdateManyWithWhereWithoutEmpresaInput | AratoOportunidadeUpdateManyWithWhereWithoutEmpresaInput[]
+    deleteMany?: AratoOportunidadeScalarWhereInput | AratoOportunidadeScalarWhereInput[]
   }
 
   export type PropostaUpdateManyWithoutEmpresaNestedInput = {
@@ -118364,6 +119904,20 @@ export namespace Prisma {
     update?: LeadUpdateWithWhereUniqueWithoutEmpresaInput | LeadUpdateWithWhereUniqueWithoutEmpresaInput[]
     updateMany?: LeadUpdateManyWithWhereWithoutEmpresaInput | LeadUpdateManyWithWhereWithoutEmpresaInput[]
     deleteMany?: LeadScalarWhereInput | LeadScalarWhereInput[]
+  }
+
+  export type AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput = {
+    create?: XOR<AratoOportunidadeCreateWithoutEmpresaInput, AratoOportunidadeUncheckedCreateWithoutEmpresaInput> | AratoOportunidadeCreateWithoutEmpresaInput[] | AratoOportunidadeUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutEmpresaInput | AratoOportunidadeCreateOrConnectWithoutEmpresaInput[]
+    upsert?: AratoOportunidadeUpsertWithWhereUniqueWithoutEmpresaInput | AratoOportunidadeUpsertWithWhereUniqueWithoutEmpresaInput[]
+    createMany?: AratoOportunidadeCreateManyEmpresaInputEnvelope
+    set?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    disconnect?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    delete?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    connect?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    update?: AratoOportunidadeUpdateWithWhereUniqueWithoutEmpresaInput | AratoOportunidadeUpdateWithWhereUniqueWithoutEmpresaInput[]
+    updateMany?: AratoOportunidadeUpdateManyWithWhereWithoutEmpresaInput | AratoOportunidadeUpdateManyWithWhereWithoutEmpresaInput[]
+    deleteMany?: AratoOportunidadeScalarWhereInput | AratoOportunidadeScalarWhereInput[]
   }
 
   export type PropostaUncheckedUpdateManyWithoutEmpresaNestedInput = {
@@ -125376,6 +126930,24 @@ export namespace Prisma {
     update?: XOR<XOR<MentoriaAlunoUpdateToOneWithWhereWithoutConvitesInput, MentoriaAlunoUpdateWithoutConvitesInput>, MentoriaAlunoUncheckedUpdateWithoutConvitesInput>
   }
 
+  export type EmpresaCreateNestedOneWithoutArato_oportunidadesInput = {
+    create?: XOR<EmpresaCreateWithoutArato_oportunidadesInput, EmpresaUncheckedCreateWithoutArato_oportunidadesInput>
+    connectOrCreate?: EmpresaCreateOrConnectWithoutArato_oportunidadesInput
+    connect?: EmpresaWhereUniqueInput
+  }
+
+  export type EnumAratoInteresseFieldUpdateOperationsInput = {
+    set?: $Enums.AratoInteresse
+  }
+
+  export type EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput = {
+    create?: XOR<EmpresaCreateWithoutArato_oportunidadesInput, EmpresaUncheckedCreateWithoutArato_oportunidadesInput>
+    connectOrCreate?: EmpresaCreateOrConnectWithoutArato_oportunidadesInput
+    upsert?: EmpresaUpsertWithoutArato_oportunidadesInput
+    connect?: EmpresaWhereUniqueInput
+    update?: XOR<XOR<EmpresaUpdateToOneWithWhereWithoutArato_oportunidadesInput, EmpresaUpdateWithoutArato_oportunidadesInput>, EmpresaUncheckedUpdateWithoutArato_oportunidadesInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -126115,6 +127687,23 @@ export namespace Prisma {
     _max?: NestedBoolNullableFilter<$PrismaModel>
   }
 
+  export type NestedEnumAratoInteresseFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoInteresse | EnumAratoInteresseFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoInteresse[] | ListEnumAratoInteresseFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoInteresse[] | ListEnumAratoInteresseFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoInteresseFilter<$PrismaModel> | $Enums.AratoInteresse
+  }
+
+  export type NestedEnumAratoInteresseWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoInteresse | EnumAratoInteresseFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoInteresse[] | ListEnumAratoInteresseFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoInteresse[] | ListEnumAratoInteresseFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoInteresseWithAggregatesFilter<$PrismaModel> | $Enums.AratoInteresse
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAratoInteresseFilter<$PrismaModel>
+    _max?: NestedEnumAratoInteresseFilter<$PrismaModel>
+  }
+
   export type MembroEmpresaCreateWithoutEmpresaInput = {
     id?: string
     ativo?: boolean
@@ -126444,6 +128033,38 @@ export namespace Prisma {
 
   export type LeadCreateManyEmpresaInputEnvelope = {
     data: LeadCreateManyEmpresaInput | LeadCreateManyEmpresaInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AratoOportunidadeCreateWithoutEmpresaInput = {
+    id: string
+    interesse: $Enums.AratoInteresse
+    conta_arato_id?: string | null
+    nome: string
+    fazenda?: string | null
+    email?: string | null
+    telefone?: string | null
+    criado_em?: Date | string
+  }
+
+  export type AratoOportunidadeUncheckedCreateWithoutEmpresaInput = {
+    id: string
+    interesse: $Enums.AratoInteresse
+    conta_arato_id?: string | null
+    nome: string
+    fazenda?: string | null
+    email?: string | null
+    telefone?: string | null
+    criado_em?: Date | string
+  }
+
+  export type AratoOportunidadeCreateOrConnectWithoutEmpresaInput = {
+    where: AratoOportunidadeWhereUniqueInput
+    create: XOR<AratoOportunidadeCreateWithoutEmpresaInput, AratoOportunidadeUncheckedCreateWithoutEmpresaInput>
+  }
+
+  export type AratoOportunidadeCreateManyEmpresaInputEnvelope = {
+    data: AratoOportunidadeCreateManyEmpresaInput | AratoOportunidadeCreateManyEmpresaInput[]
     skipDuplicates?: boolean
   }
 
@@ -128059,6 +129680,37 @@ export namespace Prisma {
     tags?: StringNullableListFilter<"Lead">
     criado_em?: DateTimeFilter<"Lead"> | Date | string
     atualizado_em?: DateTimeFilter<"Lead"> | Date | string
+  }
+
+  export type AratoOportunidadeUpsertWithWhereUniqueWithoutEmpresaInput = {
+    where: AratoOportunidadeWhereUniqueInput
+    update: XOR<AratoOportunidadeUpdateWithoutEmpresaInput, AratoOportunidadeUncheckedUpdateWithoutEmpresaInput>
+    create: XOR<AratoOportunidadeCreateWithoutEmpresaInput, AratoOportunidadeUncheckedCreateWithoutEmpresaInput>
+  }
+
+  export type AratoOportunidadeUpdateWithWhereUniqueWithoutEmpresaInput = {
+    where: AratoOportunidadeWhereUniqueInput
+    data: XOR<AratoOportunidadeUpdateWithoutEmpresaInput, AratoOportunidadeUncheckedUpdateWithoutEmpresaInput>
+  }
+
+  export type AratoOportunidadeUpdateManyWithWhereWithoutEmpresaInput = {
+    where: AratoOportunidadeScalarWhereInput
+    data: XOR<AratoOportunidadeUpdateManyMutationInput, AratoOportunidadeUncheckedUpdateManyWithoutEmpresaInput>
+  }
+
+  export type AratoOportunidadeScalarWhereInput = {
+    AND?: AratoOportunidadeScalarWhereInput | AratoOportunidadeScalarWhereInput[]
+    OR?: AratoOportunidadeScalarWhereInput[]
+    NOT?: AratoOportunidadeScalarWhereInput | AratoOportunidadeScalarWhereInput[]
+    id?: StringFilter<"AratoOportunidade"> | string
+    empresa_id?: StringFilter<"AratoOportunidade"> | string
+    interesse?: EnumAratoInteresseFilter<"AratoOportunidade"> | $Enums.AratoInteresse
+    conta_arato_id?: StringNullableFilter<"AratoOportunidade"> | string | null
+    nome?: StringFilter<"AratoOportunidade"> | string
+    fazenda?: StringNullableFilter<"AratoOportunidade"> | string | null
+    email?: StringNullableFilter<"AratoOportunidade"> | string | null
+    telefone?: StringNullableFilter<"AratoOportunidade"> | string | null
+    criado_em?: DateTimeFilter<"AratoOportunidade"> | Date | string
   }
 
   export type PropostaUpsertWithWhereUniqueWithoutEmpresaInput = {
@@ -130724,6 +132376,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -130774,6 +132427,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -130934,6 +132588,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -130984,6 +132639,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -131065,6 +132721,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -131115,6 +132772,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -131225,6 +132883,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -131275,6 +132934,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -131499,6 +133159,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -131549,6 +133210,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -131678,6 +133340,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -131728,6 +133391,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -131847,6 +133511,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -131897,6 +133562,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -132119,6 +133785,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -132169,6 +133836,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -132387,6 +134055,7 @@ export namespace Prisma {
     convites_cliente?: ConviteClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -132437,6 +134106,7 @@ export namespace Prisma {
     convites_cliente?: ConviteClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -133373,6 +135043,7 @@ export namespace Prisma {
     convites_cliente?: ConviteClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -133423,6 +135094,7 @@ export namespace Prisma {
     convites_cliente?: ConviteClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -134002,6 +135674,7 @@ export namespace Prisma {
     convites_cliente?: ConviteClienteCreateNestedManyWithoutEmpresaInput
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -134052,6 +135725,7 @@ export namespace Prisma {
     convites_cliente?: ConviteClienteUncheckedCreateNestedManyWithoutEmpresaInput
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -134347,6 +136021,7 @@ export namespace Prisma {
     convites_cliente?: ConviteClienteUpdateManyWithoutEmpresaNestedInput
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -134397,6 +136072,7 @@ export namespace Prisma {
     convites_cliente?: ConviteClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -134567,6 +136243,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -134617,6 +136294,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -134751,6 +136429,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -134801,6 +136480,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -135130,6 +136810,7 @@ export namespace Prisma {
     convites_cliente?: ConviteClienteCreateNestedManyWithoutEmpresaInput
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -135180,6 +136861,7 @@ export namespace Prisma {
     convites_cliente?: ConviteClienteUncheckedCreateNestedManyWithoutEmpresaInput
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -135609,6 +137291,7 @@ export namespace Prisma {
     convites_cliente?: ConviteClienteUpdateManyWithoutEmpresaNestedInput
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -135659,6 +137342,7 @@ export namespace Prisma {
     convites_cliente?: ConviteClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -136033,6 +137717,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
@@ -136083,6 +137768,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -136608,6 +138294,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
@@ -136658,6 +138345,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -137572,6 +139260,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
@@ -137622,6 +139311,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -138307,6 +139997,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
@@ -138357,6 +140048,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -138858,6 +140550,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
@@ -138908,6 +140601,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -139093,6 +140787,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
@@ -139143,6 +140838,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -139318,6 +141014,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -139368,6 +141065,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -139994,6 +141692,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -140044,6 +141743,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -142742,6 +144442,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -142792,6 +144493,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -142876,6 +144578,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -142926,6 +144629,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -143140,6 +144844,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -143190,6 +144895,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -143363,6 +145069,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -143413,6 +145120,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -143530,6 +145238,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -143580,6 +145289,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -144001,6 +145711,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -144051,6 +145762,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -144486,6 +146198,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -144536,6 +146249,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -144851,6 +146565,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -144901,6 +146616,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -145122,6 +146838,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -145172,6 +146889,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -145443,6 +147161,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -145493,6 +147212,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -145632,6 +147352,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -145682,6 +147403,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -145838,6 +147560,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -145888,6 +147611,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -146040,6 +147764,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -146090,6 +147815,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -146333,6 +148059,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -146383,6 +148110,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -146522,6 +148250,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -146572,6 +148301,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -147126,6 +148856,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -147176,6 +148907,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -147762,6 +149494,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -147812,6 +149545,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -148115,6 +149849,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -148165,6 +149900,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -148482,6 +150218,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -148532,6 +150269,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -148648,6 +150386,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -148698,6 +150437,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -148764,6 +150504,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -148814,6 +150555,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -148880,6 +150622,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -148930,6 +150673,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -148980,6 +150724,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -149030,6 +150775,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -149422,6 +151168,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -149472,6 +151219,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -149872,6 +151620,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -149922,6 +151671,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -149988,6 +151738,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -150038,6 +151789,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -150088,6 +151840,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -150138,6 +151891,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -150204,6 +151958,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -150254,6 +152009,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -150304,6 +152060,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -150354,6 +152111,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -150703,6 +152461,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -150753,6 +152512,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -151104,6 +152864,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -151154,6 +152915,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -151384,6 +153146,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -151434,6 +153197,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -151660,6 +153424,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -151710,6 +153475,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -151920,6 +153686,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -151970,6 +153737,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -152448,6 +154216,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -152498,6 +154267,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -152708,6 +154478,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -152758,6 +154529,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -152964,6 +154736,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -153014,6 +154787,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -153122,6 +154896,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -153172,6 +154947,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -153458,6 +155234,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -153508,6 +155285,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -153574,6 +155352,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -153624,6 +155403,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -153674,6 +155454,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -153724,6 +155505,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -153833,6 +155615,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -153883,6 +155666,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -153982,6 +155766,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -154032,6 +155817,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -154234,6 +156020,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -154284,6 +156071,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -154482,6 +156270,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -154532,6 +156321,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -154632,6 +156422,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -154682,6 +156473,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -154820,6 +156612,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -154870,6 +156663,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -155152,6 +156946,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -155202,6 +156997,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -156616,6 +158412,7 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -156666,6 +158463,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -156732,6 +158530,7 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -156782,6 +158581,7 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -157161,6 +158961,226 @@ export namespace Prisma {
     arquivos?: MentoriaArquivoUncheckedUpdateManyWithoutAlunoNestedInput
   }
 
+  export type EmpresaCreateWithoutArato_oportunidadesInput = {
+    id?: string
+    nome: string
+    slug: string
+    cnpj?: string | null
+    logo_url?: string | null
+    plano?: $Enums.PlanoTipo
+    status?: $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    membros?: MembroEmpresaCreateNestedManyWithoutEmpresaInput
+    perfis?: PerfilCreateNestedManyWithoutEmpresaInput
+    convites?: ConviteEmpresaCreateNestedManyWithoutEmpresaInput
+    convites_cliente?: ConviteClienteCreateNestedManyWithoutEmpresaInput
+    clientes?: ClienteCreateNestedManyWithoutEmpresaInput
+    servicos?: ServicoCreateNestedManyWithoutEmpresaInput
+    leads?: LeadCreateNestedManyWithoutEmpresaInput
+    propostas?: PropostaCreateNestedManyWithoutEmpresaInput
+    contratos?: ContratoCreateNestedManyWithoutEmpresaInput
+    contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
+    documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
+    pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
+    plano_contas?: PlanoDeContasCreateNestedManyWithoutEmpresaInput
+    contas_bancarias?: ContaBancariaCreateNestedManyWithoutEmpresaInput
+    transferencias_tesouraria?: TransferenciaTesourariaCreateNestedManyWithoutEmpresaInput
+    boletos?: BoletoCreateNestedManyWithoutEmpresaInput
+    recebiveis?: RecebivelCreateNestedManyWithoutEmpresaInput
+    contas_pagar?: ContaPagarCreateNestedManyWithoutEmpresaInput
+    fornecedores?: FornecedorCreateNestedManyWithoutEmpresaInput
+    modelos_documento?: ModeloDocumentoCreateNestedManyWithoutEmpresaInput
+    eventos?: EventoCreateNestedManyWithoutEmpresaInput
+    registros_auditoria?: RegistroAuditoriaCreateNestedManyWithoutEmpresaInput
+    notificacoes?: NotificacaoCreateNestedManyWithoutEmpresaInput
+    notas_fiscais?: NotaFiscalCreateNestedManyWithoutEmpresaInput
+    diagnosticos?: DiagnosticoCreateNestedManyWithoutEmpresaInput
+    etiquetas_tarefa?: EtiquetaTarefaCreateNestedManyWithoutEmpresaInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoCreateNestedManyWithoutEmpresaInput
+    etapas_crm?: EtapaCrmCreateNestedManyWithoutEmpresaInput
+    campanhas_diagnostico?: CampanhaDiagnosticoCreateNestedManyWithoutEmpresaInput
+    centros_custo?: CentroCustoCreateNestedManyWithoutEmpresaInput
+    diagnostico_templates?: DiagnosticoTemplateCreateNestedManyWithoutEmpresaInput
+    assinaturas?: AssinaturaCreateNestedManyWithoutEmpresaInput
+    campanhas_cupom?: CampanhaCupomCreateNestedManyWithoutEmpresaInput
+    reembolsos?: ReembolsoCreateNestedManyWithoutEmpresaInput
+    zoom_mentorias?: IntegracaoZoomMentoriaCreateNestedOneWithoutEmpresaInput
+    mentorias?: MentoriaCreateNestedManyWithoutEmpresaInput
+  }
+
+  export type EmpresaUncheckedCreateWithoutArato_oportunidadesInput = {
+    id?: string
+    nome: string
+    slug: string
+    cnpj?: string | null
+    logo_url?: string | null
+    plano?: $Enums.PlanoTipo
+    status?: $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    membros?: MembroEmpresaUncheckedCreateNestedManyWithoutEmpresaInput
+    perfis?: PerfilUncheckedCreateNestedManyWithoutEmpresaInput
+    convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutEmpresaInput
+    convites_cliente?: ConviteClienteUncheckedCreateNestedManyWithoutEmpresaInput
+    clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
+    servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
+    leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
+    contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
+    documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    plano_contas?: PlanoDeContasUncheckedCreateNestedManyWithoutEmpresaInput
+    contas_bancarias?: ContaBancariaUncheckedCreateNestedManyWithoutEmpresaInput
+    transferencias_tesouraria?: TransferenciaTesourariaUncheckedCreateNestedManyWithoutEmpresaInput
+    boletos?: BoletoUncheckedCreateNestedManyWithoutEmpresaInput
+    recebiveis?: RecebivelUncheckedCreateNestedManyWithoutEmpresaInput
+    contas_pagar?: ContaPagarUncheckedCreateNestedManyWithoutEmpresaInput
+    fornecedores?: FornecedorUncheckedCreateNestedManyWithoutEmpresaInput
+    modelos_documento?: ModeloDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    eventos?: EventoUncheckedCreateNestedManyWithoutEmpresaInput
+    registros_auditoria?: RegistroAuditoriaUncheckedCreateNestedManyWithoutEmpresaInput
+    notificacoes?: NotificacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    notas_fiscais?: NotaFiscalUncheckedCreateNestedManyWithoutEmpresaInput
+    diagnosticos?: DiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    etiquetas_tarefa?: EtiquetaTarefaUncheckedCreateNestedManyWithoutEmpresaInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    etapas_crm?: EtapaCrmUncheckedCreateNestedManyWithoutEmpresaInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    centros_custo?: CentroCustoUncheckedCreateNestedManyWithoutEmpresaInput
+    diagnostico_templates?: DiagnosticoTemplateUncheckedCreateNestedManyWithoutEmpresaInput
+    assinaturas?: AssinaturaUncheckedCreateNestedManyWithoutEmpresaInput
+    campanhas_cupom?: CampanhaCupomUncheckedCreateNestedManyWithoutEmpresaInput
+    reembolsos?: ReembolsoUncheckedCreateNestedManyWithoutEmpresaInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUncheckedCreateNestedOneWithoutEmpresaInput
+    mentorias?: MentoriaUncheckedCreateNestedManyWithoutEmpresaInput
+  }
+
+  export type EmpresaCreateOrConnectWithoutArato_oportunidadesInput = {
+    where: EmpresaWhereUniqueInput
+    create: XOR<EmpresaCreateWithoutArato_oportunidadesInput, EmpresaUncheckedCreateWithoutArato_oportunidadesInput>
+  }
+
+  export type EmpresaUpsertWithoutArato_oportunidadesInput = {
+    update: XOR<EmpresaUpdateWithoutArato_oportunidadesInput, EmpresaUncheckedUpdateWithoutArato_oportunidadesInput>
+    create: XOR<EmpresaCreateWithoutArato_oportunidadesInput, EmpresaUncheckedCreateWithoutArato_oportunidadesInput>
+    where?: EmpresaWhereInput
+  }
+
+  export type EmpresaUpdateToOneWithWhereWithoutArato_oportunidadesInput = {
+    where?: EmpresaWhereInput
+    data: XOR<EmpresaUpdateWithoutArato_oportunidadesInput, EmpresaUncheckedUpdateWithoutArato_oportunidadesInput>
+  }
+
+  export type EmpresaUpdateWithoutArato_oportunidadesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    logo_url?: NullableStringFieldUpdateOperationsInput | string | null
+    plano?: EnumPlanoTipoFieldUpdateOperationsInput | $Enums.PlanoTipo
+    status?: EnumStatusEmpresaFieldUpdateOperationsInput | $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    membros?: MembroEmpresaUpdateManyWithoutEmpresaNestedInput
+    perfis?: PerfilUpdateManyWithoutEmpresaNestedInput
+    convites?: ConviteEmpresaUpdateManyWithoutEmpresaNestedInput
+    convites_cliente?: ConviteClienteUpdateManyWithoutEmpresaNestedInput
+    clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
+    servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
+    leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
+    contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
+    contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
+    documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
+    pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
+    plano_contas?: PlanoDeContasUpdateManyWithoutEmpresaNestedInput
+    contas_bancarias?: ContaBancariaUpdateManyWithoutEmpresaNestedInput
+    transferencias_tesouraria?: TransferenciaTesourariaUpdateManyWithoutEmpresaNestedInput
+    boletos?: BoletoUpdateManyWithoutEmpresaNestedInput
+    recebiveis?: RecebivelUpdateManyWithoutEmpresaNestedInput
+    contas_pagar?: ContaPagarUpdateManyWithoutEmpresaNestedInput
+    fornecedores?: FornecedorUpdateManyWithoutEmpresaNestedInput
+    modelos_documento?: ModeloDocumentoUpdateManyWithoutEmpresaNestedInput
+    eventos?: EventoUpdateManyWithoutEmpresaNestedInput
+    registros_auditoria?: RegistroAuditoriaUpdateManyWithoutEmpresaNestedInput
+    notificacoes?: NotificacaoUpdateManyWithoutEmpresaNestedInput
+    notas_fiscais?: NotaFiscalUpdateManyWithoutEmpresaNestedInput
+    diagnosticos?: DiagnosticoUpdateManyWithoutEmpresaNestedInput
+    etiquetas_tarefa?: EtiquetaTarefaUpdateManyWithoutEmpresaNestedInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUpdateManyWithoutEmpresaNestedInput
+    etapas_crm?: EtapaCrmUpdateManyWithoutEmpresaNestedInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUpdateManyWithoutEmpresaNestedInput
+    centros_custo?: CentroCustoUpdateManyWithoutEmpresaNestedInput
+    diagnostico_templates?: DiagnosticoTemplateUpdateManyWithoutEmpresaNestedInput
+    assinaturas?: AssinaturaUpdateManyWithoutEmpresaNestedInput
+    campanhas_cupom?: CampanhaCupomUpdateManyWithoutEmpresaNestedInput
+    reembolsos?: ReembolsoUpdateManyWithoutEmpresaNestedInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUpdateOneWithoutEmpresaNestedInput
+    mentorias?: MentoriaUpdateManyWithoutEmpresaNestedInput
+  }
+
+  export type EmpresaUncheckedUpdateWithoutArato_oportunidadesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    logo_url?: NullableStringFieldUpdateOperationsInput | string | null
+    plano?: EnumPlanoTipoFieldUpdateOperationsInput | $Enums.PlanoTipo
+    status?: EnumStatusEmpresaFieldUpdateOperationsInput | $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    membros?: MembroEmpresaUncheckedUpdateManyWithoutEmpresaNestedInput
+    perfis?: PerfilUncheckedUpdateManyWithoutEmpresaNestedInput
+    convites?: ConviteEmpresaUncheckedUpdateManyWithoutEmpresaNestedInput
+    convites_cliente?: ConviteClienteUncheckedUpdateManyWithoutEmpresaNestedInput
+    clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
+    servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
+    contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
+    documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    plano_contas?: PlanoDeContasUncheckedUpdateManyWithoutEmpresaNestedInput
+    contas_bancarias?: ContaBancariaUncheckedUpdateManyWithoutEmpresaNestedInput
+    transferencias_tesouraria?: TransferenciaTesourariaUncheckedUpdateManyWithoutEmpresaNestedInput
+    boletos?: BoletoUncheckedUpdateManyWithoutEmpresaNestedInput
+    recebiveis?: RecebivelUncheckedUpdateManyWithoutEmpresaNestedInput
+    contas_pagar?: ContaPagarUncheckedUpdateManyWithoutEmpresaNestedInput
+    fornecedores?: FornecedorUncheckedUpdateManyWithoutEmpresaNestedInput
+    modelos_documento?: ModeloDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    eventos?: EventoUncheckedUpdateManyWithoutEmpresaNestedInput
+    registros_auditoria?: RegistroAuditoriaUncheckedUpdateManyWithoutEmpresaNestedInput
+    notificacoes?: NotificacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    notas_fiscais?: NotaFiscalUncheckedUpdateManyWithoutEmpresaNestedInput
+    diagnosticos?: DiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    etiquetas_tarefa?: EtiquetaTarefaUncheckedUpdateManyWithoutEmpresaNestedInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    etapas_crm?: EtapaCrmUncheckedUpdateManyWithoutEmpresaNestedInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    centros_custo?: CentroCustoUncheckedUpdateManyWithoutEmpresaNestedInput
+    diagnostico_templates?: DiagnosticoTemplateUncheckedUpdateManyWithoutEmpresaNestedInput
+    assinaturas?: AssinaturaUncheckedUpdateManyWithoutEmpresaNestedInput
+    campanhas_cupom?: CampanhaCupomUncheckedUpdateManyWithoutEmpresaNestedInput
+    reembolsos?: ReembolsoUncheckedUpdateManyWithoutEmpresaNestedInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUncheckedUpdateOneWithoutEmpresaNestedInput
+    mentorias?: MentoriaUncheckedUpdateManyWithoutEmpresaNestedInput
+  }
+
   export type MembroEmpresaCreateManyEmpresaInput = {
     id?: string
     usuario_id: string
@@ -157264,6 +159284,17 @@ export namespace Prisma {
     tags?: LeadCreatetagsInput | string[]
     criado_em?: Date | string
     atualizado_em?: Date | string
+  }
+
+  export type AratoOportunidadeCreateManyEmpresaInput = {
+    id: string
+    interesse: $Enums.AratoInteresse
+    conta_arato_id?: string | null
+    nome: string
+    fazenda?: string | null
+    email?: string | null
+    telefone?: string | null
+    criado_em?: Date | string
   }
 
   export type PropostaCreateManyEmpresaInput = {
@@ -158122,6 +160153,39 @@ export namespace Prisma {
     tags?: LeadUpdatetagsInput | string[]
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoOportunidadeUpdateWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    fazenda?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoOportunidadeUncheckedUpdateWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    fazenda?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoOportunidadeUncheckedUpdateManyWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    fazenda?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PropostaUpdateWithoutEmpresaInput = {

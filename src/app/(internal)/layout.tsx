@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
+import { verificarVinculoArato } from "@/lib/arato/empresa";
 import AppShell from "@/components/app-sidebar";
 
 export default async function InternalLayout({
@@ -20,7 +21,7 @@ export default async function InternalLayout({
   const empresaId = cookieStore.get("empresa_ativa")?.value;
   if (!empresaId) redirect("/selecionar-empresa");
 
-  const [usuario, empresa, notificacoes, acessoMentorias] = await Promise.all([
+  const [usuario, empresa, notificacoes, acessoArato, acessoMentorias] = await Promise.all([
     prisma.usuario.findUnique({
       where: { id: user.id },
       select: { nome: true, avatar_url: true },
@@ -46,6 +47,7 @@ export default async function InternalLayout({
         criado_em: true,
       },
     }),
+    verificarVinculoArato(user.id, empresaId),
     prisma.membroEmpresa.count({
       where: {
         empresa_id: empresaId, usuario_id: user.id, ativo: true,
@@ -67,6 +69,7 @@ export default async function InternalLayout({
       empresaId={empresaId}
       usuarioId={user.id}
       acessoMentorias={acessoMentorias > 0}
+      acessoArato={Boolean(acessoArato)}
     >
       {children}
     </AppShell>

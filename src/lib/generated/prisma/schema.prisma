@@ -43,6 +43,7 @@ model Empresa {
   clientes                  Cliente[]
   servicos                  Servico[]
   leads                     Lead[]
+  arato_oportunidades       AratoOportunidade[]
   propostas                 Proposta[]
   contratos                 Contrato[]
   contrato_aditivos         ContratoAditivo[]
@@ -1757,4 +1758,28 @@ model PortalAlunoConvite {
   @@index([aluno_id])
   @@index([expira_em])
   @@map("portal_aluno_convites")
+}
+
+// ─── Gestão Arato ───────────────────────────────────────────────────────────
+
+enum AratoInteresse {
+  TESTE
+  DEMONSTRACAO
+}
+
+model AratoOportunidade {
+  id             String         @id
+  empresa_id     String
+  interesse      AratoInteresse
+  conta_arato_id String?
+  nome           String
+  fazenda        String?
+  email          String?
+  telefone       String?
+  criado_em      DateTime       @default(now())
+
+  empresa Empresa @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
+
+  @@index([empresa_id, interesse, criado_em])
+  @@map("arato_oportunidades")
 }
