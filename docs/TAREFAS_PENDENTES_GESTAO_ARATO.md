@@ -54,7 +54,9 @@ A decisão de 03/12/2026 substitui a proposta anterior de reaproveitar o CRM, os
 - [x] Registrar o aceite já recebido do cliente e criar um rascunho de contrato próprio com os valores da proposta aceita.
 - [x] Registrar no contrato a data e a referência de uma assinatura concluída. A minuta assinada fica disponível para consulta.
 - [ ] Definir o canal de aceite do cliente, os modelos de contrato e a integração para assinatura.
-- [ ] Confirmar preços, regras de contratação e a integração que libera o acesso após o aceite.
+- [x] Aplicar manualmente o pacote e os adicionais contratados à conta vinculada, com confirmação do Arato.
+- [ ] Confirmar preços, regras de contratação e quando ativar ou bloquear o acesso à conta.
+- [ ] Homologar a aplicação do pacote em uma conta de teste.
 
 ## Decisões em aberto
 

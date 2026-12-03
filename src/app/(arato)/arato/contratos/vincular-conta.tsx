@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -10,7 +11,7 @@ import { formatarSituacaoContaArato } from "@/lib/arato/apresentacao";
 import type { CatalogoArato, ContaComercialArato } from "@/lib/arato/catalogo";
 import { esquemaVinculoContaArato, type VinculoContaArato } from "@/lib/arato/contratos";
 
-export default function VincularContaArato({ inicial, cliente, contas, catalogo, contaVinculada, sugestao, pacote, adicionais }: {
+export default function VincularContaArato({ inicial, cliente, contas, catalogo, contaVinculada, sugestao, pacote, adicionais, aplicadoEm }: {
   inicial: VinculoContaArato;
   cliente: string;
   contas: ContaComercialArato[] | null;
@@ -19,14 +20,19 @@ export default function VincularContaArato({ inicial, cliente, contas, catalogo,
   sugestao: string | null;
   pacote: { id: string; nome: string };
   adicionais: { id: string; nome: string }[] | null;
+  aplicadoEm: string | null;
 }) {
   const router = useRouter();
-  const { register, control, setError, handleSubmit, formState } = useForm({
+  const [aplicando, setAplicando] = useState(false);
+  const [confirmacao, setConfirmacao] = useState("");
+  const { register, control, setError, clearErrors, handleSubmit, formState } = useForm({
     defaultValues: inicial,
     resolver: zodResolver(esquemaVinculoContaArato),
   });
   const contaId = useWatch({ control, name: "conta_arato_id" });
   const conta = contas?.find(item => item.id === contaId);
+  const ocupada = aplicando || formState.isSubmitting;
+  const revisandoVinculo = Boolean(conta && conta.id === contaVinculada);
   const nomesPacotes = new Map(catalogo?.pacotes.map(item => [item.id, item.nome]));
   const extrasCatalogo = new Map(catalogo?.add_ons.map(item => [item.id, item]));
   const pacoteConta = catalogo?.pacotes.find(item => item.id === conta?.pacote);
@@ -65,8 +71,33 @@ export default function VincularContaArato({ inicial, cliente, contas, catalogo,
     }
   }
 
+  async function aplicar() {
+    if (!revisandoVinculo || !contaVinculada || ocupada) return;
+    setAplicando(true);
+    clearErrors("root");
+    setConfirmacao("");
+    try {
+      const resposta = await fetch("/api/arato/contratos/pacote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: inicial.id, versao: inicial.versao, conta_arato_id: contaVinculada }),
+      });
+      const resultado = await resposta.json();
+      if (!resposta.ok || !resultado.ok) {
+        setError("root", { message: resultado.erro ?? "Não foi possível aplicar o pacote contratado." });
+        return;
+      }
+      setConfirmacao(resultado.alterado ? "Pacote e adicionais contratados aplicados." : "A configuração do contrato já estava aplicada.");
+      router.refresh();
+    } catch {
+      setError("root", { message: "O Arato não confirmou a aplicação. Tente novamente." });
+    } finally {
+      setAplicando(false);
+    }
+  }
+
   return (
-    <Dialog open onOpenChange={aberto => { if (!aberto && !formState.isSubmitting) fechar(); }}>
+    <Dialog open onOpenChange={aberto => { if (!aberto && !ocupada) fechar(); }}>
       <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{contaVinculada ? "Revisar vínculo com o Arato" : "Vincular conta do Arato"}</DialogTitle>
@@ -78,7 +109,7 @@ export default function VincularContaArato({ inicial, cliente, contas, catalogo,
           {vinculoAusente && <p role="status">A conta vinculada não aparece na carteira atual.</p>}
           <div className="grid gap-1 font-medium">
             <label htmlFor="arato-contrato-conta">Conta no Arato</label>
-            <select id="arato-contrato-conta" className="rounded-md border px-3 py-2"
+            <select id="arato-contrato-conta" className="rounded-md border px-3 py-2" disabled={ocupada}
               {...register("conta_arato_id", { setValueAs: valor => valor || null })}>
               <option value="">{contaVinculada ? "Remover vínculo atual" : "Selecione uma conta"}</option>
               {contaVinculada && (contas === null || vinculoAusente) && (
@@ -107,13 +138,22 @@ export default function VincularContaArato({ inicial, cliente, contas, catalogo,
               </dl>
             </div>
           )}
+          {revisandoVinculo && (
+            <div className="grid justify-items-start gap-2 border-t pt-3 text-sm">
+              {aplicadoEm && <p>Última aplicação confirmada em {aplicadoEm}.</p>}
+              <Button type="button" onClick={aplicar} disabled={ocupada}>
+                {aplicando ? "Aplicando…" : "Aplicar pacote contratado"}
+              </Button>
+              {confirmacao && <p role="status">{confirmacao}</p>}
+            </div>
+          )}
           {formState.errors.root?.message && <p role="alert" className="text-red-700">{formState.errors.root.message}</p>}
           <DialogFooter>
             {conta?.id === contaVinculada && (
               <Link href={`/arato/implantacao?conta=${contaVinculada}`} className="mr-auto px-2 py-2 text-sm font-medium underline">Abrir implantação</Link>
             )}
-            <Button type="button" variant="outline" onClick={fechar} disabled={formState.isSubmitting}>Fechar</Button>
-            <Button type="submit" disabled={formState.isSubmitting || (!contaVinculada && !conta) || contaId === contaVinculada}>
+            <Button type="button" variant="outline" onClick={fechar} disabled={ocupada}>Fechar</Button>
+            <Button type="submit" disabled={ocupada || (!contaVinculada && !conta) || contaId === contaVinculada}>
               {formState.isSubmitting ? "Salvando…" : contaVinculada && !contaId ? "Remover vínculo" : "Confirmar vínculo"}
             </Button>
           </DialogFooter>

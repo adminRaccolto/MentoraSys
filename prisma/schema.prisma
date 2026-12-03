@@ -1869,6 +1869,8 @@ model AratoContrato {
   conta_arato_id    String?
   conta_vinculada_em DateTime?
   conta_vinculada_por String?
+  pacote_aplicado_em DateTime?
+  pacote_aplicado_por String?
   data_aceite       DateTime @db.Date
   referencia_aceite String
   registrado_por    String

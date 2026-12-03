@@ -41,6 +41,8 @@ export async function PUT(request: Request) {
       conta_arato_id,
       conta_vinculada_em: conta_arato_id ? new Date() : null,
       conta_vinculada_por: conta_arato_id ? empresa.usuarioId : null,
+      pacote_aplicado_em: null,
+      pacote_aplicado_por: null,
     },
   });
   if (atualizados.count !== 1) {

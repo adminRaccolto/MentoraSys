@@ -32,3 +32,9 @@ export const esquemaVinculoContaArato = z.object({
 });
 
 export type VinculoContaArato = z.infer<typeof esquemaVinculoContaArato>;
+
+export const esquemaAplicarPacoteArato = z.object({
+  id: z.uuid(),
+  versao: z.iso.datetime(),
+  conta_arato_id: z.uuid(),
+});

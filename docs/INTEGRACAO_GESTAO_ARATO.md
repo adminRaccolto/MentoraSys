@@ -35,3 +35,10 @@ A migração `20261203000006_gestao_arato_faturamento` acrescenta o registro da 
 ## Vínculo do contrato com o Arato
 
 A migração `20261203000007_gestao_arato_vinculo_conta` adiciona o vínculo entre um contrato assinado e uma conta da carteira comercial. O sistema sugere a conta de teste quando ela veio da mesma oportunidade. A equipe confirma ou ajusta o vínculo em Contratos e pode abrir a implantação da conta vinculada. Pacote, adicionais e situação são consultados no Arato para conferência. O vínculo guarda o ID da conta e a autoria da última vinculação.
+
+
+## Aplicação do pacote contratado
+
+A migração `20261203000008_gestao_arato_aplicacao_pacote` guarda a última aplicação confirmada no MentoraSys. No AgroField, a seção 470 de `supabase_migrations.sql` cria a operação atômica usada por `PUT /api/gestao/v1/contas/{id}/pacote-contratado`. A mesma chave de gestão do catálogo autentica a integração entre servidores.
+
+Para homologar, vincule um contrato assinado a uma conta de teste, abra **Revisar vínculo** e confirme **Aplicar pacote contratado**. Confira a atualização de pacote e adicionais no Arato e a confirmação exibida no contrato. A operação atua sobre o pacote e os adicionais solicitados pela proposta aceita.

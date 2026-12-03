@@ -1149,6 +1149,8 @@ exports.Prisma.AratoContratoScalarFieldEnum = {
   conta_arato_id: 'conta_arato_id',
   conta_vinculada_em: 'conta_vinculada_em',
   conta_vinculada_por: 'conta_vinculada_por',
+  pacote_aplicado_em: 'pacote_aplicado_em',
+  pacote_aplicado_por: 'pacote_aplicado_por',
   data_aceite: 'data_aceite',
   referencia_aceite: 'referencia_aceite',
   registrado_por: 'registrado_por',

@@ -18,6 +18,10 @@ const incluirProposta = {
   proposta: { include: { oportunidade: { select: { nome: true, fazenda: true, conta_arato_id: true } } } },
 } as const;
 
+const dataHoraCuiaba = new Intl.DateTimeFormat("pt-BR", {
+  dateStyle: "short", timeStyle: "short", timeZone: "America/Cuiaba",
+});
+
 const dataFormatada = (data: Date) => formatarDataArato(data.toISOString().slice(0, 10));
 
 export default async function ContratosArato({ searchParams }: {
@@ -116,7 +120,7 @@ export default async function ContratosArato({ searchParams }: {
         />
       )}
       {rascunho && vincular && (
-        <VincularContaArato key={rascunho.id} cliente={rascunho.proposta.oportunidade.fazenda || rascunho.proposta.oportunidade.nome}
+        <VincularContaArato key={rascunho.atualizado_em.toISOString()} cliente={rascunho.proposta.oportunidade.fazenda || rascunho.proposta.oportunidade.nome}
           inicial={{
             id: rascunho.id, versao: rascunho.atualizado_em.toISOString(),
             conta_arato_id: rascunho.conta_arato_id ?? sugestaoDisponivel,
@@ -125,6 +129,7 @@ export default async function ContratosArato({ searchParams }: {
           catalogo={catalogo?.estado === "ok" ? catalogo.dados : null}
           pacote={{ id: rascunho.proposta.pacote_id, nome: rascunho.proposta.pacote_nome }}
           adicionais={adicionais.success ? adicionais.data : null}
+          aplicadoEm={rascunho.pacote_aplicado_em ? dataHoraCuiaba.format(rascunho.pacote_aplicado_em) : null}
         />
       )}
       {rascunho && !registrar && !vincular && (

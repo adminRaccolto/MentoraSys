@@ -40,9 +40,9 @@ const schemaClientes = z.object({
   })),
 });
 
-type RespostaArato<T> = { estado: "ok"; dados: T } | { estado: "sem_configuracao" | "indisponivel" };
+type RespostaArato<T> = { estado: "ok"; dados: T } | { estado: "sem_configuracao" | "indisponivel" | "recusado" | "nao_encontrado" };
 
-async function consultarArato<S extends z.ZodType>(caminho: string, schema: S): Promise<RespostaArato<z.output<S>>> {
+async function consultarArato<S extends z.ZodType>(caminho: string, schema: S, corpo?: object): Promise<RespostaArato<z.output<S>>> {
   const chave = process.env.GESTAO_ARATO_API_KEY?.trim();
   if (!chave || chave.length < 32) return { estado: "sem_configuracao" };
 
@@ -50,11 +50,23 @@ async function consultarArato<S extends z.ZodType>(caminho: string, schema: S): 
     const url = new URL(caminho, "https://web.arato.agr.br/api/gestao/v1/");
     const resposta = await fetch(url, {
       cache: "no-store",
-      headers: { Accept: "application/json", "x-gestao-key": chave },
+      method: corpo ? "PUT" : "GET",
+      headers: {
+        Accept: "application/json", "x-gestao-key": chave,
+        ...(corpo ? { "Content-Type": "application/json" } : {}),
+      },
+      body: corpo ? JSON.stringify(corpo) : undefined,
       redirect: "error",
       signal: AbortSignal.timeout(7000),
     });
-    if (!resposta.ok) return { estado: "indisponivel" };
+    if (!resposta.ok) {
+      if (corpo && resposta.status === 422) return { estado: "recusado" };
+      if (corpo && resposta.status === 404) {
+        const erro = await resposta.json().catch(() => null);
+        if (erro?.ok === false) return { estado: "nao_encontrado" };
+      }
+      return { estado: "indisponivel" };
+    }
 
     const resultado = schema.safeParse(await resposta.json());
     return resultado.success ? { estado: "ok", dados: resultado.data } : { estado: "indisponivel" };
@@ -73,3 +85,11 @@ export function consultarClientesArato() {
 
 export type CatalogoArato = z.output<typeof schemaCatalogo>;
 export type ContaComercialArato = z.output<typeof schemaClientes>["contas"][number];
+
+const schemaAplicacaoPacote = z.object({ ok: z.literal(true), alterado: z.boolean() });
+
+export function aplicarPacoteContratadoArato(contaId: string, pacote: string, adicionais: string[]) {
+  return consultarArato(`contas/${encodeURIComponent(contaId)}/pacote-contratado`, schemaAplicacaoPacote, {
+    pacote, add_ons: adicionais,
+  });
+}
