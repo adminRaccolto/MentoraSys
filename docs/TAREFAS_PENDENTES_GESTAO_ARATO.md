@@ -27,7 +27,9 @@ A decisão de 03/12/2026 substitui a proposta anterior de reaproveitar o CRM, os
 ## Clientes
 
 - [x] Implementar a consulta à carteira comercial do Arato em Clientes, com pacote, situação, vencimento, adicionais e mensalidade cadastrada.
-- [ ] Publicar a rota de carteira comercial no Arato e conferir os dados exibidos no ambiente da AGB.
+- [x] Confirmar a disponibilidade da rota de carteira comercial no Arato.
+- [x] Vincular contratos assinados a contas existentes, sugerir a conta de teste e conferir o pacote e os adicionais antes de abrir a implantação.
+- [ ] Homologar a carteira e o vínculo no ambiente da AGB.
 
 ## Automação comercial para uma etapa posterior
 

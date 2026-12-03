@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { exigirAcessoArato } from "@/lib/arato/empresa";
+import { prisma } from "@/lib/prisma";
 import { consultarCatalogoArato, consultarClientesArato } from "@/lib/arato/catalogo";
-import { formatarDataArato, moedaArato } from "@/lib/arato/apresentacao";
+import { formatarDataArato, formatarSituacaoContaArato, moedaArato, situacoesContaArato } from "@/lib/arato/apresentacao";
 
 export const metadata: Metadata = { title: "Clientes" };
-
-const situacoes: Record<string, string> = {
-  trial: "Em teste",
-  ativo: "Ativo",
-  inativo: "Inativo",
-  inadimplente: "Inadimplente",
-  pro_bono: "Pro bono",
-  cancelado: "Cancelado",
-};
 
 export default async function ClientesArato({ searchParams }: {
   searchParams: Promise<{ situacao?: string }>;
 }) {
-  await exigirAcessoArato();
+  const empresa = await exigirAcessoArato();
   const { situacao } = await searchParams;
   const [resposta, catalogo] = await Promise.all([consultarClientesArato(), consultarCatalogoArato()]);
 
@@ -37,10 +29,16 @@ export default async function ClientesArato({ searchParams }: {
 
   const pacotes = new Map(catalogo.estado === "ok" ? catalogo.dados.pacotes.map(item => [item.id, item.nome]) : []);
   const adicionais = new Map(catalogo.estado === "ok" ? catalogo.dados.add_ons.map(item => [item.id, item.nome]) : []);
-  const filtro = situacao && Object.hasOwn(situacoes, situacao) ? situacao : "";
+  const filtro = situacao && Object.hasOwn(situacoesContaArato, situacao) ? situacao : "";
   const contas = resposta.dados.contas
     .filter(conta => !filtro || conta.status === filtro)
     .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+  const vinculos = await prisma.aratoContrato.groupBy({
+    by: ["conta_arato_id"],
+    where: { empresa_id: empresa.id, conta_arato_id: { in: contas.map(conta => conta.id) } },
+    _count: { _all: true },
+  });
+  const contratosPorConta = new Map(vinculos.map(item => [item.conta_arato_id, item._count._all]));
 
   return (
     <>
@@ -52,7 +50,7 @@ export default async function ClientesArato({ searchParams }: {
           Situação
           <select name="situacao" defaultValue={filtro} className="min-h-10 rounded-md border border-[#cedbd1] bg-white px-3">
             <option value="">Todas</option>
-            {Object.entries(situacoes).map(([valor, nome]) => <option key={valor} value={valor}>{nome}</option>)}
+            {Object.entries(situacoesContaArato).map(([valor, nome]) => <option key={valor} value={valor}>{nome}</option>)}
           </select>
         </label>
         <button type="submit" className="min-h-10 rounded-md bg-[#234d43] px-4 text-sm font-medium text-white">Filtrar</button>
@@ -65,7 +63,7 @@ export default async function ClientesArato({ searchParams }: {
           <table className="w-full min-w-[48rem] text-left text-sm">
             <thead className="bg-[#eaf1eb] text-[#435b52]">
               <tr>
-                {["Conta", "Situação", "Pacote", "Adicionais", "Vencimento", "Mensalidade", "Implantação"].map(titulo => (
+                {["Conta", "Situação", "Pacote", "Adicionais", "Vencimento", "Mensalidade", "Contratos", "Implantação"].map(titulo => (
                   <th key={titulo} scope="col" className="px-4 py-3 font-semibold">{titulo}</th>
                 ))}
               </tr>
@@ -75,13 +73,18 @@ export default async function ClientesArato({ searchParams }: {
                 <tr key={conta.id}>
                   <th scope="row" className="px-4 py-3 font-semibold">{conta.nome}</th>
                   <td className="px-4 py-3">
-                    {conta.status ? (Object.hasOwn(situacoes, conta.status) ? situacoes[conta.status] : conta.status) : "—"}
+                    {formatarSituacaoContaArato(conta.status)}
                     {conta.pro_bono && conta.status !== "pro_bono" && <span className="block text-[#435b52]">Pro bono</span>}
                   </td>
                   <td className="px-4 py-3">{conta.pacote ? pacotes.get(conta.pacote) ?? conta.pacote : "—"}</td>
                   <td className="px-4 py-3">{conta.add_ons.map(id => adicionais.get(id) ?? id).join(", ") || "—"}</td>
                   <td className="whitespace-nowrap px-4 py-3">{formatarDataArato(conta.data_vencimento)}</td>
                   <td className="whitespace-nowrap px-4 py-3">{conta.valor_mensalidade == null ? "—" : moedaArato.format(conta.valor_mensalidade)}</td>
+                  <td className="px-4 py-3">
+                    {contratosPorConta.has(conta.id)
+                      ? <Link href={`/arato/contratos?conta=${conta.id}`} className="underline">{contratosPorConta.get(conta.id)}</Link>
+                      : "—"}
+                  </td>
                   <td className="px-4 py-3">
                     <Link href={`/arato/implantacao?conta=${conta.id}`} className="underline">Abrir</Link>
                   </td>

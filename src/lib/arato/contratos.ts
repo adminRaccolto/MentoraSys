@@ -24,3 +24,11 @@ export const esquemaAssinaturaArato = z.object({
 });
 
 export type AssinaturaArato = z.infer<typeof esquemaAssinaturaArato>;
+
+export const esquemaVinculoContaArato = z.object({
+  id: z.uuid(),
+  versao: z.iso.datetime(),
+  conta_arato_id: z.uuid().nullable(),
+});
+
+export type VinculoContaArato = z.infer<typeof esquemaVinculoContaArato>;

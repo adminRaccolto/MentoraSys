@@ -30,3 +30,8 @@ A migração `20261203000005_gestao_arato_contratos` acrescenta o registro de ac
 ## Assinatura registrada e faturamento manual
 
 A migração `20261203000006_gestao_arato_faturamento` acrescenta o registro da assinatura já concluída e vincula as mensalidades do Faturamento aos títulos de Contas a Receber. Na homologação, registre uma assinatura simulada, lance a mensalidade correspondente e confira sua baixa pelo Financeiro. Repita o lançamento com o mesmo contrato e mês para conferir a proteção contra duplicidade. A emissão de cobrança e a assinatura eletrônica permanecem etapas separadas.
+
+
+## Vínculo do contrato com o Arato
+
+A migração `20261203000007_gestao_arato_vinculo_conta` adiciona o vínculo entre um contrato assinado e uma conta da carteira comercial. O sistema sugere a conta de teste quando ela veio da mesma oportunidade. A equipe confirma ou ajusta o vínculo em Contratos e pode abrir a implantação da conta vinculada. Pacote, adicionais e situação são consultados no Arato para conferência. O vínculo guarda o ID da conta e a autoria da última vinculação.

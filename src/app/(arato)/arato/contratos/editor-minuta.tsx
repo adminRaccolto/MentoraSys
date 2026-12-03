@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { esquemaMinutaArato, type MinutaArato } from "@/lib/arato/contratos";
 
-export default function EditorMinuta({ inicial, cliente, resumo, data, referencia, adicionais, observacoes, assinatura, podeFaturar }: {
+export default function EditorMinuta({ inicial, cliente, resumo, data, referencia, adicionais, observacoes, assinatura, podeFaturar, temContaVinculada }: {
   inicial: MinutaArato;
   cliente: string;
   resumo: string;
@@ -18,6 +18,7 @@ export default function EditorMinuta({ inicial, cliente, resumo, data, referenci
   observacoes: string | null;
   assinatura?: { data: string; referencia: string };
   podeFaturar: boolean;
+  temContaVinculada: boolean;
 }) {
   const router = useRouter();
   const { register, handleSubmit, setError, formState } = useForm({
@@ -71,6 +72,11 @@ export default function EditorMinuta({ inicial, cliente, resumo, data, referenci
           <DialogFooter>
             <Button type="button" variant="outline" onClick={fechar} disabled={formState.isSubmitting}>Fechar</Button>
             {!assinatura && <Button type="submit" disabled={formState.isSubmitting}>{formState.isSubmitting ? "Salvando…" : "Salvar minuta"}</Button>}
+            {assinatura && (
+              <Link href={`/arato/contratos?vinculo=${inicial.id}`} className="rounded-md border px-4 py-2 text-center text-sm font-medium">
+                {temContaVinculada ? "Revisar vínculo" : "Vincular conta"}
+              </Link>
+            )}
             {assinatura && podeFaturar && (
               <Link href={`/arato/faturamento?contrato=${inicial.id}`} className="rounded-md bg-[#234d43] px-4 py-2 text-center text-sm font-medium text-white">
                 Lançar mensalidade

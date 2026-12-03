@@ -72,3 +72,4 @@ export function consultarClientesArato() {
 }
 
 export type CatalogoArato = z.output<typeof schemaCatalogo>;
+export type ContaComercialArato = z.output<typeof schemaClientes>["contas"][number];

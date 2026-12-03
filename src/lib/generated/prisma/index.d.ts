@@ -102229,6 +102229,9 @@ export namespace Prisma {
     id: string | null
     empresa_id: string | null
     proposta_id: string | null
+    conta_arato_id: string | null
+    conta_vinculada_em: Date | null
+    conta_vinculada_por: string | null
     data_aceite: Date | null
     referencia_aceite: string | null
     registrado_por: string | null
@@ -102244,6 +102247,9 @@ export namespace Prisma {
     id: string | null
     empresa_id: string | null
     proposta_id: string | null
+    conta_arato_id: string | null
+    conta_vinculada_em: Date | null
+    conta_vinculada_por: string | null
     data_aceite: Date | null
     referencia_aceite: string | null
     registrado_por: string | null
@@ -102259,6 +102265,9 @@ export namespace Prisma {
     id: number
     empresa_id: number
     proposta_id: number
+    conta_arato_id: number
+    conta_vinculada_em: number
+    conta_vinculada_por: number
     data_aceite: number
     referencia_aceite: number
     registrado_por: number
@@ -102276,6 +102285,9 @@ export namespace Prisma {
     id?: true
     empresa_id?: true
     proposta_id?: true
+    conta_arato_id?: true
+    conta_vinculada_em?: true
+    conta_vinculada_por?: true
     data_aceite?: true
     referencia_aceite?: true
     registrado_por?: true
@@ -102291,6 +102303,9 @@ export namespace Prisma {
     id?: true
     empresa_id?: true
     proposta_id?: true
+    conta_arato_id?: true
+    conta_vinculada_em?: true
+    conta_vinculada_por?: true
     data_aceite?: true
     referencia_aceite?: true
     registrado_por?: true
@@ -102306,6 +102321,9 @@ export namespace Prisma {
     id?: true
     empresa_id?: true
     proposta_id?: true
+    conta_arato_id?: true
+    conta_vinculada_em?: true
+    conta_vinculada_por?: true
     data_aceite?: true
     referencia_aceite?: true
     registrado_por?: true
@@ -102394,6 +102412,9 @@ export namespace Prisma {
     id: string
     empresa_id: string
     proposta_id: string
+    conta_arato_id: string | null
+    conta_vinculada_em: Date | null
+    conta_vinculada_por: string | null
     data_aceite: Date
     referencia_aceite: string
     registrado_por: string
@@ -102426,6 +102447,9 @@ export namespace Prisma {
     id?: boolean
     empresa_id?: boolean
     proposta_id?: boolean
+    conta_arato_id?: boolean
+    conta_vinculada_em?: boolean
+    conta_vinculada_por?: boolean
     data_aceite?: boolean
     referencia_aceite?: boolean
     registrado_por?: boolean
@@ -102445,6 +102469,9 @@ export namespace Prisma {
     id?: boolean
     empresa_id?: boolean
     proposta_id?: boolean
+    conta_arato_id?: boolean
+    conta_vinculada_em?: boolean
+    conta_vinculada_por?: boolean
     data_aceite?: boolean
     referencia_aceite?: boolean
     registrado_por?: boolean
@@ -102462,6 +102489,9 @@ export namespace Prisma {
     id?: boolean
     empresa_id?: boolean
     proposta_id?: boolean
+    conta_arato_id?: boolean
+    conta_vinculada_em?: boolean
+    conta_vinculada_por?: boolean
     data_aceite?: boolean
     referencia_aceite?: boolean
     registrado_por?: boolean
@@ -102479,6 +102509,9 @@ export namespace Prisma {
     id?: boolean
     empresa_id?: boolean
     proposta_id?: boolean
+    conta_arato_id?: boolean
+    conta_vinculada_em?: boolean
+    conta_vinculada_por?: boolean
     data_aceite?: boolean
     referencia_aceite?: boolean
     registrado_por?: boolean
@@ -102490,7 +102523,7 @@ export namespace Prisma {
     atualizado_em?: boolean
   }
 
-  export type AratoContratoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "proposta_id" | "data_aceite" | "referencia_aceite" | "registrado_por" | "assinado_em" | "referencia_assinatura" | "assinatura_registrada_por" | "minuta" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoContrato"]>
+  export type AratoContratoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "proposta_id" | "conta_arato_id" | "conta_vinculada_em" | "conta_vinculada_por" | "data_aceite" | "referencia_aceite" | "registrado_por" | "assinado_em" | "referencia_assinatura" | "assinatura_registrada_por" | "minuta" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoContrato"]>
   export type AratoContratoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     proposta?: boolean | AratoPropostaDefaultArgs<ExtArgs>
@@ -102517,6 +102550,9 @@ export namespace Prisma {
       id: string
       empresa_id: string
       proposta_id: string
+      conta_arato_id: string | null
+      conta_vinculada_em: Date | null
+      conta_vinculada_por: string | null
       data_aceite: Date
       referencia_aceite: string
       registrado_por: string
@@ -102955,6 +102991,9 @@ export namespace Prisma {
     readonly id: FieldRef<"AratoContrato", 'String'>
     readonly empresa_id: FieldRef<"AratoContrato", 'String'>
     readonly proposta_id: FieldRef<"AratoContrato", 'String'>
+    readonly conta_arato_id: FieldRef<"AratoContrato", 'String'>
+    readonly conta_vinculada_em: FieldRef<"AratoContrato", 'DateTime'>
+    readonly conta_vinculada_por: FieldRef<"AratoContrato", 'String'>
     readonly data_aceite: FieldRef<"AratoContrato", 'DateTime'>
     readonly referencia_aceite: FieldRef<"AratoContrato", 'String'>
     readonly registrado_por: FieldRef<"AratoContrato", 'String'>
@@ -104672,6 +104711,9 @@ export namespace Prisma {
     id: 'id',
     empresa_id: 'empresa_id',
     proposta_id: 'proposta_id',
+    conta_arato_id: 'conta_arato_id',
+    conta_vinculada_em: 'conta_vinculada_em',
+    conta_vinculada_por: 'conta_vinculada_por',
     data_aceite: 'data_aceite',
     referencia_aceite: 'referencia_aceite',
     registrado_por: 'registrado_por',
@@ -112204,6 +112246,9 @@ export namespace Prisma {
     id?: StringFilter<"AratoContrato"> | string
     empresa_id?: StringFilter<"AratoContrato"> | string
     proposta_id?: StringFilter<"AratoContrato"> | string
+    conta_arato_id?: StringNullableFilter<"AratoContrato"> | string | null
+    conta_vinculada_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    conta_vinculada_por?: StringNullableFilter<"AratoContrato"> | string | null
     data_aceite?: DateTimeFilter<"AratoContrato"> | Date | string
     referencia_aceite?: StringFilter<"AratoContrato"> | string
     registrado_por?: StringFilter<"AratoContrato"> | string
@@ -112222,6 +112267,9 @@ export namespace Prisma {
     id?: SortOrder
     empresa_id?: SortOrder
     proposta_id?: SortOrder
+    conta_arato_id?: SortOrderInput | SortOrder
+    conta_vinculada_em?: SortOrderInput | SortOrder
+    conta_vinculada_por?: SortOrderInput | SortOrder
     data_aceite?: SortOrder
     referencia_aceite?: SortOrder
     registrado_por?: SortOrder
@@ -112245,6 +112293,9 @@ export namespace Prisma {
     NOT?: AratoContratoWhereInput | AratoContratoWhereInput[]
     empresa_id?: StringFilter<"AratoContrato"> | string
     proposta_id?: StringFilter<"AratoContrato"> | string
+    conta_arato_id?: StringNullableFilter<"AratoContrato"> | string | null
+    conta_vinculada_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    conta_vinculada_por?: StringNullableFilter<"AratoContrato"> | string | null
     data_aceite?: DateTimeFilter<"AratoContrato"> | Date | string
     referencia_aceite?: StringFilter<"AratoContrato"> | string
     registrado_por?: StringFilter<"AratoContrato"> | string
@@ -112263,6 +112314,9 @@ export namespace Prisma {
     id?: SortOrder
     empresa_id?: SortOrder
     proposta_id?: SortOrder
+    conta_arato_id?: SortOrderInput | SortOrder
+    conta_vinculada_em?: SortOrderInput | SortOrder
+    conta_vinculada_por?: SortOrderInput | SortOrder
     data_aceite?: SortOrder
     referencia_aceite?: SortOrder
     registrado_por?: SortOrder
@@ -112284,6 +112338,9 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"AratoContrato"> | string
     empresa_id?: StringWithAggregatesFilter<"AratoContrato"> | string
     proposta_id?: StringWithAggregatesFilter<"AratoContrato"> | string
+    conta_arato_id?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
+    conta_vinculada_em?: DateTimeNullableWithAggregatesFilter<"AratoContrato"> | Date | string | null
+    conta_vinculada_por?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
     data_aceite?: DateTimeWithAggregatesFilter<"AratoContrato"> | Date | string
     referencia_aceite?: StringWithAggregatesFilter<"AratoContrato"> | string
     registrado_por?: StringWithAggregatesFilter<"AratoContrato"> | string
@@ -119902,6 +119959,9 @@ export namespace Prisma {
 
   export type AratoContratoCreateInput = {
     id?: string
+    conta_arato_id?: string | null
+    conta_vinculada_em?: Date | string | null
+    conta_vinculada_por?: string | null
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
@@ -119920,6 +119980,9 @@ export namespace Prisma {
     id?: string
     empresa_id: string
     proposta_id: string
+    conta_arato_id?: string | null
+    conta_vinculada_em?: Date | string | null
+    conta_vinculada_por?: string | null
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
@@ -119934,6 +119997,9 @@ export namespace Prisma {
 
   export type AratoContratoUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    conta_vinculada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    conta_vinculada_por?: NullableStringFieldUpdateOperationsInput | string | null
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
@@ -119952,6 +120018,9 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     empresa_id?: StringFieldUpdateOperationsInput | string
     proposta_id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    conta_vinculada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    conta_vinculada_por?: NullableStringFieldUpdateOperationsInput | string | null
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
@@ -119968,6 +120037,9 @@ export namespace Prisma {
     id?: string
     empresa_id: string
     proposta_id: string
+    conta_arato_id?: string | null
+    conta_vinculada_em?: Date | string | null
+    conta_vinculada_por?: string | null
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
@@ -119981,6 +120053,9 @@ export namespace Prisma {
 
   export type AratoContratoUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    conta_vinculada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    conta_vinculada_por?: NullableStringFieldUpdateOperationsInput | string | null
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
@@ -119996,6 +120071,9 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     empresa_id?: StringFieldUpdateOperationsInput | string
     proposta_id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    conta_vinculada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    conta_vinculada_por?: NullableStringFieldUpdateOperationsInput | string | null
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
@@ -125218,6 +125296,9 @@ export namespace Prisma {
     id?: SortOrder
     empresa_id?: SortOrder
     proposta_id?: SortOrder
+    conta_arato_id?: SortOrder
+    conta_vinculada_em?: SortOrder
+    conta_vinculada_por?: SortOrder
     data_aceite?: SortOrder
     referencia_aceite?: SortOrder
     registrado_por?: SortOrder
@@ -125233,6 +125314,9 @@ export namespace Prisma {
     id?: SortOrder
     empresa_id?: SortOrder
     proposta_id?: SortOrder
+    conta_arato_id?: SortOrder
+    conta_vinculada_em?: SortOrder
+    conta_vinculada_por?: SortOrder
     data_aceite?: SortOrder
     referencia_aceite?: SortOrder
     registrado_por?: SortOrder
@@ -125248,6 +125332,9 @@ export namespace Prisma {
     id?: SortOrder
     empresa_id?: SortOrder
     proposta_id?: SortOrder
+    conta_arato_id?: SortOrder
+    conta_vinculada_em?: SortOrder
+    conta_vinculada_por?: SortOrder
     data_aceite?: SortOrder
     referencia_aceite?: SortOrder
     registrado_por?: SortOrder
@@ -135116,6 +135203,9 @@ export namespace Prisma {
 
   export type AratoContratoCreateWithoutEmpresaInput = {
     id?: string
+    conta_arato_id?: string | null
+    conta_vinculada_em?: Date | string | null
+    conta_vinculada_por?: string | null
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
@@ -135132,6 +135222,9 @@ export namespace Prisma {
   export type AratoContratoUncheckedCreateWithoutEmpresaInput = {
     id?: string
     proposta_id: string
+    conta_arato_id?: string | null
+    conta_vinculada_em?: Date | string | null
+    conta_vinculada_por?: string | null
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
@@ -136921,6 +137014,9 @@ export namespace Prisma {
     id?: StringFilter<"AratoContrato"> | string
     empresa_id?: StringFilter<"AratoContrato"> | string
     proposta_id?: StringFilter<"AratoContrato"> | string
+    conta_arato_id?: StringNullableFilter<"AratoContrato"> | string | null
+    conta_vinculada_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    conta_vinculada_por?: StringNullableFilter<"AratoContrato"> | string | null
     data_aceite?: DateTimeFilter<"AratoContrato"> | Date | string
     referencia_aceite?: StringFilter<"AratoContrato"> | string
     registrado_por?: StringFilter<"AratoContrato"> | string
@@ -167209,6 +167305,9 @@ export namespace Prisma {
 
   export type AratoContratoCreateWithoutPropostaInput = {
     id?: string
+    conta_arato_id?: string | null
+    conta_vinculada_em?: Date | string | null
+    conta_vinculada_por?: string | null
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
@@ -167224,6 +167323,9 @@ export namespace Prisma {
 
   export type AratoContratoUncheckedCreateWithoutPropostaInput = {
     id?: string
+    conta_arato_id?: string | null
+    conta_vinculada_em?: Date | string | null
+    conta_vinculada_por?: string | null
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
@@ -167410,6 +167512,9 @@ export namespace Prisma {
 
   export type AratoContratoUpdateWithoutPropostaInput = {
     id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    conta_vinculada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    conta_vinculada_por?: NullableStringFieldUpdateOperationsInput | string | null
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
@@ -167425,6 +167530,9 @@ export namespace Prisma {
 
   export type AratoContratoUncheckedUpdateWithoutPropostaInput = {
     id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    conta_vinculada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    conta_vinculada_por?: NullableStringFieldUpdateOperationsInput | string | null
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
@@ -167790,6 +167898,9 @@ export namespace Prisma {
 
   export type AratoContratoCreateWithoutMensalidadesInput = {
     id?: string
+    conta_arato_id?: string | null
+    conta_vinculada_em?: Date | string | null
+    conta_vinculada_por?: string | null
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
@@ -167807,6 +167918,9 @@ export namespace Prisma {
     id?: string
     empresa_id: string
     proposta_id: string
+    conta_arato_id?: string | null
+    conta_vinculada_em?: Date | string | null
+    conta_vinculada_por?: string | null
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
@@ -167957,6 +168071,9 @@ export namespace Prisma {
 
   export type AratoContratoUpdateWithoutMensalidadesInput = {
     id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    conta_vinculada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    conta_vinculada_por?: NullableStringFieldUpdateOperationsInput | string | null
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
@@ -167974,6 +168091,9 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     empresa_id?: StringFieldUpdateOperationsInput | string
     proposta_id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    conta_vinculada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    conta_vinculada_por?: NullableStringFieldUpdateOperationsInput | string | null
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
@@ -168510,6 +168630,9 @@ export namespace Prisma {
   export type AratoContratoCreateManyEmpresaInput = {
     id?: string
     proposta_id: string
+    conta_arato_id?: string | null
+    conta_vinculada_em?: Date | string | null
+    conta_vinculada_por?: string | null
     data_aceite: Date | string
     referencia_aceite: string
     registrado_por: string
@@ -169535,6 +169658,9 @@ export namespace Prisma {
 
   export type AratoContratoUpdateWithoutEmpresaInput = {
     id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    conta_vinculada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    conta_vinculada_por?: NullableStringFieldUpdateOperationsInput | string | null
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
@@ -169551,6 +169677,9 @@ export namespace Prisma {
   export type AratoContratoUncheckedUpdateWithoutEmpresaInput = {
     id?: StringFieldUpdateOperationsInput | string
     proposta_id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    conta_vinculada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    conta_vinculada_por?: NullableStringFieldUpdateOperationsInput | string | null
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string
@@ -169566,6 +169695,9 @@ export namespace Prisma {
   export type AratoContratoUncheckedUpdateManyWithoutEmpresaInput = {
     id?: StringFieldUpdateOperationsInput | string
     proposta_id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    conta_vinculada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    conta_vinculada_por?: NullableStringFieldUpdateOperationsInput | string | null
     data_aceite?: DateTimeFieldUpdateOperationsInput | Date | string
     referencia_aceite?: StringFieldUpdateOperationsInput | string
     registrado_por?: StringFieldUpdateOperationsInput | string

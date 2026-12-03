@@ -1865,6 +1865,9 @@ model AratoContrato {
   id                        String    @id @default(uuid())
   empresa_id                String
   proposta_id               String
+  conta_arato_id            String?
+  conta_vinculada_em        DateTime?
+  conta_vinculada_por       String?
   data_aceite               DateTime  @db.Date
   referencia_aceite         String
   registrado_por            String
@@ -1883,5 +1886,6 @@ model AratoContrato {
   @@unique([empresa_id, id])
   @@unique([empresa_id, proposta_id])
   @@index([empresa_id, atualizado_em])
+  @@index([empresa_id, conta_arato_id])
   @@map("arato_contratos")
 }
