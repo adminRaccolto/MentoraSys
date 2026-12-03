@@ -24,22 +24,31 @@ A decisão de 03/12/2026 substitui a proposta anterior de reaproveitar o CRM, os
 - [x] No site e na confirmação do cadastro de teste, indicar a Olívia para dúvidas de uso.
 - [ ] Incluir a orientação sobre a Olívia na mensagem de envio do vídeo.
 
-### Automação comercial para uma etapa posterior
+## Clientes
+
+- [x] Implementar a consulta à carteira comercial do Arato em Clientes, com pacote, situação, vencimento, adicionais e mensalidade cadastrada.
+- [ ] Publicar a rota de carteira comercial no Arato e conferir os dados exibidos no ambiente da AGB.
+
+## Automação comercial para uma etapa posterior
 
 - [ ] Automatizar o envio da proposta pelo CRM próprio da Gestão Arato. A proposta apresenta a oferta de plano e eventuais adicionais. O gatilho de envio e as regras para definir a oferta serão combinados nessa etapa.
 
 ## Implantação
 
-- [ ] Implementar o acompanhamento de implantação dos clientes no ambiente da Gestão Arato. Confirmar as etapas e os responsáveis.
+- [x] Implementar o acompanhamento da implantação por cliente. A equipe pode cadastrar etapas, responsáveis e prazos e marcar conclusões.
+- [ ] Definir se haverá um checklist padrão e quais etapas devem ser incluídas.
 
 ## Financeiro e faturamento
 
-- [ ] Implementar mensalidades, contas a receber e custos das ferramentas em módulos próprios da Gestão Arato.
+- [x] Implementar contas a receber e a pagar no financeiro próprio da Gestão Arato, com lançamentos e baixas manuais.
+- [ ] Implementar faturamento e a geração de mensalidades a partir dos contratos, após as decisões de cobrança.
 - [ ] Definir o fluxo de cobrança, o tratamento dos clientes pro bono e os repasses aos parceiros BPO.
 
 ## Pacotes e contratos
 
-- [ ] Consultar o catálogo do Arato pela API e usar os pacotes e adicionais nas propostas e nos contratos próprios.
+- [x] Consultar o catálogo oficial e comparar pacotes, módulos e adicionais no ambiente próprio.
+- [x] Criar e editar rascunhos de proposta a partir do CRM. A mensalidade do plano começa pelo valor de referência do catálogo e os adicionais recebem valor informado pela equipe.
+- [ ] Implementar aceite e contratos próprios a partir das propostas aprovadas.
 - [ ] Confirmar preços, regras de contratação e a integração que libera o acesso após o aceite.
 
 ## Decisões em aberto

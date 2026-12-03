@@ -1100,6 +1100,45 @@ exports.Prisma.AratoOportunidadeScalarFieldEnum = {
   criado_em: 'criado_em'
 };
 
+exports.Prisma.AratoPropostaScalarFieldEnum = {
+  id: 'id',
+  empresa_id: 'empresa_id',
+  oportunidade_id: 'oportunidade_id',
+  pacote_id: 'pacote_id',
+  pacote_nome: 'pacote_nome',
+  mensalidade: 'mensalidade',
+  adicionais: 'adicionais',
+  total_mensal: 'total_mensal',
+  observacoes: 'observacoes',
+  criado_em: 'criado_em',
+  atualizado_em: 'atualizado_em'
+};
+
+exports.Prisma.AratoImplantacaoScalarFieldEnum = {
+  id: 'id',
+  empresa_id: 'empresa_id',
+  conta_arato_id: 'conta_arato_id',
+  conta_nome: 'conta_nome',
+  etapas: 'etapas',
+  observacoes: 'observacoes',
+  criado_em: 'criado_em',
+  atualizado_em: 'atualizado_em'
+};
+
+exports.Prisma.AratoTituloFinanceiroScalarFieldEnum = {
+  id: 'id',
+  empresa_id: 'empresa_id',
+  tipo: 'tipo',
+  descricao: 'descricao',
+  contraparte: 'contraparte',
+  valor: 'valor',
+  vencimento: 'vencimento',
+  baixado_em: 'baixado_em',
+  observacoes: 'observacoes',
+  criado_em: 'criado_em',
+  atualizado_em: 'atualizado_em'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1305,6 +1344,11 @@ exports.AratoInteresse = exports.$Enums.AratoInteresse = {
   DEMONSTRACAO: 'DEMONSTRACAO'
 };
 
+exports.AratoTipoTitulo = exports.$Enums.AratoTipoTitulo = {
+  RECEBER: 'RECEBER',
+  PAGAR: 'PAGAR'
+};
+
 exports.Prisma.ModelName = {
   Empresa: 'Empresa',
   Usuario: 'Usuario',
@@ -1377,7 +1421,10 @@ exports.Prisma.ModelName = {
   PortalAlunoSessao: 'PortalAlunoSessao',
   PortalAlunoLimite: 'PortalAlunoLimite',
   PortalAlunoConvite: 'PortalAlunoConvite',
-  AratoOportunidade: 'AratoOportunidade'
+  AratoOportunidade: 'AratoOportunidade',
+  AratoProposta: 'AratoProposta',
+  AratoImplantacao: 'AratoImplantacao',
+  AratoTituloFinanceiro: 'AratoTituloFinanceiro'
 };
 
 /**

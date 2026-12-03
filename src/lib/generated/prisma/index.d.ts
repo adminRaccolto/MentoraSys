@@ -373,6 +373,21 @@ export type PortalAlunoConvite = $Result.DefaultSelection<Prisma.$PortalAlunoCon
  * 
  */
 export type AratoOportunidade = $Result.DefaultSelection<Prisma.$AratoOportunidadePayload>
+/**
+ * Model AratoProposta
+ * 
+ */
+export type AratoProposta = $Result.DefaultSelection<Prisma.$AratoPropostaPayload>
+/**
+ * Model AratoImplantacao
+ * 
+ */
+export type AratoImplantacao = $Result.DefaultSelection<Prisma.$AratoImplantacaoPayload>
+/**
+ * Model AratoTituloFinanceiro
+ * 
+ */
+export type AratoTituloFinanceiro = $Result.DefaultSelection<Prisma.$AratoTituloFinanceiroPayload>
 
 /**
  * Enums
@@ -631,6 +646,14 @@ export const AratoInteresse: {
 
 export type AratoInteresse = (typeof AratoInteresse)[keyof typeof AratoInteresse]
 
+
+export const AratoTipoTitulo: {
+  RECEBER: 'RECEBER',
+  PAGAR: 'PAGAR'
+};
+
+export type AratoTipoTitulo = (typeof AratoTipoTitulo)[keyof typeof AratoTipoTitulo]
+
 }
 
 export type PlanoTipo = $Enums.PlanoTipo
@@ -736,6 +759,10 @@ export const TipoPostMentoria: typeof $Enums.TipoPostMentoria
 export type AratoInteresse = $Enums.AratoInteresse
 
 export const AratoInteresse: typeof $Enums.AratoInteresse
+
+export type AratoTipoTitulo = $Enums.AratoTipoTitulo
+
+export const AratoTipoTitulo: typeof $Enums.AratoTipoTitulo
 
 /**
  * ##  Prisma Client ʲˢ
@@ -1577,6 +1604,36 @@ export class PrismaClient<
     * ```
     */
   get aratoOportunidade(): Prisma.AratoOportunidadeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.aratoProposta`: Exposes CRUD operations for the **AratoProposta** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AratoPropostas
+    * const aratoPropostas = await prisma.aratoProposta.findMany()
+    * ```
+    */
+  get aratoProposta(): Prisma.AratoPropostaDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.aratoImplantacao`: Exposes CRUD operations for the **AratoImplantacao** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AratoImplantacaos
+    * const aratoImplantacaos = await prisma.aratoImplantacao.findMany()
+    * ```
+    */
+  get aratoImplantacao(): Prisma.AratoImplantacaoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.aratoTituloFinanceiro`: Exposes CRUD operations for the **AratoTituloFinanceiro** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AratoTituloFinanceiros
+    * const aratoTituloFinanceiros = await prisma.aratoTituloFinanceiro.findMany()
+    * ```
+    */
+  get aratoTituloFinanceiro(): Prisma.AratoTituloFinanceiroDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -2082,7 +2139,10 @@ export namespace Prisma {
     PortalAlunoSessao: 'PortalAlunoSessao',
     PortalAlunoLimite: 'PortalAlunoLimite',
     PortalAlunoConvite: 'PortalAlunoConvite',
-    AratoOportunidade: 'AratoOportunidade'
+    AratoOportunidade: 'AratoOportunidade',
+    AratoProposta: 'AratoProposta',
+    AratoImplantacao: 'AratoImplantacao',
+    AratoTituloFinanceiro: 'AratoTituloFinanceiro'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -2098,7 +2158,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "empresa" | "usuario" | "membroEmpresa" | "perfil" | "permissao" | "perfilPermissao" | "conviteEmpresa" | "conviteCliente" | "cliente" | "contato" | "servico" | "etapaCrm" | "comentarioCrm" | "lead" | "proposta" | "aceiteOtp" | "itemProposta" | "contrato" | "contratoAditivo" | "projeto" | "etapa" | "tarefa" | "tarefaResponsavel" | "comentarioTarefa" | "anexoTarefa" | "atividadeTarefa" | "aprovacaoTarefa" | "itemChecklist" | "etiquetaTarefa" | "tarefaEtiqueta" | "pastaDocumento" | "documento" | "planoDeContas" | "banco" | "contaBancaria" | "transferenciaTesouraria" | "centroCusto" | "recebivel" | "contaPagar" | "fornecedor" | "modeloDocumento" | "evento" | "registroAuditoria" | "notificacao" | "notaFiscal" | "boleto" | "diagnostico" | "tokenPortal" | "aplicacaoDiagnostico" | "campanhaDiagnostico" | "diagnosticoParticipante" | "diagnosticoTemplate" | "campanhaCupom" | "assinatura" | "reembolso" | "reembolsoItem" | "mentoria" | "mentoriaAluno" | "mentoriaEncontro" | "mentoriaPost" | "mentoriaPresenca" | "mentoriaTarefa" | "mentoriaArquivo" | "mentoriaPagina" | "mentoriaItem" | "mentoriaMaterial" | "integracaoZoomMentoria" | "portalAlunoAcesso" | "portalAlunoSessao" | "portalAlunoLimite" | "portalAlunoConvite" | "aratoOportunidade"
+      modelProps: "empresa" | "usuario" | "membroEmpresa" | "perfil" | "permissao" | "perfilPermissao" | "conviteEmpresa" | "conviteCliente" | "cliente" | "contato" | "servico" | "etapaCrm" | "comentarioCrm" | "lead" | "proposta" | "aceiteOtp" | "itemProposta" | "contrato" | "contratoAditivo" | "projeto" | "etapa" | "tarefa" | "tarefaResponsavel" | "comentarioTarefa" | "anexoTarefa" | "atividadeTarefa" | "aprovacaoTarefa" | "itemChecklist" | "etiquetaTarefa" | "tarefaEtiqueta" | "pastaDocumento" | "documento" | "planoDeContas" | "banco" | "contaBancaria" | "transferenciaTesouraria" | "centroCusto" | "recebivel" | "contaPagar" | "fornecedor" | "modeloDocumento" | "evento" | "registroAuditoria" | "notificacao" | "notaFiscal" | "boleto" | "diagnostico" | "tokenPortal" | "aplicacaoDiagnostico" | "campanhaDiagnostico" | "diagnosticoParticipante" | "diagnosticoTemplate" | "campanhaCupom" | "assinatura" | "reembolso" | "reembolsoItem" | "mentoria" | "mentoriaAluno" | "mentoriaEncontro" | "mentoriaPost" | "mentoriaPresenca" | "mentoriaTarefa" | "mentoriaArquivo" | "mentoriaPagina" | "mentoriaItem" | "mentoriaMaterial" | "integracaoZoomMentoria" | "portalAlunoAcesso" | "portalAlunoSessao" | "portalAlunoLimite" | "portalAlunoConvite" | "aratoOportunidade" | "aratoProposta" | "aratoImplantacao" | "aratoTituloFinanceiro"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -7430,6 +7490,228 @@ export namespace Prisma {
           }
         }
       }
+      AratoProposta: {
+        payload: Prisma.$AratoPropostaPayload<ExtArgs>
+        fields: Prisma.AratoPropostaFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AratoPropostaFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoPropostaPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AratoPropostaFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoPropostaPayload>
+          }
+          findFirst: {
+            args: Prisma.AratoPropostaFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoPropostaPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AratoPropostaFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoPropostaPayload>
+          }
+          findMany: {
+            args: Prisma.AratoPropostaFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoPropostaPayload>[]
+          }
+          create: {
+            args: Prisma.AratoPropostaCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoPropostaPayload>
+          }
+          createMany: {
+            args: Prisma.AratoPropostaCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AratoPropostaCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoPropostaPayload>[]
+          }
+          delete: {
+            args: Prisma.AratoPropostaDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoPropostaPayload>
+          }
+          update: {
+            args: Prisma.AratoPropostaUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoPropostaPayload>
+          }
+          deleteMany: {
+            args: Prisma.AratoPropostaDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AratoPropostaUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AratoPropostaUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoPropostaPayload>[]
+          }
+          upsert: {
+            args: Prisma.AratoPropostaUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoPropostaPayload>
+          }
+          aggregate: {
+            args: Prisma.AratoPropostaAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAratoProposta>
+          }
+          groupBy: {
+            args: Prisma.AratoPropostaGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AratoPropostaGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AratoPropostaCountArgs<ExtArgs>
+            result: $Utils.Optional<AratoPropostaCountAggregateOutputType> | number
+          }
+        }
+      }
+      AratoImplantacao: {
+        payload: Prisma.$AratoImplantacaoPayload<ExtArgs>
+        fields: Prisma.AratoImplantacaoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AratoImplantacaoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoImplantacaoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AratoImplantacaoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoImplantacaoPayload>
+          }
+          findFirst: {
+            args: Prisma.AratoImplantacaoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoImplantacaoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AratoImplantacaoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoImplantacaoPayload>
+          }
+          findMany: {
+            args: Prisma.AratoImplantacaoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoImplantacaoPayload>[]
+          }
+          create: {
+            args: Prisma.AratoImplantacaoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoImplantacaoPayload>
+          }
+          createMany: {
+            args: Prisma.AratoImplantacaoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AratoImplantacaoCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoImplantacaoPayload>[]
+          }
+          delete: {
+            args: Prisma.AratoImplantacaoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoImplantacaoPayload>
+          }
+          update: {
+            args: Prisma.AratoImplantacaoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoImplantacaoPayload>
+          }
+          deleteMany: {
+            args: Prisma.AratoImplantacaoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AratoImplantacaoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AratoImplantacaoUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoImplantacaoPayload>[]
+          }
+          upsert: {
+            args: Prisma.AratoImplantacaoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoImplantacaoPayload>
+          }
+          aggregate: {
+            args: Prisma.AratoImplantacaoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAratoImplantacao>
+          }
+          groupBy: {
+            args: Prisma.AratoImplantacaoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AratoImplantacaoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AratoImplantacaoCountArgs<ExtArgs>
+            result: $Utils.Optional<AratoImplantacaoCountAggregateOutputType> | number
+          }
+        }
+      }
+      AratoTituloFinanceiro: {
+        payload: Prisma.$AratoTituloFinanceiroPayload<ExtArgs>
+        fields: Prisma.AratoTituloFinanceiroFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AratoTituloFinanceiroFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoTituloFinanceiroPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AratoTituloFinanceiroFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoTituloFinanceiroPayload>
+          }
+          findFirst: {
+            args: Prisma.AratoTituloFinanceiroFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoTituloFinanceiroPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AratoTituloFinanceiroFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoTituloFinanceiroPayload>
+          }
+          findMany: {
+            args: Prisma.AratoTituloFinanceiroFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoTituloFinanceiroPayload>[]
+          }
+          create: {
+            args: Prisma.AratoTituloFinanceiroCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoTituloFinanceiroPayload>
+          }
+          createMany: {
+            args: Prisma.AratoTituloFinanceiroCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AratoTituloFinanceiroCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoTituloFinanceiroPayload>[]
+          }
+          delete: {
+            args: Prisma.AratoTituloFinanceiroDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoTituloFinanceiroPayload>
+          }
+          update: {
+            args: Prisma.AratoTituloFinanceiroUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoTituloFinanceiroPayload>
+          }
+          deleteMany: {
+            args: Prisma.AratoTituloFinanceiroDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AratoTituloFinanceiroUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AratoTituloFinanceiroUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoTituloFinanceiroPayload>[]
+          }
+          upsert: {
+            args: Prisma.AratoTituloFinanceiroUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoTituloFinanceiroPayload>
+          }
+          aggregate: {
+            args: Prisma.AratoTituloFinanceiroAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAratoTituloFinanceiro>
+          }
+          groupBy: {
+            args: Prisma.AratoTituloFinanceiroGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AratoTituloFinanceiroGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AratoTituloFinanceiroCountArgs<ExtArgs>
+            result: $Utils.Optional<AratoTituloFinanceiroCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -7610,6 +7892,9 @@ export namespace Prisma {
     portalAlunoLimite?: PortalAlunoLimiteOmit
     portalAlunoConvite?: PortalAlunoConviteOmit
     aratoOportunidade?: AratoOportunidadeOmit
+    aratoProposta?: AratoPropostaOmit
+    aratoImplantacao?: AratoImplantacaoOmit
+    aratoTituloFinanceiro?: AratoTituloFinanceiroOmit
   }
 
   /* Types for Logging */
@@ -7698,6 +7983,9 @@ export namespace Prisma {
     servicos: number
     leads: number
     arato_oportunidades: number
+    arato_propostas: number
+    arato_implantacoes: number
+    arato_titulos_financeiros: number
     propostas: number
     contratos: number
     contrato_aditivos: number
@@ -7738,6 +8026,9 @@ export namespace Prisma {
     servicos?: boolean | EmpresaCountOutputTypeCountServicosArgs
     leads?: boolean | EmpresaCountOutputTypeCountLeadsArgs
     arato_oportunidades?: boolean | EmpresaCountOutputTypeCountArato_oportunidadesArgs
+    arato_propostas?: boolean | EmpresaCountOutputTypeCountArato_propostasArgs
+    arato_implantacoes?: boolean | EmpresaCountOutputTypeCountArato_implantacoesArgs
+    arato_titulos_financeiros?: boolean | EmpresaCountOutputTypeCountArato_titulos_financeirosArgs
     propostas?: boolean | EmpresaCountOutputTypeCountPropostasArgs
     contratos?: boolean | EmpresaCountOutputTypeCountContratosArgs
     contrato_aditivos?: boolean | EmpresaCountOutputTypeCountContrato_aditivosArgs
@@ -7834,6 +8125,27 @@ export namespace Prisma {
    */
   export type EmpresaCountOutputTypeCountArato_oportunidadesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AratoOportunidadeWhereInput
+  }
+
+  /**
+   * EmpresaCountOutputType without action
+   */
+  export type EmpresaCountOutputTypeCountArato_propostasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AratoPropostaWhereInput
+  }
+
+  /**
+   * EmpresaCountOutputType without action
+   */
+  export type EmpresaCountOutputTypeCountArato_implantacoesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AratoImplantacaoWhereInput
+  }
+
+  /**
+   * EmpresaCountOutputType without action
+   */
+  export type EmpresaCountOutputTypeCountArato_titulos_financeirosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AratoTituloFinanceiroWhereInput
   }
 
   /**
@@ -9464,6 +9776,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type AratoOportunidadeCountOutputType
+   */
+
+  export type AratoOportunidadeCountOutputType = {
+    propostas: number
+  }
+
+  export type AratoOportunidadeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    propostas?: boolean | AratoOportunidadeCountOutputTypeCountPropostasArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * AratoOportunidadeCountOutputType without action
+   */
+  export type AratoOportunidadeCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoOportunidadeCountOutputType
+     */
+    select?: AratoOportunidadeCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AratoOportunidadeCountOutputType without action
+   */
+  export type AratoOportunidadeCountOutputTypeCountPropostasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AratoPropostaWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -9683,6 +10026,9 @@ export namespace Prisma {
     servicos?: boolean | Empresa$servicosArgs<ExtArgs>
     leads?: boolean | Empresa$leadsArgs<ExtArgs>
     arato_oportunidades?: boolean | Empresa$arato_oportunidadesArgs<ExtArgs>
+    arato_propostas?: boolean | Empresa$arato_propostasArgs<ExtArgs>
+    arato_implantacoes?: boolean | Empresa$arato_implantacoesArgs<ExtArgs>
+    arato_titulos_financeiros?: boolean | Empresa$arato_titulos_financeirosArgs<ExtArgs>
     propostas?: boolean | Empresa$propostasArgs<ExtArgs>
     contratos?: boolean | Empresa$contratosArgs<ExtArgs>
     contrato_aditivos?: boolean | Empresa$contrato_aditivosArgs<ExtArgs>
@@ -9768,6 +10114,9 @@ export namespace Prisma {
     servicos?: boolean | Empresa$servicosArgs<ExtArgs>
     leads?: boolean | Empresa$leadsArgs<ExtArgs>
     arato_oportunidades?: boolean | Empresa$arato_oportunidadesArgs<ExtArgs>
+    arato_propostas?: boolean | Empresa$arato_propostasArgs<ExtArgs>
+    arato_implantacoes?: boolean | Empresa$arato_implantacoesArgs<ExtArgs>
+    arato_titulos_financeiros?: boolean | Empresa$arato_titulos_financeirosArgs<ExtArgs>
     propostas?: boolean | Empresa$propostasArgs<ExtArgs>
     contratos?: boolean | Empresa$contratosArgs<ExtArgs>
     contrato_aditivos?: boolean | Empresa$contrato_aditivosArgs<ExtArgs>
@@ -9814,6 +10163,9 @@ export namespace Prisma {
       servicos: Prisma.$ServicoPayload<ExtArgs>[]
       leads: Prisma.$LeadPayload<ExtArgs>[]
       arato_oportunidades: Prisma.$AratoOportunidadePayload<ExtArgs>[]
+      arato_propostas: Prisma.$AratoPropostaPayload<ExtArgs>[]
+      arato_implantacoes: Prisma.$AratoImplantacaoPayload<ExtArgs>[]
+      arato_titulos_financeiros: Prisma.$AratoTituloFinanceiroPayload<ExtArgs>[]
       propostas: Prisma.$PropostaPayload<ExtArgs>[]
       contratos: Prisma.$ContratoPayload<ExtArgs>[]
       contrato_aditivos: Prisma.$ContratoAditivoPayload<ExtArgs>[]
@@ -10259,6 +10611,9 @@ export namespace Prisma {
     servicos<T extends Empresa$servicosArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$servicosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServicoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     leads<T extends Empresa$leadsArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$leadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     arato_oportunidades<T extends Empresa$arato_oportunidadesArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$arato_oportunidadesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    arato_propostas<T extends Empresa$arato_propostasArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$arato_propostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    arato_implantacoes<T extends Empresa$arato_implantacoesArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$arato_implantacoesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoImplantacaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    arato_titulos_financeiros<T extends Empresa$arato_titulos_financeirosArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$arato_titulos_financeirosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoTituloFinanceiroPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     propostas<T extends Empresa$propostasArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$propostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contratos<T extends Empresa$contratosArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$contratosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contrato_aditivos<T extends Empresa$contrato_aditivosArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$contrato_aditivosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContratoAditivoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -10911,6 +11266,78 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AratoOportunidadeScalarFieldEnum | AratoOportunidadeScalarFieldEnum[]
+  }
+
+  /**
+   * Empresa.arato_propostas
+   */
+  export type Empresa$arato_propostasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoProposta
+     */
+    select?: AratoPropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoProposta
+     */
+    omit?: AratoPropostaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoPropostaInclude<ExtArgs> | null
+    where?: AratoPropostaWhereInput
+    orderBy?: AratoPropostaOrderByWithRelationInput | AratoPropostaOrderByWithRelationInput[]
+    cursor?: AratoPropostaWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AratoPropostaScalarFieldEnum | AratoPropostaScalarFieldEnum[]
+  }
+
+  /**
+   * Empresa.arato_implantacoes
+   */
+  export type Empresa$arato_implantacoesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoImplantacao
+     */
+    select?: AratoImplantacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoImplantacao
+     */
+    omit?: AratoImplantacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoImplantacaoInclude<ExtArgs> | null
+    where?: AratoImplantacaoWhereInput
+    orderBy?: AratoImplantacaoOrderByWithRelationInput | AratoImplantacaoOrderByWithRelationInput[]
+    cursor?: AratoImplantacaoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AratoImplantacaoScalarFieldEnum | AratoImplantacaoScalarFieldEnum[]
+  }
+
+  /**
+   * Empresa.arato_titulos_financeiros
+   */
+  export type Empresa$arato_titulos_financeirosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoTituloFinanceiro
+     */
+    select?: AratoTituloFinanceiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoTituloFinanceiro
+     */
+    omit?: AratoTituloFinanceiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoTituloFinanceiroInclude<ExtArgs> | null
+    where?: AratoTituloFinanceiroWhereInput
+    orderBy?: AratoTituloFinanceiroOrderByWithRelationInput | AratoTituloFinanceiroOrderByWithRelationInput[]
+    cursor?: AratoTituloFinanceiroWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AratoTituloFinanceiroScalarFieldEnum | AratoTituloFinanceiroScalarFieldEnum[]
   }
 
   /**
@@ -97136,6 +97563,8 @@ export namespace Prisma {
     telefone?: boolean
     criado_em?: boolean
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    propostas?: boolean | AratoOportunidade$propostasArgs<ExtArgs>
+    _count?: boolean | AratoOportunidadeCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["aratoOportunidade"]>
 
   export type AratoOportunidadeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -97179,6 +97608,8 @@ export namespace Prisma {
   export type AratoOportunidadeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "interesse" | "conta_arato_id" | "nome" | "fazenda" | "email" | "telefone" | "criado_em", ExtArgs["result"]["aratoOportunidade"]>
   export type AratoOportunidadeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    propostas?: boolean | AratoOportunidade$propostasArgs<ExtArgs>
+    _count?: boolean | AratoOportunidadeCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AratoOportunidadeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
@@ -97191,6 +97622,7 @@ export namespace Prisma {
     name: "AratoOportunidade"
     objects: {
       empresa: Prisma.$EmpresaPayload<ExtArgs>
+      propostas: Prisma.$AratoPropostaPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -97597,6 +98029,7 @@ export namespace Prisma {
   export interface Prisma__AratoOportunidadeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     empresa<T extends EmpresaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmpresaDefaultArgs<ExtArgs>>): Prisma__EmpresaClient<$Result.GetResult<Prisma.$EmpresaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    propostas<T extends AratoOportunidade$propostasArgs<ExtArgs> = {}>(args?: Subset<T, AratoOportunidade$propostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -98036,6 +98469,30 @@ export namespace Prisma {
   }
 
   /**
+   * AratoOportunidade.propostas
+   */
+  export type AratoOportunidade$propostasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoProposta
+     */
+    select?: AratoPropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoProposta
+     */
+    omit?: AratoPropostaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoPropostaInclude<ExtArgs> | null
+    where?: AratoPropostaWhereInput
+    orderBy?: AratoPropostaOrderByWithRelationInput | AratoPropostaOrderByWithRelationInput[]
+    cursor?: AratoPropostaWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AratoPropostaScalarFieldEnum | AratoPropostaScalarFieldEnum[]
+  }
+
+  /**
    * AratoOportunidade without action
    */
   export type AratoOportunidadeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -98051,6 +98508,3462 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: AratoOportunidadeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AratoProposta
+   */
+
+  export type AggregateAratoProposta = {
+    _count: AratoPropostaCountAggregateOutputType | null
+    _avg: AratoPropostaAvgAggregateOutputType | null
+    _sum: AratoPropostaSumAggregateOutputType | null
+    _min: AratoPropostaMinAggregateOutputType | null
+    _max: AratoPropostaMaxAggregateOutputType | null
+  }
+
+  export type AratoPropostaAvgAggregateOutputType = {
+    mensalidade: Decimal | null
+    total_mensal: Decimal | null
+  }
+
+  export type AratoPropostaSumAggregateOutputType = {
+    mensalidade: Decimal | null
+    total_mensal: Decimal | null
+  }
+
+  export type AratoPropostaMinAggregateOutputType = {
+    id: string | null
+    empresa_id: string | null
+    oportunidade_id: string | null
+    pacote_id: string | null
+    pacote_nome: string | null
+    mensalidade: Decimal | null
+    total_mensal: Decimal | null
+    observacoes: string | null
+    criado_em: Date | null
+    atualizado_em: Date | null
+  }
+
+  export type AratoPropostaMaxAggregateOutputType = {
+    id: string | null
+    empresa_id: string | null
+    oportunidade_id: string | null
+    pacote_id: string | null
+    pacote_nome: string | null
+    mensalidade: Decimal | null
+    total_mensal: Decimal | null
+    observacoes: string | null
+    criado_em: Date | null
+    atualizado_em: Date | null
+  }
+
+  export type AratoPropostaCountAggregateOutputType = {
+    id: number
+    empresa_id: number
+    oportunidade_id: number
+    pacote_id: number
+    pacote_nome: number
+    mensalidade: number
+    adicionais: number
+    total_mensal: number
+    observacoes: number
+    criado_em: number
+    atualizado_em: number
+    _all: number
+  }
+
+
+  export type AratoPropostaAvgAggregateInputType = {
+    mensalidade?: true
+    total_mensal?: true
+  }
+
+  export type AratoPropostaSumAggregateInputType = {
+    mensalidade?: true
+    total_mensal?: true
+  }
+
+  export type AratoPropostaMinAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    oportunidade_id?: true
+    pacote_id?: true
+    pacote_nome?: true
+    mensalidade?: true
+    total_mensal?: true
+    observacoes?: true
+    criado_em?: true
+    atualizado_em?: true
+  }
+
+  export type AratoPropostaMaxAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    oportunidade_id?: true
+    pacote_id?: true
+    pacote_nome?: true
+    mensalidade?: true
+    total_mensal?: true
+    observacoes?: true
+    criado_em?: true
+    atualizado_em?: true
+  }
+
+  export type AratoPropostaCountAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    oportunidade_id?: true
+    pacote_id?: true
+    pacote_nome?: true
+    mensalidade?: true
+    adicionais?: true
+    total_mensal?: true
+    observacoes?: true
+    criado_em?: true
+    atualizado_em?: true
+    _all?: true
+  }
+
+  export type AratoPropostaAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AratoProposta to aggregate.
+     */
+    where?: AratoPropostaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoPropostas to fetch.
+     */
+    orderBy?: AratoPropostaOrderByWithRelationInput | AratoPropostaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AratoPropostaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoPropostas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoPropostas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AratoPropostas
+    **/
+    _count?: true | AratoPropostaCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AratoPropostaAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AratoPropostaSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AratoPropostaMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AratoPropostaMaxAggregateInputType
+  }
+
+  export type GetAratoPropostaAggregateType<T extends AratoPropostaAggregateArgs> = {
+        [P in keyof T & keyof AggregateAratoProposta]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAratoProposta[P]>
+      : GetScalarType<T[P], AggregateAratoProposta[P]>
+  }
+
+
+
+
+  export type AratoPropostaGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AratoPropostaWhereInput
+    orderBy?: AratoPropostaOrderByWithAggregationInput | AratoPropostaOrderByWithAggregationInput[]
+    by: AratoPropostaScalarFieldEnum[] | AratoPropostaScalarFieldEnum
+    having?: AratoPropostaScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AratoPropostaCountAggregateInputType | true
+    _avg?: AratoPropostaAvgAggregateInputType
+    _sum?: AratoPropostaSumAggregateInputType
+    _min?: AratoPropostaMinAggregateInputType
+    _max?: AratoPropostaMaxAggregateInputType
+  }
+
+  export type AratoPropostaGroupByOutputType = {
+    id: string
+    empresa_id: string
+    oportunidade_id: string
+    pacote_id: string
+    pacote_nome: string
+    mensalidade: Decimal
+    adicionais: JsonValue
+    total_mensal: Decimal
+    observacoes: string | null
+    criado_em: Date
+    atualizado_em: Date
+    _count: AratoPropostaCountAggregateOutputType | null
+    _avg: AratoPropostaAvgAggregateOutputType | null
+    _sum: AratoPropostaSumAggregateOutputType | null
+    _min: AratoPropostaMinAggregateOutputType | null
+    _max: AratoPropostaMaxAggregateOutputType | null
+  }
+
+  type GetAratoPropostaGroupByPayload<T extends AratoPropostaGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AratoPropostaGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AratoPropostaGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AratoPropostaGroupByOutputType[P]>
+            : GetScalarType<T[P], AratoPropostaGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AratoPropostaSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    oportunidade_id?: boolean
+    pacote_id?: boolean
+    pacote_nome?: boolean
+    mensalidade?: boolean
+    adicionais?: boolean
+    total_mensal?: boolean
+    observacoes?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    oportunidade?: boolean | AratoOportunidadeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoProposta"]>
+
+  export type AratoPropostaSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    oportunidade_id?: boolean
+    pacote_id?: boolean
+    pacote_nome?: boolean
+    mensalidade?: boolean
+    adicionais?: boolean
+    total_mensal?: boolean
+    observacoes?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    oportunidade?: boolean | AratoOportunidadeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoProposta"]>
+
+  export type AratoPropostaSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    oportunidade_id?: boolean
+    pacote_id?: boolean
+    pacote_nome?: boolean
+    mensalidade?: boolean
+    adicionais?: boolean
+    total_mensal?: boolean
+    observacoes?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    oportunidade?: boolean | AratoOportunidadeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoProposta"]>
+
+  export type AratoPropostaSelectScalar = {
+    id?: boolean
+    empresa_id?: boolean
+    oportunidade_id?: boolean
+    pacote_id?: boolean
+    pacote_nome?: boolean
+    mensalidade?: boolean
+    adicionais?: boolean
+    total_mensal?: boolean
+    observacoes?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+  }
+
+  export type AratoPropostaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "oportunidade_id" | "pacote_id" | "pacote_nome" | "mensalidade" | "adicionais" | "total_mensal" | "observacoes" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoProposta"]>
+  export type AratoPropostaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    oportunidade?: boolean | AratoOportunidadeDefaultArgs<ExtArgs>
+  }
+  export type AratoPropostaIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    oportunidade?: boolean | AratoOportunidadeDefaultArgs<ExtArgs>
+  }
+  export type AratoPropostaIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    oportunidade?: boolean | AratoOportunidadeDefaultArgs<ExtArgs>
+  }
+
+  export type $AratoPropostaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AratoProposta"
+    objects: {
+      empresa: Prisma.$EmpresaPayload<ExtArgs>
+      oportunidade: Prisma.$AratoOportunidadePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      empresa_id: string
+      oportunidade_id: string
+      pacote_id: string
+      pacote_nome: string
+      mensalidade: Prisma.Decimal
+      adicionais: Prisma.JsonValue
+      total_mensal: Prisma.Decimal
+      observacoes: string | null
+      criado_em: Date
+      atualizado_em: Date
+    }, ExtArgs["result"]["aratoProposta"]>
+    composites: {}
+  }
+
+  type AratoPropostaGetPayload<S extends boolean | null | undefined | AratoPropostaDefaultArgs> = $Result.GetResult<Prisma.$AratoPropostaPayload, S>
+
+  type AratoPropostaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AratoPropostaFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AratoPropostaCountAggregateInputType | true
+    }
+
+  export interface AratoPropostaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AratoProposta'], meta: { name: 'AratoProposta' } }
+    /**
+     * Find zero or one AratoProposta that matches the filter.
+     * @param {AratoPropostaFindUniqueArgs} args - Arguments to find a AratoProposta
+     * @example
+     * // Get one AratoProposta
+     * const aratoProposta = await prisma.aratoProposta.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AratoPropostaFindUniqueArgs>(args: SelectSubset<T, AratoPropostaFindUniqueArgs<ExtArgs>>): Prisma__AratoPropostaClient<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AratoProposta that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AratoPropostaFindUniqueOrThrowArgs} args - Arguments to find a AratoProposta
+     * @example
+     * // Get one AratoProposta
+     * const aratoProposta = await prisma.aratoProposta.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AratoPropostaFindUniqueOrThrowArgs>(args: SelectSubset<T, AratoPropostaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AratoPropostaClient<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AratoProposta that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoPropostaFindFirstArgs} args - Arguments to find a AratoProposta
+     * @example
+     * // Get one AratoProposta
+     * const aratoProposta = await prisma.aratoProposta.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AratoPropostaFindFirstArgs>(args?: SelectSubset<T, AratoPropostaFindFirstArgs<ExtArgs>>): Prisma__AratoPropostaClient<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AratoProposta that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoPropostaFindFirstOrThrowArgs} args - Arguments to find a AratoProposta
+     * @example
+     * // Get one AratoProposta
+     * const aratoProposta = await prisma.aratoProposta.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AratoPropostaFindFirstOrThrowArgs>(args?: SelectSubset<T, AratoPropostaFindFirstOrThrowArgs<ExtArgs>>): Prisma__AratoPropostaClient<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AratoPropostas that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoPropostaFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AratoPropostas
+     * const aratoPropostas = await prisma.aratoProposta.findMany()
+     * 
+     * // Get first 10 AratoPropostas
+     * const aratoPropostas = await prisma.aratoProposta.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aratoPropostaWithIdOnly = await prisma.aratoProposta.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AratoPropostaFindManyArgs>(args?: SelectSubset<T, AratoPropostaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AratoProposta.
+     * @param {AratoPropostaCreateArgs} args - Arguments to create a AratoProposta.
+     * @example
+     * // Create one AratoProposta
+     * const AratoProposta = await prisma.aratoProposta.create({
+     *   data: {
+     *     // ... data to create a AratoProposta
+     *   }
+     * })
+     * 
+     */
+    create<T extends AratoPropostaCreateArgs>(args: SelectSubset<T, AratoPropostaCreateArgs<ExtArgs>>): Prisma__AratoPropostaClient<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AratoPropostas.
+     * @param {AratoPropostaCreateManyArgs} args - Arguments to create many AratoPropostas.
+     * @example
+     * // Create many AratoPropostas
+     * const aratoProposta = await prisma.aratoProposta.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AratoPropostaCreateManyArgs>(args?: SelectSubset<T, AratoPropostaCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AratoPropostas and returns the data saved in the database.
+     * @param {AratoPropostaCreateManyAndReturnArgs} args - Arguments to create many AratoPropostas.
+     * @example
+     * // Create many AratoPropostas
+     * const aratoProposta = await prisma.aratoProposta.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AratoPropostas and only return the `id`
+     * const aratoPropostaWithIdOnly = await prisma.aratoProposta.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AratoPropostaCreateManyAndReturnArgs>(args?: SelectSubset<T, AratoPropostaCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AratoProposta.
+     * @param {AratoPropostaDeleteArgs} args - Arguments to delete one AratoProposta.
+     * @example
+     * // Delete one AratoProposta
+     * const AratoProposta = await prisma.aratoProposta.delete({
+     *   where: {
+     *     // ... filter to delete one AratoProposta
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AratoPropostaDeleteArgs>(args: SelectSubset<T, AratoPropostaDeleteArgs<ExtArgs>>): Prisma__AratoPropostaClient<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AratoProposta.
+     * @param {AratoPropostaUpdateArgs} args - Arguments to update one AratoProposta.
+     * @example
+     * // Update one AratoProposta
+     * const aratoProposta = await prisma.aratoProposta.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AratoPropostaUpdateArgs>(args: SelectSubset<T, AratoPropostaUpdateArgs<ExtArgs>>): Prisma__AratoPropostaClient<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AratoPropostas.
+     * @param {AratoPropostaDeleteManyArgs} args - Arguments to filter AratoPropostas to delete.
+     * @example
+     * // Delete a few AratoPropostas
+     * const { count } = await prisma.aratoProposta.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AratoPropostaDeleteManyArgs>(args?: SelectSubset<T, AratoPropostaDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AratoPropostas.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoPropostaUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AratoPropostas
+     * const aratoProposta = await prisma.aratoProposta.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AratoPropostaUpdateManyArgs>(args: SelectSubset<T, AratoPropostaUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AratoPropostas and returns the data updated in the database.
+     * @param {AratoPropostaUpdateManyAndReturnArgs} args - Arguments to update many AratoPropostas.
+     * @example
+     * // Update many AratoPropostas
+     * const aratoProposta = await prisma.aratoProposta.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AratoPropostas and only return the `id`
+     * const aratoPropostaWithIdOnly = await prisma.aratoProposta.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AratoPropostaUpdateManyAndReturnArgs>(args: SelectSubset<T, AratoPropostaUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AratoProposta.
+     * @param {AratoPropostaUpsertArgs} args - Arguments to update or create a AratoProposta.
+     * @example
+     * // Update or create a AratoProposta
+     * const aratoProposta = await prisma.aratoProposta.upsert({
+     *   create: {
+     *     // ... data to create a AratoProposta
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AratoProposta we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AratoPropostaUpsertArgs>(args: SelectSubset<T, AratoPropostaUpsertArgs<ExtArgs>>): Prisma__AratoPropostaClient<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AratoPropostas.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoPropostaCountArgs} args - Arguments to filter AratoPropostas to count.
+     * @example
+     * // Count the number of AratoPropostas
+     * const count = await prisma.aratoProposta.count({
+     *   where: {
+     *     // ... the filter for the AratoPropostas we want to count
+     *   }
+     * })
+    **/
+    count<T extends AratoPropostaCountArgs>(
+      args?: Subset<T, AratoPropostaCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AratoPropostaCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AratoProposta.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoPropostaAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AratoPropostaAggregateArgs>(args: Subset<T, AratoPropostaAggregateArgs>): Prisma.PrismaPromise<GetAratoPropostaAggregateType<T>>
+
+    /**
+     * Group by AratoProposta.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoPropostaGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AratoPropostaGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AratoPropostaGroupByArgs['orderBy'] }
+        : { orderBy?: AratoPropostaGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AratoPropostaGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAratoPropostaGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AratoProposta model
+   */
+  readonly fields: AratoPropostaFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AratoProposta.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AratoPropostaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    empresa<T extends EmpresaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmpresaDefaultArgs<ExtArgs>>): Prisma__EmpresaClient<$Result.GetResult<Prisma.$EmpresaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    oportunidade<T extends AratoOportunidadeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AratoOportunidadeDefaultArgs<ExtArgs>>): Prisma__AratoOportunidadeClient<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AratoProposta model
+   */
+  interface AratoPropostaFieldRefs {
+    readonly id: FieldRef<"AratoProposta", 'String'>
+    readonly empresa_id: FieldRef<"AratoProposta", 'String'>
+    readonly oportunidade_id: FieldRef<"AratoProposta", 'String'>
+    readonly pacote_id: FieldRef<"AratoProposta", 'String'>
+    readonly pacote_nome: FieldRef<"AratoProposta", 'String'>
+    readonly mensalidade: FieldRef<"AratoProposta", 'Decimal'>
+    readonly adicionais: FieldRef<"AratoProposta", 'Json'>
+    readonly total_mensal: FieldRef<"AratoProposta", 'Decimal'>
+    readonly observacoes: FieldRef<"AratoProposta", 'String'>
+    readonly criado_em: FieldRef<"AratoProposta", 'DateTime'>
+    readonly atualizado_em: FieldRef<"AratoProposta", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AratoProposta findUnique
+   */
+  export type AratoPropostaFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoProposta
+     */
+    select?: AratoPropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoProposta
+     */
+    omit?: AratoPropostaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoPropostaInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoProposta to fetch.
+     */
+    where: AratoPropostaWhereUniqueInput
+  }
+
+  /**
+   * AratoProposta findUniqueOrThrow
+   */
+  export type AratoPropostaFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoProposta
+     */
+    select?: AratoPropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoProposta
+     */
+    omit?: AratoPropostaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoPropostaInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoProposta to fetch.
+     */
+    where: AratoPropostaWhereUniqueInput
+  }
+
+  /**
+   * AratoProposta findFirst
+   */
+  export type AratoPropostaFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoProposta
+     */
+    select?: AratoPropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoProposta
+     */
+    omit?: AratoPropostaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoPropostaInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoProposta to fetch.
+     */
+    where?: AratoPropostaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoPropostas to fetch.
+     */
+    orderBy?: AratoPropostaOrderByWithRelationInput | AratoPropostaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AratoPropostas.
+     */
+    cursor?: AratoPropostaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoPropostas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoPropostas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoPropostas.
+     */
+    distinct?: AratoPropostaScalarFieldEnum | AratoPropostaScalarFieldEnum[]
+  }
+
+  /**
+   * AratoProposta findFirstOrThrow
+   */
+  export type AratoPropostaFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoProposta
+     */
+    select?: AratoPropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoProposta
+     */
+    omit?: AratoPropostaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoPropostaInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoProposta to fetch.
+     */
+    where?: AratoPropostaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoPropostas to fetch.
+     */
+    orderBy?: AratoPropostaOrderByWithRelationInput | AratoPropostaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AratoPropostas.
+     */
+    cursor?: AratoPropostaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoPropostas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoPropostas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoPropostas.
+     */
+    distinct?: AratoPropostaScalarFieldEnum | AratoPropostaScalarFieldEnum[]
+  }
+
+  /**
+   * AratoProposta findMany
+   */
+  export type AratoPropostaFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoProposta
+     */
+    select?: AratoPropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoProposta
+     */
+    omit?: AratoPropostaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoPropostaInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoPropostas to fetch.
+     */
+    where?: AratoPropostaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoPropostas to fetch.
+     */
+    orderBy?: AratoPropostaOrderByWithRelationInput | AratoPropostaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AratoPropostas.
+     */
+    cursor?: AratoPropostaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoPropostas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoPropostas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoPropostas.
+     */
+    distinct?: AratoPropostaScalarFieldEnum | AratoPropostaScalarFieldEnum[]
+  }
+
+  /**
+   * AratoProposta create
+   */
+  export type AratoPropostaCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoProposta
+     */
+    select?: AratoPropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoProposta
+     */
+    omit?: AratoPropostaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoPropostaInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AratoProposta.
+     */
+    data: XOR<AratoPropostaCreateInput, AratoPropostaUncheckedCreateInput>
+  }
+
+  /**
+   * AratoProposta createMany
+   */
+  export type AratoPropostaCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AratoPropostas.
+     */
+    data: AratoPropostaCreateManyInput | AratoPropostaCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AratoProposta createManyAndReturn
+   */
+  export type AratoPropostaCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoProposta
+     */
+    select?: AratoPropostaSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoProposta
+     */
+    omit?: AratoPropostaOmit<ExtArgs> | null
+    /**
+     * The data used to create many AratoPropostas.
+     */
+    data: AratoPropostaCreateManyInput | AratoPropostaCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoPropostaIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AratoProposta update
+   */
+  export type AratoPropostaUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoProposta
+     */
+    select?: AratoPropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoProposta
+     */
+    omit?: AratoPropostaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoPropostaInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AratoProposta.
+     */
+    data: XOR<AratoPropostaUpdateInput, AratoPropostaUncheckedUpdateInput>
+    /**
+     * Choose, which AratoProposta to update.
+     */
+    where: AratoPropostaWhereUniqueInput
+  }
+
+  /**
+   * AratoProposta updateMany
+   */
+  export type AratoPropostaUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AratoPropostas.
+     */
+    data: XOR<AratoPropostaUpdateManyMutationInput, AratoPropostaUncheckedUpdateManyInput>
+    /**
+     * Filter which AratoPropostas to update
+     */
+    where?: AratoPropostaWhereInput
+    /**
+     * Limit how many AratoPropostas to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AratoProposta updateManyAndReturn
+   */
+  export type AratoPropostaUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoProposta
+     */
+    select?: AratoPropostaSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoProposta
+     */
+    omit?: AratoPropostaOmit<ExtArgs> | null
+    /**
+     * The data used to update AratoPropostas.
+     */
+    data: XOR<AratoPropostaUpdateManyMutationInput, AratoPropostaUncheckedUpdateManyInput>
+    /**
+     * Filter which AratoPropostas to update
+     */
+    where?: AratoPropostaWhereInput
+    /**
+     * Limit how many AratoPropostas to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoPropostaIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AratoProposta upsert
+   */
+  export type AratoPropostaUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoProposta
+     */
+    select?: AratoPropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoProposta
+     */
+    omit?: AratoPropostaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoPropostaInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AratoProposta to update in case it exists.
+     */
+    where: AratoPropostaWhereUniqueInput
+    /**
+     * In case the AratoProposta found by the `where` argument doesn't exist, create a new AratoProposta with this data.
+     */
+    create: XOR<AratoPropostaCreateInput, AratoPropostaUncheckedCreateInput>
+    /**
+     * In case the AratoProposta was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AratoPropostaUpdateInput, AratoPropostaUncheckedUpdateInput>
+  }
+
+  /**
+   * AratoProposta delete
+   */
+  export type AratoPropostaDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoProposta
+     */
+    select?: AratoPropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoProposta
+     */
+    omit?: AratoPropostaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoPropostaInclude<ExtArgs> | null
+    /**
+     * Filter which AratoProposta to delete.
+     */
+    where: AratoPropostaWhereUniqueInput
+  }
+
+  /**
+   * AratoProposta deleteMany
+   */
+  export type AratoPropostaDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AratoPropostas to delete
+     */
+    where?: AratoPropostaWhereInput
+    /**
+     * Limit how many AratoPropostas to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AratoProposta without action
+   */
+  export type AratoPropostaDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoProposta
+     */
+    select?: AratoPropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoProposta
+     */
+    omit?: AratoPropostaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoPropostaInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AratoImplantacao
+   */
+
+  export type AggregateAratoImplantacao = {
+    _count: AratoImplantacaoCountAggregateOutputType | null
+    _min: AratoImplantacaoMinAggregateOutputType | null
+    _max: AratoImplantacaoMaxAggregateOutputType | null
+  }
+
+  export type AratoImplantacaoMinAggregateOutputType = {
+    id: string | null
+    empresa_id: string | null
+    conta_arato_id: string | null
+    conta_nome: string | null
+    observacoes: string | null
+    criado_em: Date | null
+    atualizado_em: Date | null
+  }
+
+  export type AratoImplantacaoMaxAggregateOutputType = {
+    id: string | null
+    empresa_id: string | null
+    conta_arato_id: string | null
+    conta_nome: string | null
+    observacoes: string | null
+    criado_em: Date | null
+    atualizado_em: Date | null
+  }
+
+  export type AratoImplantacaoCountAggregateOutputType = {
+    id: number
+    empresa_id: number
+    conta_arato_id: number
+    conta_nome: number
+    etapas: number
+    observacoes: number
+    criado_em: number
+    atualizado_em: number
+    _all: number
+  }
+
+
+  export type AratoImplantacaoMinAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    conta_arato_id?: true
+    conta_nome?: true
+    observacoes?: true
+    criado_em?: true
+    atualizado_em?: true
+  }
+
+  export type AratoImplantacaoMaxAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    conta_arato_id?: true
+    conta_nome?: true
+    observacoes?: true
+    criado_em?: true
+    atualizado_em?: true
+  }
+
+  export type AratoImplantacaoCountAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    conta_arato_id?: true
+    conta_nome?: true
+    etapas?: true
+    observacoes?: true
+    criado_em?: true
+    atualizado_em?: true
+    _all?: true
+  }
+
+  export type AratoImplantacaoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AratoImplantacao to aggregate.
+     */
+    where?: AratoImplantacaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoImplantacaos to fetch.
+     */
+    orderBy?: AratoImplantacaoOrderByWithRelationInput | AratoImplantacaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AratoImplantacaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoImplantacaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoImplantacaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AratoImplantacaos
+    **/
+    _count?: true | AratoImplantacaoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AratoImplantacaoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AratoImplantacaoMaxAggregateInputType
+  }
+
+  export type GetAratoImplantacaoAggregateType<T extends AratoImplantacaoAggregateArgs> = {
+        [P in keyof T & keyof AggregateAratoImplantacao]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAratoImplantacao[P]>
+      : GetScalarType<T[P], AggregateAratoImplantacao[P]>
+  }
+
+
+
+
+  export type AratoImplantacaoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AratoImplantacaoWhereInput
+    orderBy?: AratoImplantacaoOrderByWithAggregationInput | AratoImplantacaoOrderByWithAggregationInput[]
+    by: AratoImplantacaoScalarFieldEnum[] | AratoImplantacaoScalarFieldEnum
+    having?: AratoImplantacaoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AratoImplantacaoCountAggregateInputType | true
+    _min?: AratoImplantacaoMinAggregateInputType
+    _max?: AratoImplantacaoMaxAggregateInputType
+  }
+
+  export type AratoImplantacaoGroupByOutputType = {
+    id: string
+    empresa_id: string
+    conta_arato_id: string
+    conta_nome: string
+    etapas: JsonValue
+    observacoes: string | null
+    criado_em: Date
+    atualizado_em: Date
+    _count: AratoImplantacaoCountAggregateOutputType | null
+    _min: AratoImplantacaoMinAggregateOutputType | null
+    _max: AratoImplantacaoMaxAggregateOutputType | null
+  }
+
+  type GetAratoImplantacaoGroupByPayload<T extends AratoImplantacaoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AratoImplantacaoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AratoImplantacaoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AratoImplantacaoGroupByOutputType[P]>
+            : GetScalarType<T[P], AratoImplantacaoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AratoImplantacaoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    conta_arato_id?: boolean
+    conta_nome?: boolean
+    etapas?: boolean
+    observacoes?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoImplantacao"]>
+
+  export type AratoImplantacaoSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    conta_arato_id?: boolean
+    conta_nome?: boolean
+    etapas?: boolean
+    observacoes?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoImplantacao"]>
+
+  export type AratoImplantacaoSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    conta_arato_id?: boolean
+    conta_nome?: boolean
+    etapas?: boolean
+    observacoes?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoImplantacao"]>
+
+  export type AratoImplantacaoSelectScalar = {
+    id?: boolean
+    empresa_id?: boolean
+    conta_arato_id?: boolean
+    conta_nome?: boolean
+    etapas?: boolean
+    observacoes?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+  }
+
+  export type AratoImplantacaoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "conta_arato_id" | "conta_nome" | "etapas" | "observacoes" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoImplantacao"]>
+  export type AratoImplantacaoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }
+  export type AratoImplantacaoIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }
+  export type AratoImplantacaoIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }
+
+  export type $AratoImplantacaoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AratoImplantacao"
+    objects: {
+      empresa: Prisma.$EmpresaPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      empresa_id: string
+      conta_arato_id: string
+      conta_nome: string
+      etapas: Prisma.JsonValue
+      observacoes: string | null
+      criado_em: Date
+      atualizado_em: Date
+    }, ExtArgs["result"]["aratoImplantacao"]>
+    composites: {}
+  }
+
+  type AratoImplantacaoGetPayload<S extends boolean | null | undefined | AratoImplantacaoDefaultArgs> = $Result.GetResult<Prisma.$AratoImplantacaoPayload, S>
+
+  type AratoImplantacaoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AratoImplantacaoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AratoImplantacaoCountAggregateInputType | true
+    }
+
+  export interface AratoImplantacaoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AratoImplantacao'], meta: { name: 'AratoImplantacao' } }
+    /**
+     * Find zero or one AratoImplantacao that matches the filter.
+     * @param {AratoImplantacaoFindUniqueArgs} args - Arguments to find a AratoImplantacao
+     * @example
+     * // Get one AratoImplantacao
+     * const aratoImplantacao = await prisma.aratoImplantacao.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AratoImplantacaoFindUniqueArgs>(args: SelectSubset<T, AratoImplantacaoFindUniqueArgs<ExtArgs>>): Prisma__AratoImplantacaoClient<$Result.GetResult<Prisma.$AratoImplantacaoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AratoImplantacao that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AratoImplantacaoFindUniqueOrThrowArgs} args - Arguments to find a AratoImplantacao
+     * @example
+     * // Get one AratoImplantacao
+     * const aratoImplantacao = await prisma.aratoImplantacao.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AratoImplantacaoFindUniqueOrThrowArgs>(args: SelectSubset<T, AratoImplantacaoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AratoImplantacaoClient<$Result.GetResult<Prisma.$AratoImplantacaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AratoImplantacao that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoImplantacaoFindFirstArgs} args - Arguments to find a AratoImplantacao
+     * @example
+     * // Get one AratoImplantacao
+     * const aratoImplantacao = await prisma.aratoImplantacao.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AratoImplantacaoFindFirstArgs>(args?: SelectSubset<T, AratoImplantacaoFindFirstArgs<ExtArgs>>): Prisma__AratoImplantacaoClient<$Result.GetResult<Prisma.$AratoImplantacaoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AratoImplantacao that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoImplantacaoFindFirstOrThrowArgs} args - Arguments to find a AratoImplantacao
+     * @example
+     * // Get one AratoImplantacao
+     * const aratoImplantacao = await prisma.aratoImplantacao.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AratoImplantacaoFindFirstOrThrowArgs>(args?: SelectSubset<T, AratoImplantacaoFindFirstOrThrowArgs<ExtArgs>>): Prisma__AratoImplantacaoClient<$Result.GetResult<Prisma.$AratoImplantacaoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AratoImplantacaos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoImplantacaoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AratoImplantacaos
+     * const aratoImplantacaos = await prisma.aratoImplantacao.findMany()
+     * 
+     * // Get first 10 AratoImplantacaos
+     * const aratoImplantacaos = await prisma.aratoImplantacao.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aratoImplantacaoWithIdOnly = await prisma.aratoImplantacao.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AratoImplantacaoFindManyArgs>(args?: SelectSubset<T, AratoImplantacaoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoImplantacaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AratoImplantacao.
+     * @param {AratoImplantacaoCreateArgs} args - Arguments to create a AratoImplantacao.
+     * @example
+     * // Create one AratoImplantacao
+     * const AratoImplantacao = await prisma.aratoImplantacao.create({
+     *   data: {
+     *     // ... data to create a AratoImplantacao
+     *   }
+     * })
+     * 
+     */
+    create<T extends AratoImplantacaoCreateArgs>(args: SelectSubset<T, AratoImplantacaoCreateArgs<ExtArgs>>): Prisma__AratoImplantacaoClient<$Result.GetResult<Prisma.$AratoImplantacaoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AratoImplantacaos.
+     * @param {AratoImplantacaoCreateManyArgs} args - Arguments to create many AratoImplantacaos.
+     * @example
+     * // Create many AratoImplantacaos
+     * const aratoImplantacao = await prisma.aratoImplantacao.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AratoImplantacaoCreateManyArgs>(args?: SelectSubset<T, AratoImplantacaoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AratoImplantacaos and returns the data saved in the database.
+     * @param {AratoImplantacaoCreateManyAndReturnArgs} args - Arguments to create many AratoImplantacaos.
+     * @example
+     * // Create many AratoImplantacaos
+     * const aratoImplantacao = await prisma.aratoImplantacao.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AratoImplantacaos and only return the `id`
+     * const aratoImplantacaoWithIdOnly = await prisma.aratoImplantacao.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AratoImplantacaoCreateManyAndReturnArgs>(args?: SelectSubset<T, AratoImplantacaoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoImplantacaoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AratoImplantacao.
+     * @param {AratoImplantacaoDeleteArgs} args - Arguments to delete one AratoImplantacao.
+     * @example
+     * // Delete one AratoImplantacao
+     * const AratoImplantacao = await prisma.aratoImplantacao.delete({
+     *   where: {
+     *     // ... filter to delete one AratoImplantacao
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AratoImplantacaoDeleteArgs>(args: SelectSubset<T, AratoImplantacaoDeleteArgs<ExtArgs>>): Prisma__AratoImplantacaoClient<$Result.GetResult<Prisma.$AratoImplantacaoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AratoImplantacao.
+     * @param {AratoImplantacaoUpdateArgs} args - Arguments to update one AratoImplantacao.
+     * @example
+     * // Update one AratoImplantacao
+     * const aratoImplantacao = await prisma.aratoImplantacao.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AratoImplantacaoUpdateArgs>(args: SelectSubset<T, AratoImplantacaoUpdateArgs<ExtArgs>>): Prisma__AratoImplantacaoClient<$Result.GetResult<Prisma.$AratoImplantacaoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AratoImplantacaos.
+     * @param {AratoImplantacaoDeleteManyArgs} args - Arguments to filter AratoImplantacaos to delete.
+     * @example
+     * // Delete a few AratoImplantacaos
+     * const { count } = await prisma.aratoImplantacao.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AratoImplantacaoDeleteManyArgs>(args?: SelectSubset<T, AratoImplantacaoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AratoImplantacaos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoImplantacaoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AratoImplantacaos
+     * const aratoImplantacao = await prisma.aratoImplantacao.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AratoImplantacaoUpdateManyArgs>(args: SelectSubset<T, AratoImplantacaoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AratoImplantacaos and returns the data updated in the database.
+     * @param {AratoImplantacaoUpdateManyAndReturnArgs} args - Arguments to update many AratoImplantacaos.
+     * @example
+     * // Update many AratoImplantacaos
+     * const aratoImplantacao = await prisma.aratoImplantacao.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AratoImplantacaos and only return the `id`
+     * const aratoImplantacaoWithIdOnly = await prisma.aratoImplantacao.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AratoImplantacaoUpdateManyAndReturnArgs>(args: SelectSubset<T, AratoImplantacaoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoImplantacaoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AratoImplantacao.
+     * @param {AratoImplantacaoUpsertArgs} args - Arguments to update or create a AratoImplantacao.
+     * @example
+     * // Update or create a AratoImplantacao
+     * const aratoImplantacao = await prisma.aratoImplantacao.upsert({
+     *   create: {
+     *     // ... data to create a AratoImplantacao
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AratoImplantacao we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AratoImplantacaoUpsertArgs>(args: SelectSubset<T, AratoImplantacaoUpsertArgs<ExtArgs>>): Prisma__AratoImplantacaoClient<$Result.GetResult<Prisma.$AratoImplantacaoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AratoImplantacaos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoImplantacaoCountArgs} args - Arguments to filter AratoImplantacaos to count.
+     * @example
+     * // Count the number of AratoImplantacaos
+     * const count = await prisma.aratoImplantacao.count({
+     *   where: {
+     *     // ... the filter for the AratoImplantacaos we want to count
+     *   }
+     * })
+    **/
+    count<T extends AratoImplantacaoCountArgs>(
+      args?: Subset<T, AratoImplantacaoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AratoImplantacaoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AratoImplantacao.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoImplantacaoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AratoImplantacaoAggregateArgs>(args: Subset<T, AratoImplantacaoAggregateArgs>): Prisma.PrismaPromise<GetAratoImplantacaoAggregateType<T>>
+
+    /**
+     * Group by AratoImplantacao.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoImplantacaoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AratoImplantacaoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AratoImplantacaoGroupByArgs['orderBy'] }
+        : { orderBy?: AratoImplantacaoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AratoImplantacaoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAratoImplantacaoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AratoImplantacao model
+   */
+  readonly fields: AratoImplantacaoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AratoImplantacao.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AratoImplantacaoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    empresa<T extends EmpresaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmpresaDefaultArgs<ExtArgs>>): Prisma__EmpresaClient<$Result.GetResult<Prisma.$EmpresaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AratoImplantacao model
+   */
+  interface AratoImplantacaoFieldRefs {
+    readonly id: FieldRef<"AratoImplantacao", 'String'>
+    readonly empresa_id: FieldRef<"AratoImplantacao", 'String'>
+    readonly conta_arato_id: FieldRef<"AratoImplantacao", 'String'>
+    readonly conta_nome: FieldRef<"AratoImplantacao", 'String'>
+    readonly etapas: FieldRef<"AratoImplantacao", 'Json'>
+    readonly observacoes: FieldRef<"AratoImplantacao", 'String'>
+    readonly criado_em: FieldRef<"AratoImplantacao", 'DateTime'>
+    readonly atualizado_em: FieldRef<"AratoImplantacao", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AratoImplantacao findUnique
+   */
+  export type AratoImplantacaoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoImplantacao
+     */
+    select?: AratoImplantacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoImplantacao
+     */
+    omit?: AratoImplantacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoImplantacaoInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoImplantacao to fetch.
+     */
+    where: AratoImplantacaoWhereUniqueInput
+  }
+
+  /**
+   * AratoImplantacao findUniqueOrThrow
+   */
+  export type AratoImplantacaoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoImplantacao
+     */
+    select?: AratoImplantacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoImplantacao
+     */
+    omit?: AratoImplantacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoImplantacaoInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoImplantacao to fetch.
+     */
+    where: AratoImplantacaoWhereUniqueInput
+  }
+
+  /**
+   * AratoImplantacao findFirst
+   */
+  export type AratoImplantacaoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoImplantacao
+     */
+    select?: AratoImplantacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoImplantacao
+     */
+    omit?: AratoImplantacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoImplantacaoInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoImplantacao to fetch.
+     */
+    where?: AratoImplantacaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoImplantacaos to fetch.
+     */
+    orderBy?: AratoImplantacaoOrderByWithRelationInput | AratoImplantacaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AratoImplantacaos.
+     */
+    cursor?: AratoImplantacaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoImplantacaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoImplantacaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoImplantacaos.
+     */
+    distinct?: AratoImplantacaoScalarFieldEnum | AratoImplantacaoScalarFieldEnum[]
+  }
+
+  /**
+   * AratoImplantacao findFirstOrThrow
+   */
+  export type AratoImplantacaoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoImplantacao
+     */
+    select?: AratoImplantacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoImplantacao
+     */
+    omit?: AratoImplantacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoImplantacaoInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoImplantacao to fetch.
+     */
+    where?: AratoImplantacaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoImplantacaos to fetch.
+     */
+    orderBy?: AratoImplantacaoOrderByWithRelationInput | AratoImplantacaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AratoImplantacaos.
+     */
+    cursor?: AratoImplantacaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoImplantacaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoImplantacaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoImplantacaos.
+     */
+    distinct?: AratoImplantacaoScalarFieldEnum | AratoImplantacaoScalarFieldEnum[]
+  }
+
+  /**
+   * AratoImplantacao findMany
+   */
+  export type AratoImplantacaoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoImplantacao
+     */
+    select?: AratoImplantacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoImplantacao
+     */
+    omit?: AratoImplantacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoImplantacaoInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoImplantacaos to fetch.
+     */
+    where?: AratoImplantacaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoImplantacaos to fetch.
+     */
+    orderBy?: AratoImplantacaoOrderByWithRelationInput | AratoImplantacaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AratoImplantacaos.
+     */
+    cursor?: AratoImplantacaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoImplantacaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoImplantacaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoImplantacaos.
+     */
+    distinct?: AratoImplantacaoScalarFieldEnum | AratoImplantacaoScalarFieldEnum[]
+  }
+
+  /**
+   * AratoImplantacao create
+   */
+  export type AratoImplantacaoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoImplantacao
+     */
+    select?: AratoImplantacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoImplantacao
+     */
+    omit?: AratoImplantacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoImplantacaoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AratoImplantacao.
+     */
+    data: XOR<AratoImplantacaoCreateInput, AratoImplantacaoUncheckedCreateInput>
+  }
+
+  /**
+   * AratoImplantacao createMany
+   */
+  export type AratoImplantacaoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AratoImplantacaos.
+     */
+    data: AratoImplantacaoCreateManyInput | AratoImplantacaoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AratoImplantacao createManyAndReturn
+   */
+  export type AratoImplantacaoCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoImplantacao
+     */
+    select?: AratoImplantacaoSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoImplantacao
+     */
+    omit?: AratoImplantacaoOmit<ExtArgs> | null
+    /**
+     * The data used to create many AratoImplantacaos.
+     */
+    data: AratoImplantacaoCreateManyInput | AratoImplantacaoCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoImplantacaoIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AratoImplantacao update
+   */
+  export type AratoImplantacaoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoImplantacao
+     */
+    select?: AratoImplantacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoImplantacao
+     */
+    omit?: AratoImplantacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoImplantacaoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AratoImplantacao.
+     */
+    data: XOR<AratoImplantacaoUpdateInput, AratoImplantacaoUncheckedUpdateInput>
+    /**
+     * Choose, which AratoImplantacao to update.
+     */
+    where: AratoImplantacaoWhereUniqueInput
+  }
+
+  /**
+   * AratoImplantacao updateMany
+   */
+  export type AratoImplantacaoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AratoImplantacaos.
+     */
+    data: XOR<AratoImplantacaoUpdateManyMutationInput, AratoImplantacaoUncheckedUpdateManyInput>
+    /**
+     * Filter which AratoImplantacaos to update
+     */
+    where?: AratoImplantacaoWhereInput
+    /**
+     * Limit how many AratoImplantacaos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AratoImplantacao updateManyAndReturn
+   */
+  export type AratoImplantacaoUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoImplantacao
+     */
+    select?: AratoImplantacaoSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoImplantacao
+     */
+    omit?: AratoImplantacaoOmit<ExtArgs> | null
+    /**
+     * The data used to update AratoImplantacaos.
+     */
+    data: XOR<AratoImplantacaoUpdateManyMutationInput, AratoImplantacaoUncheckedUpdateManyInput>
+    /**
+     * Filter which AratoImplantacaos to update
+     */
+    where?: AratoImplantacaoWhereInput
+    /**
+     * Limit how many AratoImplantacaos to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoImplantacaoIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AratoImplantacao upsert
+   */
+  export type AratoImplantacaoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoImplantacao
+     */
+    select?: AratoImplantacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoImplantacao
+     */
+    omit?: AratoImplantacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoImplantacaoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AratoImplantacao to update in case it exists.
+     */
+    where: AratoImplantacaoWhereUniqueInput
+    /**
+     * In case the AratoImplantacao found by the `where` argument doesn't exist, create a new AratoImplantacao with this data.
+     */
+    create: XOR<AratoImplantacaoCreateInput, AratoImplantacaoUncheckedCreateInput>
+    /**
+     * In case the AratoImplantacao was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AratoImplantacaoUpdateInput, AratoImplantacaoUncheckedUpdateInput>
+  }
+
+  /**
+   * AratoImplantacao delete
+   */
+  export type AratoImplantacaoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoImplantacao
+     */
+    select?: AratoImplantacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoImplantacao
+     */
+    omit?: AratoImplantacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoImplantacaoInclude<ExtArgs> | null
+    /**
+     * Filter which AratoImplantacao to delete.
+     */
+    where: AratoImplantacaoWhereUniqueInput
+  }
+
+  /**
+   * AratoImplantacao deleteMany
+   */
+  export type AratoImplantacaoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AratoImplantacaos to delete
+     */
+    where?: AratoImplantacaoWhereInput
+    /**
+     * Limit how many AratoImplantacaos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AratoImplantacao without action
+   */
+  export type AratoImplantacaoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoImplantacao
+     */
+    select?: AratoImplantacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoImplantacao
+     */
+    omit?: AratoImplantacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoImplantacaoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AratoTituloFinanceiro
+   */
+
+  export type AggregateAratoTituloFinanceiro = {
+    _count: AratoTituloFinanceiroCountAggregateOutputType | null
+    _avg: AratoTituloFinanceiroAvgAggregateOutputType | null
+    _sum: AratoTituloFinanceiroSumAggregateOutputType | null
+    _min: AratoTituloFinanceiroMinAggregateOutputType | null
+    _max: AratoTituloFinanceiroMaxAggregateOutputType | null
+  }
+
+  export type AratoTituloFinanceiroAvgAggregateOutputType = {
+    valor: Decimal | null
+  }
+
+  export type AratoTituloFinanceiroSumAggregateOutputType = {
+    valor: Decimal | null
+  }
+
+  export type AratoTituloFinanceiroMinAggregateOutputType = {
+    id: string | null
+    empresa_id: string | null
+    tipo: $Enums.AratoTipoTitulo | null
+    descricao: string | null
+    contraparte: string | null
+    valor: Decimal | null
+    vencimento: Date | null
+    baixado_em: Date | null
+    observacoes: string | null
+    criado_em: Date | null
+    atualizado_em: Date | null
+  }
+
+  export type AratoTituloFinanceiroMaxAggregateOutputType = {
+    id: string | null
+    empresa_id: string | null
+    tipo: $Enums.AratoTipoTitulo | null
+    descricao: string | null
+    contraparte: string | null
+    valor: Decimal | null
+    vencimento: Date | null
+    baixado_em: Date | null
+    observacoes: string | null
+    criado_em: Date | null
+    atualizado_em: Date | null
+  }
+
+  export type AratoTituloFinanceiroCountAggregateOutputType = {
+    id: number
+    empresa_id: number
+    tipo: number
+    descricao: number
+    contraparte: number
+    valor: number
+    vencimento: number
+    baixado_em: number
+    observacoes: number
+    criado_em: number
+    atualizado_em: number
+    _all: number
+  }
+
+
+  export type AratoTituloFinanceiroAvgAggregateInputType = {
+    valor?: true
+  }
+
+  export type AratoTituloFinanceiroSumAggregateInputType = {
+    valor?: true
+  }
+
+  export type AratoTituloFinanceiroMinAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    tipo?: true
+    descricao?: true
+    contraparte?: true
+    valor?: true
+    vencimento?: true
+    baixado_em?: true
+    observacoes?: true
+    criado_em?: true
+    atualizado_em?: true
+  }
+
+  export type AratoTituloFinanceiroMaxAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    tipo?: true
+    descricao?: true
+    contraparte?: true
+    valor?: true
+    vencimento?: true
+    baixado_em?: true
+    observacoes?: true
+    criado_em?: true
+    atualizado_em?: true
+  }
+
+  export type AratoTituloFinanceiroCountAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    tipo?: true
+    descricao?: true
+    contraparte?: true
+    valor?: true
+    vencimento?: true
+    baixado_em?: true
+    observacoes?: true
+    criado_em?: true
+    atualizado_em?: true
+    _all?: true
+  }
+
+  export type AratoTituloFinanceiroAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AratoTituloFinanceiro to aggregate.
+     */
+    where?: AratoTituloFinanceiroWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoTituloFinanceiros to fetch.
+     */
+    orderBy?: AratoTituloFinanceiroOrderByWithRelationInput | AratoTituloFinanceiroOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AratoTituloFinanceiroWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoTituloFinanceiros from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoTituloFinanceiros.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AratoTituloFinanceiros
+    **/
+    _count?: true | AratoTituloFinanceiroCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AratoTituloFinanceiroAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AratoTituloFinanceiroSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AratoTituloFinanceiroMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AratoTituloFinanceiroMaxAggregateInputType
+  }
+
+  export type GetAratoTituloFinanceiroAggregateType<T extends AratoTituloFinanceiroAggregateArgs> = {
+        [P in keyof T & keyof AggregateAratoTituloFinanceiro]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAratoTituloFinanceiro[P]>
+      : GetScalarType<T[P], AggregateAratoTituloFinanceiro[P]>
+  }
+
+
+
+
+  export type AratoTituloFinanceiroGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AratoTituloFinanceiroWhereInput
+    orderBy?: AratoTituloFinanceiroOrderByWithAggregationInput | AratoTituloFinanceiroOrderByWithAggregationInput[]
+    by: AratoTituloFinanceiroScalarFieldEnum[] | AratoTituloFinanceiroScalarFieldEnum
+    having?: AratoTituloFinanceiroScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AratoTituloFinanceiroCountAggregateInputType | true
+    _avg?: AratoTituloFinanceiroAvgAggregateInputType
+    _sum?: AratoTituloFinanceiroSumAggregateInputType
+    _min?: AratoTituloFinanceiroMinAggregateInputType
+    _max?: AratoTituloFinanceiroMaxAggregateInputType
+  }
+
+  export type AratoTituloFinanceiroGroupByOutputType = {
+    id: string
+    empresa_id: string
+    tipo: $Enums.AratoTipoTitulo
+    descricao: string
+    contraparte: string
+    valor: Decimal
+    vencimento: Date
+    baixado_em: Date | null
+    observacoes: string | null
+    criado_em: Date
+    atualizado_em: Date
+    _count: AratoTituloFinanceiroCountAggregateOutputType | null
+    _avg: AratoTituloFinanceiroAvgAggregateOutputType | null
+    _sum: AratoTituloFinanceiroSumAggregateOutputType | null
+    _min: AratoTituloFinanceiroMinAggregateOutputType | null
+    _max: AratoTituloFinanceiroMaxAggregateOutputType | null
+  }
+
+  type GetAratoTituloFinanceiroGroupByPayload<T extends AratoTituloFinanceiroGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AratoTituloFinanceiroGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AratoTituloFinanceiroGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AratoTituloFinanceiroGroupByOutputType[P]>
+            : GetScalarType<T[P], AratoTituloFinanceiroGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AratoTituloFinanceiroSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    tipo?: boolean
+    descricao?: boolean
+    contraparte?: boolean
+    valor?: boolean
+    vencimento?: boolean
+    baixado_em?: boolean
+    observacoes?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoTituloFinanceiro"]>
+
+  export type AratoTituloFinanceiroSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    tipo?: boolean
+    descricao?: boolean
+    contraparte?: boolean
+    valor?: boolean
+    vencimento?: boolean
+    baixado_em?: boolean
+    observacoes?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoTituloFinanceiro"]>
+
+  export type AratoTituloFinanceiroSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    tipo?: boolean
+    descricao?: boolean
+    contraparte?: boolean
+    valor?: boolean
+    vencimento?: boolean
+    baixado_em?: boolean
+    observacoes?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoTituloFinanceiro"]>
+
+  export type AratoTituloFinanceiroSelectScalar = {
+    id?: boolean
+    empresa_id?: boolean
+    tipo?: boolean
+    descricao?: boolean
+    contraparte?: boolean
+    valor?: boolean
+    vencimento?: boolean
+    baixado_em?: boolean
+    observacoes?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+  }
+
+  export type AratoTituloFinanceiroOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "tipo" | "descricao" | "contraparte" | "valor" | "vencimento" | "baixado_em" | "observacoes" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoTituloFinanceiro"]>
+  export type AratoTituloFinanceiroInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }
+  export type AratoTituloFinanceiroIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }
+  export type AratoTituloFinanceiroIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }
+
+  export type $AratoTituloFinanceiroPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AratoTituloFinanceiro"
+    objects: {
+      empresa: Prisma.$EmpresaPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      empresa_id: string
+      tipo: $Enums.AratoTipoTitulo
+      descricao: string
+      contraparte: string
+      valor: Prisma.Decimal
+      vencimento: Date
+      baixado_em: Date | null
+      observacoes: string | null
+      criado_em: Date
+      atualizado_em: Date
+    }, ExtArgs["result"]["aratoTituloFinanceiro"]>
+    composites: {}
+  }
+
+  type AratoTituloFinanceiroGetPayload<S extends boolean | null | undefined | AratoTituloFinanceiroDefaultArgs> = $Result.GetResult<Prisma.$AratoTituloFinanceiroPayload, S>
+
+  type AratoTituloFinanceiroCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AratoTituloFinanceiroFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AratoTituloFinanceiroCountAggregateInputType | true
+    }
+
+  export interface AratoTituloFinanceiroDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AratoTituloFinanceiro'], meta: { name: 'AratoTituloFinanceiro' } }
+    /**
+     * Find zero or one AratoTituloFinanceiro that matches the filter.
+     * @param {AratoTituloFinanceiroFindUniqueArgs} args - Arguments to find a AratoTituloFinanceiro
+     * @example
+     * // Get one AratoTituloFinanceiro
+     * const aratoTituloFinanceiro = await prisma.aratoTituloFinanceiro.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AratoTituloFinanceiroFindUniqueArgs>(args: SelectSubset<T, AratoTituloFinanceiroFindUniqueArgs<ExtArgs>>): Prisma__AratoTituloFinanceiroClient<$Result.GetResult<Prisma.$AratoTituloFinanceiroPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AratoTituloFinanceiro that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AratoTituloFinanceiroFindUniqueOrThrowArgs} args - Arguments to find a AratoTituloFinanceiro
+     * @example
+     * // Get one AratoTituloFinanceiro
+     * const aratoTituloFinanceiro = await prisma.aratoTituloFinanceiro.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AratoTituloFinanceiroFindUniqueOrThrowArgs>(args: SelectSubset<T, AratoTituloFinanceiroFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AratoTituloFinanceiroClient<$Result.GetResult<Prisma.$AratoTituloFinanceiroPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AratoTituloFinanceiro that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoTituloFinanceiroFindFirstArgs} args - Arguments to find a AratoTituloFinanceiro
+     * @example
+     * // Get one AratoTituloFinanceiro
+     * const aratoTituloFinanceiro = await prisma.aratoTituloFinanceiro.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AratoTituloFinanceiroFindFirstArgs>(args?: SelectSubset<T, AratoTituloFinanceiroFindFirstArgs<ExtArgs>>): Prisma__AratoTituloFinanceiroClient<$Result.GetResult<Prisma.$AratoTituloFinanceiroPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AratoTituloFinanceiro that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoTituloFinanceiroFindFirstOrThrowArgs} args - Arguments to find a AratoTituloFinanceiro
+     * @example
+     * // Get one AratoTituloFinanceiro
+     * const aratoTituloFinanceiro = await prisma.aratoTituloFinanceiro.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AratoTituloFinanceiroFindFirstOrThrowArgs>(args?: SelectSubset<T, AratoTituloFinanceiroFindFirstOrThrowArgs<ExtArgs>>): Prisma__AratoTituloFinanceiroClient<$Result.GetResult<Prisma.$AratoTituloFinanceiroPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AratoTituloFinanceiros that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoTituloFinanceiroFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AratoTituloFinanceiros
+     * const aratoTituloFinanceiros = await prisma.aratoTituloFinanceiro.findMany()
+     * 
+     * // Get first 10 AratoTituloFinanceiros
+     * const aratoTituloFinanceiros = await prisma.aratoTituloFinanceiro.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aratoTituloFinanceiroWithIdOnly = await prisma.aratoTituloFinanceiro.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AratoTituloFinanceiroFindManyArgs>(args?: SelectSubset<T, AratoTituloFinanceiroFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoTituloFinanceiroPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AratoTituloFinanceiro.
+     * @param {AratoTituloFinanceiroCreateArgs} args - Arguments to create a AratoTituloFinanceiro.
+     * @example
+     * // Create one AratoTituloFinanceiro
+     * const AratoTituloFinanceiro = await prisma.aratoTituloFinanceiro.create({
+     *   data: {
+     *     // ... data to create a AratoTituloFinanceiro
+     *   }
+     * })
+     * 
+     */
+    create<T extends AratoTituloFinanceiroCreateArgs>(args: SelectSubset<T, AratoTituloFinanceiroCreateArgs<ExtArgs>>): Prisma__AratoTituloFinanceiroClient<$Result.GetResult<Prisma.$AratoTituloFinanceiroPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AratoTituloFinanceiros.
+     * @param {AratoTituloFinanceiroCreateManyArgs} args - Arguments to create many AratoTituloFinanceiros.
+     * @example
+     * // Create many AratoTituloFinanceiros
+     * const aratoTituloFinanceiro = await prisma.aratoTituloFinanceiro.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AratoTituloFinanceiroCreateManyArgs>(args?: SelectSubset<T, AratoTituloFinanceiroCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AratoTituloFinanceiros and returns the data saved in the database.
+     * @param {AratoTituloFinanceiroCreateManyAndReturnArgs} args - Arguments to create many AratoTituloFinanceiros.
+     * @example
+     * // Create many AratoTituloFinanceiros
+     * const aratoTituloFinanceiro = await prisma.aratoTituloFinanceiro.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AratoTituloFinanceiros and only return the `id`
+     * const aratoTituloFinanceiroWithIdOnly = await prisma.aratoTituloFinanceiro.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AratoTituloFinanceiroCreateManyAndReturnArgs>(args?: SelectSubset<T, AratoTituloFinanceiroCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoTituloFinanceiroPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AratoTituloFinanceiro.
+     * @param {AratoTituloFinanceiroDeleteArgs} args - Arguments to delete one AratoTituloFinanceiro.
+     * @example
+     * // Delete one AratoTituloFinanceiro
+     * const AratoTituloFinanceiro = await prisma.aratoTituloFinanceiro.delete({
+     *   where: {
+     *     // ... filter to delete one AratoTituloFinanceiro
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AratoTituloFinanceiroDeleteArgs>(args: SelectSubset<T, AratoTituloFinanceiroDeleteArgs<ExtArgs>>): Prisma__AratoTituloFinanceiroClient<$Result.GetResult<Prisma.$AratoTituloFinanceiroPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AratoTituloFinanceiro.
+     * @param {AratoTituloFinanceiroUpdateArgs} args - Arguments to update one AratoTituloFinanceiro.
+     * @example
+     * // Update one AratoTituloFinanceiro
+     * const aratoTituloFinanceiro = await prisma.aratoTituloFinanceiro.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AratoTituloFinanceiroUpdateArgs>(args: SelectSubset<T, AratoTituloFinanceiroUpdateArgs<ExtArgs>>): Prisma__AratoTituloFinanceiroClient<$Result.GetResult<Prisma.$AratoTituloFinanceiroPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AratoTituloFinanceiros.
+     * @param {AratoTituloFinanceiroDeleteManyArgs} args - Arguments to filter AratoTituloFinanceiros to delete.
+     * @example
+     * // Delete a few AratoTituloFinanceiros
+     * const { count } = await prisma.aratoTituloFinanceiro.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AratoTituloFinanceiroDeleteManyArgs>(args?: SelectSubset<T, AratoTituloFinanceiroDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AratoTituloFinanceiros.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoTituloFinanceiroUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AratoTituloFinanceiros
+     * const aratoTituloFinanceiro = await prisma.aratoTituloFinanceiro.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AratoTituloFinanceiroUpdateManyArgs>(args: SelectSubset<T, AratoTituloFinanceiroUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AratoTituloFinanceiros and returns the data updated in the database.
+     * @param {AratoTituloFinanceiroUpdateManyAndReturnArgs} args - Arguments to update many AratoTituloFinanceiros.
+     * @example
+     * // Update many AratoTituloFinanceiros
+     * const aratoTituloFinanceiro = await prisma.aratoTituloFinanceiro.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AratoTituloFinanceiros and only return the `id`
+     * const aratoTituloFinanceiroWithIdOnly = await prisma.aratoTituloFinanceiro.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AratoTituloFinanceiroUpdateManyAndReturnArgs>(args: SelectSubset<T, AratoTituloFinanceiroUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoTituloFinanceiroPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AratoTituloFinanceiro.
+     * @param {AratoTituloFinanceiroUpsertArgs} args - Arguments to update or create a AratoTituloFinanceiro.
+     * @example
+     * // Update or create a AratoTituloFinanceiro
+     * const aratoTituloFinanceiro = await prisma.aratoTituloFinanceiro.upsert({
+     *   create: {
+     *     // ... data to create a AratoTituloFinanceiro
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AratoTituloFinanceiro we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AratoTituloFinanceiroUpsertArgs>(args: SelectSubset<T, AratoTituloFinanceiroUpsertArgs<ExtArgs>>): Prisma__AratoTituloFinanceiroClient<$Result.GetResult<Prisma.$AratoTituloFinanceiroPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AratoTituloFinanceiros.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoTituloFinanceiroCountArgs} args - Arguments to filter AratoTituloFinanceiros to count.
+     * @example
+     * // Count the number of AratoTituloFinanceiros
+     * const count = await prisma.aratoTituloFinanceiro.count({
+     *   where: {
+     *     // ... the filter for the AratoTituloFinanceiros we want to count
+     *   }
+     * })
+    **/
+    count<T extends AratoTituloFinanceiroCountArgs>(
+      args?: Subset<T, AratoTituloFinanceiroCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AratoTituloFinanceiroCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AratoTituloFinanceiro.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoTituloFinanceiroAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AratoTituloFinanceiroAggregateArgs>(args: Subset<T, AratoTituloFinanceiroAggregateArgs>): Prisma.PrismaPromise<GetAratoTituloFinanceiroAggregateType<T>>
+
+    /**
+     * Group by AratoTituloFinanceiro.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoTituloFinanceiroGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AratoTituloFinanceiroGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AratoTituloFinanceiroGroupByArgs['orderBy'] }
+        : { orderBy?: AratoTituloFinanceiroGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AratoTituloFinanceiroGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAratoTituloFinanceiroGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AratoTituloFinanceiro model
+   */
+  readonly fields: AratoTituloFinanceiroFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AratoTituloFinanceiro.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AratoTituloFinanceiroClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    empresa<T extends EmpresaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmpresaDefaultArgs<ExtArgs>>): Prisma__EmpresaClient<$Result.GetResult<Prisma.$EmpresaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AratoTituloFinanceiro model
+   */
+  interface AratoTituloFinanceiroFieldRefs {
+    readonly id: FieldRef<"AratoTituloFinanceiro", 'String'>
+    readonly empresa_id: FieldRef<"AratoTituloFinanceiro", 'String'>
+    readonly tipo: FieldRef<"AratoTituloFinanceiro", 'AratoTipoTitulo'>
+    readonly descricao: FieldRef<"AratoTituloFinanceiro", 'String'>
+    readonly contraparte: FieldRef<"AratoTituloFinanceiro", 'String'>
+    readonly valor: FieldRef<"AratoTituloFinanceiro", 'Decimal'>
+    readonly vencimento: FieldRef<"AratoTituloFinanceiro", 'DateTime'>
+    readonly baixado_em: FieldRef<"AratoTituloFinanceiro", 'DateTime'>
+    readonly observacoes: FieldRef<"AratoTituloFinanceiro", 'String'>
+    readonly criado_em: FieldRef<"AratoTituloFinanceiro", 'DateTime'>
+    readonly atualizado_em: FieldRef<"AratoTituloFinanceiro", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AratoTituloFinanceiro findUnique
+   */
+  export type AratoTituloFinanceiroFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoTituloFinanceiro
+     */
+    select?: AratoTituloFinanceiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoTituloFinanceiro
+     */
+    omit?: AratoTituloFinanceiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoTituloFinanceiroInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoTituloFinanceiro to fetch.
+     */
+    where: AratoTituloFinanceiroWhereUniqueInput
+  }
+
+  /**
+   * AratoTituloFinanceiro findUniqueOrThrow
+   */
+  export type AratoTituloFinanceiroFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoTituloFinanceiro
+     */
+    select?: AratoTituloFinanceiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoTituloFinanceiro
+     */
+    omit?: AratoTituloFinanceiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoTituloFinanceiroInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoTituloFinanceiro to fetch.
+     */
+    where: AratoTituloFinanceiroWhereUniqueInput
+  }
+
+  /**
+   * AratoTituloFinanceiro findFirst
+   */
+  export type AratoTituloFinanceiroFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoTituloFinanceiro
+     */
+    select?: AratoTituloFinanceiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoTituloFinanceiro
+     */
+    omit?: AratoTituloFinanceiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoTituloFinanceiroInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoTituloFinanceiro to fetch.
+     */
+    where?: AratoTituloFinanceiroWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoTituloFinanceiros to fetch.
+     */
+    orderBy?: AratoTituloFinanceiroOrderByWithRelationInput | AratoTituloFinanceiroOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AratoTituloFinanceiros.
+     */
+    cursor?: AratoTituloFinanceiroWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoTituloFinanceiros from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoTituloFinanceiros.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoTituloFinanceiros.
+     */
+    distinct?: AratoTituloFinanceiroScalarFieldEnum | AratoTituloFinanceiroScalarFieldEnum[]
+  }
+
+  /**
+   * AratoTituloFinanceiro findFirstOrThrow
+   */
+  export type AratoTituloFinanceiroFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoTituloFinanceiro
+     */
+    select?: AratoTituloFinanceiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoTituloFinanceiro
+     */
+    omit?: AratoTituloFinanceiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoTituloFinanceiroInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoTituloFinanceiro to fetch.
+     */
+    where?: AratoTituloFinanceiroWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoTituloFinanceiros to fetch.
+     */
+    orderBy?: AratoTituloFinanceiroOrderByWithRelationInput | AratoTituloFinanceiroOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AratoTituloFinanceiros.
+     */
+    cursor?: AratoTituloFinanceiroWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoTituloFinanceiros from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoTituloFinanceiros.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoTituloFinanceiros.
+     */
+    distinct?: AratoTituloFinanceiroScalarFieldEnum | AratoTituloFinanceiroScalarFieldEnum[]
+  }
+
+  /**
+   * AratoTituloFinanceiro findMany
+   */
+  export type AratoTituloFinanceiroFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoTituloFinanceiro
+     */
+    select?: AratoTituloFinanceiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoTituloFinanceiro
+     */
+    omit?: AratoTituloFinanceiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoTituloFinanceiroInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoTituloFinanceiros to fetch.
+     */
+    where?: AratoTituloFinanceiroWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoTituloFinanceiros to fetch.
+     */
+    orderBy?: AratoTituloFinanceiroOrderByWithRelationInput | AratoTituloFinanceiroOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AratoTituloFinanceiros.
+     */
+    cursor?: AratoTituloFinanceiroWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoTituloFinanceiros from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoTituloFinanceiros.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoTituloFinanceiros.
+     */
+    distinct?: AratoTituloFinanceiroScalarFieldEnum | AratoTituloFinanceiroScalarFieldEnum[]
+  }
+
+  /**
+   * AratoTituloFinanceiro create
+   */
+  export type AratoTituloFinanceiroCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoTituloFinanceiro
+     */
+    select?: AratoTituloFinanceiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoTituloFinanceiro
+     */
+    omit?: AratoTituloFinanceiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoTituloFinanceiroInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AratoTituloFinanceiro.
+     */
+    data: XOR<AratoTituloFinanceiroCreateInput, AratoTituloFinanceiroUncheckedCreateInput>
+  }
+
+  /**
+   * AratoTituloFinanceiro createMany
+   */
+  export type AratoTituloFinanceiroCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AratoTituloFinanceiros.
+     */
+    data: AratoTituloFinanceiroCreateManyInput | AratoTituloFinanceiroCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AratoTituloFinanceiro createManyAndReturn
+   */
+  export type AratoTituloFinanceiroCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoTituloFinanceiro
+     */
+    select?: AratoTituloFinanceiroSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoTituloFinanceiro
+     */
+    omit?: AratoTituloFinanceiroOmit<ExtArgs> | null
+    /**
+     * The data used to create many AratoTituloFinanceiros.
+     */
+    data: AratoTituloFinanceiroCreateManyInput | AratoTituloFinanceiroCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoTituloFinanceiroIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AratoTituloFinanceiro update
+   */
+  export type AratoTituloFinanceiroUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoTituloFinanceiro
+     */
+    select?: AratoTituloFinanceiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoTituloFinanceiro
+     */
+    omit?: AratoTituloFinanceiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoTituloFinanceiroInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AratoTituloFinanceiro.
+     */
+    data: XOR<AratoTituloFinanceiroUpdateInput, AratoTituloFinanceiroUncheckedUpdateInput>
+    /**
+     * Choose, which AratoTituloFinanceiro to update.
+     */
+    where: AratoTituloFinanceiroWhereUniqueInput
+  }
+
+  /**
+   * AratoTituloFinanceiro updateMany
+   */
+  export type AratoTituloFinanceiroUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AratoTituloFinanceiros.
+     */
+    data: XOR<AratoTituloFinanceiroUpdateManyMutationInput, AratoTituloFinanceiroUncheckedUpdateManyInput>
+    /**
+     * Filter which AratoTituloFinanceiros to update
+     */
+    where?: AratoTituloFinanceiroWhereInput
+    /**
+     * Limit how many AratoTituloFinanceiros to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AratoTituloFinanceiro updateManyAndReturn
+   */
+  export type AratoTituloFinanceiroUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoTituloFinanceiro
+     */
+    select?: AratoTituloFinanceiroSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoTituloFinanceiro
+     */
+    omit?: AratoTituloFinanceiroOmit<ExtArgs> | null
+    /**
+     * The data used to update AratoTituloFinanceiros.
+     */
+    data: XOR<AratoTituloFinanceiroUpdateManyMutationInput, AratoTituloFinanceiroUncheckedUpdateManyInput>
+    /**
+     * Filter which AratoTituloFinanceiros to update
+     */
+    where?: AratoTituloFinanceiroWhereInput
+    /**
+     * Limit how many AratoTituloFinanceiros to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoTituloFinanceiroIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AratoTituloFinanceiro upsert
+   */
+  export type AratoTituloFinanceiroUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoTituloFinanceiro
+     */
+    select?: AratoTituloFinanceiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoTituloFinanceiro
+     */
+    omit?: AratoTituloFinanceiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoTituloFinanceiroInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AratoTituloFinanceiro to update in case it exists.
+     */
+    where: AratoTituloFinanceiroWhereUniqueInput
+    /**
+     * In case the AratoTituloFinanceiro found by the `where` argument doesn't exist, create a new AratoTituloFinanceiro with this data.
+     */
+    create: XOR<AratoTituloFinanceiroCreateInput, AratoTituloFinanceiroUncheckedCreateInput>
+    /**
+     * In case the AratoTituloFinanceiro was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AratoTituloFinanceiroUpdateInput, AratoTituloFinanceiroUncheckedUpdateInput>
+  }
+
+  /**
+   * AratoTituloFinanceiro delete
+   */
+  export type AratoTituloFinanceiroDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoTituloFinanceiro
+     */
+    select?: AratoTituloFinanceiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoTituloFinanceiro
+     */
+    omit?: AratoTituloFinanceiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoTituloFinanceiroInclude<ExtArgs> | null
+    /**
+     * Filter which AratoTituloFinanceiro to delete.
+     */
+    where: AratoTituloFinanceiroWhereUniqueInput
+  }
+
+  /**
+   * AratoTituloFinanceiro deleteMany
+   */
+  export type AratoTituloFinanceiroDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AratoTituloFinanceiros to delete
+     */
+    where?: AratoTituloFinanceiroWhereInput
+    /**
+     * Limit how many AratoTituloFinanceiros to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AratoTituloFinanceiro without action
+   */
+  export type AratoTituloFinanceiroDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoTituloFinanceiro
+     */
+    select?: AratoTituloFinanceiroSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoTituloFinanceiro
+     */
+    omit?: AratoTituloFinanceiroOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoTituloFinanceiroInclude<ExtArgs> | null
   }
 
 
@@ -99264,6 +103177,54 @@ export namespace Prisma {
   export type AratoOportunidadeScalarFieldEnum = (typeof AratoOportunidadeScalarFieldEnum)[keyof typeof AratoOportunidadeScalarFieldEnum]
 
 
+  export const AratoPropostaScalarFieldEnum: {
+    id: 'id',
+    empresa_id: 'empresa_id',
+    oportunidade_id: 'oportunidade_id',
+    pacote_id: 'pacote_id',
+    pacote_nome: 'pacote_nome',
+    mensalidade: 'mensalidade',
+    adicionais: 'adicionais',
+    total_mensal: 'total_mensal',
+    observacoes: 'observacoes',
+    criado_em: 'criado_em',
+    atualizado_em: 'atualizado_em'
+  };
+
+  export type AratoPropostaScalarFieldEnum = (typeof AratoPropostaScalarFieldEnum)[keyof typeof AratoPropostaScalarFieldEnum]
+
+
+  export const AratoImplantacaoScalarFieldEnum: {
+    id: 'id',
+    empresa_id: 'empresa_id',
+    conta_arato_id: 'conta_arato_id',
+    conta_nome: 'conta_nome',
+    etapas: 'etapas',
+    observacoes: 'observacoes',
+    criado_em: 'criado_em',
+    atualizado_em: 'atualizado_em'
+  };
+
+  export type AratoImplantacaoScalarFieldEnum = (typeof AratoImplantacaoScalarFieldEnum)[keyof typeof AratoImplantacaoScalarFieldEnum]
+
+
+  export const AratoTituloFinanceiroScalarFieldEnum: {
+    id: 'id',
+    empresa_id: 'empresa_id',
+    tipo: 'tipo',
+    descricao: 'descricao',
+    contraparte: 'contraparte',
+    valor: 'valor',
+    vencimento: 'vencimento',
+    baixado_em: 'baixado_em',
+    observacoes: 'observacoes',
+    criado_em: 'criado_em',
+    atualizado_em: 'atualizado_em'
+  };
+
+  export type AratoTituloFinanceiroScalarFieldEnum = (typeof AratoTituloFinanceiroScalarFieldEnum)[keyof typeof AratoTituloFinanceiroScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -99759,6 +103720,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'AratoTipoTitulo'
+   */
+  export type EnumAratoTipoTituloFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AratoTipoTitulo'>
+    
+
+
+  /**
+   * Reference to a field of type 'AratoTipoTitulo[]'
+   */
+  export type ListEnumAratoTipoTituloFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AratoTipoTitulo[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -99798,6 +103773,9 @@ export namespace Prisma {
     servicos?: ServicoListRelationFilter
     leads?: LeadListRelationFilter
     arato_oportunidades?: AratoOportunidadeListRelationFilter
+    arato_propostas?: AratoPropostaListRelationFilter
+    arato_implantacoes?: AratoImplantacaoListRelationFilter
+    arato_titulos_financeiros?: AratoTituloFinanceiroListRelationFilter
     propostas?: PropostaListRelationFilter
     contratos?: ContratoListRelationFilter
     contrato_aditivos?: ContratoAditivoListRelationFilter
@@ -99850,6 +103828,9 @@ export namespace Prisma {
     servicos?: ServicoOrderByRelationAggregateInput
     leads?: LeadOrderByRelationAggregateInput
     arato_oportunidades?: AratoOportunidadeOrderByRelationAggregateInput
+    arato_propostas?: AratoPropostaOrderByRelationAggregateInput
+    arato_implantacoes?: AratoImplantacaoOrderByRelationAggregateInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroOrderByRelationAggregateInput
     propostas?: PropostaOrderByRelationAggregateInput
     contratos?: ContratoOrderByRelationAggregateInput
     contrato_aditivos?: ContratoAditivoOrderByRelationAggregateInput
@@ -99905,6 +103886,9 @@ export namespace Prisma {
     servicos?: ServicoListRelationFilter
     leads?: LeadListRelationFilter
     arato_oportunidades?: AratoOportunidadeListRelationFilter
+    arato_propostas?: AratoPropostaListRelationFilter
+    arato_implantacoes?: AratoImplantacaoListRelationFilter
+    arato_titulos_financeiros?: AratoTituloFinanceiroListRelationFilter
     propostas?: PropostaListRelationFilter
     contratos?: ContratoListRelationFilter
     contrato_aditivos?: ContratoAditivoListRelationFilter
@@ -106413,6 +110397,7 @@ export namespace Prisma {
     telefone?: StringNullableFilter<"AratoOportunidade"> | string | null
     criado_em?: DateTimeFilter<"AratoOportunidade"> | Date | string
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
+    propostas?: AratoPropostaListRelationFilter
   }
 
   export type AratoOportunidadeOrderByWithRelationInput = {
@@ -106426,10 +110411,12 @@ export namespace Prisma {
     telefone?: SortOrderInput | SortOrder
     criado_em?: SortOrder
     empresa?: EmpresaOrderByWithRelationInput
+    propostas?: AratoPropostaOrderByRelationAggregateInput
   }
 
   export type AratoOportunidadeWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    empresa_id_id?: AratoOportunidadeEmpresa_idIdCompoundUniqueInput
     AND?: AratoOportunidadeWhereInput | AratoOportunidadeWhereInput[]
     OR?: AratoOportunidadeWhereInput[]
     NOT?: AratoOportunidadeWhereInput | AratoOportunidadeWhereInput[]
@@ -106442,7 +110429,8 @@ export namespace Prisma {
     telefone?: StringNullableFilter<"AratoOportunidade"> | string | null
     criado_em?: DateTimeFilter<"AratoOportunidade"> | Date | string
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
-  }, "id">
+    propostas?: AratoPropostaListRelationFilter
+  }, "id" | "empresa_id_id">
 
   export type AratoOportunidadeOrderByWithAggregationInput = {
     id?: SortOrder
@@ -106474,6 +110462,254 @@ export namespace Prisma {
     criado_em?: DateTimeWithAggregatesFilter<"AratoOportunidade"> | Date | string
   }
 
+  export type AratoPropostaWhereInput = {
+    AND?: AratoPropostaWhereInput | AratoPropostaWhereInput[]
+    OR?: AratoPropostaWhereInput[]
+    NOT?: AratoPropostaWhereInput | AratoPropostaWhereInput[]
+    id?: StringFilter<"AratoProposta"> | string
+    empresa_id?: StringFilter<"AratoProposta"> | string
+    oportunidade_id?: StringFilter<"AratoProposta"> | string
+    pacote_id?: StringFilter<"AratoProposta"> | string
+    pacote_nome?: StringFilter<"AratoProposta"> | string
+    mensalidade?: DecimalFilter<"AratoProposta"> | Decimal | DecimalJsLike | number | string
+    adicionais?: JsonFilter<"AratoProposta">
+    total_mensal?: DecimalFilter<"AratoProposta"> | Decimal | DecimalJsLike | number | string
+    observacoes?: StringNullableFilter<"AratoProposta"> | string | null
+    criado_em?: DateTimeFilter<"AratoProposta"> | Date | string
+    atualizado_em?: DateTimeFilter<"AratoProposta"> | Date | string
+    empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
+    oportunidade?: XOR<AratoOportunidadeScalarRelationFilter, AratoOportunidadeWhereInput>
+  }
+
+  export type AratoPropostaOrderByWithRelationInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    oportunidade_id?: SortOrder
+    pacote_id?: SortOrder
+    pacote_nome?: SortOrder
+    mensalidade?: SortOrder
+    adicionais?: SortOrder
+    total_mensal?: SortOrder
+    observacoes?: SortOrderInput | SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+    empresa?: EmpresaOrderByWithRelationInput
+    oportunidade?: AratoOportunidadeOrderByWithRelationInput
+  }
+
+  export type AratoPropostaWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AratoPropostaWhereInput | AratoPropostaWhereInput[]
+    OR?: AratoPropostaWhereInput[]
+    NOT?: AratoPropostaWhereInput | AratoPropostaWhereInput[]
+    empresa_id?: StringFilter<"AratoProposta"> | string
+    oportunidade_id?: StringFilter<"AratoProposta"> | string
+    pacote_id?: StringFilter<"AratoProposta"> | string
+    pacote_nome?: StringFilter<"AratoProposta"> | string
+    mensalidade?: DecimalFilter<"AratoProposta"> | Decimal | DecimalJsLike | number | string
+    adicionais?: JsonFilter<"AratoProposta">
+    total_mensal?: DecimalFilter<"AratoProposta"> | Decimal | DecimalJsLike | number | string
+    observacoes?: StringNullableFilter<"AratoProposta"> | string | null
+    criado_em?: DateTimeFilter<"AratoProposta"> | Date | string
+    atualizado_em?: DateTimeFilter<"AratoProposta"> | Date | string
+    empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
+    oportunidade?: XOR<AratoOportunidadeScalarRelationFilter, AratoOportunidadeWhereInput>
+  }, "id">
+
+  export type AratoPropostaOrderByWithAggregationInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    oportunidade_id?: SortOrder
+    pacote_id?: SortOrder
+    pacote_nome?: SortOrder
+    mensalidade?: SortOrder
+    adicionais?: SortOrder
+    total_mensal?: SortOrder
+    observacoes?: SortOrderInput | SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+    _count?: AratoPropostaCountOrderByAggregateInput
+    _avg?: AratoPropostaAvgOrderByAggregateInput
+    _max?: AratoPropostaMaxOrderByAggregateInput
+    _min?: AratoPropostaMinOrderByAggregateInput
+    _sum?: AratoPropostaSumOrderByAggregateInput
+  }
+
+  export type AratoPropostaScalarWhereWithAggregatesInput = {
+    AND?: AratoPropostaScalarWhereWithAggregatesInput | AratoPropostaScalarWhereWithAggregatesInput[]
+    OR?: AratoPropostaScalarWhereWithAggregatesInput[]
+    NOT?: AratoPropostaScalarWhereWithAggregatesInput | AratoPropostaScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AratoProposta"> | string
+    empresa_id?: StringWithAggregatesFilter<"AratoProposta"> | string
+    oportunidade_id?: StringWithAggregatesFilter<"AratoProposta"> | string
+    pacote_id?: StringWithAggregatesFilter<"AratoProposta"> | string
+    pacote_nome?: StringWithAggregatesFilter<"AratoProposta"> | string
+    mensalidade?: DecimalWithAggregatesFilter<"AratoProposta"> | Decimal | DecimalJsLike | number | string
+    adicionais?: JsonWithAggregatesFilter<"AratoProposta">
+    total_mensal?: DecimalWithAggregatesFilter<"AratoProposta"> | Decimal | DecimalJsLike | number | string
+    observacoes?: StringNullableWithAggregatesFilter<"AratoProposta"> | string | null
+    criado_em?: DateTimeWithAggregatesFilter<"AratoProposta"> | Date | string
+    atualizado_em?: DateTimeWithAggregatesFilter<"AratoProposta"> | Date | string
+  }
+
+  export type AratoImplantacaoWhereInput = {
+    AND?: AratoImplantacaoWhereInput | AratoImplantacaoWhereInput[]
+    OR?: AratoImplantacaoWhereInput[]
+    NOT?: AratoImplantacaoWhereInput | AratoImplantacaoWhereInput[]
+    id?: StringFilter<"AratoImplantacao"> | string
+    empresa_id?: StringFilter<"AratoImplantacao"> | string
+    conta_arato_id?: StringFilter<"AratoImplantacao"> | string
+    conta_nome?: StringFilter<"AratoImplantacao"> | string
+    etapas?: JsonFilter<"AratoImplantacao">
+    observacoes?: StringNullableFilter<"AratoImplantacao"> | string | null
+    criado_em?: DateTimeFilter<"AratoImplantacao"> | Date | string
+    atualizado_em?: DateTimeFilter<"AratoImplantacao"> | Date | string
+    empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
+  }
+
+  export type AratoImplantacaoOrderByWithRelationInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    conta_arato_id?: SortOrder
+    conta_nome?: SortOrder
+    etapas?: SortOrder
+    observacoes?: SortOrderInput | SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+    empresa?: EmpresaOrderByWithRelationInput
+  }
+
+  export type AratoImplantacaoWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    empresa_id_conta_arato_id?: AratoImplantacaoEmpresa_idConta_arato_idCompoundUniqueInput
+    AND?: AratoImplantacaoWhereInput | AratoImplantacaoWhereInput[]
+    OR?: AratoImplantacaoWhereInput[]
+    NOT?: AratoImplantacaoWhereInput | AratoImplantacaoWhereInput[]
+    empresa_id?: StringFilter<"AratoImplantacao"> | string
+    conta_arato_id?: StringFilter<"AratoImplantacao"> | string
+    conta_nome?: StringFilter<"AratoImplantacao"> | string
+    etapas?: JsonFilter<"AratoImplantacao">
+    observacoes?: StringNullableFilter<"AratoImplantacao"> | string | null
+    criado_em?: DateTimeFilter<"AratoImplantacao"> | Date | string
+    atualizado_em?: DateTimeFilter<"AratoImplantacao"> | Date | string
+    empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
+  }, "id" | "empresa_id_conta_arato_id">
+
+  export type AratoImplantacaoOrderByWithAggregationInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    conta_arato_id?: SortOrder
+    conta_nome?: SortOrder
+    etapas?: SortOrder
+    observacoes?: SortOrderInput | SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+    _count?: AratoImplantacaoCountOrderByAggregateInput
+    _max?: AratoImplantacaoMaxOrderByAggregateInput
+    _min?: AratoImplantacaoMinOrderByAggregateInput
+  }
+
+  export type AratoImplantacaoScalarWhereWithAggregatesInput = {
+    AND?: AratoImplantacaoScalarWhereWithAggregatesInput | AratoImplantacaoScalarWhereWithAggregatesInput[]
+    OR?: AratoImplantacaoScalarWhereWithAggregatesInput[]
+    NOT?: AratoImplantacaoScalarWhereWithAggregatesInput | AratoImplantacaoScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AratoImplantacao"> | string
+    empresa_id?: StringWithAggregatesFilter<"AratoImplantacao"> | string
+    conta_arato_id?: StringWithAggregatesFilter<"AratoImplantacao"> | string
+    conta_nome?: StringWithAggregatesFilter<"AratoImplantacao"> | string
+    etapas?: JsonWithAggregatesFilter<"AratoImplantacao">
+    observacoes?: StringNullableWithAggregatesFilter<"AratoImplantacao"> | string | null
+    criado_em?: DateTimeWithAggregatesFilter<"AratoImplantacao"> | Date | string
+    atualizado_em?: DateTimeWithAggregatesFilter<"AratoImplantacao"> | Date | string
+  }
+
+  export type AratoTituloFinanceiroWhereInput = {
+    AND?: AratoTituloFinanceiroWhereInput | AratoTituloFinanceiroWhereInput[]
+    OR?: AratoTituloFinanceiroWhereInput[]
+    NOT?: AratoTituloFinanceiroWhereInput | AratoTituloFinanceiroWhereInput[]
+    id?: StringFilter<"AratoTituloFinanceiro"> | string
+    empresa_id?: StringFilter<"AratoTituloFinanceiro"> | string
+    tipo?: EnumAratoTipoTituloFilter<"AratoTituloFinanceiro"> | $Enums.AratoTipoTitulo
+    descricao?: StringFilter<"AratoTituloFinanceiro"> | string
+    contraparte?: StringFilter<"AratoTituloFinanceiro"> | string
+    valor?: DecimalFilter<"AratoTituloFinanceiro"> | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
+    baixado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    observacoes?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    criado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
+    atualizado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
+    empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
+  }
+
+  export type AratoTituloFinanceiroOrderByWithRelationInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    tipo?: SortOrder
+    descricao?: SortOrder
+    contraparte?: SortOrder
+    valor?: SortOrder
+    vencimento?: SortOrder
+    baixado_em?: SortOrderInput | SortOrder
+    observacoes?: SortOrderInput | SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+    empresa?: EmpresaOrderByWithRelationInput
+  }
+
+  export type AratoTituloFinanceiroWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AratoTituloFinanceiroWhereInput | AratoTituloFinanceiroWhereInput[]
+    OR?: AratoTituloFinanceiroWhereInput[]
+    NOT?: AratoTituloFinanceiroWhereInput | AratoTituloFinanceiroWhereInput[]
+    empresa_id?: StringFilter<"AratoTituloFinanceiro"> | string
+    tipo?: EnumAratoTipoTituloFilter<"AratoTituloFinanceiro"> | $Enums.AratoTipoTitulo
+    descricao?: StringFilter<"AratoTituloFinanceiro"> | string
+    contraparte?: StringFilter<"AratoTituloFinanceiro"> | string
+    valor?: DecimalFilter<"AratoTituloFinanceiro"> | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
+    baixado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    observacoes?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    criado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
+    atualizado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
+    empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
+  }, "id">
+
+  export type AratoTituloFinanceiroOrderByWithAggregationInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    tipo?: SortOrder
+    descricao?: SortOrder
+    contraparte?: SortOrder
+    valor?: SortOrder
+    vencimento?: SortOrder
+    baixado_em?: SortOrderInput | SortOrder
+    observacoes?: SortOrderInput | SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+    _count?: AratoTituloFinanceiroCountOrderByAggregateInput
+    _avg?: AratoTituloFinanceiroAvgOrderByAggregateInput
+    _max?: AratoTituloFinanceiroMaxOrderByAggregateInput
+    _min?: AratoTituloFinanceiroMinOrderByAggregateInput
+    _sum?: AratoTituloFinanceiroSumOrderByAggregateInput
+  }
+
+  export type AratoTituloFinanceiroScalarWhereWithAggregatesInput = {
+    AND?: AratoTituloFinanceiroScalarWhereWithAggregatesInput | AratoTituloFinanceiroScalarWhereWithAggregatesInput[]
+    OR?: AratoTituloFinanceiroScalarWhereWithAggregatesInput[]
+    NOT?: AratoTituloFinanceiroScalarWhereWithAggregatesInput | AratoTituloFinanceiroScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AratoTituloFinanceiro"> | string
+    empresa_id?: StringWithAggregatesFilter<"AratoTituloFinanceiro"> | string
+    tipo?: EnumAratoTipoTituloWithAggregatesFilter<"AratoTituloFinanceiro"> | $Enums.AratoTipoTitulo
+    descricao?: StringWithAggregatesFilter<"AratoTituloFinanceiro"> | string
+    contraparte?: StringWithAggregatesFilter<"AratoTituloFinanceiro"> | string
+    valor?: DecimalWithAggregatesFilter<"AratoTituloFinanceiro"> | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeWithAggregatesFilter<"AratoTituloFinanceiro"> | Date | string
+    baixado_em?: DateTimeNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | Date | string | null
+    observacoes?: StringNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | string | null
+    criado_em?: DateTimeWithAggregatesFilter<"AratoTituloFinanceiro"> | Date | string
+    atualizado_em?: DateTimeWithAggregatesFilter<"AratoTituloFinanceiro"> | Date | string
+  }
+
   export type EmpresaCreateInput = {
     id?: string
     nome: string
@@ -106494,6 +110730,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -106546,6 +110785,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -106598,6 +110840,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -106650,6 +110895,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -113693,6 +117941,7 @@ export namespace Prisma {
     telefone?: string | null
     criado_em?: Date | string
     empresa: EmpresaCreateNestedOneWithoutArato_oportunidadesInput
+    propostas?: AratoPropostaCreateNestedManyWithoutOportunidadeInput
   }
 
   export type AratoOportunidadeUncheckedCreateInput = {
@@ -113705,6 +117954,7 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+    propostas?: AratoPropostaUncheckedCreateNestedManyWithoutOportunidadeInput
   }
 
   export type AratoOportunidadeUpdateInput = {
@@ -113717,6 +117967,7 @@ export namespace Prisma {
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     empresa?: EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput
+    propostas?: AratoPropostaUpdateManyWithoutOportunidadeNestedInput
   }
 
   export type AratoOportunidadeUncheckedUpdateInput = {
@@ -113729,6 +117980,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    propostas?: AratoPropostaUncheckedUpdateManyWithoutOportunidadeNestedInput
   }
 
   export type AratoOportunidadeCreateManyInput = {
@@ -113764,6 +118016,275 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoPropostaCreateInput = {
+    id: string
+    pacote_id: string
+    pacote_nome: string
+    mensalidade: Decimal | DecimalJsLike | number | string
+    adicionais: JsonNullValueInput | InputJsonValue
+    total_mensal: Decimal | DecimalJsLike | number | string
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    empresa: EmpresaCreateNestedOneWithoutArato_propostasInput
+    oportunidade: AratoOportunidadeCreateNestedOneWithoutPropostasInput
+  }
+
+  export type AratoPropostaUncheckedCreateInput = {
+    id: string
+    empresa_id: string
+    oportunidade_id: string
+    pacote_id: string
+    pacote_nome: string
+    mensalidade: Decimal | DecimalJsLike | number | string
+    adicionais: JsonNullValueInput | InputJsonValue
+    total_mensal: Decimal | DecimalJsLike | number | string
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoPropostaUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pacote_id?: StringFieldUpdateOperationsInput | string
+    pacote_nome?: StringFieldUpdateOperationsInput | string
+    mensalidade?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adicionais?: JsonNullValueInput | InputJsonValue
+    total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    empresa?: EmpresaUpdateOneRequiredWithoutArato_propostasNestedInput
+    oportunidade?: AratoOportunidadeUpdateOneRequiredWithoutPropostasNestedInput
+  }
+
+  export type AratoPropostaUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    oportunidade_id?: StringFieldUpdateOperationsInput | string
+    pacote_id?: StringFieldUpdateOperationsInput | string
+    pacote_nome?: StringFieldUpdateOperationsInput | string
+    mensalidade?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adicionais?: JsonNullValueInput | InputJsonValue
+    total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoPropostaCreateManyInput = {
+    id: string
+    empresa_id: string
+    oportunidade_id: string
+    pacote_id: string
+    pacote_nome: string
+    mensalidade: Decimal | DecimalJsLike | number | string
+    adicionais: JsonNullValueInput | InputJsonValue
+    total_mensal: Decimal | DecimalJsLike | number | string
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoPropostaUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pacote_id?: StringFieldUpdateOperationsInput | string
+    pacote_nome?: StringFieldUpdateOperationsInput | string
+    mensalidade?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adicionais?: JsonNullValueInput | InputJsonValue
+    total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoPropostaUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    oportunidade_id?: StringFieldUpdateOperationsInput | string
+    pacote_id?: StringFieldUpdateOperationsInput | string
+    pacote_nome?: StringFieldUpdateOperationsInput | string
+    mensalidade?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adicionais?: JsonNullValueInput | InputJsonValue
+    total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoImplantacaoCreateInput = {
+    id: string
+    conta_arato_id: string
+    conta_nome: string
+    etapas: JsonNullValueInput | InputJsonValue
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    empresa: EmpresaCreateNestedOneWithoutArato_implantacoesInput
+  }
+
+  export type AratoImplantacaoUncheckedCreateInput = {
+    id: string
+    empresa_id: string
+    conta_arato_id: string
+    conta_nome: string
+    etapas: JsonNullValueInput | InputJsonValue
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoImplantacaoUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: StringFieldUpdateOperationsInput | string
+    conta_nome?: StringFieldUpdateOperationsInput | string
+    etapas?: JsonNullValueInput | InputJsonValue
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    empresa?: EmpresaUpdateOneRequiredWithoutArato_implantacoesNestedInput
+  }
+
+  export type AratoImplantacaoUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: StringFieldUpdateOperationsInput | string
+    conta_nome?: StringFieldUpdateOperationsInput | string
+    etapas?: JsonNullValueInput | InputJsonValue
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoImplantacaoCreateManyInput = {
+    id: string
+    empresa_id: string
+    conta_arato_id: string
+    conta_nome: string
+    etapas: JsonNullValueInput | InputJsonValue
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoImplantacaoUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: StringFieldUpdateOperationsInput | string
+    conta_nome?: StringFieldUpdateOperationsInput | string
+    etapas?: JsonNullValueInput | InputJsonValue
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoImplantacaoUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: StringFieldUpdateOperationsInput | string
+    conta_nome?: StringFieldUpdateOperationsInput | string
+    etapas?: JsonNullValueInput | InputJsonValue
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoTituloFinanceiroCreateInput = {
+    id: string
+    tipo: $Enums.AratoTipoTitulo
+    descricao: string
+    contraparte: string
+    valor: Decimal | DecimalJsLike | number | string
+    vencimento: Date | string
+    baixado_em?: Date | string | null
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    empresa: EmpresaCreateNestedOneWithoutArato_titulos_financeirosInput
+  }
+
+  export type AratoTituloFinanceiroUncheckedCreateInput = {
+    id: string
+    empresa_id: string
+    tipo: $Enums.AratoTipoTitulo
+    descricao: string
+    contraparte: string
+    valor: Decimal | DecimalJsLike | number | string
+    vencimento: Date | string
+    baixado_em?: Date | string | null
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoTituloFinanceiroUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    descricao?: StringFieldUpdateOperationsInput | string
+    contraparte?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    empresa?: EmpresaUpdateOneRequiredWithoutArato_titulos_financeirosNestedInput
+  }
+
+  export type AratoTituloFinanceiroUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    descricao?: StringFieldUpdateOperationsInput | string
+    contraparte?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoTituloFinanceiroCreateManyInput = {
+    id: string
+    empresa_id: string
+    tipo: $Enums.AratoTipoTitulo
+    descricao: string
+    contraparte: string
+    valor: Decimal | DecimalJsLike | number | string
+    vencimento: Date | string
+    baixado_em?: Date | string | null
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoTituloFinanceiroUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    descricao?: StringFieldUpdateOperationsInput | string
+    contraparte?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoTituloFinanceiroUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    descricao?: StringFieldUpdateOperationsInput | string
+    contraparte?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -113890,6 +118411,24 @@ export namespace Prisma {
     every?: AratoOportunidadeWhereInput
     some?: AratoOportunidadeWhereInput
     none?: AratoOportunidadeWhereInput
+  }
+
+  export type AratoPropostaListRelationFilter = {
+    every?: AratoPropostaWhereInput
+    some?: AratoPropostaWhereInput
+    none?: AratoPropostaWhereInput
+  }
+
+  export type AratoImplantacaoListRelationFilter = {
+    every?: AratoImplantacaoWhereInput
+    some?: AratoImplantacaoWhereInput
+    none?: AratoImplantacaoWhereInput
+  }
+
+  export type AratoTituloFinanceiroListRelationFilter = {
+    every?: AratoTituloFinanceiroWhereInput
+    some?: AratoTituloFinanceiroWhereInput
+    none?: AratoTituloFinanceiroWhereInput
   }
 
   export type PropostaListRelationFilter = {
@@ -114105,6 +118644,18 @@ export namespace Prisma {
   }
 
   export type AratoOportunidadeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AratoPropostaOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AratoImplantacaoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AratoTituloFinanceiroOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -118684,6 +123235,11 @@ export namespace Prisma {
     not?: NestedEnumAratoInteresseFilter<$PrismaModel> | $Enums.AratoInteresse
   }
 
+  export type AratoOportunidadeEmpresa_idIdCompoundUniqueInput = {
+    empresa_id: string
+    id: string
+  }
+
   export type AratoOportunidadeCountOrderByAggregateInput = {
     id?: SortOrder
     empresa_id?: SortOrder
@@ -118728,6 +123284,164 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAratoInteresseFilter<$PrismaModel>
     _max?: NestedEnumAratoInteresseFilter<$PrismaModel>
+  }
+
+  export type AratoOportunidadeScalarRelationFilter = {
+    is?: AratoOportunidadeWhereInput
+    isNot?: AratoOportunidadeWhereInput
+  }
+
+  export type AratoPropostaCountOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    oportunidade_id?: SortOrder
+    pacote_id?: SortOrder
+    pacote_nome?: SortOrder
+    mensalidade?: SortOrder
+    adicionais?: SortOrder
+    total_mensal?: SortOrder
+    observacoes?: SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+  }
+
+  export type AratoPropostaAvgOrderByAggregateInput = {
+    mensalidade?: SortOrder
+    total_mensal?: SortOrder
+  }
+
+  export type AratoPropostaMaxOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    oportunidade_id?: SortOrder
+    pacote_id?: SortOrder
+    pacote_nome?: SortOrder
+    mensalidade?: SortOrder
+    total_mensal?: SortOrder
+    observacoes?: SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+  }
+
+  export type AratoPropostaMinOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    oportunidade_id?: SortOrder
+    pacote_id?: SortOrder
+    pacote_nome?: SortOrder
+    mensalidade?: SortOrder
+    total_mensal?: SortOrder
+    observacoes?: SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+  }
+
+  export type AratoPropostaSumOrderByAggregateInput = {
+    mensalidade?: SortOrder
+    total_mensal?: SortOrder
+  }
+
+  export type AratoImplantacaoEmpresa_idConta_arato_idCompoundUniqueInput = {
+    empresa_id: string
+    conta_arato_id: string
+  }
+
+  export type AratoImplantacaoCountOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    conta_arato_id?: SortOrder
+    conta_nome?: SortOrder
+    etapas?: SortOrder
+    observacoes?: SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+  }
+
+  export type AratoImplantacaoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    conta_arato_id?: SortOrder
+    conta_nome?: SortOrder
+    observacoes?: SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+  }
+
+  export type AratoImplantacaoMinOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    conta_arato_id?: SortOrder
+    conta_nome?: SortOrder
+    observacoes?: SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+  }
+
+  export type EnumAratoTipoTituloFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoTipoTitulo | EnumAratoTipoTituloFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoTipoTitulo[] | ListEnumAratoTipoTituloFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoTipoTitulo[] | ListEnumAratoTipoTituloFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoTipoTituloFilter<$PrismaModel> | $Enums.AratoTipoTitulo
+  }
+
+  export type AratoTituloFinanceiroCountOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    tipo?: SortOrder
+    descricao?: SortOrder
+    contraparte?: SortOrder
+    valor?: SortOrder
+    vencimento?: SortOrder
+    baixado_em?: SortOrder
+    observacoes?: SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+  }
+
+  export type AratoTituloFinanceiroAvgOrderByAggregateInput = {
+    valor?: SortOrder
+  }
+
+  export type AratoTituloFinanceiroMaxOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    tipo?: SortOrder
+    descricao?: SortOrder
+    contraparte?: SortOrder
+    valor?: SortOrder
+    vencimento?: SortOrder
+    baixado_em?: SortOrder
+    observacoes?: SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+  }
+
+  export type AratoTituloFinanceiroMinOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    tipo?: SortOrder
+    descricao?: SortOrder
+    contraparte?: SortOrder
+    valor?: SortOrder
+    vencimento?: SortOrder
+    baixado_em?: SortOrder
+    observacoes?: SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+  }
+
+  export type AratoTituloFinanceiroSumOrderByAggregateInput = {
+    valor?: SortOrder
+  }
+
+  export type EnumAratoTipoTituloWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoTipoTitulo | EnumAratoTipoTituloFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoTipoTitulo[] | ListEnumAratoTipoTituloFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoTipoTitulo[] | ListEnumAratoTipoTituloFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoTipoTituloWithAggregatesFilter<$PrismaModel> | $Enums.AratoTipoTitulo
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAratoTipoTituloFilter<$PrismaModel>
+    _max?: NestedEnumAratoTipoTituloFilter<$PrismaModel>
   }
 
   export type MembroEmpresaCreateNestedManyWithoutEmpresaInput = {
@@ -118784,6 +123498,27 @@ export namespace Prisma {
     connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutEmpresaInput | AratoOportunidadeCreateOrConnectWithoutEmpresaInput[]
     createMany?: AratoOportunidadeCreateManyEmpresaInputEnvelope
     connect?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+  }
+
+  export type AratoPropostaCreateNestedManyWithoutEmpresaInput = {
+    create?: XOR<AratoPropostaCreateWithoutEmpresaInput, AratoPropostaUncheckedCreateWithoutEmpresaInput> | AratoPropostaCreateWithoutEmpresaInput[] | AratoPropostaUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoPropostaCreateOrConnectWithoutEmpresaInput | AratoPropostaCreateOrConnectWithoutEmpresaInput[]
+    createMany?: AratoPropostaCreateManyEmpresaInputEnvelope
+    connect?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+  }
+
+  export type AratoImplantacaoCreateNestedManyWithoutEmpresaInput = {
+    create?: XOR<AratoImplantacaoCreateWithoutEmpresaInput, AratoImplantacaoUncheckedCreateWithoutEmpresaInput> | AratoImplantacaoCreateWithoutEmpresaInput[] | AratoImplantacaoUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoImplantacaoCreateOrConnectWithoutEmpresaInput | AratoImplantacaoCreateOrConnectWithoutEmpresaInput[]
+    createMany?: AratoImplantacaoCreateManyEmpresaInputEnvelope
+    connect?: AratoImplantacaoWhereUniqueInput | AratoImplantacaoWhereUniqueInput[]
+  }
+
+  export type AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput = {
+    create?: XOR<AratoTituloFinanceiroCreateWithoutEmpresaInput, AratoTituloFinanceiroUncheckedCreateWithoutEmpresaInput> | AratoTituloFinanceiroCreateWithoutEmpresaInput[] | AratoTituloFinanceiroUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoTituloFinanceiroCreateOrConnectWithoutEmpresaInput | AratoTituloFinanceiroCreateOrConnectWithoutEmpresaInput[]
+    createMany?: AratoTituloFinanceiroCreateManyEmpresaInputEnvelope
+    connect?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
   }
 
   export type PropostaCreateNestedManyWithoutEmpresaInput = {
@@ -119049,6 +123784,27 @@ export namespace Prisma {
     connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutEmpresaInput | AratoOportunidadeCreateOrConnectWithoutEmpresaInput[]
     createMany?: AratoOportunidadeCreateManyEmpresaInputEnvelope
     connect?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+  }
+
+  export type AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput = {
+    create?: XOR<AratoPropostaCreateWithoutEmpresaInput, AratoPropostaUncheckedCreateWithoutEmpresaInput> | AratoPropostaCreateWithoutEmpresaInput[] | AratoPropostaUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoPropostaCreateOrConnectWithoutEmpresaInput | AratoPropostaCreateOrConnectWithoutEmpresaInput[]
+    createMany?: AratoPropostaCreateManyEmpresaInputEnvelope
+    connect?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+  }
+
+  export type AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput = {
+    create?: XOR<AratoImplantacaoCreateWithoutEmpresaInput, AratoImplantacaoUncheckedCreateWithoutEmpresaInput> | AratoImplantacaoCreateWithoutEmpresaInput[] | AratoImplantacaoUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoImplantacaoCreateOrConnectWithoutEmpresaInput | AratoImplantacaoCreateOrConnectWithoutEmpresaInput[]
+    createMany?: AratoImplantacaoCreateManyEmpresaInputEnvelope
+    connect?: AratoImplantacaoWhereUniqueInput | AratoImplantacaoWhereUniqueInput[]
+  }
+
+  export type AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput = {
+    create?: XOR<AratoTituloFinanceiroCreateWithoutEmpresaInput, AratoTituloFinanceiroUncheckedCreateWithoutEmpresaInput> | AratoTituloFinanceiroCreateWithoutEmpresaInput[] | AratoTituloFinanceiroUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoTituloFinanceiroCreateOrConnectWithoutEmpresaInput | AratoTituloFinanceiroCreateOrConnectWithoutEmpresaInput[]
+    createMany?: AratoTituloFinanceiroCreateManyEmpresaInputEnvelope
+    connect?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
   }
 
   export type PropostaUncheckedCreateNestedManyWithoutEmpresaInput = {
@@ -119390,6 +124146,48 @@ export namespace Prisma {
     update?: AratoOportunidadeUpdateWithWhereUniqueWithoutEmpresaInput | AratoOportunidadeUpdateWithWhereUniqueWithoutEmpresaInput[]
     updateMany?: AratoOportunidadeUpdateManyWithWhereWithoutEmpresaInput | AratoOportunidadeUpdateManyWithWhereWithoutEmpresaInput[]
     deleteMany?: AratoOportunidadeScalarWhereInput | AratoOportunidadeScalarWhereInput[]
+  }
+
+  export type AratoPropostaUpdateManyWithoutEmpresaNestedInput = {
+    create?: XOR<AratoPropostaCreateWithoutEmpresaInput, AratoPropostaUncheckedCreateWithoutEmpresaInput> | AratoPropostaCreateWithoutEmpresaInput[] | AratoPropostaUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoPropostaCreateOrConnectWithoutEmpresaInput | AratoPropostaCreateOrConnectWithoutEmpresaInput[]
+    upsert?: AratoPropostaUpsertWithWhereUniqueWithoutEmpresaInput | AratoPropostaUpsertWithWhereUniqueWithoutEmpresaInput[]
+    createMany?: AratoPropostaCreateManyEmpresaInputEnvelope
+    set?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    disconnect?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    delete?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    connect?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    update?: AratoPropostaUpdateWithWhereUniqueWithoutEmpresaInput | AratoPropostaUpdateWithWhereUniqueWithoutEmpresaInput[]
+    updateMany?: AratoPropostaUpdateManyWithWhereWithoutEmpresaInput | AratoPropostaUpdateManyWithWhereWithoutEmpresaInput[]
+    deleteMany?: AratoPropostaScalarWhereInput | AratoPropostaScalarWhereInput[]
+  }
+
+  export type AratoImplantacaoUpdateManyWithoutEmpresaNestedInput = {
+    create?: XOR<AratoImplantacaoCreateWithoutEmpresaInput, AratoImplantacaoUncheckedCreateWithoutEmpresaInput> | AratoImplantacaoCreateWithoutEmpresaInput[] | AratoImplantacaoUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoImplantacaoCreateOrConnectWithoutEmpresaInput | AratoImplantacaoCreateOrConnectWithoutEmpresaInput[]
+    upsert?: AratoImplantacaoUpsertWithWhereUniqueWithoutEmpresaInput | AratoImplantacaoUpsertWithWhereUniqueWithoutEmpresaInput[]
+    createMany?: AratoImplantacaoCreateManyEmpresaInputEnvelope
+    set?: AratoImplantacaoWhereUniqueInput | AratoImplantacaoWhereUniqueInput[]
+    disconnect?: AratoImplantacaoWhereUniqueInput | AratoImplantacaoWhereUniqueInput[]
+    delete?: AratoImplantacaoWhereUniqueInput | AratoImplantacaoWhereUniqueInput[]
+    connect?: AratoImplantacaoWhereUniqueInput | AratoImplantacaoWhereUniqueInput[]
+    update?: AratoImplantacaoUpdateWithWhereUniqueWithoutEmpresaInput | AratoImplantacaoUpdateWithWhereUniqueWithoutEmpresaInput[]
+    updateMany?: AratoImplantacaoUpdateManyWithWhereWithoutEmpresaInput | AratoImplantacaoUpdateManyWithWhereWithoutEmpresaInput[]
+    deleteMany?: AratoImplantacaoScalarWhereInput | AratoImplantacaoScalarWhereInput[]
+  }
+
+  export type AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput = {
+    create?: XOR<AratoTituloFinanceiroCreateWithoutEmpresaInput, AratoTituloFinanceiroUncheckedCreateWithoutEmpresaInput> | AratoTituloFinanceiroCreateWithoutEmpresaInput[] | AratoTituloFinanceiroUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoTituloFinanceiroCreateOrConnectWithoutEmpresaInput | AratoTituloFinanceiroCreateOrConnectWithoutEmpresaInput[]
+    upsert?: AratoTituloFinanceiroUpsertWithWhereUniqueWithoutEmpresaInput | AratoTituloFinanceiroUpsertWithWhereUniqueWithoutEmpresaInput[]
+    createMany?: AratoTituloFinanceiroCreateManyEmpresaInputEnvelope
+    set?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    disconnect?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    delete?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    connect?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    update?: AratoTituloFinanceiroUpdateWithWhereUniqueWithoutEmpresaInput | AratoTituloFinanceiroUpdateWithWhereUniqueWithoutEmpresaInput[]
+    updateMany?: AratoTituloFinanceiroUpdateManyWithWhereWithoutEmpresaInput | AratoTituloFinanceiroUpdateManyWithWhereWithoutEmpresaInput[]
+    deleteMany?: AratoTituloFinanceiroScalarWhereInput | AratoTituloFinanceiroScalarWhereInput[]
   }
 
   export type PropostaUpdateManyWithoutEmpresaNestedInput = {
@@ -119918,6 +124716,48 @@ export namespace Prisma {
     update?: AratoOportunidadeUpdateWithWhereUniqueWithoutEmpresaInput | AratoOportunidadeUpdateWithWhereUniqueWithoutEmpresaInput[]
     updateMany?: AratoOportunidadeUpdateManyWithWhereWithoutEmpresaInput | AratoOportunidadeUpdateManyWithWhereWithoutEmpresaInput[]
     deleteMany?: AratoOportunidadeScalarWhereInput | AratoOportunidadeScalarWhereInput[]
+  }
+
+  export type AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput = {
+    create?: XOR<AratoPropostaCreateWithoutEmpresaInput, AratoPropostaUncheckedCreateWithoutEmpresaInput> | AratoPropostaCreateWithoutEmpresaInput[] | AratoPropostaUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoPropostaCreateOrConnectWithoutEmpresaInput | AratoPropostaCreateOrConnectWithoutEmpresaInput[]
+    upsert?: AratoPropostaUpsertWithWhereUniqueWithoutEmpresaInput | AratoPropostaUpsertWithWhereUniqueWithoutEmpresaInput[]
+    createMany?: AratoPropostaCreateManyEmpresaInputEnvelope
+    set?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    disconnect?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    delete?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    connect?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    update?: AratoPropostaUpdateWithWhereUniqueWithoutEmpresaInput | AratoPropostaUpdateWithWhereUniqueWithoutEmpresaInput[]
+    updateMany?: AratoPropostaUpdateManyWithWhereWithoutEmpresaInput | AratoPropostaUpdateManyWithWhereWithoutEmpresaInput[]
+    deleteMany?: AratoPropostaScalarWhereInput | AratoPropostaScalarWhereInput[]
+  }
+
+  export type AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput = {
+    create?: XOR<AratoImplantacaoCreateWithoutEmpresaInput, AratoImplantacaoUncheckedCreateWithoutEmpresaInput> | AratoImplantacaoCreateWithoutEmpresaInput[] | AratoImplantacaoUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoImplantacaoCreateOrConnectWithoutEmpresaInput | AratoImplantacaoCreateOrConnectWithoutEmpresaInput[]
+    upsert?: AratoImplantacaoUpsertWithWhereUniqueWithoutEmpresaInput | AratoImplantacaoUpsertWithWhereUniqueWithoutEmpresaInput[]
+    createMany?: AratoImplantacaoCreateManyEmpresaInputEnvelope
+    set?: AratoImplantacaoWhereUniqueInput | AratoImplantacaoWhereUniqueInput[]
+    disconnect?: AratoImplantacaoWhereUniqueInput | AratoImplantacaoWhereUniqueInput[]
+    delete?: AratoImplantacaoWhereUniqueInput | AratoImplantacaoWhereUniqueInput[]
+    connect?: AratoImplantacaoWhereUniqueInput | AratoImplantacaoWhereUniqueInput[]
+    update?: AratoImplantacaoUpdateWithWhereUniqueWithoutEmpresaInput | AratoImplantacaoUpdateWithWhereUniqueWithoutEmpresaInput[]
+    updateMany?: AratoImplantacaoUpdateManyWithWhereWithoutEmpresaInput | AratoImplantacaoUpdateManyWithWhereWithoutEmpresaInput[]
+    deleteMany?: AratoImplantacaoScalarWhereInput | AratoImplantacaoScalarWhereInput[]
+  }
+
+  export type AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput = {
+    create?: XOR<AratoTituloFinanceiroCreateWithoutEmpresaInput, AratoTituloFinanceiroUncheckedCreateWithoutEmpresaInput> | AratoTituloFinanceiroCreateWithoutEmpresaInput[] | AratoTituloFinanceiroUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: AratoTituloFinanceiroCreateOrConnectWithoutEmpresaInput | AratoTituloFinanceiroCreateOrConnectWithoutEmpresaInput[]
+    upsert?: AratoTituloFinanceiroUpsertWithWhereUniqueWithoutEmpresaInput | AratoTituloFinanceiroUpsertWithWhereUniqueWithoutEmpresaInput[]
+    createMany?: AratoTituloFinanceiroCreateManyEmpresaInputEnvelope
+    set?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    disconnect?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    delete?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    connect?: AratoTituloFinanceiroWhereUniqueInput | AratoTituloFinanceiroWhereUniqueInput[]
+    update?: AratoTituloFinanceiroUpdateWithWhereUniqueWithoutEmpresaInput | AratoTituloFinanceiroUpdateWithWhereUniqueWithoutEmpresaInput[]
+    updateMany?: AratoTituloFinanceiroUpdateManyWithWhereWithoutEmpresaInput | AratoTituloFinanceiroUpdateManyWithWhereWithoutEmpresaInput[]
+    deleteMany?: AratoTituloFinanceiroScalarWhereInput | AratoTituloFinanceiroScalarWhereInput[]
   }
 
   export type PropostaUncheckedUpdateManyWithoutEmpresaNestedInput = {
@@ -126936,6 +131776,20 @@ export namespace Prisma {
     connect?: EmpresaWhereUniqueInput
   }
 
+  export type AratoPropostaCreateNestedManyWithoutOportunidadeInput = {
+    create?: XOR<AratoPropostaCreateWithoutOportunidadeInput, AratoPropostaUncheckedCreateWithoutOportunidadeInput> | AratoPropostaCreateWithoutOportunidadeInput[] | AratoPropostaUncheckedCreateWithoutOportunidadeInput[]
+    connectOrCreate?: AratoPropostaCreateOrConnectWithoutOportunidadeInput | AratoPropostaCreateOrConnectWithoutOportunidadeInput[]
+    createMany?: AratoPropostaCreateManyOportunidadeInputEnvelope
+    connect?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+  }
+
+  export type AratoPropostaUncheckedCreateNestedManyWithoutOportunidadeInput = {
+    create?: XOR<AratoPropostaCreateWithoutOportunidadeInput, AratoPropostaUncheckedCreateWithoutOportunidadeInput> | AratoPropostaCreateWithoutOportunidadeInput[] | AratoPropostaUncheckedCreateWithoutOportunidadeInput[]
+    connectOrCreate?: AratoPropostaCreateOrConnectWithoutOportunidadeInput | AratoPropostaCreateOrConnectWithoutOportunidadeInput[]
+    createMany?: AratoPropostaCreateManyOportunidadeInputEnvelope
+    connect?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+  }
+
   export type EnumAratoInteresseFieldUpdateOperationsInput = {
     set?: $Enums.AratoInteresse
   }
@@ -126946,6 +131800,94 @@ export namespace Prisma {
     upsert?: EmpresaUpsertWithoutArato_oportunidadesInput
     connect?: EmpresaWhereUniqueInput
     update?: XOR<XOR<EmpresaUpdateToOneWithWhereWithoutArato_oportunidadesInput, EmpresaUpdateWithoutArato_oportunidadesInput>, EmpresaUncheckedUpdateWithoutArato_oportunidadesInput>
+  }
+
+  export type AratoPropostaUpdateManyWithoutOportunidadeNestedInput = {
+    create?: XOR<AratoPropostaCreateWithoutOportunidadeInput, AratoPropostaUncheckedCreateWithoutOportunidadeInput> | AratoPropostaCreateWithoutOportunidadeInput[] | AratoPropostaUncheckedCreateWithoutOportunidadeInput[]
+    connectOrCreate?: AratoPropostaCreateOrConnectWithoutOportunidadeInput | AratoPropostaCreateOrConnectWithoutOportunidadeInput[]
+    upsert?: AratoPropostaUpsertWithWhereUniqueWithoutOportunidadeInput | AratoPropostaUpsertWithWhereUniqueWithoutOportunidadeInput[]
+    createMany?: AratoPropostaCreateManyOportunidadeInputEnvelope
+    set?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    disconnect?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    delete?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    connect?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    update?: AratoPropostaUpdateWithWhereUniqueWithoutOportunidadeInput | AratoPropostaUpdateWithWhereUniqueWithoutOportunidadeInput[]
+    updateMany?: AratoPropostaUpdateManyWithWhereWithoutOportunidadeInput | AratoPropostaUpdateManyWithWhereWithoutOportunidadeInput[]
+    deleteMany?: AratoPropostaScalarWhereInput | AratoPropostaScalarWhereInput[]
+  }
+
+  export type AratoPropostaUncheckedUpdateManyWithoutOportunidadeNestedInput = {
+    create?: XOR<AratoPropostaCreateWithoutOportunidadeInput, AratoPropostaUncheckedCreateWithoutOportunidadeInput> | AratoPropostaCreateWithoutOportunidadeInput[] | AratoPropostaUncheckedCreateWithoutOportunidadeInput[]
+    connectOrCreate?: AratoPropostaCreateOrConnectWithoutOportunidadeInput | AratoPropostaCreateOrConnectWithoutOportunidadeInput[]
+    upsert?: AratoPropostaUpsertWithWhereUniqueWithoutOportunidadeInput | AratoPropostaUpsertWithWhereUniqueWithoutOportunidadeInput[]
+    createMany?: AratoPropostaCreateManyOportunidadeInputEnvelope
+    set?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    disconnect?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    delete?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    connect?: AratoPropostaWhereUniqueInput | AratoPropostaWhereUniqueInput[]
+    update?: AratoPropostaUpdateWithWhereUniqueWithoutOportunidadeInput | AratoPropostaUpdateWithWhereUniqueWithoutOportunidadeInput[]
+    updateMany?: AratoPropostaUpdateManyWithWhereWithoutOportunidadeInput | AratoPropostaUpdateManyWithWhereWithoutOportunidadeInput[]
+    deleteMany?: AratoPropostaScalarWhereInput | AratoPropostaScalarWhereInput[]
+  }
+
+  export type EmpresaCreateNestedOneWithoutArato_propostasInput = {
+    create?: XOR<EmpresaCreateWithoutArato_propostasInput, EmpresaUncheckedCreateWithoutArato_propostasInput>
+    connectOrCreate?: EmpresaCreateOrConnectWithoutArato_propostasInput
+    connect?: EmpresaWhereUniqueInput
+  }
+
+  export type AratoOportunidadeCreateNestedOneWithoutPropostasInput = {
+    create?: XOR<AratoOportunidadeCreateWithoutPropostasInput, AratoOportunidadeUncheckedCreateWithoutPropostasInput>
+    connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutPropostasInput
+    connect?: AratoOportunidadeWhereUniqueInput
+  }
+
+  export type EmpresaUpdateOneRequiredWithoutArato_propostasNestedInput = {
+    create?: XOR<EmpresaCreateWithoutArato_propostasInput, EmpresaUncheckedCreateWithoutArato_propostasInput>
+    connectOrCreate?: EmpresaCreateOrConnectWithoutArato_propostasInput
+    upsert?: EmpresaUpsertWithoutArato_propostasInput
+    connect?: EmpresaWhereUniqueInput
+    update?: XOR<XOR<EmpresaUpdateToOneWithWhereWithoutArato_propostasInput, EmpresaUpdateWithoutArato_propostasInput>, EmpresaUncheckedUpdateWithoutArato_propostasInput>
+  }
+
+  export type AratoOportunidadeUpdateOneRequiredWithoutPropostasNestedInput = {
+    create?: XOR<AratoOportunidadeCreateWithoutPropostasInput, AratoOportunidadeUncheckedCreateWithoutPropostasInput>
+    connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutPropostasInput
+    upsert?: AratoOportunidadeUpsertWithoutPropostasInput
+    connect?: AratoOportunidadeWhereUniqueInput
+    update?: XOR<XOR<AratoOportunidadeUpdateToOneWithWhereWithoutPropostasInput, AratoOportunidadeUpdateWithoutPropostasInput>, AratoOportunidadeUncheckedUpdateWithoutPropostasInput>
+  }
+
+  export type EmpresaCreateNestedOneWithoutArato_implantacoesInput = {
+    create?: XOR<EmpresaCreateWithoutArato_implantacoesInput, EmpresaUncheckedCreateWithoutArato_implantacoesInput>
+    connectOrCreate?: EmpresaCreateOrConnectWithoutArato_implantacoesInput
+    connect?: EmpresaWhereUniqueInput
+  }
+
+  export type EmpresaUpdateOneRequiredWithoutArato_implantacoesNestedInput = {
+    create?: XOR<EmpresaCreateWithoutArato_implantacoesInput, EmpresaUncheckedCreateWithoutArato_implantacoesInput>
+    connectOrCreate?: EmpresaCreateOrConnectWithoutArato_implantacoesInput
+    upsert?: EmpresaUpsertWithoutArato_implantacoesInput
+    connect?: EmpresaWhereUniqueInput
+    update?: XOR<XOR<EmpresaUpdateToOneWithWhereWithoutArato_implantacoesInput, EmpresaUpdateWithoutArato_implantacoesInput>, EmpresaUncheckedUpdateWithoutArato_implantacoesInput>
+  }
+
+  export type EmpresaCreateNestedOneWithoutArato_titulos_financeirosInput = {
+    create?: XOR<EmpresaCreateWithoutArato_titulos_financeirosInput, EmpresaUncheckedCreateWithoutArato_titulos_financeirosInput>
+    connectOrCreate?: EmpresaCreateOrConnectWithoutArato_titulos_financeirosInput
+    connect?: EmpresaWhereUniqueInput
+  }
+
+  export type EnumAratoTipoTituloFieldUpdateOperationsInput = {
+    set?: $Enums.AratoTipoTitulo
+  }
+
+  export type EmpresaUpdateOneRequiredWithoutArato_titulos_financeirosNestedInput = {
+    create?: XOR<EmpresaCreateWithoutArato_titulos_financeirosInput, EmpresaUncheckedCreateWithoutArato_titulos_financeirosInput>
+    connectOrCreate?: EmpresaCreateOrConnectWithoutArato_titulos_financeirosInput
+    upsert?: EmpresaUpsertWithoutArato_titulos_financeirosInput
+    connect?: EmpresaWhereUniqueInput
+    update?: XOR<XOR<EmpresaUpdateToOneWithWhereWithoutArato_titulos_financeirosInput, EmpresaUpdateWithoutArato_titulos_financeirosInput>, EmpresaUncheckedUpdateWithoutArato_titulos_financeirosInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -127704,6 +132646,23 @@ export namespace Prisma {
     _max?: NestedEnumAratoInteresseFilter<$PrismaModel>
   }
 
+  export type NestedEnumAratoTipoTituloFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoTipoTitulo | EnumAratoTipoTituloFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoTipoTitulo[] | ListEnumAratoTipoTituloFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoTipoTitulo[] | ListEnumAratoTipoTituloFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoTipoTituloFilter<$PrismaModel> | $Enums.AratoTipoTitulo
+  }
+
+  export type NestedEnumAratoTipoTituloWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoTipoTitulo | EnumAratoTipoTituloFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoTipoTitulo[] | ListEnumAratoTipoTituloFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoTipoTitulo[] | ListEnumAratoTipoTituloFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoTipoTituloWithAggregatesFilter<$PrismaModel> | $Enums.AratoTipoTitulo
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAratoTipoTituloFilter<$PrismaModel>
+    _max?: NestedEnumAratoTipoTituloFilter<$PrismaModel>
+  }
+
   export type MembroEmpresaCreateWithoutEmpresaInput = {
     id?: string
     ativo?: boolean
@@ -128045,6 +133004,7 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+    propostas?: AratoPropostaCreateNestedManyWithoutOportunidadeInput
   }
 
   export type AratoOportunidadeUncheckedCreateWithoutEmpresaInput = {
@@ -128056,6 +133016,7 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+    propostas?: AratoPropostaUncheckedCreateNestedManyWithoutOportunidadeInput
   }
 
   export type AratoOportunidadeCreateOrConnectWithoutEmpresaInput = {
@@ -128065,6 +133026,108 @@ export namespace Prisma {
 
   export type AratoOportunidadeCreateManyEmpresaInputEnvelope = {
     data: AratoOportunidadeCreateManyEmpresaInput | AratoOportunidadeCreateManyEmpresaInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AratoPropostaCreateWithoutEmpresaInput = {
+    id: string
+    pacote_id: string
+    pacote_nome: string
+    mensalidade: Decimal | DecimalJsLike | number | string
+    adicionais: JsonNullValueInput | InputJsonValue
+    total_mensal: Decimal | DecimalJsLike | number | string
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    oportunidade: AratoOportunidadeCreateNestedOneWithoutPropostasInput
+  }
+
+  export type AratoPropostaUncheckedCreateWithoutEmpresaInput = {
+    id: string
+    oportunidade_id: string
+    pacote_id: string
+    pacote_nome: string
+    mensalidade: Decimal | DecimalJsLike | number | string
+    adicionais: JsonNullValueInput | InputJsonValue
+    total_mensal: Decimal | DecimalJsLike | number | string
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoPropostaCreateOrConnectWithoutEmpresaInput = {
+    where: AratoPropostaWhereUniqueInput
+    create: XOR<AratoPropostaCreateWithoutEmpresaInput, AratoPropostaUncheckedCreateWithoutEmpresaInput>
+  }
+
+  export type AratoPropostaCreateManyEmpresaInputEnvelope = {
+    data: AratoPropostaCreateManyEmpresaInput | AratoPropostaCreateManyEmpresaInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AratoImplantacaoCreateWithoutEmpresaInput = {
+    id: string
+    conta_arato_id: string
+    conta_nome: string
+    etapas: JsonNullValueInput | InputJsonValue
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoImplantacaoUncheckedCreateWithoutEmpresaInput = {
+    id: string
+    conta_arato_id: string
+    conta_nome: string
+    etapas: JsonNullValueInput | InputJsonValue
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoImplantacaoCreateOrConnectWithoutEmpresaInput = {
+    where: AratoImplantacaoWhereUniqueInput
+    create: XOR<AratoImplantacaoCreateWithoutEmpresaInput, AratoImplantacaoUncheckedCreateWithoutEmpresaInput>
+  }
+
+  export type AratoImplantacaoCreateManyEmpresaInputEnvelope = {
+    data: AratoImplantacaoCreateManyEmpresaInput | AratoImplantacaoCreateManyEmpresaInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AratoTituloFinanceiroCreateWithoutEmpresaInput = {
+    id: string
+    tipo: $Enums.AratoTipoTitulo
+    descricao: string
+    contraparte: string
+    valor: Decimal | DecimalJsLike | number | string
+    vencimento: Date | string
+    baixado_em?: Date | string | null
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoTituloFinanceiroUncheckedCreateWithoutEmpresaInput = {
+    id: string
+    tipo: $Enums.AratoTipoTitulo
+    descricao: string
+    contraparte: string
+    valor: Decimal | DecimalJsLike | number | string
+    vencimento: Date | string
+    baixado_em?: Date | string | null
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoTituloFinanceiroCreateOrConnectWithoutEmpresaInput = {
+    where: AratoTituloFinanceiroWhereUniqueInput
+    create: XOR<AratoTituloFinanceiroCreateWithoutEmpresaInput, AratoTituloFinanceiroUncheckedCreateWithoutEmpresaInput>
+  }
+
+  export type AratoTituloFinanceiroCreateManyEmpresaInputEnvelope = {
+    data: AratoTituloFinanceiroCreateManyEmpresaInput | AratoTituloFinanceiroCreateManyEmpresaInput[]
     skipDuplicates?: boolean
   }
 
@@ -129711,6 +134774,102 @@ export namespace Prisma {
     email?: StringNullableFilter<"AratoOportunidade"> | string | null
     telefone?: StringNullableFilter<"AratoOportunidade"> | string | null
     criado_em?: DateTimeFilter<"AratoOportunidade"> | Date | string
+  }
+
+  export type AratoPropostaUpsertWithWhereUniqueWithoutEmpresaInput = {
+    where: AratoPropostaWhereUniqueInput
+    update: XOR<AratoPropostaUpdateWithoutEmpresaInput, AratoPropostaUncheckedUpdateWithoutEmpresaInput>
+    create: XOR<AratoPropostaCreateWithoutEmpresaInput, AratoPropostaUncheckedCreateWithoutEmpresaInput>
+  }
+
+  export type AratoPropostaUpdateWithWhereUniqueWithoutEmpresaInput = {
+    where: AratoPropostaWhereUniqueInput
+    data: XOR<AratoPropostaUpdateWithoutEmpresaInput, AratoPropostaUncheckedUpdateWithoutEmpresaInput>
+  }
+
+  export type AratoPropostaUpdateManyWithWhereWithoutEmpresaInput = {
+    where: AratoPropostaScalarWhereInput
+    data: XOR<AratoPropostaUpdateManyMutationInput, AratoPropostaUncheckedUpdateManyWithoutEmpresaInput>
+  }
+
+  export type AratoPropostaScalarWhereInput = {
+    AND?: AratoPropostaScalarWhereInput | AratoPropostaScalarWhereInput[]
+    OR?: AratoPropostaScalarWhereInput[]
+    NOT?: AratoPropostaScalarWhereInput | AratoPropostaScalarWhereInput[]
+    id?: StringFilter<"AratoProposta"> | string
+    empresa_id?: StringFilter<"AratoProposta"> | string
+    oportunidade_id?: StringFilter<"AratoProposta"> | string
+    pacote_id?: StringFilter<"AratoProposta"> | string
+    pacote_nome?: StringFilter<"AratoProposta"> | string
+    mensalidade?: DecimalFilter<"AratoProposta"> | Decimal | DecimalJsLike | number | string
+    adicionais?: JsonFilter<"AratoProposta">
+    total_mensal?: DecimalFilter<"AratoProposta"> | Decimal | DecimalJsLike | number | string
+    observacoes?: StringNullableFilter<"AratoProposta"> | string | null
+    criado_em?: DateTimeFilter<"AratoProposta"> | Date | string
+    atualizado_em?: DateTimeFilter<"AratoProposta"> | Date | string
+  }
+
+  export type AratoImplantacaoUpsertWithWhereUniqueWithoutEmpresaInput = {
+    where: AratoImplantacaoWhereUniqueInput
+    update: XOR<AratoImplantacaoUpdateWithoutEmpresaInput, AratoImplantacaoUncheckedUpdateWithoutEmpresaInput>
+    create: XOR<AratoImplantacaoCreateWithoutEmpresaInput, AratoImplantacaoUncheckedCreateWithoutEmpresaInput>
+  }
+
+  export type AratoImplantacaoUpdateWithWhereUniqueWithoutEmpresaInput = {
+    where: AratoImplantacaoWhereUniqueInput
+    data: XOR<AratoImplantacaoUpdateWithoutEmpresaInput, AratoImplantacaoUncheckedUpdateWithoutEmpresaInput>
+  }
+
+  export type AratoImplantacaoUpdateManyWithWhereWithoutEmpresaInput = {
+    where: AratoImplantacaoScalarWhereInput
+    data: XOR<AratoImplantacaoUpdateManyMutationInput, AratoImplantacaoUncheckedUpdateManyWithoutEmpresaInput>
+  }
+
+  export type AratoImplantacaoScalarWhereInput = {
+    AND?: AratoImplantacaoScalarWhereInput | AratoImplantacaoScalarWhereInput[]
+    OR?: AratoImplantacaoScalarWhereInput[]
+    NOT?: AratoImplantacaoScalarWhereInput | AratoImplantacaoScalarWhereInput[]
+    id?: StringFilter<"AratoImplantacao"> | string
+    empresa_id?: StringFilter<"AratoImplantacao"> | string
+    conta_arato_id?: StringFilter<"AratoImplantacao"> | string
+    conta_nome?: StringFilter<"AratoImplantacao"> | string
+    etapas?: JsonFilter<"AratoImplantacao">
+    observacoes?: StringNullableFilter<"AratoImplantacao"> | string | null
+    criado_em?: DateTimeFilter<"AratoImplantacao"> | Date | string
+    atualizado_em?: DateTimeFilter<"AratoImplantacao"> | Date | string
+  }
+
+  export type AratoTituloFinanceiroUpsertWithWhereUniqueWithoutEmpresaInput = {
+    where: AratoTituloFinanceiroWhereUniqueInput
+    update: XOR<AratoTituloFinanceiroUpdateWithoutEmpresaInput, AratoTituloFinanceiroUncheckedUpdateWithoutEmpresaInput>
+    create: XOR<AratoTituloFinanceiroCreateWithoutEmpresaInput, AratoTituloFinanceiroUncheckedCreateWithoutEmpresaInput>
+  }
+
+  export type AratoTituloFinanceiroUpdateWithWhereUniqueWithoutEmpresaInput = {
+    where: AratoTituloFinanceiroWhereUniqueInput
+    data: XOR<AratoTituloFinanceiroUpdateWithoutEmpresaInput, AratoTituloFinanceiroUncheckedUpdateWithoutEmpresaInput>
+  }
+
+  export type AratoTituloFinanceiroUpdateManyWithWhereWithoutEmpresaInput = {
+    where: AratoTituloFinanceiroScalarWhereInput
+    data: XOR<AratoTituloFinanceiroUpdateManyMutationInput, AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaInput>
+  }
+
+  export type AratoTituloFinanceiroScalarWhereInput = {
+    AND?: AratoTituloFinanceiroScalarWhereInput | AratoTituloFinanceiroScalarWhereInput[]
+    OR?: AratoTituloFinanceiroScalarWhereInput[]
+    NOT?: AratoTituloFinanceiroScalarWhereInput | AratoTituloFinanceiroScalarWhereInput[]
+    id?: StringFilter<"AratoTituloFinanceiro"> | string
+    empresa_id?: StringFilter<"AratoTituloFinanceiro"> | string
+    tipo?: EnumAratoTipoTituloFilter<"AratoTituloFinanceiro"> | $Enums.AratoTipoTitulo
+    descricao?: StringFilter<"AratoTituloFinanceiro"> | string
+    contraparte?: StringFilter<"AratoTituloFinanceiro"> | string
+    valor?: DecimalFilter<"AratoTituloFinanceiro"> | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
+    baixado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    observacoes?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    criado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
+    atualizado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
   }
 
   export type PropostaUpsertWithWhereUniqueWithoutEmpresaInput = {
@@ -132377,6 +137536,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -132428,6 +137590,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -132589,6 +137754,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -132640,6 +137808,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -132722,6 +137893,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -132773,6 +137947,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -132884,6 +138061,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -132935,6 +138115,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -133160,6 +138343,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -133211,6 +138397,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -133341,6 +138530,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -133392,6 +138584,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -133512,6 +138707,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -133563,6 +138761,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -133786,6 +138987,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -133837,6 +139041,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -134056,6 +139263,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -134107,6 +139317,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -135044,6 +140257,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -135095,6 +140311,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -135675,6 +140894,9 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -135726,6 +140948,9 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -136022,6 +141247,9 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -136073,6 +141301,9 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -136244,6 +141475,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -136295,6 +141529,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -136430,6 +141667,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -136481,6 +141721,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -136811,6 +142054,9 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -136862,6 +142108,9 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -137292,6 +142541,9 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -137343,6 +142595,9 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -137718,6 +142973,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
@@ -137769,6 +143027,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -138295,6 +143556,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
@@ -138346,6 +143610,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -139261,6 +144528,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
@@ -139312,6 +144582,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -139998,6 +145271,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
@@ -140049,6 +145325,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -140551,6 +145830,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
@@ -140602,6 +145884,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -140788,6 +146073,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
@@ -140839,6 +146127,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -141015,6 +146306,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -141066,6 +146360,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -141693,6 +146990,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -141744,6 +147044,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -144443,6 +149746,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -144494,6 +149800,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -144579,6 +149888,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -144630,6 +149942,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -144845,6 +150160,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -144896,6 +150214,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -145070,6 +150391,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -145121,6 +150445,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -145239,6 +150566,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -145290,6 +150620,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -145712,6 +151045,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -145763,6 +151099,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -146199,6 +151538,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -146250,6 +151592,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -146566,6 +151911,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -146617,6 +151965,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -146839,6 +152190,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -146890,6 +152244,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -147162,6 +152519,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -147213,6 +152573,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -147353,6 +152716,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -147404,6 +152770,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -147561,6 +152930,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -147612,6 +152984,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -147765,6 +153140,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -147816,6 +153194,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -148060,6 +153441,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -148111,6 +153495,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -148251,6 +153638,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -148302,6 +153692,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -148857,6 +154250,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -148908,6 +154304,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -149495,6 +154894,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -149546,6 +154948,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -149850,6 +155255,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -149901,6 +155309,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -150219,6 +155630,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -150270,6 +155684,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -150387,6 +155804,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -150438,6 +155858,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -150505,6 +155928,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -150556,6 +155982,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -150623,6 +156052,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -150674,6 +156106,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -150725,6 +156160,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -150776,6 +156214,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -151169,6 +156610,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -151220,6 +156664,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -151621,6 +157068,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -151672,6 +157122,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -151739,6 +157192,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -151790,6 +157246,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -151841,6 +157300,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -151892,6 +157354,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -151959,6 +157424,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -152010,6 +157478,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -152061,6 +157532,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -152112,6 +157586,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -152462,6 +157939,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -152513,6 +157993,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -152865,6 +158348,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -152916,6 +158402,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -153147,6 +158636,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -153198,6 +158690,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -153425,6 +158920,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -153476,6 +158974,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -153687,6 +159188,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -153738,6 +159242,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -154217,6 +159724,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -154268,6 +159778,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -154479,6 +159992,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -154530,6 +160046,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -154737,6 +160256,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -154788,6 +160310,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -154897,6 +160422,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -154948,6 +160476,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -155235,6 +160766,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -155286,6 +160820,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -155353,6 +160890,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -155404,6 +160944,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -155455,6 +160998,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -155506,6 +161052,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -155616,6 +161165,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -155667,6 +161219,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -155767,6 +161322,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -155818,6 +161376,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -156021,6 +161582,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -156072,6 +161636,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -156271,6 +161838,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -156322,6 +161892,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -156423,6 +161996,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -156474,6 +162050,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -156613,6 +162192,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -156664,6 +162246,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -156947,6 +162532,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -156998,6 +162586,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -158413,6 +164004,9 @@ export namespace Prisma {
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -158464,6 +164058,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
     arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -158531,6 +164128,9 @@ export namespace Prisma {
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -158582,6 +164182,9 @@ export namespace Prisma {
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
     arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -158980,6 +164583,9 @@ export namespace Prisma {
     clientes?: ClienteCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoCreateNestedManyWithoutEmpresaInput
     leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
@@ -159031,6 +164637,9 @@ export namespace Prisma {
     clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
     leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -159068,6 +164677,41 @@ export namespace Prisma {
     create: XOR<EmpresaCreateWithoutArato_oportunidadesInput, EmpresaUncheckedCreateWithoutArato_oportunidadesInput>
   }
 
+  export type AratoPropostaCreateWithoutOportunidadeInput = {
+    id: string
+    pacote_id: string
+    pacote_nome: string
+    mensalidade: Decimal | DecimalJsLike | number | string
+    adicionais: JsonNullValueInput | InputJsonValue
+    total_mensal: Decimal | DecimalJsLike | number | string
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    empresa: EmpresaCreateNestedOneWithoutArato_propostasInput
+  }
+
+  export type AratoPropostaUncheckedCreateWithoutOportunidadeInput = {
+    id: string
+    pacote_id: string
+    pacote_nome: string
+    mensalidade: Decimal | DecimalJsLike | number | string
+    adicionais: JsonNullValueInput | InputJsonValue
+    total_mensal: Decimal | DecimalJsLike | number | string
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoPropostaCreateOrConnectWithoutOportunidadeInput = {
+    where: AratoPropostaWhereUniqueInput
+    create: XOR<AratoPropostaCreateWithoutOportunidadeInput, AratoPropostaUncheckedCreateWithoutOportunidadeInput>
+  }
+
+  export type AratoPropostaCreateManyOportunidadeInputEnvelope = {
+    data: AratoPropostaCreateManyOportunidadeInput | AratoPropostaCreateManyOportunidadeInput[]
+    skipDuplicates?: boolean
+  }
+
   export type EmpresaUpsertWithoutArato_oportunidadesInput = {
     update: XOR<EmpresaUpdateWithoutArato_oportunidadesInput, EmpresaUncheckedUpdateWithoutArato_oportunidadesInput>
     create: XOR<EmpresaCreateWithoutArato_oportunidadesInput, EmpresaUncheckedCreateWithoutArato_oportunidadesInput>
@@ -159098,6 +164742,9 @@ export namespace Prisma {
     clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
@@ -159149,6 +164796,785 @@ export namespace Prisma {
     clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
     leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
+    propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
+    contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
+    documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    plano_contas?: PlanoDeContasUncheckedUpdateManyWithoutEmpresaNestedInput
+    contas_bancarias?: ContaBancariaUncheckedUpdateManyWithoutEmpresaNestedInput
+    transferencias_tesouraria?: TransferenciaTesourariaUncheckedUpdateManyWithoutEmpresaNestedInput
+    boletos?: BoletoUncheckedUpdateManyWithoutEmpresaNestedInput
+    recebiveis?: RecebivelUncheckedUpdateManyWithoutEmpresaNestedInput
+    contas_pagar?: ContaPagarUncheckedUpdateManyWithoutEmpresaNestedInput
+    fornecedores?: FornecedorUncheckedUpdateManyWithoutEmpresaNestedInput
+    modelos_documento?: ModeloDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    eventos?: EventoUncheckedUpdateManyWithoutEmpresaNestedInput
+    registros_auditoria?: RegistroAuditoriaUncheckedUpdateManyWithoutEmpresaNestedInput
+    notificacoes?: NotificacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    notas_fiscais?: NotaFiscalUncheckedUpdateManyWithoutEmpresaNestedInput
+    diagnosticos?: DiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    etiquetas_tarefa?: EtiquetaTarefaUncheckedUpdateManyWithoutEmpresaNestedInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    etapas_crm?: EtapaCrmUncheckedUpdateManyWithoutEmpresaNestedInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    centros_custo?: CentroCustoUncheckedUpdateManyWithoutEmpresaNestedInput
+    diagnostico_templates?: DiagnosticoTemplateUncheckedUpdateManyWithoutEmpresaNestedInput
+    assinaturas?: AssinaturaUncheckedUpdateManyWithoutEmpresaNestedInput
+    campanhas_cupom?: CampanhaCupomUncheckedUpdateManyWithoutEmpresaNestedInput
+    reembolsos?: ReembolsoUncheckedUpdateManyWithoutEmpresaNestedInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUncheckedUpdateOneWithoutEmpresaNestedInput
+    mentorias?: MentoriaUncheckedUpdateManyWithoutEmpresaNestedInput
+  }
+
+  export type AratoPropostaUpsertWithWhereUniqueWithoutOportunidadeInput = {
+    where: AratoPropostaWhereUniqueInput
+    update: XOR<AratoPropostaUpdateWithoutOportunidadeInput, AratoPropostaUncheckedUpdateWithoutOportunidadeInput>
+    create: XOR<AratoPropostaCreateWithoutOportunidadeInput, AratoPropostaUncheckedCreateWithoutOportunidadeInput>
+  }
+
+  export type AratoPropostaUpdateWithWhereUniqueWithoutOportunidadeInput = {
+    where: AratoPropostaWhereUniqueInput
+    data: XOR<AratoPropostaUpdateWithoutOportunidadeInput, AratoPropostaUncheckedUpdateWithoutOportunidadeInput>
+  }
+
+  export type AratoPropostaUpdateManyWithWhereWithoutOportunidadeInput = {
+    where: AratoPropostaScalarWhereInput
+    data: XOR<AratoPropostaUpdateManyMutationInput, AratoPropostaUncheckedUpdateManyWithoutOportunidadeInput>
+  }
+
+  export type EmpresaCreateWithoutArato_propostasInput = {
+    id?: string
+    nome: string
+    slug: string
+    cnpj?: string | null
+    logo_url?: string | null
+    plano?: $Enums.PlanoTipo
+    status?: $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    membros?: MembroEmpresaCreateNestedManyWithoutEmpresaInput
+    perfis?: PerfilCreateNestedManyWithoutEmpresaInput
+    convites?: ConviteEmpresaCreateNestedManyWithoutEmpresaInput
+    convites_cliente?: ConviteClienteCreateNestedManyWithoutEmpresaInput
+    clientes?: ClienteCreateNestedManyWithoutEmpresaInput
+    servicos?: ServicoCreateNestedManyWithoutEmpresaInput
+    leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
+    propostas?: PropostaCreateNestedManyWithoutEmpresaInput
+    contratos?: ContratoCreateNestedManyWithoutEmpresaInput
+    contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
+    documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
+    pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
+    plano_contas?: PlanoDeContasCreateNestedManyWithoutEmpresaInput
+    contas_bancarias?: ContaBancariaCreateNestedManyWithoutEmpresaInput
+    transferencias_tesouraria?: TransferenciaTesourariaCreateNestedManyWithoutEmpresaInput
+    boletos?: BoletoCreateNestedManyWithoutEmpresaInput
+    recebiveis?: RecebivelCreateNestedManyWithoutEmpresaInput
+    contas_pagar?: ContaPagarCreateNestedManyWithoutEmpresaInput
+    fornecedores?: FornecedorCreateNestedManyWithoutEmpresaInput
+    modelos_documento?: ModeloDocumentoCreateNestedManyWithoutEmpresaInput
+    eventos?: EventoCreateNestedManyWithoutEmpresaInput
+    registros_auditoria?: RegistroAuditoriaCreateNestedManyWithoutEmpresaInput
+    notificacoes?: NotificacaoCreateNestedManyWithoutEmpresaInput
+    notas_fiscais?: NotaFiscalCreateNestedManyWithoutEmpresaInput
+    diagnosticos?: DiagnosticoCreateNestedManyWithoutEmpresaInput
+    etiquetas_tarefa?: EtiquetaTarefaCreateNestedManyWithoutEmpresaInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoCreateNestedManyWithoutEmpresaInput
+    etapas_crm?: EtapaCrmCreateNestedManyWithoutEmpresaInput
+    campanhas_diagnostico?: CampanhaDiagnosticoCreateNestedManyWithoutEmpresaInput
+    centros_custo?: CentroCustoCreateNestedManyWithoutEmpresaInput
+    diagnostico_templates?: DiagnosticoTemplateCreateNestedManyWithoutEmpresaInput
+    assinaturas?: AssinaturaCreateNestedManyWithoutEmpresaInput
+    campanhas_cupom?: CampanhaCupomCreateNestedManyWithoutEmpresaInput
+    reembolsos?: ReembolsoCreateNestedManyWithoutEmpresaInput
+    zoom_mentorias?: IntegracaoZoomMentoriaCreateNestedOneWithoutEmpresaInput
+    mentorias?: MentoriaCreateNestedManyWithoutEmpresaInput
+  }
+
+  export type EmpresaUncheckedCreateWithoutArato_propostasInput = {
+    id?: string
+    nome: string
+    slug: string
+    cnpj?: string | null
+    logo_url?: string | null
+    plano?: $Enums.PlanoTipo
+    status?: $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    membros?: MembroEmpresaUncheckedCreateNestedManyWithoutEmpresaInput
+    perfis?: PerfilUncheckedCreateNestedManyWithoutEmpresaInput
+    convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutEmpresaInput
+    convites_cliente?: ConviteClienteUncheckedCreateNestedManyWithoutEmpresaInput
+    clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
+    servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
+    leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
+    propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
+    contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
+    documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    plano_contas?: PlanoDeContasUncheckedCreateNestedManyWithoutEmpresaInput
+    contas_bancarias?: ContaBancariaUncheckedCreateNestedManyWithoutEmpresaInput
+    transferencias_tesouraria?: TransferenciaTesourariaUncheckedCreateNestedManyWithoutEmpresaInput
+    boletos?: BoletoUncheckedCreateNestedManyWithoutEmpresaInput
+    recebiveis?: RecebivelUncheckedCreateNestedManyWithoutEmpresaInput
+    contas_pagar?: ContaPagarUncheckedCreateNestedManyWithoutEmpresaInput
+    fornecedores?: FornecedorUncheckedCreateNestedManyWithoutEmpresaInput
+    modelos_documento?: ModeloDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    eventos?: EventoUncheckedCreateNestedManyWithoutEmpresaInput
+    registros_auditoria?: RegistroAuditoriaUncheckedCreateNestedManyWithoutEmpresaInput
+    notificacoes?: NotificacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    notas_fiscais?: NotaFiscalUncheckedCreateNestedManyWithoutEmpresaInput
+    diagnosticos?: DiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    etiquetas_tarefa?: EtiquetaTarefaUncheckedCreateNestedManyWithoutEmpresaInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    etapas_crm?: EtapaCrmUncheckedCreateNestedManyWithoutEmpresaInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    centros_custo?: CentroCustoUncheckedCreateNestedManyWithoutEmpresaInput
+    diagnostico_templates?: DiagnosticoTemplateUncheckedCreateNestedManyWithoutEmpresaInput
+    assinaturas?: AssinaturaUncheckedCreateNestedManyWithoutEmpresaInput
+    campanhas_cupom?: CampanhaCupomUncheckedCreateNestedManyWithoutEmpresaInput
+    reembolsos?: ReembolsoUncheckedCreateNestedManyWithoutEmpresaInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUncheckedCreateNestedOneWithoutEmpresaInput
+    mentorias?: MentoriaUncheckedCreateNestedManyWithoutEmpresaInput
+  }
+
+  export type EmpresaCreateOrConnectWithoutArato_propostasInput = {
+    where: EmpresaWhereUniqueInput
+    create: XOR<EmpresaCreateWithoutArato_propostasInput, EmpresaUncheckedCreateWithoutArato_propostasInput>
+  }
+
+  export type AratoOportunidadeCreateWithoutPropostasInput = {
+    id: string
+    interesse: $Enums.AratoInteresse
+    conta_arato_id?: string | null
+    nome: string
+    fazenda?: string | null
+    email?: string | null
+    telefone?: string | null
+    criado_em?: Date | string
+    empresa: EmpresaCreateNestedOneWithoutArato_oportunidadesInput
+  }
+
+  export type AratoOportunidadeUncheckedCreateWithoutPropostasInput = {
+    id: string
+    empresa_id: string
+    interesse: $Enums.AratoInteresse
+    conta_arato_id?: string | null
+    nome: string
+    fazenda?: string | null
+    email?: string | null
+    telefone?: string | null
+    criado_em?: Date | string
+  }
+
+  export type AratoOportunidadeCreateOrConnectWithoutPropostasInput = {
+    where: AratoOportunidadeWhereUniqueInput
+    create: XOR<AratoOportunidadeCreateWithoutPropostasInput, AratoOportunidadeUncheckedCreateWithoutPropostasInput>
+  }
+
+  export type EmpresaUpsertWithoutArato_propostasInput = {
+    update: XOR<EmpresaUpdateWithoutArato_propostasInput, EmpresaUncheckedUpdateWithoutArato_propostasInput>
+    create: XOR<EmpresaCreateWithoutArato_propostasInput, EmpresaUncheckedCreateWithoutArato_propostasInput>
+    where?: EmpresaWhereInput
+  }
+
+  export type EmpresaUpdateToOneWithWhereWithoutArato_propostasInput = {
+    where?: EmpresaWhereInput
+    data: XOR<EmpresaUpdateWithoutArato_propostasInput, EmpresaUncheckedUpdateWithoutArato_propostasInput>
+  }
+
+  export type EmpresaUpdateWithoutArato_propostasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    logo_url?: NullableStringFieldUpdateOperationsInput | string | null
+    plano?: EnumPlanoTipoFieldUpdateOperationsInput | $Enums.PlanoTipo
+    status?: EnumStatusEmpresaFieldUpdateOperationsInput | $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    membros?: MembroEmpresaUpdateManyWithoutEmpresaNestedInput
+    perfis?: PerfilUpdateManyWithoutEmpresaNestedInput
+    convites?: ConviteEmpresaUpdateManyWithoutEmpresaNestedInput
+    convites_cliente?: ConviteClienteUpdateManyWithoutEmpresaNestedInput
+    clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
+    servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
+    leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
+    propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
+    contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
+    contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
+    documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
+    pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
+    plano_contas?: PlanoDeContasUpdateManyWithoutEmpresaNestedInput
+    contas_bancarias?: ContaBancariaUpdateManyWithoutEmpresaNestedInput
+    transferencias_tesouraria?: TransferenciaTesourariaUpdateManyWithoutEmpresaNestedInput
+    boletos?: BoletoUpdateManyWithoutEmpresaNestedInput
+    recebiveis?: RecebivelUpdateManyWithoutEmpresaNestedInput
+    contas_pagar?: ContaPagarUpdateManyWithoutEmpresaNestedInput
+    fornecedores?: FornecedorUpdateManyWithoutEmpresaNestedInput
+    modelos_documento?: ModeloDocumentoUpdateManyWithoutEmpresaNestedInput
+    eventos?: EventoUpdateManyWithoutEmpresaNestedInput
+    registros_auditoria?: RegistroAuditoriaUpdateManyWithoutEmpresaNestedInput
+    notificacoes?: NotificacaoUpdateManyWithoutEmpresaNestedInput
+    notas_fiscais?: NotaFiscalUpdateManyWithoutEmpresaNestedInput
+    diagnosticos?: DiagnosticoUpdateManyWithoutEmpresaNestedInput
+    etiquetas_tarefa?: EtiquetaTarefaUpdateManyWithoutEmpresaNestedInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUpdateManyWithoutEmpresaNestedInput
+    etapas_crm?: EtapaCrmUpdateManyWithoutEmpresaNestedInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUpdateManyWithoutEmpresaNestedInput
+    centros_custo?: CentroCustoUpdateManyWithoutEmpresaNestedInput
+    diagnostico_templates?: DiagnosticoTemplateUpdateManyWithoutEmpresaNestedInput
+    assinaturas?: AssinaturaUpdateManyWithoutEmpresaNestedInput
+    campanhas_cupom?: CampanhaCupomUpdateManyWithoutEmpresaNestedInput
+    reembolsos?: ReembolsoUpdateManyWithoutEmpresaNestedInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUpdateOneWithoutEmpresaNestedInput
+    mentorias?: MentoriaUpdateManyWithoutEmpresaNestedInput
+  }
+
+  export type EmpresaUncheckedUpdateWithoutArato_propostasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    logo_url?: NullableStringFieldUpdateOperationsInput | string | null
+    plano?: EnumPlanoTipoFieldUpdateOperationsInput | $Enums.PlanoTipo
+    status?: EnumStatusEmpresaFieldUpdateOperationsInput | $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    membros?: MembroEmpresaUncheckedUpdateManyWithoutEmpresaNestedInput
+    perfis?: PerfilUncheckedUpdateManyWithoutEmpresaNestedInput
+    convites?: ConviteEmpresaUncheckedUpdateManyWithoutEmpresaNestedInput
+    convites_cliente?: ConviteClienteUncheckedUpdateManyWithoutEmpresaNestedInput
+    clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
+    servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
+    propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
+    contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
+    documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    plano_contas?: PlanoDeContasUncheckedUpdateManyWithoutEmpresaNestedInput
+    contas_bancarias?: ContaBancariaUncheckedUpdateManyWithoutEmpresaNestedInput
+    transferencias_tesouraria?: TransferenciaTesourariaUncheckedUpdateManyWithoutEmpresaNestedInput
+    boletos?: BoletoUncheckedUpdateManyWithoutEmpresaNestedInput
+    recebiveis?: RecebivelUncheckedUpdateManyWithoutEmpresaNestedInput
+    contas_pagar?: ContaPagarUncheckedUpdateManyWithoutEmpresaNestedInput
+    fornecedores?: FornecedorUncheckedUpdateManyWithoutEmpresaNestedInput
+    modelos_documento?: ModeloDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    eventos?: EventoUncheckedUpdateManyWithoutEmpresaNestedInput
+    registros_auditoria?: RegistroAuditoriaUncheckedUpdateManyWithoutEmpresaNestedInput
+    notificacoes?: NotificacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    notas_fiscais?: NotaFiscalUncheckedUpdateManyWithoutEmpresaNestedInput
+    diagnosticos?: DiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    etiquetas_tarefa?: EtiquetaTarefaUncheckedUpdateManyWithoutEmpresaNestedInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    etapas_crm?: EtapaCrmUncheckedUpdateManyWithoutEmpresaNestedInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    centros_custo?: CentroCustoUncheckedUpdateManyWithoutEmpresaNestedInput
+    diagnostico_templates?: DiagnosticoTemplateUncheckedUpdateManyWithoutEmpresaNestedInput
+    assinaturas?: AssinaturaUncheckedUpdateManyWithoutEmpresaNestedInput
+    campanhas_cupom?: CampanhaCupomUncheckedUpdateManyWithoutEmpresaNestedInput
+    reembolsos?: ReembolsoUncheckedUpdateManyWithoutEmpresaNestedInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUncheckedUpdateOneWithoutEmpresaNestedInput
+    mentorias?: MentoriaUncheckedUpdateManyWithoutEmpresaNestedInput
+  }
+
+  export type AratoOportunidadeUpsertWithoutPropostasInput = {
+    update: XOR<AratoOportunidadeUpdateWithoutPropostasInput, AratoOportunidadeUncheckedUpdateWithoutPropostasInput>
+    create: XOR<AratoOportunidadeCreateWithoutPropostasInput, AratoOportunidadeUncheckedCreateWithoutPropostasInput>
+    where?: AratoOportunidadeWhereInput
+  }
+
+  export type AratoOportunidadeUpdateToOneWithWhereWithoutPropostasInput = {
+    where?: AratoOportunidadeWhereInput
+    data: XOR<AratoOportunidadeUpdateWithoutPropostasInput, AratoOportunidadeUncheckedUpdateWithoutPropostasInput>
+  }
+
+  export type AratoOportunidadeUpdateWithoutPropostasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    fazenda?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    empresa?: EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput
+  }
+
+  export type AratoOportunidadeUncheckedUpdateWithoutPropostasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    fazenda?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmpresaCreateWithoutArato_implantacoesInput = {
+    id?: string
+    nome: string
+    slug: string
+    cnpj?: string | null
+    logo_url?: string | null
+    plano?: $Enums.PlanoTipo
+    status?: $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    membros?: MembroEmpresaCreateNestedManyWithoutEmpresaInput
+    perfis?: PerfilCreateNestedManyWithoutEmpresaInput
+    convites?: ConviteEmpresaCreateNestedManyWithoutEmpresaInput
+    convites_cliente?: ConviteClienteCreateNestedManyWithoutEmpresaInput
+    clientes?: ClienteCreateNestedManyWithoutEmpresaInput
+    servicos?: ServicoCreateNestedManyWithoutEmpresaInput
+    leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
+    propostas?: PropostaCreateNestedManyWithoutEmpresaInput
+    contratos?: ContratoCreateNestedManyWithoutEmpresaInput
+    contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
+    documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
+    pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
+    plano_contas?: PlanoDeContasCreateNestedManyWithoutEmpresaInput
+    contas_bancarias?: ContaBancariaCreateNestedManyWithoutEmpresaInput
+    transferencias_tesouraria?: TransferenciaTesourariaCreateNestedManyWithoutEmpresaInput
+    boletos?: BoletoCreateNestedManyWithoutEmpresaInput
+    recebiveis?: RecebivelCreateNestedManyWithoutEmpresaInput
+    contas_pagar?: ContaPagarCreateNestedManyWithoutEmpresaInput
+    fornecedores?: FornecedorCreateNestedManyWithoutEmpresaInput
+    modelos_documento?: ModeloDocumentoCreateNestedManyWithoutEmpresaInput
+    eventos?: EventoCreateNestedManyWithoutEmpresaInput
+    registros_auditoria?: RegistroAuditoriaCreateNestedManyWithoutEmpresaInput
+    notificacoes?: NotificacaoCreateNestedManyWithoutEmpresaInput
+    notas_fiscais?: NotaFiscalCreateNestedManyWithoutEmpresaInput
+    diagnosticos?: DiagnosticoCreateNestedManyWithoutEmpresaInput
+    etiquetas_tarefa?: EtiquetaTarefaCreateNestedManyWithoutEmpresaInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoCreateNestedManyWithoutEmpresaInput
+    etapas_crm?: EtapaCrmCreateNestedManyWithoutEmpresaInput
+    campanhas_diagnostico?: CampanhaDiagnosticoCreateNestedManyWithoutEmpresaInput
+    centros_custo?: CentroCustoCreateNestedManyWithoutEmpresaInput
+    diagnostico_templates?: DiagnosticoTemplateCreateNestedManyWithoutEmpresaInput
+    assinaturas?: AssinaturaCreateNestedManyWithoutEmpresaInput
+    campanhas_cupom?: CampanhaCupomCreateNestedManyWithoutEmpresaInput
+    reembolsos?: ReembolsoCreateNestedManyWithoutEmpresaInput
+    zoom_mentorias?: IntegracaoZoomMentoriaCreateNestedOneWithoutEmpresaInput
+    mentorias?: MentoriaCreateNestedManyWithoutEmpresaInput
+  }
+
+  export type EmpresaUncheckedCreateWithoutArato_implantacoesInput = {
+    id?: string
+    nome: string
+    slug: string
+    cnpj?: string | null
+    logo_url?: string | null
+    plano?: $Enums.PlanoTipo
+    status?: $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    membros?: MembroEmpresaUncheckedCreateNestedManyWithoutEmpresaInput
+    perfis?: PerfilUncheckedCreateNestedManyWithoutEmpresaInput
+    convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutEmpresaInput
+    convites_cliente?: ConviteClienteUncheckedCreateNestedManyWithoutEmpresaInput
+    clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
+    servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
+    leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
+    propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
+    contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
+    documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    plano_contas?: PlanoDeContasUncheckedCreateNestedManyWithoutEmpresaInput
+    contas_bancarias?: ContaBancariaUncheckedCreateNestedManyWithoutEmpresaInput
+    transferencias_tesouraria?: TransferenciaTesourariaUncheckedCreateNestedManyWithoutEmpresaInput
+    boletos?: BoletoUncheckedCreateNestedManyWithoutEmpresaInput
+    recebiveis?: RecebivelUncheckedCreateNestedManyWithoutEmpresaInput
+    contas_pagar?: ContaPagarUncheckedCreateNestedManyWithoutEmpresaInput
+    fornecedores?: FornecedorUncheckedCreateNestedManyWithoutEmpresaInput
+    modelos_documento?: ModeloDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    eventos?: EventoUncheckedCreateNestedManyWithoutEmpresaInput
+    registros_auditoria?: RegistroAuditoriaUncheckedCreateNestedManyWithoutEmpresaInput
+    notificacoes?: NotificacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    notas_fiscais?: NotaFiscalUncheckedCreateNestedManyWithoutEmpresaInput
+    diagnosticos?: DiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    etiquetas_tarefa?: EtiquetaTarefaUncheckedCreateNestedManyWithoutEmpresaInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    etapas_crm?: EtapaCrmUncheckedCreateNestedManyWithoutEmpresaInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    centros_custo?: CentroCustoUncheckedCreateNestedManyWithoutEmpresaInput
+    diagnostico_templates?: DiagnosticoTemplateUncheckedCreateNestedManyWithoutEmpresaInput
+    assinaturas?: AssinaturaUncheckedCreateNestedManyWithoutEmpresaInput
+    campanhas_cupom?: CampanhaCupomUncheckedCreateNestedManyWithoutEmpresaInput
+    reembolsos?: ReembolsoUncheckedCreateNestedManyWithoutEmpresaInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUncheckedCreateNestedOneWithoutEmpresaInput
+    mentorias?: MentoriaUncheckedCreateNestedManyWithoutEmpresaInput
+  }
+
+  export type EmpresaCreateOrConnectWithoutArato_implantacoesInput = {
+    where: EmpresaWhereUniqueInput
+    create: XOR<EmpresaCreateWithoutArato_implantacoesInput, EmpresaUncheckedCreateWithoutArato_implantacoesInput>
+  }
+
+  export type EmpresaUpsertWithoutArato_implantacoesInput = {
+    update: XOR<EmpresaUpdateWithoutArato_implantacoesInput, EmpresaUncheckedUpdateWithoutArato_implantacoesInput>
+    create: XOR<EmpresaCreateWithoutArato_implantacoesInput, EmpresaUncheckedCreateWithoutArato_implantacoesInput>
+    where?: EmpresaWhereInput
+  }
+
+  export type EmpresaUpdateToOneWithWhereWithoutArato_implantacoesInput = {
+    where?: EmpresaWhereInput
+    data: XOR<EmpresaUpdateWithoutArato_implantacoesInput, EmpresaUncheckedUpdateWithoutArato_implantacoesInput>
+  }
+
+  export type EmpresaUpdateWithoutArato_implantacoesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    logo_url?: NullableStringFieldUpdateOperationsInput | string | null
+    plano?: EnumPlanoTipoFieldUpdateOperationsInput | $Enums.PlanoTipo
+    status?: EnumStatusEmpresaFieldUpdateOperationsInput | $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    membros?: MembroEmpresaUpdateManyWithoutEmpresaNestedInput
+    perfis?: PerfilUpdateManyWithoutEmpresaNestedInput
+    convites?: ConviteEmpresaUpdateManyWithoutEmpresaNestedInput
+    convites_cliente?: ConviteClienteUpdateManyWithoutEmpresaNestedInput
+    clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
+    servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
+    leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
+    propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
+    contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
+    contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
+    documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
+    pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
+    plano_contas?: PlanoDeContasUpdateManyWithoutEmpresaNestedInput
+    contas_bancarias?: ContaBancariaUpdateManyWithoutEmpresaNestedInput
+    transferencias_tesouraria?: TransferenciaTesourariaUpdateManyWithoutEmpresaNestedInput
+    boletos?: BoletoUpdateManyWithoutEmpresaNestedInput
+    recebiveis?: RecebivelUpdateManyWithoutEmpresaNestedInput
+    contas_pagar?: ContaPagarUpdateManyWithoutEmpresaNestedInput
+    fornecedores?: FornecedorUpdateManyWithoutEmpresaNestedInput
+    modelos_documento?: ModeloDocumentoUpdateManyWithoutEmpresaNestedInput
+    eventos?: EventoUpdateManyWithoutEmpresaNestedInput
+    registros_auditoria?: RegistroAuditoriaUpdateManyWithoutEmpresaNestedInput
+    notificacoes?: NotificacaoUpdateManyWithoutEmpresaNestedInput
+    notas_fiscais?: NotaFiscalUpdateManyWithoutEmpresaNestedInput
+    diagnosticos?: DiagnosticoUpdateManyWithoutEmpresaNestedInput
+    etiquetas_tarefa?: EtiquetaTarefaUpdateManyWithoutEmpresaNestedInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUpdateManyWithoutEmpresaNestedInput
+    etapas_crm?: EtapaCrmUpdateManyWithoutEmpresaNestedInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUpdateManyWithoutEmpresaNestedInput
+    centros_custo?: CentroCustoUpdateManyWithoutEmpresaNestedInput
+    diagnostico_templates?: DiagnosticoTemplateUpdateManyWithoutEmpresaNestedInput
+    assinaturas?: AssinaturaUpdateManyWithoutEmpresaNestedInput
+    campanhas_cupom?: CampanhaCupomUpdateManyWithoutEmpresaNestedInput
+    reembolsos?: ReembolsoUpdateManyWithoutEmpresaNestedInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUpdateOneWithoutEmpresaNestedInput
+    mentorias?: MentoriaUpdateManyWithoutEmpresaNestedInput
+  }
+
+  export type EmpresaUncheckedUpdateWithoutArato_implantacoesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    logo_url?: NullableStringFieldUpdateOperationsInput | string | null
+    plano?: EnumPlanoTipoFieldUpdateOperationsInput | $Enums.PlanoTipo
+    status?: EnumStatusEmpresaFieldUpdateOperationsInput | $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    membros?: MembroEmpresaUncheckedUpdateManyWithoutEmpresaNestedInput
+    perfis?: PerfilUncheckedUpdateManyWithoutEmpresaNestedInput
+    convites?: ConviteEmpresaUncheckedUpdateManyWithoutEmpresaNestedInput
+    convites_cliente?: ConviteClienteUncheckedUpdateManyWithoutEmpresaNestedInput
+    clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
+    servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
+    propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
+    contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
+    documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    plano_contas?: PlanoDeContasUncheckedUpdateManyWithoutEmpresaNestedInput
+    contas_bancarias?: ContaBancariaUncheckedUpdateManyWithoutEmpresaNestedInput
+    transferencias_tesouraria?: TransferenciaTesourariaUncheckedUpdateManyWithoutEmpresaNestedInput
+    boletos?: BoletoUncheckedUpdateManyWithoutEmpresaNestedInput
+    recebiveis?: RecebivelUncheckedUpdateManyWithoutEmpresaNestedInput
+    contas_pagar?: ContaPagarUncheckedUpdateManyWithoutEmpresaNestedInput
+    fornecedores?: FornecedorUncheckedUpdateManyWithoutEmpresaNestedInput
+    modelos_documento?: ModeloDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    eventos?: EventoUncheckedUpdateManyWithoutEmpresaNestedInput
+    registros_auditoria?: RegistroAuditoriaUncheckedUpdateManyWithoutEmpresaNestedInput
+    notificacoes?: NotificacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    notas_fiscais?: NotaFiscalUncheckedUpdateManyWithoutEmpresaNestedInput
+    diagnosticos?: DiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    etiquetas_tarefa?: EtiquetaTarefaUncheckedUpdateManyWithoutEmpresaNestedInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    etapas_crm?: EtapaCrmUncheckedUpdateManyWithoutEmpresaNestedInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    centros_custo?: CentroCustoUncheckedUpdateManyWithoutEmpresaNestedInput
+    diagnostico_templates?: DiagnosticoTemplateUncheckedUpdateManyWithoutEmpresaNestedInput
+    assinaturas?: AssinaturaUncheckedUpdateManyWithoutEmpresaNestedInput
+    campanhas_cupom?: CampanhaCupomUncheckedUpdateManyWithoutEmpresaNestedInput
+    reembolsos?: ReembolsoUncheckedUpdateManyWithoutEmpresaNestedInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUncheckedUpdateOneWithoutEmpresaNestedInput
+    mentorias?: MentoriaUncheckedUpdateManyWithoutEmpresaNestedInput
+  }
+
+  export type EmpresaCreateWithoutArato_titulos_financeirosInput = {
+    id?: string
+    nome: string
+    slug: string
+    cnpj?: string | null
+    logo_url?: string | null
+    plano?: $Enums.PlanoTipo
+    status?: $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    membros?: MembroEmpresaCreateNestedManyWithoutEmpresaInput
+    perfis?: PerfilCreateNestedManyWithoutEmpresaInput
+    convites?: ConviteEmpresaCreateNestedManyWithoutEmpresaInput
+    convites_cliente?: ConviteClienteCreateNestedManyWithoutEmpresaInput
+    clientes?: ClienteCreateNestedManyWithoutEmpresaInput
+    servicos?: ServicoCreateNestedManyWithoutEmpresaInput
+    leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    propostas?: PropostaCreateNestedManyWithoutEmpresaInput
+    contratos?: ContratoCreateNestedManyWithoutEmpresaInput
+    contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
+    documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
+    pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
+    plano_contas?: PlanoDeContasCreateNestedManyWithoutEmpresaInput
+    contas_bancarias?: ContaBancariaCreateNestedManyWithoutEmpresaInput
+    transferencias_tesouraria?: TransferenciaTesourariaCreateNestedManyWithoutEmpresaInput
+    boletos?: BoletoCreateNestedManyWithoutEmpresaInput
+    recebiveis?: RecebivelCreateNestedManyWithoutEmpresaInput
+    contas_pagar?: ContaPagarCreateNestedManyWithoutEmpresaInput
+    fornecedores?: FornecedorCreateNestedManyWithoutEmpresaInput
+    modelos_documento?: ModeloDocumentoCreateNestedManyWithoutEmpresaInput
+    eventos?: EventoCreateNestedManyWithoutEmpresaInput
+    registros_auditoria?: RegistroAuditoriaCreateNestedManyWithoutEmpresaInput
+    notificacoes?: NotificacaoCreateNestedManyWithoutEmpresaInput
+    notas_fiscais?: NotaFiscalCreateNestedManyWithoutEmpresaInput
+    diagnosticos?: DiagnosticoCreateNestedManyWithoutEmpresaInput
+    etiquetas_tarefa?: EtiquetaTarefaCreateNestedManyWithoutEmpresaInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoCreateNestedManyWithoutEmpresaInput
+    etapas_crm?: EtapaCrmCreateNestedManyWithoutEmpresaInput
+    campanhas_diagnostico?: CampanhaDiagnosticoCreateNestedManyWithoutEmpresaInput
+    centros_custo?: CentroCustoCreateNestedManyWithoutEmpresaInput
+    diagnostico_templates?: DiagnosticoTemplateCreateNestedManyWithoutEmpresaInput
+    assinaturas?: AssinaturaCreateNestedManyWithoutEmpresaInput
+    campanhas_cupom?: CampanhaCupomCreateNestedManyWithoutEmpresaInput
+    reembolsos?: ReembolsoCreateNestedManyWithoutEmpresaInput
+    zoom_mentorias?: IntegracaoZoomMentoriaCreateNestedOneWithoutEmpresaInput
+    mentorias?: MentoriaCreateNestedManyWithoutEmpresaInput
+  }
+
+  export type EmpresaUncheckedCreateWithoutArato_titulos_financeirosInput = {
+    id?: string
+    nome: string
+    slug: string
+    cnpj?: string | null
+    logo_url?: string | null
+    plano?: $Enums.PlanoTipo
+    status?: $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    membros?: MembroEmpresaUncheckedCreateNestedManyWithoutEmpresaInput
+    perfis?: PerfilUncheckedCreateNestedManyWithoutEmpresaInput
+    convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutEmpresaInput
+    convites_cliente?: ConviteClienteUncheckedCreateNestedManyWithoutEmpresaInput
+    clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
+    servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
+    leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
+    contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
+    documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    plano_contas?: PlanoDeContasUncheckedCreateNestedManyWithoutEmpresaInput
+    contas_bancarias?: ContaBancariaUncheckedCreateNestedManyWithoutEmpresaInput
+    transferencias_tesouraria?: TransferenciaTesourariaUncheckedCreateNestedManyWithoutEmpresaInput
+    boletos?: BoletoUncheckedCreateNestedManyWithoutEmpresaInput
+    recebiveis?: RecebivelUncheckedCreateNestedManyWithoutEmpresaInput
+    contas_pagar?: ContaPagarUncheckedCreateNestedManyWithoutEmpresaInput
+    fornecedores?: FornecedorUncheckedCreateNestedManyWithoutEmpresaInput
+    modelos_documento?: ModeloDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    eventos?: EventoUncheckedCreateNestedManyWithoutEmpresaInput
+    registros_auditoria?: RegistroAuditoriaUncheckedCreateNestedManyWithoutEmpresaInput
+    notificacoes?: NotificacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    notas_fiscais?: NotaFiscalUncheckedCreateNestedManyWithoutEmpresaInput
+    diagnosticos?: DiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    etiquetas_tarefa?: EtiquetaTarefaUncheckedCreateNestedManyWithoutEmpresaInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    etapas_crm?: EtapaCrmUncheckedCreateNestedManyWithoutEmpresaInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    centros_custo?: CentroCustoUncheckedCreateNestedManyWithoutEmpresaInput
+    diagnostico_templates?: DiagnosticoTemplateUncheckedCreateNestedManyWithoutEmpresaInput
+    assinaturas?: AssinaturaUncheckedCreateNestedManyWithoutEmpresaInput
+    campanhas_cupom?: CampanhaCupomUncheckedCreateNestedManyWithoutEmpresaInput
+    reembolsos?: ReembolsoUncheckedCreateNestedManyWithoutEmpresaInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUncheckedCreateNestedOneWithoutEmpresaInput
+    mentorias?: MentoriaUncheckedCreateNestedManyWithoutEmpresaInput
+  }
+
+  export type EmpresaCreateOrConnectWithoutArato_titulos_financeirosInput = {
+    where: EmpresaWhereUniqueInput
+    create: XOR<EmpresaCreateWithoutArato_titulos_financeirosInput, EmpresaUncheckedCreateWithoutArato_titulos_financeirosInput>
+  }
+
+  export type EmpresaUpsertWithoutArato_titulos_financeirosInput = {
+    update: XOR<EmpresaUpdateWithoutArato_titulos_financeirosInput, EmpresaUncheckedUpdateWithoutArato_titulos_financeirosInput>
+    create: XOR<EmpresaCreateWithoutArato_titulos_financeirosInput, EmpresaUncheckedCreateWithoutArato_titulos_financeirosInput>
+    where?: EmpresaWhereInput
+  }
+
+  export type EmpresaUpdateToOneWithWhereWithoutArato_titulos_financeirosInput = {
+    where?: EmpresaWhereInput
+    data: XOR<EmpresaUpdateWithoutArato_titulos_financeirosInput, EmpresaUncheckedUpdateWithoutArato_titulos_financeirosInput>
+  }
+
+  export type EmpresaUpdateWithoutArato_titulos_financeirosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    logo_url?: NullableStringFieldUpdateOperationsInput | string | null
+    plano?: EnumPlanoTipoFieldUpdateOperationsInput | $Enums.PlanoTipo
+    status?: EnumStatusEmpresaFieldUpdateOperationsInput | $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    membros?: MembroEmpresaUpdateManyWithoutEmpresaNestedInput
+    perfis?: PerfilUpdateManyWithoutEmpresaNestedInput
+    convites?: ConviteEmpresaUpdateManyWithoutEmpresaNestedInput
+    convites_cliente?: ConviteClienteUpdateManyWithoutEmpresaNestedInput
+    clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
+    servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
+    leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
+    contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
+    contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
+    documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
+    pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
+    plano_contas?: PlanoDeContasUpdateManyWithoutEmpresaNestedInput
+    contas_bancarias?: ContaBancariaUpdateManyWithoutEmpresaNestedInput
+    transferencias_tesouraria?: TransferenciaTesourariaUpdateManyWithoutEmpresaNestedInput
+    boletos?: BoletoUpdateManyWithoutEmpresaNestedInput
+    recebiveis?: RecebivelUpdateManyWithoutEmpresaNestedInput
+    contas_pagar?: ContaPagarUpdateManyWithoutEmpresaNestedInput
+    fornecedores?: FornecedorUpdateManyWithoutEmpresaNestedInput
+    modelos_documento?: ModeloDocumentoUpdateManyWithoutEmpresaNestedInput
+    eventos?: EventoUpdateManyWithoutEmpresaNestedInput
+    registros_auditoria?: RegistroAuditoriaUpdateManyWithoutEmpresaNestedInput
+    notificacoes?: NotificacaoUpdateManyWithoutEmpresaNestedInput
+    notas_fiscais?: NotaFiscalUpdateManyWithoutEmpresaNestedInput
+    diagnosticos?: DiagnosticoUpdateManyWithoutEmpresaNestedInput
+    etiquetas_tarefa?: EtiquetaTarefaUpdateManyWithoutEmpresaNestedInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUpdateManyWithoutEmpresaNestedInput
+    etapas_crm?: EtapaCrmUpdateManyWithoutEmpresaNestedInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUpdateManyWithoutEmpresaNestedInput
+    centros_custo?: CentroCustoUpdateManyWithoutEmpresaNestedInput
+    diagnostico_templates?: DiagnosticoTemplateUpdateManyWithoutEmpresaNestedInput
+    assinaturas?: AssinaturaUpdateManyWithoutEmpresaNestedInput
+    campanhas_cupom?: CampanhaCupomUpdateManyWithoutEmpresaNestedInput
+    reembolsos?: ReembolsoUpdateManyWithoutEmpresaNestedInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUpdateOneWithoutEmpresaNestedInput
+    mentorias?: MentoriaUpdateManyWithoutEmpresaNestedInput
+  }
+
+  export type EmpresaUncheckedUpdateWithoutArato_titulos_financeirosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    logo_url?: NullableStringFieldUpdateOperationsInput | string | null
+    plano?: EnumPlanoTipoFieldUpdateOperationsInput | $Enums.PlanoTipo
+    status?: EnumStatusEmpresaFieldUpdateOperationsInput | $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    membros?: MembroEmpresaUncheckedUpdateManyWithoutEmpresaNestedInput
+    perfis?: PerfilUncheckedUpdateManyWithoutEmpresaNestedInput
+    convites?: ConviteEmpresaUncheckedUpdateManyWithoutEmpresaNestedInput
+    convites_cliente?: ConviteClienteUncheckedUpdateManyWithoutEmpresaNestedInput
+    clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
+    servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -159295,6 +165721,42 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+  }
+
+  export type AratoPropostaCreateManyEmpresaInput = {
+    id: string
+    oportunidade_id: string
+    pacote_id: string
+    pacote_nome: string
+    mensalidade: Decimal | DecimalJsLike | number | string
+    adicionais: JsonNullValueInput | InputJsonValue
+    total_mensal: Decimal | DecimalJsLike | number | string
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoImplantacaoCreateManyEmpresaInput = {
+    id: string
+    conta_arato_id: string
+    conta_nome: string
+    etapas: JsonNullValueInput | InputJsonValue
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoTituloFinanceiroCreateManyEmpresaInput = {
+    id: string
+    tipo: $Enums.AratoTipoTitulo
+    descricao: string
+    contraparte: string
+    valor: Decimal | DecimalJsLike | number | string
+    vencimento: Date | string
+    baixado_em?: Date | string | null
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
   }
 
   export type PropostaCreateManyEmpresaInput = {
@@ -160164,6 +166626,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    propostas?: AratoPropostaUpdateManyWithoutOportunidadeNestedInput
   }
 
   export type AratoOportunidadeUncheckedUpdateWithoutEmpresaInput = {
@@ -160175,6 +166638,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    propostas?: AratoPropostaUncheckedUpdateManyWithoutOportunidadeNestedInput
   }
 
   export type AratoOportunidadeUncheckedUpdateManyWithoutEmpresaInput = {
@@ -160186,6 +166650,114 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoPropostaUpdateWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pacote_id?: StringFieldUpdateOperationsInput | string
+    pacote_nome?: StringFieldUpdateOperationsInput | string
+    mensalidade?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adicionais?: JsonNullValueInput | InputJsonValue
+    total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    oportunidade?: AratoOportunidadeUpdateOneRequiredWithoutPropostasNestedInput
+  }
+
+  export type AratoPropostaUncheckedUpdateWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    oportunidade_id?: StringFieldUpdateOperationsInput | string
+    pacote_id?: StringFieldUpdateOperationsInput | string
+    pacote_nome?: StringFieldUpdateOperationsInput | string
+    mensalidade?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adicionais?: JsonNullValueInput | InputJsonValue
+    total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoPropostaUncheckedUpdateManyWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    oportunidade_id?: StringFieldUpdateOperationsInput | string
+    pacote_id?: StringFieldUpdateOperationsInput | string
+    pacote_nome?: StringFieldUpdateOperationsInput | string
+    mensalidade?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adicionais?: JsonNullValueInput | InputJsonValue
+    total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoImplantacaoUpdateWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: StringFieldUpdateOperationsInput | string
+    conta_nome?: StringFieldUpdateOperationsInput | string
+    etapas?: JsonNullValueInput | InputJsonValue
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoImplantacaoUncheckedUpdateWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: StringFieldUpdateOperationsInput | string
+    conta_nome?: StringFieldUpdateOperationsInput | string
+    etapas?: JsonNullValueInput | InputJsonValue
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoImplantacaoUncheckedUpdateManyWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    conta_arato_id?: StringFieldUpdateOperationsInput | string
+    conta_nome?: StringFieldUpdateOperationsInput | string
+    etapas?: JsonNullValueInput | InputJsonValue
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoTituloFinanceiroUpdateWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    descricao?: StringFieldUpdateOperationsInput | string
+    contraparte?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoTituloFinanceiroUncheckedUpdateWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    descricao?: StringFieldUpdateOperationsInput | string
+    contraparte?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    descricao?: StringFieldUpdateOperationsInput | string
+    contraparte?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PropostaUpdateWithoutEmpresaInput = {
@@ -168165,6 +174737,55 @@ export namespace Prisma {
     token_hash?: StringFieldUpdateOperationsInput | string
     versao?: IntFieldUpdateOperationsInput | number
     expira_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoPropostaCreateManyOportunidadeInput = {
+    id: string
+    pacote_id: string
+    pacote_nome: string
+    mensalidade: Decimal | DecimalJsLike | number | string
+    adicionais: JsonNullValueInput | InputJsonValue
+    total_mensal: Decimal | DecimalJsLike | number | string
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoPropostaUpdateWithoutOportunidadeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pacote_id?: StringFieldUpdateOperationsInput | string
+    pacote_nome?: StringFieldUpdateOperationsInput | string
+    mensalidade?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adicionais?: JsonNullValueInput | InputJsonValue
+    total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    empresa?: EmpresaUpdateOneRequiredWithoutArato_propostasNestedInput
+  }
+
+  export type AratoPropostaUncheckedUpdateWithoutOportunidadeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pacote_id?: StringFieldUpdateOperationsInput | string
+    pacote_nome?: StringFieldUpdateOperationsInput | string
+    mensalidade?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adicionais?: JsonNullValueInput | InputJsonValue
+    total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoPropostaUncheckedUpdateManyWithoutOportunidadeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pacote_id?: StringFieldUpdateOperationsInput | string
+    pacote_nome?: StringFieldUpdateOperationsInput | string
+    mensalidade?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adicionais?: JsonNullValueInput | InputJsonValue
+    total_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

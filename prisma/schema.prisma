@@ -44,6 +44,9 @@ model Empresa {
   servicos   Servico[]
   leads      Lead[]
   arato_oportunidades AratoOportunidade[]
+  arato_propostas AratoProposta[]
+  arato_implantacoes AratoImplantacao[]
+  arato_titulos_financeiros AratoTituloFinanceiro[]
   propostas  Proposta[]
   contratos  Contrato[]
   contrato_aditivos ContratoAditivo[]
@@ -1780,6 +1783,71 @@ model AratoOportunidade {
 
   empresa Empresa @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
 
+  propostas AratoProposta[]
+
+  @@unique([empresa_id, id])
   @@index([empresa_id, interesse, criado_em])
   @@map("arato_oportunidades")
+}
+
+model AratoProposta {
+  id              String   @id
+  empresa_id      String
+  oportunidade_id String
+  pacote_id       String
+  pacote_nome     String
+  mensalidade     Decimal  @db.Decimal(12, 2)
+  adicionais      Json
+  total_mensal    Decimal  @db.Decimal(12, 2)
+  observacoes     String?
+  criado_em       DateTime @default(now())
+  atualizado_em   DateTime @updatedAt
+
+  empresa      Empresa           @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
+  oportunidade AratoOportunidade @relation(fields: [empresa_id, oportunidade_id], references: [empresa_id, id], onDelete: Restrict)
+
+  @@index([empresa_id, atualizado_em])
+  @@index([empresa_id, oportunidade_id])
+  @@map("arato_propostas")
+}
+
+model AratoImplantacao {
+  id            String   @id
+  empresa_id    String
+  conta_arato_id String
+  conta_nome    String
+  etapas        Json
+  observacoes   String?
+  criado_em     DateTime @default(now())
+  atualizado_em DateTime @updatedAt
+
+  empresa Empresa @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
+
+  @@unique([empresa_id, conta_arato_id])
+  @@index([empresa_id, atualizado_em])
+  @@map("arato_implantacoes")
+}
+
+enum AratoTipoTitulo {
+  RECEBER
+  PAGAR
+}
+
+model AratoTituloFinanceiro {
+  id            String          @id
+  empresa_id    String
+  tipo          AratoTipoTitulo
+  descricao     String
+  contraparte   String
+  valor         Decimal         @db.Decimal(12, 2)
+  vencimento    DateTime        @db.Date
+  baixado_em    DateTime?       @db.Date
+  observacoes   String?
+  criado_em     DateTime        @default(now())
+  atualizado_em DateTime        @updatedAt
+
+  empresa Empresa @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
+
+  @@index([empresa_id, tipo, vencimento])
+  @@map("arato_titulos_financeiros")
 }

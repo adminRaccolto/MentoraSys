@@ -13,3 +13,10 @@ O painel fica em `/arato` e o CRM em `/arato/crm`. O acesso exige login e empres
 Use um segredo aleatório de pelo menos 32 caracteres. Cada projeto envia o segredo no cabeçalho de autorização do servidor. Nenhum desses valores pertence ao ambiente público do navegador.
 
 Depois de configurar, confira se o cadastro cria a conta de teste e uma oportunidade **Quer testar**, e se o formulário do site cria uma oportunidade **Quer agendar uma demonstração**. A repetição do mesmo evento não cria uma nova oportunidade. O cadastro confirmará o acesso ao Arato mesmo quando o CRM estiver temporariamente indisponível, e a integração tentará enviar a oportunidade novamente. O site oferece WhatsApp se o pedido de demonstração não puder ser registrado.
+
+
+## Catálogo e carteira comercial
+
+Configure `GESTAO_ARATO_API_KEY` no MentoraSys com a mesma chave da API de gestão do Arato. O MentoraSys consulta o catálogo em `GET /api/gestao/v1/catalogo` e a carteira em `GET /api/gestao/v1/contas/comercial` no domínio do Arato. A rota da carteira precisa estar disponível antes da homologação de Clientes e da abertura de novas implantações.
+
+As migrações `20261203000002_gestao_arato_propostas`, `20261203000003_gestao_arato_implantacao` e `20261203000004_gestao_arato_financeiro` criam as tabelas próprias da AGB. Depois de aplicá-las, confira a criação de um rascunho pelo CRM, a abertura da implantação pela carteira e um lançamento com baixa manual no financeiro.

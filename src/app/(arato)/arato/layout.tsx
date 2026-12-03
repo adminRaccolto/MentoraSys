@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { exigirAcessoArato } from "@/lib/arato/empresa";
+import NavegacaoArato from "./navegacao";
 
 export const metadata: Metadata = {
   title: { default: "Gestão Arato", template: "%s | Gestão Arato" },
@@ -19,10 +20,7 @@ export default async function AratoLayout({ children }: { children: React.ReactN
             <Image src="/arato/marca.webp" alt="" width={76} height={37} className="h-auto" />
             <span className="border-l border-[#dbe5de] pl-3 text-sm font-semibold">Gestão Arato</span>
           </Link>
-          <nav aria-label="Gestão Arato" className="order-last flex w-full items-center gap-6 text-sm font-medium sm:order-none sm:w-auto">
-            <Link href="/arato" className="hover:underline">Visão geral</Link>
-            <Link href="/arato/crm" className="hover:underline">CRM</Link>
-          </nav>
+          <NavegacaoArato />
           <Link href="/dashboard" className="ml-auto rounded-md border border-[#cedbd1] px-3 py-2 text-sm font-medium hover:bg-[#edf3ee]">
             Voltar ao MentoraSys
           </Link>

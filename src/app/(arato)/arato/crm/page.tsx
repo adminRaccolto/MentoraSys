@@ -61,6 +61,7 @@ export default async function CrmArato({ searchParams }: {
                 <th scope="col" className="px-4 py-3 font-semibold">Contato</th>
                 <th scope="col" className="px-4 py-3 font-semibold">Interesse</th>
                 <th scope="col" className="px-4 py-3 font-semibold">Entrada</th>
+                <th scope="col" className="px-4 py-3 font-semibold">Proposta</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#dbe5de]">
@@ -77,6 +78,9 @@ export default async function CrmArato({ searchParams }: {
                   </td>
                   <td className="px-4 py-3">{item.interesse === "TESTE" ? filtros[1].nome : filtros[2].nome}</td>
                   <td className="whitespace-nowrap px-4 py-3">{dataLocal.format(item.criado_em)}</td>
+                  <td className="whitespace-nowrap px-4 py-3">
+                    <Link href={`/arato/propostas?nova=${item.id}`} className="underline">Criar rascunho</Link>
+                  </td>
                 </tr>
               ))}
             </tbody>
