@@ -37,7 +37,9 @@
 - [x] Preparar no CRM o primeiro contato, a agenda própria, os convites pelo WhatsApp e o cadastro de vídeos geral e por assunto.
 - [x] Homologar o fluxo de demonstração em instância local do MentoraSys com banco PostgreSQL isolado. Validar entrada e reenvio do lead, avanço para Demonstração, convite do lead e do implantador, calendário em Cuiabá, liberação pelo catálogo e cancelamento.
 - [ ] Aplicar a migração da agenda e do catálogo no ambiente escolhido para o piloto e publicar o CRM correspondente.
-- [ ] Gravar e cadastrar a apresentação geral e os vídeos de Automações, App Campo, Custos e resultados, Auditoria, Classificação automática e Financeiro e fiscal.
+- [x] Gravar o primeiro vídeo de demonstração.
+- [ ] Confirmar o tema e receber o link do primeiro vídeo para cadastrá-lo no catálogo.
+- [ ] Gravar e cadastrar os demais vídeos do catálogo, que contempla Apresentação geral, Automações, App Campo, Custos e resultados, Auditoria, Classificação automática e Financeiro e fiscal.
 - [ ] Confirmar o novo número comercial do WhatsApp da Gestão Arato. A operação está gerando o número.
 - [ ] Conectar o número comercial à automação do primeiro contato.
 - [ ] Confirmar qual calendário os implantadores usam e integrar a disponibilidade, a geração da sala e o envio dos convites.
