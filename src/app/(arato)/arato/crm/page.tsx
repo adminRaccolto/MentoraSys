@@ -125,6 +125,10 @@ export default async function CrmArato({ searchParams }: {
           </Link>
         ))}
       </nav>
+      <nav aria-label="Demonstrações do CRM" className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#194b76]">
+        <Link href="/arato/crm/agenda" className="underline underline-offset-2">Agenda de demonstrações</Link>
+        <Link href="/arato/crm/videos" className="underline underline-offset-2">Catálogo de vídeos</Link>
+      </nav>
       <nav aria-label="Filtrar por interesse" className="mt-3 flex flex-wrap gap-2">
         {filtros.map(item => (
           <Link key={item.valor} href={linkCrm({ interesse: item.valor })}
@@ -207,7 +211,8 @@ export default async function CrmArato({ searchParams }: {
                           <td className="whitespace-nowrap px-4 py-3">{dataLocal.format(item.criado_em)}</td>
                           <td className="px-4 py-3"><EditarFase key={item.fase} id={item.id} fase={item.fase} nome={item.nome} /></td>
                           <td className="whitespace-nowrap px-4 py-3">
-                            <Link href={acao.href} className="underline">{acao.nome}</Link>
+                            <Link href={acao.href} className="block underline">{acao.nome}</Link>
+                            <Link href={`/arato/crm/demonstracao/${item.id}`} className="mt-1 block underline">Demonstração</Link>
                           </td>
                         </tr>
                       );

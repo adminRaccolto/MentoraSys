@@ -123,7 +123,10 @@ export function QuadroCrm({ colunas }: { colunas: ColunaCrm[] }) {
                       </div>
                     )}
                     {coluna.fase !== "IMPLANTACAO" && <EditarFase id={card.id} fase={coluna.fase} nome={card.nome} />}
-                    <Link href={acao.href} className="inline-block text-xs font-medium text-[#174f7d] underline underline-offset-2">{acao.nome}</Link>
+                    <div className="flex flex-wrap gap-2 text-xs font-medium text-[#174f7d]">
+                      <Link href={acao.href} className="underline underline-offset-2">{acao.nome}</Link>
+                      <Link href={`/arato/crm/demonstracao/${card.id}`} className="underline underline-offset-2">Demonstração</Link>
+                    </div>
                   </li>
                 );
               })}

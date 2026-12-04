@@ -1102,6 +1102,26 @@ exports.Prisma.AratoOportunidadeScalarFieldEnum = {
   criado_em: 'criado_em'
 };
 
+exports.Prisma.AratoDemonstracaoScalarFieldEnum = {
+  empresa_id: 'empresa_id',
+  oportunidade_id: 'oportunidade_id',
+  contato_em: 'contato_em',
+  inicio: 'inicio',
+  modalidade: 'modalidade',
+  duracao_minutos: 'duracao_minutos',
+  implantador: 'implantador',
+  telefone_implantador: 'telefone_implantador',
+  link_reuniao: 'link_reuniao',
+  atualizado_em: 'atualizado_em'
+};
+
+exports.Prisma.AratoVideoDemonstracaoScalarFieldEnum = {
+  empresa_id: 'empresa_id',
+  topico: 'topico',
+  url: 'url',
+  atualizado_em: 'atualizado_em'
+};
+
 exports.Prisma.AratoPropostaScalarFieldEnum = {
   id: 'id',
   empresa_id: 'empresa_id',
@@ -1415,6 +1435,11 @@ exports.AratoOrigemCrm = exports.$Enums.AratoOrigemCrm = {
   TIKTOK: 'TIKTOK'
 };
 
+exports.AratoModalidadeDemonstracao = exports.$Enums.AratoModalidadeDemonstracao = {
+  IA: 'IA',
+  HUMANA: 'HUMANA'
+};
+
 exports.AratoTipoTitulo = exports.$Enums.AratoTipoTitulo = {
   RECEBER: 'RECEBER',
   PAGAR: 'PAGAR'
@@ -1493,6 +1518,8 @@ exports.Prisma.ModelName = {
   PortalAlunoLimite: 'PortalAlunoLimite',
   PortalAlunoConvite: 'PortalAlunoConvite',
   AratoOportunidade: 'AratoOportunidade',
+  AratoDemonstracao: 'AratoDemonstracao',
+  AratoVideoDemonstracao: 'AratoVideoDemonstracao',
   AratoProposta: 'AratoProposta',
   AratoImplantacao: 'AratoImplantacao',
   AratoTituloFinanceiro: 'AratoTituloFinanceiro',

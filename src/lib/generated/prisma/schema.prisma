@@ -44,6 +44,7 @@ model Empresa {
   servicos                  Servico[]
   leads                     Lead[]
   arato_oportunidades       AratoOportunidade[]
+  arato_videos_demonstracao AratoVideoDemonstracao[]
   arato_propostas           AratoProposta[]
   arato_implantacoes        AratoImplantacao[]
   arato_titulos_financeiros AratoTituloFinanceiro[]
@@ -1801,12 +1802,49 @@ model AratoOportunidade {
 
   empresa Empresa @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
 
-  propostas AratoProposta[]
+  propostas    AratoProposta[]
+  demonstracao AratoDemonstracao?
 
   @@unique([empresa_id, id])
   @@index([empresa_id, interesse, criado_em])
   @@index([empresa_id, fase, criado_em])
   @@map("arato_oportunidades")
+}
+
+enum AratoModalidadeDemonstracao {
+  IA
+  HUMANA
+}
+
+model AratoDemonstracao {
+  empresa_id           String
+  oportunidade_id      String
+  contato_em           DateTime?
+  inicio               DateTime?
+  modalidade           AratoModalidadeDemonstracao?
+  duracao_minutos      Int?
+  implantador          String?
+  telefone_implantador String?
+  link_reuniao         String?
+  atualizado_em        DateTime                     @updatedAt
+
+  oportunidade AratoOportunidade @relation(fields: [empresa_id, oportunidade_id], references: [empresa_id, id], onDelete: Cascade)
+
+  @@id([empresa_id, oportunidade_id])
+  @@index([empresa_id, inicio])
+  @@map("arato_demonstracoes")
+}
+
+model AratoVideoDemonstracao {
+  empresa_id    String
+  topico        String
+  url           String
+  atualizado_em DateTime @updatedAt
+
+  empresa Empresa @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
+
+  @@id([empresa_id, topico])
+  @@map("arato_videos_demonstracao")
 }
 
 model AratoProposta {

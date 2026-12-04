@@ -69,7 +69,8 @@ export default function NavegacaoArato() {
       <nav id={menuId} ref={menu} aria-label="Módulos da Gestão Arato" hidden={recolhido}
         className={styles.barra} onKeyDown={navegarComTeclado}>
         {destinos.map(({ href, nome, icone: Icone, cor }) => (
-          <Link key={href} href={href} prefetch={false} aria-current={pathname === href ? "page" : undefined}>
+          <Link key={href} href={href} prefetch={false}
+            aria-current={pathname === href || (href !== "/arato" && pathname.startsWith(href + "/")) ? "page" : undefined}>
             <span className={styles.icone} style={{ backgroundColor: cor }}><Icone aria-hidden="true" size={23} /></span>
             <span>{nome}</span>
           </Link>

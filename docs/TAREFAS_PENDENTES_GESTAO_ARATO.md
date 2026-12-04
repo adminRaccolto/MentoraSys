@@ -34,6 +34,10 @@
 
 ### CRM e automação comercial
 
+- [x] Preparar no CRM o primeiro contato, a agenda própria, os convites pelo WhatsApp e o cadastro de vídeos geral e por assunto.
+- [ ] Gravar e cadastrar a apresentação geral e os vídeos de Automações, App Campo, Custos e resultados, Auditoria, Classificação automática e Financeiro e fiscal.
+- [ ] Conectar o número comercial do WhatsApp à automação do primeiro contato. Integrar a agenda para disponibilidade, geração da sala e envio dos convites ao lead e ao implantador.
+- [ ] Conectar a Olívia de pré-venda ao catálogo público de vídeos para responder ao lead com o vídeo correspondente ao assunto. Validar sugerir apenas vídeos com link cadastrado.
 - [x] Cadastrar a configuração do webhook no MentoraSys, no AgroField e no site Arato na Vercel. Em 04/12/2026, as duas origens foram conferidas com dados sintéticos em um banco isolado, incluindo o reenvio sem duplicação de oportunidades.
 - [ ] Aplicar a migração de sincronização no AgroField. Validar as duas entradas e o encaminhamento à Implantação nas versões públicas. Na checagem de 04/12/2026, as colunas do funil estavam disponíveis no banco do MentoraSys e o webhook retornou HTTP 401 para uma chamada sem credencial.
 - [ ] Configurar o envio de teste pelo Resend e validar proposta, link privado e aceite. Revisar com a AGB o preço dos adicionais e a regra de envio automático.

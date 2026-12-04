@@ -29,6 +29,17 @@ A migração usa os registros existentes de proposta, envio de contrato, assinat
 
 Em **CRM → Leads por origem**, a equipe pode comparar a quantidade e a participação de cada canal por período, fase e interesse. Selecione um canal para filtrar a lista. A etiqueta abaixo do nome do lead mostra a origem registrada na entrada.
 
+## Contato e demonstrações
+
+A migração `20261204000002_gestao_arato_demonstracoes` cria a agenda e o catálogo próprios. No quadro ou na lista do CRM, abra **Demonstração** no lead. Abra a mensagem de primeiro contato no WhatsApp e registre o contato após conversar com o lead.
+
+- Em **Apresentação em vídeo**, salve a data e o horário. O convite pelo WhatsApp inclui o vídeo geral quando o link estiver cadastrado e indica o catálogo por assunto.
+- Em **Reunião com implantador**, informe o responsável, o WhatsApp e o link da reunião. O painel prepara os dois convites. Em ambas as modalidades, o arquivo de agenda pode ser baixado para importar no calendário.
+- Use **Agenda de demonstrações** para consultar os próximos horários em Cuiabá. Salvar o horário avança o lead para Demonstração quando ele ainda está em Lead recebido. Reagendar ou cancelar mantém o contato registrado.
+- Em **Catálogo de vídeos**, cadastre cada link depois da gravação. `/arato-demonstracao` lista os vídeos disponíveis para os leads. A consulta `GET /api/arato/publico/videos` retorna somente os vídeos publicados, com os campos `id`, `nome` e `url` para a futura integração da Olívia.
+
+A equipe controla o envio das mensagens e fornece a sala da reunião nesta etapa. O envio automático, a agenda externa e a Olívia de pré-venda devem ser homologados com o número comercial e as contas de agenda aprovados para o Arato.
+
 ## Catálogo e carteira comercial
 
 Configure `GESTAO_ARATO_API_KEY` no MentoraSys com a mesma chave da API de gestão do Arato. O MentoraSys consulta o catálogo em `GET /api/gestao/v1/catalogo` e a carteira em `GET /api/gestao/v1/contas/comercial` no domínio do Arato. A rota da carteira precisa estar disponível antes da homologação de Clientes e da abertura de novas implantações. Em um ambiente de homologação, defina `ARATO_GESTAO_API_URL` com o endereço HTTPS da API desse ambiente e use sua chave de gestão correspondente. Sem a variável, o padrão é a API pública do Arato.
