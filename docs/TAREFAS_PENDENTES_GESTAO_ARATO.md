@@ -38,7 +38,7 @@
 - [x] Homologar o fluxo de demonstração em instância local do MentoraSys com banco PostgreSQL isolado. Validar entrada e reenvio do lead, avanço para Demonstração, convite do lead e do implantador, calendário em Cuiabá, liberação pelo catálogo e cancelamento.
 - [ ] Aplicar a migração da agenda e do catálogo no ambiente escolhido para o piloto e publicar o CRM correspondente.
 - [ ] Gravar e cadastrar a apresentação geral e os vídeos de Automações, App Campo, Custos e resultados, Auditoria, Classificação automática e Financeiro e fiscal.
-- [x] Definir o número comercial do WhatsApp da Gestão Arato. Número informado pela operação: (65) 94300-4434.
+- [ ] Confirmar o novo número comercial do WhatsApp da Gestão Arato. A operação está gerando o número.
 - [ ] Conectar o número comercial à automação do primeiro contato.
 - [ ] Confirmar qual calendário os implantadores usam e integrar a disponibilidade, a geração da sala e o envio dos convites.
 - [ ] Conectar a Olívia de pré-venda ao catálogo público de vídeos para responder ao lead com o vídeo correspondente ao assunto. Validar sugerir apenas vídeos com link cadastrado.
