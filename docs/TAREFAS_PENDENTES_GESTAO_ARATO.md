@@ -35,6 +35,8 @@
 ### CRM e automação comercial
 
 - [x] Preparar no CRM o primeiro contato, a agenda própria, os convites pelo WhatsApp e o cadastro de vídeos geral e por assunto.
+- [x] Homologar o fluxo de demonstração em instância local do MentoraSys com banco PostgreSQL isolado. Validar entrada e reenvio do lead, avanço para Demonstração, convite do lead e do implantador, calendário em Cuiabá, liberação pelo catálogo e cancelamento.
+- [ ] Aplicar a migração da agenda e do catálogo no ambiente escolhido para o piloto e publicar o CRM correspondente.
 - [ ] Gravar e cadastrar a apresentação geral e os vídeos de Automações, App Campo, Custos e resultados, Auditoria, Classificação automática e Financeiro e fiscal.
 - [ ] Conectar o número comercial do WhatsApp à automação do primeiro contato. Integrar a agenda para disponibilidade, geração da sala e envio dos convites ao lead e ao implantador.
 - [ ] Conectar a Olívia de pré-venda ao catálogo público de vídeos para responder ao lead com o vídeo correspondente ao assunto. Validar sugerir apenas vídeos com link cadastrado.

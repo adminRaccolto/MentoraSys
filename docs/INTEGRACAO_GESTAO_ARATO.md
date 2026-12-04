@@ -40,6 +40,8 @@ A migração `20261204000002_gestao_arato_demonstracoes` cria a agenda e o catá
 
 A equipe controla o envio das mensagens e fornece a sala da reunião nesta etapa. O envio automático, a agenda externa e a Olívia de pré-venda devem ser homologados com o número comercial e as contas de agenda aprovados para o Arato.
 
+Em 04/12/2026, a homologação executou as rotas e o CRM no navegador, com PostgreSQL isolado e sessão de teste. O lead entrou uma vez após dois envios, passou para Demonstração ao salvar o horário e ficou visível na agenda. O teste verificou os dois convites preparados, o arquivo de calendário e o bloqueio de acesso por outra empresa. Também confirmou que o convite em vídeo fica pendente até o cadastro da apresentação geral. As URLs e os telefones usados foram sintéticos.
+
 ## Catálogo e carteira comercial
 
 Configure `GESTAO_ARATO_API_KEY` no MentoraSys com a mesma chave da API de gestão do Arato. O MentoraSys consulta o catálogo em `GET /api/gestao/v1/catalogo` e a carteira em `GET /api/gestao/v1/contas/comercial` no domínio do Arato. A rota da carteira precisa estar disponível antes da homologação de Clientes e da abertura de novas implantações. Em um ambiente de homologação, defina `ARATO_GESTAO_API_URL` com o endereço HTTPS da API desse ambiente e use sua chave de gestão correspondente. Sem a variável, o padrão é a API pública do Arato.
