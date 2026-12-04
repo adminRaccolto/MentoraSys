@@ -29,11 +29,11 @@ export function PainelOrigens({ totais, origemAtiva, linkOrigem }: {
   const total = origensCrm.reduce((soma, origem) => soma + totais[origem], 0);
 
   return (
-    <section aria-labelledby="crm-origens" className="@container rounded-xl border border-[#dbe5de] bg-white p-4 sm:p-5">
+    <section aria-labelledby="crm-origens" className="@container rounded-xl border border-[#dce6ef] bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 id="crm-origens" className="text-lg font-semibold">Leads por origem</h2>
-          <p className="mt-1 text-sm text-[#435b52]">{numeroLocal.format(total)} {total === 1 ? "lead" : "leads"} no recorte</p>
+          <p className="mt-1 text-sm text-[#496278]">{numeroLocal.format(total)} {total === 1 ? "lead" : "leads"} no recorte</p>
         </div>
         {origemAtiva && <Link href={linkOrigem("")} className="text-sm font-medium underline underline-offset-2">
           Ver todas as origens
@@ -46,13 +46,13 @@ export function PainelOrigens({ totais, origemAtiva, linkOrigem }: {
           return (
             <li key={origem}>
               <Link href={linkOrigem(origem)} aria-current={origem === origemAtiva ? "true" : undefined}
-                className="block rounded-lg border border-[#dbe5de] p-3 hover:border-[#527460] aria-[current=true]:border-[#234d43] aria-[current=true]:bg-[#eaf1eb]">
+                className="block rounded-lg border border-[#dce6ef] p-3 hover:border-[#7196b7] aria-[current=true]:border-[#194b76] aria-[current=true]:bg-[#edf4fa]">
                 <EtiquetaOrigem origem={origem} />
                 <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-2 text-sm tabular-nums">
                   <span><strong className="text-xl font-semibold">{numeroLocal.format(quantidade)}</strong> {quantidade === 1 ? "lead" : "leads"}</span>
-                  <span className="text-[#435b52]">{percentual.format(participacao)}</span>
+                  <span className="text-[#496278]">{percentual.format(participacao)}</span>
                 </div>
-                <div aria-hidden="true" className="mt-2 h-2 overflow-hidden rounded-full bg-[#e4eee7]">
+                <div aria-hidden="true" className="mt-2 h-2 overflow-hidden rounded-full bg-[#e4edf6]">
                   <div className={`h-full rounded-full ${canais[origem].barra}`} style={{ width: `${participacao * 100}%` }} />
                 </div>
               </Link>
