@@ -28,11 +28,14 @@
 ### Site
 
 - [ ] Revisar a demonstração com a AGB e disponibilizar a página e o vídeo. As duas URLs públicas retornaram HTTP 404 em 04/12/2026.
+- [ ] Publicar o formulário de demonstração com identificação de origem e configurar os links nas contas do Instagram e do TikTok. Em 04/12/2026, o site público ainda servia o formulário anterior e `/api/contato` retornava HTTP 404.
+  - Instagram · [Solicitar demonstração](https://www.arato.agr.br/?utm_source=instagram#cta-final)
+  - TikTok · [Solicitar demonstração](https://www.arato.agr.br/?utm_source=tiktok#cta-final)
 
 ### CRM e automação comercial
 
 - [x] Cadastrar a configuração do webhook no MentoraSys, no AgroField e no site Arato na Vercel. Em 04/12/2026, as duas origens foram conferidas com dados sintéticos em um banco isolado, incluindo o reenvio sem duplicação de oportunidades.
-- [ ] Aplicar a migração das fases no MentoraSys e a migração de sincronização no AgroField. Ativar a integração nas implantações públicas e validar as duas entradas e o encaminhamento à Implantação. Em 04/12/2026, a versão publicada do webhook retornou HTTP 503.
+- [ ] Aplicar a migração de sincronização no AgroField. Validar as duas entradas e o encaminhamento à Implantação nas versões públicas. Na checagem de 04/12/2026, as colunas do funil estavam disponíveis no banco do MentoraSys e o webhook retornou HTTP 401 para uma chamada sem credencial.
 - [ ] Configurar o envio de teste pelo Resend e validar proposta, link privado e aceite. Revisar com a AGB o preço dos adicionais e a regra de envio automático.
 
 ### Contratos, acesso e implantação
