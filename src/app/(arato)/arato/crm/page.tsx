@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { exigirAcessoArato } from "@/lib/arato/empresa";
-import { fasesCrmArato, nomesFasesCrmArato } from "@/lib/arato/fases-crm";
+import { fasesCrmArato, nomesFasesCrmArato, type FaseCrmArato } from "@/lib/arato/fases-crm";
+import { hojeCuiaba } from "@/lib/arato/financeiro";
 import { EditarFase } from "./editar-fase";
+import { EtiquetaOrigem, PainelOrigens, origensCrm, type OrigemCrm } from "./origens";
 
 export const metadata: Metadata = { title: "CRM" };
 
@@ -14,29 +16,51 @@ const filtros = [
 ];
 
 const dataLocal = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeZone: "America/Cuiaba" });
-const nomesOrigens = { SITE: "Site Arato", INSTAGRAM: "Instagram", TIKTOK: "TikTok" };
+const periodos = [
+  { valor: "", nome: "Todo o período" },
+  { valor: "7", nome: "7 dias" },
+  { valor: "30", nome: "30 dias" },
+  { valor: "90", nome: "90 dias" },
+] as const;
+
+function inicioDoPeriodo(dias: number) {
+  const inicio = new Date(`${hojeCuiaba()}T00:00:00-04:00`);
+  inicio.setUTCDate(inicio.getUTCDate() - dias + 1);
+  return inicio;
+}
 
 export default async function CrmArato({ searchParams }: {
-  searchParams: Promise<{ interesse?: string; fase?: string; pagina?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const empresa = await exigirAcessoArato();
   const params = await searchParams;
   const filtro = filtros.find(item => item.valor === params.interesse)?.valor ?? "";
   const interesse = filtro === "teste" ? "TESTE" : filtro === "demonstracao" ? "DEMONSTRACAO" : undefined;
   const fase = fasesCrmArato.find(item => item === params.fase);
+  const origem = origensCrm.find(item => item === params.origem);
+  const periodo = periodos.find(item => item.valor === params.periodo)?.valor ?? "";
+  const criado_em = periodo ? { gte: inicioDoPeriodo(Number(periodo)) } : undefined;
   const porPagina = 30;
-  const escopo = { empresa_id: empresa.id, interesse } as const;
+  const escopo = { empresa_id: empresa.id, interesse, criado_em } as const;
   const contagem = await prisma.aratoOportunidade.groupBy({
-    by: ["fase"], where: escopo, _count: { _all: true },
+    by: ["fase", "origem"], where: escopo, _count: { _all: true },
   });
-  const totaisPorFase = new Map(contagem.map(item => [item.fase, item._count._all]));
-  const totalGeral = contagem.reduce((total, item) => total + item._count._all, 0);
+  const totaisPorFase = new Map<FaseCrmArato, number>();
+  const totaisPorOrigem: Record<OrigemCrm, number> = { SITE: 0, INSTAGRAM: 0, TIKTOK: 0 };
+  for (const item of contagem) {
+    if (!origem || item.origem === origem) {
+      totaisPorFase.set(item.fase, (totaisPorFase.get(item.fase) ?? 0) + item._count._all);
+    }
+    if (!fase || item.fase === fase) totaisPorOrigem[item.origem] += item._count._all;
+  }
+  const totalGeral = [...totaisPorFase.values()].reduce((soma, quantidade) => soma + quantidade, 0);
   const total = fase ? (totaisPorFase.get(fase) ?? 0) : totalGeral;
   const totalPaginas = Math.max(1, Math.ceil(total / porPagina));
-  const pagina = Math.max(1, Math.min(totalPaginas, Number.parseInt(params.pagina ?? "", 10) || 1));
+  const paginaPedida = typeof params.pagina === "string" ? Number.parseInt(params.pagina, 10) : 1;
+  const pagina = Math.max(1, Math.min(totalPaginas, paginaPedida || 1));
 
   const oportunidades = await prisma.aratoOportunidade.findMany({
-    where: { ...escopo, fase },
+    where: { ...escopo, fase, origem },
     orderBy: [{ criado_em: "desc" }, { id: "desc" }],
     skip: (pagina - 1) * porPagina,
     take: porPagina,
@@ -47,10 +71,15 @@ export default async function CrmArato({ searchParams }: {
     } },
   });
 
-  function linkCrm(interesseAtual = filtro, faseAtual: string = fase ?? "", destino = 1) {
+  function linkCrm({
+    interesse: interesseAtual = filtro, fase: faseAtual = fase ?? "",
+    origem: origemAtual = origem ?? "", periodo: periodoAtual = periodo, pagina: destino = 1,
+  }: { interesse?: string; fase?: FaseCrmArato | ""; origem?: OrigemCrm | ""; periodo?: string; pagina?: number } = {}) {
     const busca = new URLSearchParams();
     if (interesseAtual) busca.set("interesse", interesseAtual);
     if (faseAtual) busca.set("fase", faseAtual);
+    if (origemAtual) busca.set("origem", origemAtual);
+    if (periodoAtual) busca.set("periodo", periodoAtual);
     if (destino > 1) busca.set("pagina", String(destino));
     return busca.size ? `/arato/crm?${busca}` : "/arato/crm";
   }
@@ -58,9 +87,20 @@ export default async function CrmArato({ searchParams }: {
   return (
     <>
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">CRM do Arato</h1>
+      <nav aria-label="Filtrar por período de entrada" className="mt-5 flex flex-wrap gap-2">
+        {periodos.map(item => (
+          <Link key={item.valor} href={linkCrm({ periodo: item.valor })}
+            aria-current={item.valor === periodo ? "page" : undefined}
+            className="rounded-lg border border-[#cedbd1] bg-white px-3 py-2 text-sm font-medium hover:border-[#527460] aria-[current=page]:border-[#234d43] aria-[current=page]:bg-[#234d43] aria-[current=page]:text-white">
+            {item.nome}
+          </Link>
+        ))}
+      </nav>
+      <PainelOrigens totais={totaisPorOrigem} origemAtiva={origem} linkOrigem={canal => linkCrm({ origem: canal })} />
+
       <nav aria-label="Fases do CRM" className="mt-6 flex flex-wrap gap-2">
         {(["", ...fasesCrmArato] as const).map(item => (
-          <Link key={item} href={linkCrm(filtro, item)} aria-current={item === (fase ?? "") ? "page" : undefined}
+          <Link key={item} href={linkCrm({ fase: item })} aria-current={item === (fase ?? "") ? "page" : undefined}
             className="rounded-lg border border-[#cedbd1] bg-white px-3 py-2 text-sm font-semibold hover:border-[#527460] aria-[current=page]:border-[#234d43] aria-[current=page]:bg-[#234d43] aria-[current=page]:text-white">
             {item ? nomesFasesCrmArato[item] : "Todas as fases"}
             <span className="ml-2 tabular-nums">{item ? (totaisPorFase.get(item) ?? 0) : totalGeral}</span>
@@ -70,7 +110,7 @@ export default async function CrmArato({ searchParams }: {
 
       <nav aria-label="Filtrar por interesse" className="mt-4 flex flex-wrap gap-2">
         {filtros.map(item => (
-          <Link key={item.valor} href={linkCrm(item.valor)}
+          <Link key={item.valor} href={linkCrm({ interesse: item.valor })}
             aria-current={item.valor === filtro ? "page" : undefined}
             className="rounded-lg border border-[#cedbd1] bg-white px-3 py-2 text-sm font-medium hover:border-[#527460] aria-[current=page]:border-[#234d43] aria-[current=page]:bg-[#234d43] aria-[current=page]:text-white">
             {item.nome}
@@ -79,16 +119,15 @@ export default async function CrmArato({ searchParams }: {
       </nav>
 
       {oportunidades.length === 0 ? (
-        <p className="mt-5 rounded-xl border border-[#dbe5de] bg-white p-6 text-[#435b52]">Nenhuma oportunidade nesta etapa.</p>
+        <p className="mt-5 rounded-xl border border-[#dbe5de] bg-white p-6 text-[#435b52]">Nenhuma oportunidade para os filtros selecionados.</p>
       ) : (
         <div className="mt-5 overflow-x-auto rounded-xl border border-[#dbe5de] bg-white" tabIndex={0} role="region" aria-label="Oportunidades do Arato">
-          <table className="w-full min-w-[64rem] text-left text-sm">
+          <table className="w-full min-w-[58rem] text-left text-sm">
             <thead className="bg-[#eaf1eb] text-[#435b52]">
               <tr>
                 <th scope="col" className="px-4 py-3 font-semibold">Lead</th>
                 <th scope="col" className="px-4 py-3 font-semibold">Contato</th>
                 <th scope="col" className="px-4 py-3 font-semibold">Interesse</th>
-                <th scope="col" className="px-4 py-3 font-semibold">Origem</th>
                 <th scope="col" className="px-4 py-3 font-semibold">Entrada</th>
                 <th scope="col" className="px-4 py-3 font-semibold">Fase</th>
                 <th scope="col" className="px-4 py-3 font-semibold">Ações</th>
@@ -103,6 +142,7 @@ export default async function CrmArato({ searchParams }: {
                   <th scope="row" className="px-4 py-3 font-semibold">
                     {item.nome}
                     {item.fazenda && <span className="block font-normal text-[#435b52]">{item.fazenda}</span>}
+                    <span className="mt-1.5 block"><EtiquetaOrigem origem={item.origem} /></span>
                   </th>
                   <td className="px-4 py-3">
                     {item.email && <a href={`mailto:${item.email}`} className="block hover:underline">{item.email}</a>}
@@ -110,7 +150,6 @@ export default async function CrmArato({ searchParams }: {
                     {!item.email && !item.telefone && "—"}
                   </td>
                   <td className="px-4 py-3">{item.interesse === "TESTE" ? filtros[1].nome : filtros[2].nome}</td>
-                  <td className="px-4 py-3">{nomesOrigens[item.origem]}</td>
                   <td className="whitespace-nowrap px-4 py-3">{dataLocal.format(item.criado_em)}</td>
                   <td className="px-4 py-3"><EditarFase key={item.fase} id={item.id} fase={item.fase} nome={item.nome} /></td>
                   <td className="whitespace-nowrap px-4 py-3">
@@ -130,9 +169,9 @@ export default async function CrmArato({ searchParams }: {
       )}
       {totalPaginas > 1 && (
         <nav aria-label="Páginas de oportunidades" className="mt-4 flex items-center gap-4 text-sm">
-          {pagina > 1 && <Link className="underline" href={linkCrm(filtro, fase, pagina - 1)}>Anterior</Link>}
+          {pagina > 1 && <Link className="underline" href={linkCrm({ pagina: pagina - 1 })}>Anterior</Link>}
           <span>Página {pagina} de {totalPaginas}</span>
-          {pagina < totalPaginas && <Link className="underline" href={linkCrm(filtro, fase, pagina + 1)}>Próxima</Link>}
+          {pagina < totalPaginas && <Link className="underline" href={linkCrm({ pagina: pagina + 1 })}>Próxima</Link>}
         </nav>
       )}
     </>

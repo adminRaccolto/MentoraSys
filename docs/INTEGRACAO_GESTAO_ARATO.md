@@ -27,6 +27,8 @@ A migração `20261204000001_gestao_arato_fases_crm` pertence ao MentoraSys e al
 
 A migração usa os registros existentes de proposta, envio de contrato, assinatura e implantação para posicionar as oportunidades já cadastradas.
 
+Em **CRM → Leads por origem**, a equipe pode comparar a quantidade e a participação de cada canal por período, fase e interesse. Selecione um canal para filtrar a lista. A etiqueta abaixo do nome do lead mostra a origem registrada na entrada.
+
 ## Catálogo e carteira comercial
 
 Configure `GESTAO_ARATO_API_KEY` no MentoraSys com a mesma chave da API de gestão do Arato. O MentoraSys consulta o catálogo em `GET /api/gestao/v1/catalogo` e a carteira em `GET /api/gestao/v1/contas/comercial` no domínio do Arato. A rota da carteira precisa estar disponível antes da homologação de Clientes e da abertura de novas implantações. Em um ambiente de homologação, defina `ARATO_GESTAO_API_URL` com o endereço HTTPS da API desse ambiente e use sua chave de gestão correspondente. Sem a variável, o padrão é a API pública do Arato.
