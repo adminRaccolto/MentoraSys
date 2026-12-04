@@ -29,7 +29,7 @@ export function PainelOrigens({ totais, origemAtiva, linkOrigem }: {
   const total = origensCrm.reduce((soma, origem) => soma + totais[origem], 0);
 
   return (
-    <section aria-labelledby="crm-origens" className="mt-5 rounded-xl border border-[#dbe5de] bg-white p-4 sm:p-5">
+    <section aria-labelledby="crm-origens" className="@container rounded-xl border border-[#dbe5de] bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 id="crm-origens" className="text-lg font-semibold">Leads por origem</h2>
@@ -39,7 +39,7 @@ export function PainelOrigens({ totais, origemAtiva, linkOrigem }: {
           Ver todas as origens
         </Link>}
       </div>
-      <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+      <ul className="mt-4 grid gap-3 @lg:grid-cols-3">
         {origensCrm.map(origem => {
           const quantidade = totais[origem];
           const participacao = total ? quantidade / total : 0;
