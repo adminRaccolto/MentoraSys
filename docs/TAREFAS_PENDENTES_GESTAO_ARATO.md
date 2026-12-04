@@ -38,7 +38,9 @@
 - [x] Homologar o fluxo de demonstração em instância local do MentoraSys com banco PostgreSQL isolado. Validar entrada e reenvio do lead, avanço para Demonstração, convite do lead e do implantador, calendário em Cuiabá, liberação pelo catálogo e cancelamento.
 - [ ] Aplicar a migração da agenda e do catálogo no ambiente escolhido para o piloto e publicar o CRM correspondente.
 - [ ] Gravar e cadastrar a apresentação geral e os vídeos de Automações, App Campo, Custos e resultados, Auditoria, Classificação automática e Financeiro e fiscal.
-- [ ] Conectar o número comercial do WhatsApp à automação do primeiro contato. Integrar a agenda para disponibilidade, geração da sala e envio dos convites ao lead e ao implantador.
+- [x] Definir o número comercial do WhatsApp da Gestão Arato. Número informado pela operação: (65) 94300-4434.
+- [ ] Conectar o número comercial à automação do primeiro contato.
+- [ ] Confirmar qual calendário os implantadores usam e integrar a disponibilidade, a geração da sala e o envio dos convites.
 - [ ] Conectar a Olívia de pré-venda ao catálogo público de vídeos para responder ao lead com o vídeo correspondente ao assunto. Validar sugerir apenas vídeos com link cadastrado.
 - [x] Cadastrar a configuração do webhook no MentoraSys, no AgroField e no site Arato na Vercel. Em 04/12/2026, as duas origens foram conferidas com dados sintéticos em um banco isolado, incluindo o reenvio sem duplicação de oportunidades.
 - [ ] Aplicar a migração de sincronização no AgroField. Validar as duas entradas e o encaminhamento à Implantação nas versões públicas. Na checagem de 04/12/2026, as colunas do funil estavam disponíveis no banco do MentoraSys e o webhook retornou HTTP 401 para uma chamada sem credencial.
