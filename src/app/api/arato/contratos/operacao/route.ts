@@ -48,5 +48,6 @@ export async function POST(request: Request) {
   }
   revalidatePath("/arato/contratos");
   revalidatePath("/arato/clientes");
+  revalidatePath("/arato/crm");
   return Response.json({ ok: true });
 }

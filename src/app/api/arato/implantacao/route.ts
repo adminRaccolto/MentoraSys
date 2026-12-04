@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { avancarFaseCrm } from "@/lib/arato/avancar-crm";
 import { exigirAcessoArato } from "@/lib/arato/empresa";
 import { consultarClientesArato } from "@/lib/arato/catalogo";
 import { esquemaImplantacaoArato } from "@/lib/arato/implantacao";
@@ -39,9 +40,19 @@ export async function PUT(request: Request) {
     const cliente = carteira.dados.contas.find(item => item.id === implantacao.conta_arato_id);
     if (!cliente) return Response.json({ erro: "Conta do Arato não encontrada." }, { status: 404 });
 
-    const inseridas = await prisma.aratoImplantacao.createMany({
-      data: { ...escopo, ...dados, id: implantacao.id, conta_nome: cliente.nome },
-      skipDuplicates: true,
+    const inseridas = await prisma.$transaction(async tx => {
+      const criadas = await tx.aratoImplantacao.createMany({
+        data: { ...escopo, ...dados, id: implantacao.id, conta_nome: cliente.nome },
+        skipDuplicates: true,
+      });
+      if (criadas.count) await avancarFaseCrm(tx, {
+        empresa_id: empresa.id,
+        OR: [
+          { conta_arato_id: cliente.id },
+          { propostas: { some: { contrato: { conta_arato_id: cliente.id } } } },
+        ],
+      }, "IMPLANTACAO");
+      return criadas;
     });
     if (inseridas.count === 0 && !(await prisma.aratoImplantacao.findFirst({ where: { ...escopo, id: implantacao.id } }))) {
       return Response.json({ erro: "Esta conta já tem uma implantação. Abra a implantação existente." }, { status: 409 });
@@ -49,5 +60,6 @@ export async function PUT(request: Request) {
   }
 
   revalidatePath("/arato/implantacao");
+  revalidatePath("/arato/crm");
   return Response.json({ ok: true, id: implantacao.id });
 }

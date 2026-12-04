@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { avancarFaseCrm } from "@/lib/arato/avancar-crm";
 import { exigirAcessoArato } from "@/lib/arato/empresa";
 import { consultarCatalogoArato } from "@/lib/arato/catalogo";
 import { esquemaPropostaArato, totalMensalProposta } from "@/lib/arato/propostas";
@@ -64,13 +65,17 @@ async function salvarProposta(request: Request, editar: boolean) {
         : Response.json({ erro: "Proposta não encontrada." }, { status: 404 });
     }
   } else {
-    const inseridas = await prisma.aratoProposta.createMany({ data: { ...escopo, ...dados }, skipDuplicates: true });
+    const [inseridas] = await prisma.$transaction([
+      prisma.aratoProposta.createMany({ data: { ...escopo, ...dados }, skipDuplicates: true }),
+      avancarFaseCrm(prisma, { empresa_id: empresa.id, id: oportunidade.id, propostas: { some: { id: proposta.id } } }, "PROPOSTA"),
+    ]);
     if (inseridas.count === 0 && !(await prisma.aratoProposta.findFirst({ where: escopo, select: { id: true } }))) {
       return Response.json({ erro: "Este rascunho não pode ser salvo. Abra uma nova proposta." }, { status: 409 });
     }
   }
 
   revalidatePath("/arato/propostas");
+  revalidatePath("/arato/crm");
   return Response.json({ ok: true, id: proposta.id });
 }
 

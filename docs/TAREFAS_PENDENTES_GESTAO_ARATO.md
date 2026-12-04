@@ -4,6 +4,7 @@
 
 - [x] Ambiente próprio da Gestão Arato em `/arato`, com login do MentoraSys e acesso limitado à AGB (CNPJ 49.578.526/0001-42).
 - [x] Cadastro direto para teste e CRM independente com entradas de teste e demonstração.
+- [x] Funil próprio do Arato com seis fases, origem de campanhas do Instagram e TikTok e encaminhamento do kick-off para Implantação.
 - [x] Vídeo de demonstração com narração e legendas, entregue na confirmação do pedido no site.
 - [x] Propostas próprias com catálogo oficial, link privado, envio por e-mail, aceite do cliente e criação da minuta.
 - [x] Envio de minuta pelo Autentique e confirmação por consulta ou webhook.
@@ -31,7 +32,7 @@
 ### CRM e automação comercial
 
 - [x] Cadastrar a configuração do webhook no MentoraSys, no AgroField e no site Arato na Vercel. Em 04/12/2026, as duas origens foram conferidas com dados sintéticos em um banco isolado, incluindo o reenvio sem duplicação de oportunidades.
-- [ ] Ativar a integração nas implantações públicas depois da migração de sincronização do AgroField e validar as duas entradas no CRM publicado. Em 04/12/2026, a versão publicada do webhook retornou HTTP 503.
+- [ ] Aplicar a migração das fases no MentoraSys e a migração de sincronização no AgroField. Ativar a integração nas implantações públicas e validar as duas entradas e o encaminhamento à Implantação. Em 04/12/2026, a versão publicada do webhook retornou HTTP 503.
 - [ ] Configurar o envio de teste pelo Resend e validar proposta, link privado e aceite. Revisar com a AGB o preço dos adicionais e a regra de envio automático.
 
 ### Contratos, acesso e implantação

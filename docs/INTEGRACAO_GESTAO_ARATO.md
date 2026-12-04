@@ -14,6 +14,18 @@ Use um segredo aleatório de pelo menos 32 caracteres. Cada projeto envia o segr
 
 Depois de configurar, confira se o cadastro cria a conta de teste e uma oportunidade **Quer testar**, e se o formulário do site cria uma oportunidade **Quer agendar uma demonstração**. A repetição do mesmo evento não cria uma nova oportunidade. O cadastro confirmará o acesso ao Arato mesmo quando o CRM estiver temporariamente indisponível, e a integração tentará enviar a oportunidade novamente. O site oferece WhatsApp se o pedido de demonstração não puder ser registrado.
 
+## Fases comerciais do Arato
+
+A migração `20261204000001_gestao_arato_fases_crm` pertence ao MentoraSys e altera as oportunidades do Arato. A migração de sincronização do AgroField continua sendo a seção 469.
+
+1. **Lead recebido.** Solicitações de demonstração e cadastros de teste entram nessa fase. Nos links para o site, marque Instagram com `?utm_source=instagram` e TikTok com `?utm_source=tiktok`.
+2. **Demonstração.** A equipe muda a fase quando registrar o agendamento com o lead. O pedido do vídeo registra a entrada.
+3. **Proposta.** A criação de uma proposta avança a oportunidade. O envio é feito em Propostas.
+4. **Contrato.** O envio pelo Autentique em produção ou o registro de assinatura avança a oportunidade. A equipe também pode registrar uma fase atingida por outro canal.
+5. **Kick-off.** A equipe registra a fase no CRM e usa **Encaminhar à implantação** para abrir o checklist da conta.
+6. **Implantação.** Ao salvar o primeiro checklist, o sistema avança as oportunidades ligadas àquela conta.
+
+A migração usa os registros existentes de proposta, envio de contrato, assinatura e implantação para posicionar as oportunidades já cadastradas.
 
 ## Catálogo e carteira comercial
 

@@ -5,6 +5,7 @@ import { moedaArato } from "@/lib/arato/apresentacao";
 import { adicionaisPropostaArato } from "@/lib/arato/propostas";
 import { cadastroContratante, emailCliente } from "@/lib/arato/fluxo-cliente";
 import { prisma } from "@/lib/prisma";
+import { avancarFaseCrm } from "@/lib/arato/avancar-crm";
 
 const incluir = { proposta: { include: { oportunidade: true } } } as const;
 export class FalhaOperacaoArato extends Error {
@@ -56,7 +57,12 @@ export async function solicitarAssinaturaArato(empresaId: string, id: string) {
     nome: titulo, htmlContent: pdfHtml, sandbox,
     signatarios: [{ email: data.cliente_email, nome: data.cliente_nome }, { email: emailAgb.data, nome: nomeAgb }],
   });
-  await prisma.aratoContrato.update({ where, data: { assinatura_externa_id: documento.id } });
+  await prisma.$transaction(async tx => {
+    await tx.aratoContrato.update({ where, data: { assinatura_externa_id: documento.id } });
+    if (!sandbox) {
+      await avancarFaseCrm(tx, { empresa_id: empresaId, id: contrato.proposta.oportunidade_id }, "CONTRATO");
+    }
+  });
 }
 
 export async function sincronizarAssinaturaArato(empresaId: string, id: string) {

@@ -26,6 +26,7 @@ export const eventoOportunidade = z.discriminatedUnion("interesse", [
     empresa,
     telefone: whatsapp,
     consentimento: z.literal(true),
+    origem: z.string().max(80).optional(),
   }),
 ]);
 
@@ -34,6 +35,7 @@ type EventoOportunidade = z.infer<typeof eventoOportunidade>;
 export function dadosOportunidade(evento: EventoOportunidade, empresaId: string) {
   const teste = evento.interesse === "teste";
   const referencia = teste ? evento.conta_id : evento.telefone;
+  const canal = teste ? "" : evento.origem?.toLowerCase().trim();
   // O mesmo WhatsApp pode pedir o vídeo novamente sem gerar outra oportunidade.
   const id = createHash("sha256").update(JSON.stringify([empresaId, evento.interesse, referencia])).digest("hex");
 
@@ -41,6 +43,7 @@ export function dadosOportunidade(evento: EventoOportunidade, empresaId: string)
     id,
     empresa_id: empresaId,
     interesse: teste ? "TESTE" as const : "DEMONSTRACAO" as const,
+    origem: canal === "instagram" ? "INSTAGRAM" as const : canal === "tiktok" ? "TIKTOK" as const : "SITE" as const,
     conta_arato_id: teste ? evento.conta_id : null,
     nome: evento.nome,
     fazenda: evento.empresa || null,

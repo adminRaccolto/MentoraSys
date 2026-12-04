@@ -1092,6 +1092,8 @@ exports.Prisma.AratoOportunidadeScalarFieldEnum = {
   id: 'id',
   empresa_id: 'empresa_id',
   interesse: 'interesse',
+  fase: 'fase',
+  origem: 'origem',
   conta_arato_id: 'conta_arato_id',
   nome: 'nome',
   fazenda: 'fazenda',
@@ -1396,6 +1398,21 @@ exports.TipoPostMentoria = exports.$Enums.TipoPostMentoria = {
 exports.AratoInteresse = exports.$Enums.AratoInteresse = {
   TESTE: 'TESTE',
   DEMONSTRACAO: 'DEMONSTRACAO'
+};
+
+exports.AratoFaseCrm = exports.$Enums.AratoFaseCrm = {
+  LEAD_RECEBIDO: 'LEAD_RECEBIDO',
+  DEMONSTRACAO: 'DEMONSTRACAO',
+  PROPOSTA: 'PROPOSTA',
+  CONTRATO: 'CONTRATO',
+  KICK_OFF: 'KICK_OFF',
+  IMPLANTACAO: 'IMPLANTACAO'
+};
+
+exports.AratoOrigemCrm = exports.$Enums.AratoOrigemCrm = {
+  SITE: 'SITE',
+  INSTAGRAM: 'INSTAGRAM',
+  TIKTOK: 'TIKTOK'
 };
 
 exports.AratoTipoTitulo = exports.$Enums.AratoTipoTitulo = {

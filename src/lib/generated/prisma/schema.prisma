@@ -1771,10 +1771,27 @@ enum AratoInteresse {
   DEMONSTRACAO
 }
 
+enum AratoFaseCrm {
+  LEAD_RECEBIDO
+  DEMONSTRACAO
+  PROPOSTA
+  CONTRATO
+  KICK_OFF
+  IMPLANTACAO
+}
+
+enum AratoOrigemCrm {
+  SITE
+  INSTAGRAM
+  TIKTOK
+}
+
 model AratoOportunidade {
   id             String         @id
   empresa_id     String
   interesse      AratoInteresse
+  fase           AratoFaseCrm   @default(LEAD_RECEBIDO)
+  origem         AratoOrigemCrm @default(SITE)
   conta_arato_id String?
   nome           String
   fazenda        String?
@@ -1788,6 +1805,7 @@ model AratoOportunidade {
 
   @@unique([empresa_id, id])
   @@index([empresa_id, interesse, criado_em])
+  @@index([empresa_id, fase, criado_em])
   @@map("arato_oportunidades")
 }
 

@@ -1,5 +1,6 @@
 import "server-only";
 import { createHash, randomUUID } from "node:crypto";
+import { avancarFaseCrm } from "@/lib/arato/avancar-crm";
 import { consultarCatalogoArato } from "@/lib/arato/catalogo";
 import { enviarEmailArato } from "@/lib/arato/mensagens";
 import { linkPublicoArato } from "@/lib/arato/publicacao";
@@ -28,7 +29,7 @@ export async function enviarPropostasDeTesteArato(empresaId: string) {
       const id = idPropostaAutomatica(contato.id);
       const nonce = randomUUID();
       if (!linkPublicoArato(id, nonce)) break;
-      await prisma.aratoProposta.createMany({
+      await prisma.$transaction([prisma.aratoProposta.createMany({
         skipDuplicates: true,
         data: {
           id, empresa_id: empresaId, oportunidade_id: contato.id, pacote_id: pacote.id, pacote_nome: pacote.nome,
@@ -36,7 +37,9 @@ export async function enviarPropostasDeTesteArato(empresaId: string) {
           publicada_em: new Date(), publica_ate: new Date(agora + 7 * 86400000),
           publicacao_nonce: nonce, email_publicacao: contato.email,
         },
-      });
+      }), avancarFaseCrm(prisma, {
+        empresa_id: empresaId, id: contato.id, propostas: { some: { id } },
+      }, "PROPOSTA")]);
     }
   }
 

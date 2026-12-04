@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { avancarFaseCrm } from "@/lib/arato/avancar-crm";
 import { exigirAcessoArato } from "@/lib/arato/empresa";
 import { esquemaAssinaturaArato } from "@/lib/arato/contratos";
 import { hojeCuiaba } from "@/lib/arato/financeiro";
@@ -17,14 +18,17 @@ export async function POST(request: Request) {
 
   const { id, versao, assinado_em, referencia_assinatura } = resultado.data;
   const escopo = { id, empresa_id: empresa.id };
-  const atualizados = await prisma.aratoContrato.updateMany({
+  const [atualizados] = await prisma.$transaction([prisma.aratoContrato.updateMany({
     where: { ...escopo, atualizado_em: new Date(versao), assinado_em: null },
     data: {
       assinado_em: new Date(`${assinado_em}T00:00:00Z`),
       referencia_assinatura,
       assinatura_registrada_por: empresa.usuarioId,
     },
-  });
+  }), avancarFaseCrm(prisma, {
+    empresa_id: empresa.id,
+    propostas: { some: { contrato: { id, assinado_em: { not: null } } } },
+  }, "CONTRATO")]);
 
   if (atualizados.count === 0) {
     const contrato = await prisma.aratoContrato.findFirst({
@@ -38,6 +42,7 @@ export async function POST(request: Request) {
   }
 
   revalidatePath("/arato/contratos");
+  revalidatePath("/arato/crm");
   revalidatePath("/arato/faturamento");
   return Response.json({ ok: true, id });
 }

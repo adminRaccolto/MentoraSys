@@ -652,6 +652,27 @@ export const AratoInteresse: {
 export type AratoInteresse = (typeof AratoInteresse)[keyof typeof AratoInteresse]
 
 
+export const AratoFaseCrm: {
+  LEAD_RECEBIDO: 'LEAD_RECEBIDO',
+  DEMONSTRACAO: 'DEMONSTRACAO',
+  PROPOSTA: 'PROPOSTA',
+  CONTRATO: 'CONTRATO',
+  KICK_OFF: 'KICK_OFF',
+  IMPLANTACAO: 'IMPLANTACAO'
+};
+
+export type AratoFaseCrm = (typeof AratoFaseCrm)[keyof typeof AratoFaseCrm]
+
+
+export const AratoOrigemCrm: {
+  SITE: 'SITE',
+  INSTAGRAM: 'INSTAGRAM',
+  TIKTOK: 'TIKTOK'
+};
+
+export type AratoOrigemCrm = (typeof AratoOrigemCrm)[keyof typeof AratoOrigemCrm]
+
+
 export const AratoTipoTitulo: {
   RECEBER: 'RECEBER',
   PAGAR: 'PAGAR'
@@ -764,6 +785,14 @@ export const TipoPostMentoria: typeof $Enums.TipoPostMentoria
 export type AratoInteresse = $Enums.AratoInteresse
 
 export const AratoInteresse: typeof $Enums.AratoInteresse
+
+export type AratoFaseCrm = $Enums.AratoFaseCrm
+
+export const AratoFaseCrm: typeof $Enums.AratoFaseCrm
+
+export type AratoOrigemCrm = $Enums.AratoOrigemCrm
+
+export const AratoOrigemCrm: typeof $Enums.AratoOrigemCrm
 
 export type AratoTipoTitulo = $Enums.AratoTipoTitulo
 
@@ -97539,6 +97568,8 @@ export namespace Prisma {
     id: string | null
     empresa_id: string | null
     interesse: $Enums.AratoInteresse | null
+    fase: $Enums.AratoFaseCrm | null
+    origem: $Enums.AratoOrigemCrm | null
     conta_arato_id: string | null
     nome: string | null
     fazenda: string | null
@@ -97551,6 +97582,8 @@ export namespace Prisma {
     id: string | null
     empresa_id: string | null
     interesse: $Enums.AratoInteresse | null
+    fase: $Enums.AratoFaseCrm | null
+    origem: $Enums.AratoOrigemCrm | null
     conta_arato_id: string | null
     nome: string | null
     fazenda: string | null
@@ -97563,6 +97596,8 @@ export namespace Prisma {
     id: number
     empresa_id: number
     interesse: number
+    fase: number
+    origem: number
     conta_arato_id: number
     nome: number
     fazenda: number
@@ -97577,6 +97612,8 @@ export namespace Prisma {
     id?: true
     empresa_id?: true
     interesse?: true
+    fase?: true
+    origem?: true
     conta_arato_id?: true
     nome?: true
     fazenda?: true
@@ -97589,6 +97626,8 @@ export namespace Prisma {
     id?: true
     empresa_id?: true
     interesse?: true
+    fase?: true
+    origem?: true
     conta_arato_id?: true
     nome?: true
     fazenda?: true
@@ -97601,6 +97640,8 @@ export namespace Prisma {
     id?: true
     empresa_id?: true
     interesse?: true
+    fase?: true
+    origem?: true
     conta_arato_id?: true
     nome?: true
     fazenda?: true
@@ -97686,6 +97727,8 @@ export namespace Prisma {
     id: string
     empresa_id: string
     interesse: $Enums.AratoInteresse
+    fase: $Enums.AratoFaseCrm
+    origem: $Enums.AratoOrigemCrm
     conta_arato_id: string | null
     nome: string
     fazenda: string | null
@@ -97715,6 +97758,8 @@ export namespace Prisma {
     id?: boolean
     empresa_id?: boolean
     interesse?: boolean
+    fase?: boolean
+    origem?: boolean
     conta_arato_id?: boolean
     nome?: boolean
     fazenda?: boolean
@@ -97730,6 +97775,8 @@ export namespace Prisma {
     id?: boolean
     empresa_id?: boolean
     interesse?: boolean
+    fase?: boolean
+    origem?: boolean
     conta_arato_id?: boolean
     nome?: boolean
     fazenda?: boolean
@@ -97743,6 +97790,8 @@ export namespace Prisma {
     id?: boolean
     empresa_id?: boolean
     interesse?: boolean
+    fase?: boolean
+    origem?: boolean
     conta_arato_id?: boolean
     nome?: boolean
     fazenda?: boolean
@@ -97756,6 +97805,8 @@ export namespace Prisma {
     id?: boolean
     empresa_id?: boolean
     interesse?: boolean
+    fase?: boolean
+    origem?: boolean
     conta_arato_id?: boolean
     nome?: boolean
     fazenda?: boolean
@@ -97764,7 +97815,7 @@ export namespace Prisma {
     criado_em?: boolean
   }
 
-  export type AratoOportunidadeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "interesse" | "conta_arato_id" | "nome" | "fazenda" | "email" | "telefone" | "criado_em", ExtArgs["result"]["aratoOportunidade"]>
+  export type AratoOportunidadeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "interesse" | "fase" | "origem" | "conta_arato_id" | "nome" | "fazenda" | "email" | "telefone" | "criado_em", ExtArgs["result"]["aratoOportunidade"]>
   export type AratoOportunidadeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     propostas?: boolean | AratoOportunidade$propostasArgs<ExtArgs>
@@ -97787,6 +97838,8 @@ export namespace Prisma {
       id: string
       empresa_id: string
       interesse: $Enums.AratoInteresse
+      fase: $Enums.AratoFaseCrm
+      origem: $Enums.AratoOrigemCrm
       conta_arato_id: string | null
       nome: string
       fazenda: string | null
@@ -98221,6 +98274,8 @@ export namespace Prisma {
     readonly id: FieldRef<"AratoOportunidade", 'String'>
     readonly empresa_id: FieldRef<"AratoOportunidade", 'String'>
     readonly interesse: FieldRef<"AratoOportunidade", 'AratoInteresse'>
+    readonly fase: FieldRef<"AratoOportunidade", 'AratoFaseCrm'>
+    readonly origem: FieldRef<"AratoOportunidade", 'AratoOrigemCrm'>
     readonly conta_arato_id: FieldRef<"AratoOportunidade", 'String'>
     readonly nome: FieldRef<"AratoOportunidade", 'String'>
     readonly fazenda: FieldRef<"AratoOportunidade", 'String'>
@@ -105112,6 +105167,8 @@ export namespace Prisma {
     id: 'id',
     empresa_id: 'empresa_id',
     interesse: 'interesse',
+    fase: 'fase',
+    origem: 'origem',
     conta_arato_id: 'conta_arato_id',
     nome: 'nome',
     fazenda: 'fazenda',
@@ -105720,6 +105777,34 @@ export namespace Prisma {
    */
   export type ListEnumAratoInteresseFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AratoInteresse[]'>
     
+
+
+  /**
+   * Reference to a field of type 'AratoFaseCrm'
+   */
+  export type EnumAratoFaseCrmFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AratoFaseCrm'>
+
+
+
+  /**
+   * Reference to a field of type 'AratoFaseCrm[]'
+   */
+  export type ListEnumAratoFaseCrmFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AratoFaseCrm[]'>
+
+
+
+  /**
+   * Reference to a field of type 'AratoOrigemCrm'
+   */
+  export type EnumAratoOrigemCrmFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AratoOrigemCrm'>
+
+
+
+  /**
+   * Reference to a field of type 'AratoOrigemCrm[]'
+   */
+  export type ListEnumAratoOrigemCrmFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AratoOrigemCrm[]'>
+
 
 
   /**
@@ -112396,6 +112481,8 @@ export namespace Prisma {
     id?: StringFilter<"AratoOportunidade"> | string
     empresa_id?: StringFilter<"AratoOportunidade"> | string
     interesse?: EnumAratoInteresseFilter<"AratoOportunidade"> | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFilter<"AratoOportunidade"> | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFilter<"AratoOportunidade"> | $Enums.AratoOrigemCrm
     conta_arato_id?: StringNullableFilter<"AratoOportunidade"> | string | null
     nome?: StringFilter<"AratoOportunidade"> | string
     fazenda?: StringNullableFilter<"AratoOportunidade"> | string | null
@@ -112410,6 +112497,8 @@ export namespace Prisma {
     id?: SortOrder
     empresa_id?: SortOrder
     interesse?: SortOrder
+    fase?: SortOrder
+    origem?: SortOrder
     conta_arato_id?: SortOrderInput | SortOrder
     nome?: SortOrder
     fazenda?: SortOrderInput | SortOrder
@@ -112428,6 +112517,8 @@ export namespace Prisma {
     NOT?: AratoOportunidadeWhereInput | AratoOportunidadeWhereInput[]
     empresa_id?: StringFilter<"AratoOportunidade"> | string
     interesse?: EnumAratoInteresseFilter<"AratoOportunidade"> | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFilter<"AratoOportunidade"> | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFilter<"AratoOportunidade"> | $Enums.AratoOrigemCrm
     conta_arato_id?: StringNullableFilter<"AratoOportunidade"> | string | null
     nome?: StringFilter<"AratoOportunidade"> | string
     fazenda?: StringNullableFilter<"AratoOportunidade"> | string | null
@@ -112442,6 +112533,8 @@ export namespace Prisma {
     id?: SortOrder
     empresa_id?: SortOrder
     interesse?: SortOrder
+    fase?: SortOrder
+    origem?: SortOrder
     conta_arato_id?: SortOrderInput | SortOrder
     nome?: SortOrder
     fazenda?: SortOrderInput | SortOrder
@@ -112460,6 +112553,8 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"AratoOportunidade"> | string
     empresa_id?: StringWithAggregatesFilter<"AratoOportunidade"> | string
     interesse?: EnumAratoInteresseWithAggregatesFilter<"AratoOportunidade"> | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmWithAggregatesFilter<"AratoOportunidade"> | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmWithAggregatesFilter<"AratoOportunidade"> | $Enums.AratoOrigemCrm
     conta_arato_id?: StringNullableWithAggregatesFilter<"AratoOportunidade"> | string | null
     nome?: StringWithAggregatesFilter<"AratoOportunidade"> | string
     fazenda?: StringNullableWithAggregatesFilter<"AratoOportunidade"> | string | null
@@ -120247,6 +120342,8 @@ export namespace Prisma {
   export type AratoOportunidadeCreateInput = {
     id: string
     interesse: $Enums.AratoInteresse
+    fase?: $Enums.AratoFaseCrm
+    origem?: $Enums.AratoOrigemCrm
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -120261,6 +120358,8 @@ export namespace Prisma {
     id: string
     empresa_id: string
     interesse: $Enums.AratoInteresse
+    fase?: $Enums.AratoFaseCrm
+    origem?: $Enums.AratoOrigemCrm
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -120273,6 +120372,8 @@ export namespace Prisma {
   export type AratoOportunidadeUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -120287,6 +120388,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     empresa_id?: StringFieldUpdateOperationsInput | string
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -120300,6 +120403,8 @@ export namespace Prisma {
     id: string
     empresa_id: string
     interesse: $Enums.AratoInteresse
+    fase?: $Enums.AratoFaseCrm
+    origem?: $Enums.AratoOrigemCrm
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -120311,6 +120416,8 @@ export namespace Prisma {
   export type AratoOportunidadeUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -120323,6 +120430,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     empresa_id?: StringFieldUpdateOperationsInput | string
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -125941,6 +126050,20 @@ export namespace Prisma {
     not?: NestedEnumAratoInteresseFilter<$PrismaModel> | $Enums.AratoInteresse
   }
 
+  export type EnumAratoFaseCrmFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoFaseCrm | EnumAratoFaseCrmFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoFaseCrm[] | ListEnumAratoFaseCrmFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoFaseCrm[] | ListEnumAratoFaseCrmFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoFaseCrmFilter<$PrismaModel> | $Enums.AratoFaseCrm
+  }
+
+  export type EnumAratoOrigemCrmFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoOrigemCrm | EnumAratoOrigemCrmFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoOrigemCrm[] | ListEnumAratoOrigemCrmFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoOrigemCrm[] | ListEnumAratoOrigemCrmFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoOrigemCrmFilter<$PrismaModel> | $Enums.AratoOrigemCrm
+  }
+
   export type AratoOportunidadeEmpresa_idIdCompoundUniqueInput = {
     empresa_id: string
     id: string
@@ -125950,6 +126073,8 @@ export namespace Prisma {
     id?: SortOrder
     empresa_id?: SortOrder
     interesse?: SortOrder
+    fase?: SortOrder
+    origem?: SortOrder
     conta_arato_id?: SortOrder
     nome?: SortOrder
     fazenda?: SortOrder
@@ -125962,6 +126087,8 @@ export namespace Prisma {
     id?: SortOrder
     empresa_id?: SortOrder
     interesse?: SortOrder
+    fase?: SortOrder
+    origem?: SortOrder
     conta_arato_id?: SortOrder
     nome?: SortOrder
     fazenda?: SortOrder
@@ -125974,6 +126101,8 @@ export namespace Prisma {
     id?: SortOrder
     empresa_id?: SortOrder
     interesse?: SortOrder
+    fase?: SortOrder
+    origem?: SortOrder
     conta_arato_id?: SortOrder
     nome?: SortOrder
     fazenda?: SortOrder
@@ -125990,6 +126119,26 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAratoInteresseFilter<$PrismaModel>
     _max?: NestedEnumAratoInteresseFilter<$PrismaModel>
+  }
+
+  export type EnumAratoFaseCrmWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoFaseCrm | EnumAratoFaseCrmFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoFaseCrm[] | ListEnumAratoFaseCrmFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoFaseCrm[] | ListEnumAratoFaseCrmFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoFaseCrmWithAggregatesFilter<$PrismaModel> | $Enums.AratoFaseCrm
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAratoFaseCrmFilter<$PrismaModel>
+    _max?: NestedEnumAratoFaseCrmFilter<$PrismaModel>
+  }
+
+  export type EnumAratoOrigemCrmWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoOrigemCrm | EnumAratoOrigemCrmFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoOrigemCrm[] | ListEnumAratoOrigemCrmFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoOrigemCrm[] | ListEnumAratoOrigemCrmFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoOrigemCrmWithAggregatesFilter<$PrismaModel> | $Enums.AratoOrigemCrm
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAratoOrigemCrmFilter<$PrismaModel>
+    _max?: NestedEnumAratoOrigemCrmFilter<$PrismaModel>
   }
 
   export type AratoOportunidadeScalarRelationFilter = {
@@ -134745,6 +134894,14 @@ export namespace Prisma {
     set?: $Enums.AratoInteresse
   }
 
+  export type EnumAratoFaseCrmFieldUpdateOperationsInput = {
+    set?: $Enums.AratoFaseCrm
+  }
+
+  export type EnumAratoOrigemCrmFieldUpdateOperationsInput = {
+    set?: $Enums.AratoOrigemCrm
+  }
+
   export type EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput = {
     create?: XOR<EmpresaCreateWithoutArato_oportunidadesInput, EmpresaUncheckedCreateWithoutArato_oportunidadesInput>
     connectOrCreate?: EmpresaCreateOrConnectWithoutArato_oportunidadesInput
@@ -135705,6 +135862,20 @@ export namespace Prisma {
     not?: NestedEnumAratoInteresseFilter<$PrismaModel> | $Enums.AratoInteresse
   }
 
+  export type NestedEnumAratoFaseCrmFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoFaseCrm | EnumAratoFaseCrmFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoFaseCrm[] | ListEnumAratoFaseCrmFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoFaseCrm[] | ListEnumAratoFaseCrmFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoFaseCrmFilter<$PrismaModel> | $Enums.AratoFaseCrm
+  }
+
+  export type NestedEnumAratoOrigemCrmFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoOrigemCrm | EnumAratoOrigemCrmFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoOrigemCrm[] | ListEnumAratoOrigemCrmFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoOrigemCrm[] | ListEnumAratoOrigemCrmFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoOrigemCrmFilter<$PrismaModel> | $Enums.AratoOrigemCrm
+  }
+
   export type NestedEnumAratoInteresseWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.AratoInteresse | EnumAratoInteresseFieldRefInput<$PrismaModel>
     in?: $Enums.AratoInteresse[] | ListEnumAratoInteresseFieldRefInput<$PrismaModel>
@@ -135713,6 +135884,26 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAratoInteresseFilter<$PrismaModel>
     _max?: NestedEnumAratoInteresseFilter<$PrismaModel>
+  }
+
+  export type NestedEnumAratoFaseCrmWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoFaseCrm | EnumAratoFaseCrmFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoFaseCrm[] | ListEnumAratoFaseCrmFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoFaseCrm[] | ListEnumAratoFaseCrmFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoFaseCrmWithAggregatesFilter<$PrismaModel> | $Enums.AratoFaseCrm
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAratoFaseCrmFilter<$PrismaModel>
+    _max?: NestedEnumAratoFaseCrmFilter<$PrismaModel>
+  }
+
+  export type NestedEnumAratoOrigemCrmWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoOrigemCrm | EnumAratoOrigemCrmFieldRefInput<$PrismaModel>
+    in?: $Enums.AratoOrigemCrm[] | ListEnumAratoOrigemCrmFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AratoOrigemCrm[] | ListEnumAratoOrigemCrmFieldRefInput<$PrismaModel>
+    not?: NestedEnumAratoOrigemCrmWithAggregatesFilter<$PrismaModel> | $Enums.AratoOrigemCrm
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAratoOrigemCrmFilter<$PrismaModel>
+    _max?: NestedEnumAratoOrigemCrmFilter<$PrismaModel>
   }
 
   export type NestedEnumAratoTipoTituloFilter<$PrismaModel = never> = {
@@ -136067,6 +136258,8 @@ export namespace Prisma {
   export type AratoOportunidadeCreateWithoutEmpresaInput = {
     id: string
     interesse: $Enums.AratoInteresse
+    fase?: $Enums.AratoFaseCrm
+    origem?: $Enums.AratoOrigemCrm
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -136079,6 +136272,8 @@ export namespace Prisma {
   export type AratoOportunidadeUncheckedCreateWithoutEmpresaInput = {
     id: string
     interesse: $Enums.AratoInteresse
+    fase?: $Enums.AratoFaseCrm
+    origem?: $Enums.AratoOrigemCrm
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -137957,6 +138152,8 @@ export namespace Prisma {
     id?: StringFilter<"AratoOportunidade"> | string
     empresa_id?: StringFilter<"AratoOportunidade"> | string
     interesse?: EnumAratoInteresseFilter<"AratoOportunidade"> | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFilter<"AratoOportunidade"> | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFilter<"AratoOportunidade"> | $Enums.AratoOrigemCrm
     conta_arato_id?: StringNullableFilter<"AratoOportunidade"> | string | null
     nome?: StringFilter<"AratoOportunidade"> | string
     fazenda?: StringNullableFilter<"AratoOportunidade"> | string | null
@@ -168393,6 +168590,8 @@ export namespace Prisma {
   export type AratoOportunidadeCreateWithoutPropostasInput = {
     id: string
     interesse: $Enums.AratoInteresse
+    fase?: $Enums.AratoFaseCrm
+    origem?: $Enums.AratoOrigemCrm
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -168406,6 +168605,8 @@ export namespace Prisma {
     id: string
     empresa_id: string
     interesse: $Enums.AratoInteresse
+    fase?: $Enums.AratoFaseCrm
+    origem?: $Enums.AratoOrigemCrm
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -168638,6 +168839,8 @@ export namespace Prisma {
   export type AratoOportunidadeUpdateWithoutPropostasInput = {
     id?: StringFieldUpdateOperationsInput | string
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -168651,6 +168854,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     empresa_id?: StringFieldUpdateOperationsInput | string
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -169904,6 +170109,8 @@ export namespace Prisma {
   export type AratoOportunidadeCreateManyEmpresaInput = {
     id: string
     interesse: $Enums.AratoInteresse
+    fase?: $Enums.AratoFaseCrm
+    origem?: $Enums.AratoOrigemCrm
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -170862,6 +171069,8 @@ export namespace Prisma {
   export type AratoOportunidadeUpdateWithoutEmpresaInput = {
     id?: StringFieldUpdateOperationsInput | string
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -170874,6 +171083,8 @@ export namespace Prisma {
   export type AratoOportunidadeUncheckedUpdateWithoutEmpresaInput = {
     id?: StringFieldUpdateOperationsInput | string
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -170886,6 +171097,8 @@ export namespace Prisma {
   export type AratoOportunidadeUncheckedUpdateManyWithoutEmpresaInput = {
     id?: StringFieldUpdateOperationsInput | string
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
