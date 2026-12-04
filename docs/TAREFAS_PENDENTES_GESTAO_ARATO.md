@@ -24,7 +24,25 @@
 
 ## Homologação e publicação
 
-- [ ] Aplicar as migrações em ambiente de homologação e configurar as credenciais de teste do Arato, Resend, Autentique e Asaas.
-- [ ] Homologar em ambiente conectado o caminho completo do site ao CRM, aceite, assinatura, acesso, cobrança, baixa e repasse.
-- [ ] Revisar vídeo, modelo de contrato, preço dos adicionais e regras iniciais com a AGB.
+### Site
+
+- [ ] Revisar a demonstração com a AGB e disponibilizar a página e o vídeo. As duas URLs públicas retornaram HTTP 404 em 04/12/2026.
+
+### CRM e automação comercial
+
+- [ ] Configurar o webhook nos três serviços e confirmar a criação de oportunidades para teste e demonstração. O webhook público retornou HTTP 503 na checagem de 04/12/2026.
+- [ ] Configurar o envio de teste pelo Resend e validar proposta, link privado e aceite. Revisar com a AGB o preço dos adicionais e a regra de envio automático.
+
+### Contratos, acesso e implantação
+
+- [ ] Aplicar as migrações do Arato no ambiente de homologação e verificar o envio de cadastros ao CRM, o provisionamento e o vínculo da conta com o contrato. As colunas do MentoraSys conferidas em 04/12/2026 estavam disponíveis. As três colunas conferidas no banco do Arato estavam ausentes.
+- [ ] Revisar o modelo de contrato com a AGB, configurar signatários e webhook do Autentique e validar assinatura e liberação do acesso.
+
+### Financeiro
+
+- [ ] Configurar as credenciais de sandbox do Asaas e a rotina diária. Validar Pix, baixa, regularização de acesso e repasse BPO, incluindo o caso de contrato sem mensalidade.
+
+### Publicação
+
+- [ ] Validar o fluxo conectado do site ao Financeiro em homologação. O roteiro de checagem está no [guia de integração](INTEGRACAO_GESTAO_ARATO.md).
 - [ ] Publicar as versões revisadas e configurar as integrações externas nos ambientes de produção.

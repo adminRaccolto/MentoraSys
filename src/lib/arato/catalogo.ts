@@ -1,6 +1,7 @@
 import "server-only";
 
 import { z } from "zod";
+import { baseApiGestaoArato } from "./endereco.mjs";
 
 const modulo = z.object({
   id: z.string().min(1),
@@ -44,10 +45,11 @@ type RespostaArato<T> = { estado: "ok"; dados: T } | { estado: "sem_configuracao
 
 async function consultarArato<S extends z.ZodType>(caminho: string, schema: S, corpo?: object, metodo: "PUT" | "POST" = "PUT"): Promise<RespostaArato<z.output<S>>> {
   const chave = process.env.GESTAO_ARATO_API_KEY?.trim();
-  if (!chave || chave.length < 32) return { estado: "sem_configuracao" };
+  const base = baseApiGestaoArato(process.env.ARATO_GESTAO_API_URL);
+  if (!chave || chave.length < 32 || !base) return { estado: "sem_configuracao" };
 
   try {
-    const url = new URL(caminho, "https://web.arato.agr.br/api/gestao/v1/");
+    const url = new URL(caminho, base);
     const resposta = await fetch(url, {
       cache: "no-store",
       method: corpo ? metodo : "GET",

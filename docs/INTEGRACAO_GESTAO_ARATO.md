@@ -17,7 +17,7 @@ Depois de configurar, confira se o cadastro cria a conta de teste e uma oportuni
 
 ## Catálogo e carteira comercial
 
-Configure `GESTAO_ARATO_API_KEY` no MentoraSys com a mesma chave da API de gestão do Arato. O MentoraSys consulta o catálogo em `GET /api/gestao/v1/catalogo` e a carteira em `GET /api/gestao/v1/contas/comercial` no domínio do Arato. A rota da carteira precisa estar disponível antes da homologação de Clientes e da abertura de novas implantações.
+Configure `GESTAO_ARATO_API_KEY` no MentoraSys com a mesma chave da API de gestão do Arato. O MentoraSys consulta o catálogo em `GET /api/gestao/v1/catalogo` e a carteira em `GET /api/gestao/v1/contas/comercial` no domínio do Arato. A rota da carteira precisa estar disponível antes da homologação de Clientes e da abertura de novas implantações. Em um ambiente de homologação, defina `ARATO_GESTAO_API_URL` com o endereço HTTPS da API desse ambiente e use sua chave de gestão correspondente. Sem a variável, o padrão é a API pública do Arato.
 
 As migrações `20261203000002_gestao_arato_propostas`, `20261203000003_gestao_arato_implantacao` e `20261203000004_gestao_arato_financeiro` criam as tabelas próprias da AGB. Depois de aplicá-las, confira a criação de um rascunho pelo CRM, a abertura da implantação pela carteira e um lançamento com baixa manual no financeiro.
 
@@ -61,3 +61,14 @@ A migração `20261203000009_gestao_arato_fluxo_cliente` acrescenta publicação
 | `CRON_SECRET` | Autenticação da rotina diária de Gestão Arato, agendada para 08h em Cuiabá. |
 
 Use um banco de homologação, e-mails controlados e credenciais de sandbox. Para revisar a operação, cadastre um lead sintético, publique a proposta, registre o aceite e teste a assinatura. Uma assinatura de sandbox gera confirmação de teste. Em seguida, para testar ativação e cobrança em banco isolado, use um contrato de teste com assinatura registrada manualmente. Confira a vinculação da conta, a mensalidade única da competência, a baixa antes do repasse e o registro de um valor zero sem recebível.
+
+## Checagem antes da homologação
+
+Na pasta MentoraSys, use Node.js 22 ou superior e o arquivo de ambiente que corresponde às URLs conferidas.
+
+```sh
+node --env-file=.env.local scripts/homologacao-arato.mjs \
+  --env-agrofield="$HOME/agrofield/.env.local" --banco-mentora
+```
+
+Use `--site` e `--mentora` para apontar a consulta aos domínios de homologação e `--env-site` para conferir o arquivo de ambiente do site, quando disponível. `ARATO_GESTAO_API_URL` aponta o catálogo, a carteira e a ativação para o Arato do mesmo ambiente. As consultas de estrutura são de leitura. O relatório mostra cada verificação por status e retorna código 1 quando há pendências.
