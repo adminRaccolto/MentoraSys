@@ -17,9 +17,11 @@ export function identificarAcesso(token: string) {
   return esperado && timingSafeEqual(Buffer.from(assinatura), Buffer.from(esperado)) ? id : null;
 }
 
+export function linkApresentacaoArato(token: string) {
+  return new URL(`/demonstracao/${token}`, "https://www.arato.agr.br").href;
+}
+
 export async function prepararAcessoVideo(empresaId: string, oportunidadeId: string, email: string) {
-  const origem = URL.parse(process.env.ARATO_GESTAO_PUBLIC_URL ?? "https://app.raccolto.com.br");
-  if (origem?.protocol !== "https:") return undefined;
 
   const chave = { empresa_id: empresaId, oportunidade_id: oportunidadeId, email };
   const acesso = await prisma.aratoVideoAcesso.upsert({
@@ -31,7 +33,7 @@ export async function prepararAcessoVideo(empresaId: string, oportunidadeId: str
   const assinatura = assinarAcesso(acesso.id);
   if (!assinatura) return undefined;
 
-  const link = new URL(`/arato-assistir/${acesso.id}.${assinatura}`, origem).href;
+  const link = linkApresentacaoArato(`${acesso.id}.${assinatura}`);
   const mensagem = [
     "Conheça o Arato, o sistema de gestão da sua fazenda.",
     "Veja como o Arato conecta notas fiscais, estoque, financeiro e custo da safra:",
@@ -41,6 +43,6 @@ export async function prepararAcessoVideo(empresaId: string, oportunidadeId: str
     "Equipe Arato",
   ].join("\n\n");
   const dia = new Date().toISOString().slice(0, 10);
-  const emailEnviado = await enviarEmailArato(email, "Conheça o Arato | Sua demonstração em vídeo", mensagem, `arato-demo-${acesso.id}-${dia}`, true);
+  const emailEnviado = await enviarEmailArato(email, "Conheça o Arato | Sua demonstração em vídeo", mensagem, `arato-demo-site-${acesso.id}-${dia}`, true);
   return { link, emailEnviado };
 }

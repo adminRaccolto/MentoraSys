@@ -8,6 +8,16 @@ const progresso = z.object({
   segundos: z.array(z.number().int().min(0).max(totalSegundosApresentacao - 1)).min(1).max(totalSegundosApresentacao),
 });
 
+export async function HEAD(request: Request) {
+  const autorizacao = request.headers.get("authorization") ?? "";
+  const id = autorizacao.startsWith("Bearer ") ? identificarAcesso(autorizacao.slice(7)) : null;
+  const acesso = id && await prisma.aratoVideoAcesso.findUnique({ where: { id }, select: { id: true } });
+  return new Response(null, {
+    status: acesso ? 204 : 404,
+    headers: { "Cache-Control": "no-store" },
+  });
+}
+
 export async function POST(request: Request) {
   const raw = await request.text();
   if (Buffer.byteLength(raw) > 8192) return new Response(null, { status: 413 });
