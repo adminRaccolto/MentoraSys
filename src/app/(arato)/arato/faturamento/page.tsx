@@ -8,7 +8,6 @@ import { formatarCompetenciaArato } from "@/lib/arato/faturamento";
 import { hojeCuiaba } from "@/lib/arato/financeiro";
 import { prisma } from "@/lib/prisma";
 import EditorMensalidade from "./editor-mensalidade";
-import EmitirCobranca from "./emitir-cobranca";
 
 export const metadata: Metadata = { title: "Faturamento" };
 
@@ -36,7 +35,7 @@ export default async function FaturamentoArato({ searchParams }: {
     prisma.aratoTituloFinanceiro.findMany({
       where: { empresa_id: empresa.id, contrato_id: { not: null }, competencia: mes },
       orderBy: [{ vencimento: "asc" }, { id: "asc" }],
-      select: { id: true, contrato_id: true, contraparte: true, vencimento: true, valor: true, baixado_em: true, asaas_link: true, asaas_pagamento_id: true },
+      select: { id: true, contrato_id: true, contraparte: true, vencimento: true, valor: true, baixado_em: true, asaas_link: true },
     }),
   ]);
 
@@ -49,7 +48,7 @@ export default async function FaturamentoArato({ searchParams }: {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Faturamento</h1>
-          <p className="mt-2 text-[#435b52]">Lance mensalidades de contratos assinados e acompanhe os títulos por competência.</p>
+          <p className="mt-2 text-[#435b52]">Lance mensalidades de contratos assinados por competência e registre os recebimentos no Financeiro.</p>
         </div>
         <Link href="/arato/contratos" className="rounded-md border border-[#cedbd1] bg-white px-4 py-2 text-sm font-medium">Ver contratos</Link>
       </div>
@@ -85,8 +84,8 @@ export default async function FaturamentoArato({ searchParams }: {
                     <td className="px-4 py-3">{item.baixado_em ? "Recebida" : dia(item.vencimento) < hoje ? "Vencida" : "Em aberto"}</td>
                     <td className="px-4 py-3">
                       {item.asaas_link?.startsWith("https://") ? (
-                        <a href={item.asaas_link} target="_blank" rel="noreferrer" className="underline">Ver cobrança</a>
-                      ) : !item.asaas_pagamento_id && !item.baixado_em ? <EmitirCobranca id={item.id} /> : "—"}
+                        <a href={item.asaas_link} target="_blank" rel="noreferrer" className="underline">Ver cobrança emitida</a>
+                      ) : "—"}
                     </td>
                   </tr>
                 ))}

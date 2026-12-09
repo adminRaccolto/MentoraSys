@@ -89,11 +89,21 @@ A migração `20261203000009_gestao_arato_fluxo_cliente` acrescenta publicação
 | `AUTHENTIQUE_API_KEY`, `ARATO_SIGNATARIO_AGB_NOME` e `ARATO_SIGNATARIO_AGB_EMAIL` | Solicitação de assinatura eletrônica. |
 | `ARATO_AUTHENTIQUE_WEBHOOK_SECRET` | Segredo da Autentique para `/api/webhooks/arato/autentique`. A consulta diária também sincroniza as assinaturas. |
 | `ARATO_AUTHENTIQUE_PRODUCAO=true` | Seleciona a assinatura definitiva. O padrão usa sandbox. |
-| `ARATO_ASAAS_API_KEY` e `ARATO_ASAAS_WEBHOOK_TOKEN` | Emissão Pix e autenticação de `/api/webhooks/arato/asaas`. |
-| `ARATO_ASAAS_PRODUCAO=true` | Seleciona a API definitiva do Asaas, envio por e-mail e bloqueio automático. O padrão usa sandbox. |
+| `ARATO_ASAAS_API_KEY` e `ARATO_ASAAS_WEBHOOK_TOKEN` | Consulta e autenticação de avisos das cobranças já emitidas pelo fluxo legado do Arato. |
+| `ARATO_ASAAS_PRODUCAO=true` | Seleciona o ambiente de consulta das cobranças legadas. O padrão usa sandbox. |
 | `CRON_SECRET` | Autenticação da rotina diária de Gestão Arato, agendada para 08h em Cuiabá. |
 
+A Gestão Arato gera os títulos por competência e recebe a baixa manual no Financeiro. A emissão de novas cobranças pelo Asaas foi retirada da Gestão Arato. Os links já emitidos continuam consultáveis e os avisos legados continuam conciliando esses títulos. O faturamento do MentoraSys usa sua própria integração.
+
 Use um banco de homologação, e-mails controlados e credenciais de sandbox. Para revisar a operação, cadastre um lead sintético, publique a proposta, registre o aceite e teste a assinatura. Uma assinatura de sandbox gera confirmação de teste. Em seguida, para testar ativação e cobrança em banco isolado, use um contrato de teste com assinatura registrada manualmente. Confira a vinculação da conta, a mensalidade única da competência, a baixa antes do repasse e o registro de um valor zero sem recebível.
+
+## Plano de integração Stripe
+
+1. **Payments e Billing.** Use um sandbox do Arato e um contrato assinado de teste. Vincule um cliente e uma assinatura Stripe ao contrato, em BRL, com os preços e adicionais aceitos. Use o Checkout hospedado para autorizar a cobrança recorrente. Alinhe o início ao vencimento pactuado. O teste gratuito do Arato continua antes da contratação. Confirme a disponibilidade de Pix e Pix Automático na conta e na superfície selecionada. [Stripe Billing](https://docs.stripe.com/billing/subscriptions/design-an-integration) · [Pix](https://docs.stripe.com/payments/pix)
+2. **Invoicing.** Use as faturas geradas pelo Billing nas mensalidades e faturas avulsas hospedadas para cobranças pontuais. A Gestão Arato mantém um título por contrato e competência e guarda o identificador da fatura. Antes de migrar uma competência, confira se existe uma cobrança anterior em aberto. [Stripe Invoicing](https://docs.stripe.com/invoicing/overview)
+3. **Conciliação.** Valide a assinatura do webhook, vincule a fatura ao contrato e confira moeda e valor. Aplique cada evento uma vez. Homologue baixa, falhas, reenvios, eventos fora de ordem e estornos. O repasse BPO nasce após o recebimento confirmado. A liberação ou suspensão do acesso deve seguir as regras do contrato e ser ativada depois do piloto de conciliação. [Webhooks de assinaturas](https://docs.stripe.com/billing/subscriptions/webhooks)
+4. **Tax e NFS-e.** Mantenha a emissão fiscal no fluxo brasileiro validado pela contabilidade. A documentação consultada limita a cobrança doméstica do Stripe Tax na América Latina ao México. Confirme a cobertura aplicável ao Arato antes de habilitar cálculo automático para qualquer venda. [Stripe Tax na América Latina](https://docs.stripe.com/tax/supported-countries/latin-america-and-caribbean) · [Portal nacional da NFS-e](https://www.gov.br/nfse/pt-br)
+5. **Homologação.** Cadastre no ambiente de teste uma chave Stripe restrita e o segredo do webhook como variáveis sensíveis. Use um contrato fictício e confira a primeira fatura, a renovação, a falha, o reenvio e o estorno. Só habilite cobrança automática após validar a conciliação e confirmar as cobranças legadas que ainda estiverem em aberto. [Chaves da Stripe](https://docs.stripe.com/keys)
 
 ## Checagem antes da homologação
 

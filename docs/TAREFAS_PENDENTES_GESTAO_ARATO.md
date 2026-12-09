@@ -10,7 +10,7 @@
 - [x] Envio de minuta pelo Autentique e confirmação por consulta ou webhook.
 - [x] Vínculo e conferência da conta do Arato, aplicação do pacote e ativação por contrato assinado. Para cliente sem conta, provisionamento pelo Arato.
 - [x] Checklist inicial editável na implantação.
-- [x] Financeiro próprio, mensalidade manual e recorrente, emissão Pix pelo Asaas e baixa por confirmação do provedor.
+- [x] Financeiro próprio, mensalidade manual e recorrente, baixa no Financeiro e conciliação das cobranças legadas.
 - [x] Regra inicial para contratos sem mensalidade e repasse BPO após recebimento.
 
 ## Regras iniciais para avaliação
@@ -20,7 +20,7 @@
 - O link de aceite vale por sete dias. A equipe pode encerrar o link ou registrar um aceite recebido por outro canal.
 - O aceite gera minuta. A equipe pode preencher o modelo inicial, revisar o texto e solicitar a assinatura. O Autentique usa cliente e representante da AGB como signatários; a assinatura de sandbox fica identificada como teste.
 - A ativação é manual ou automática por contrato assinado. O valor zero entra como pro bono. A cobrança recorrente começa após a ativação e é configurada por contrato, com vencimento inicial no dia 10, ajustável. A regra inicial gera a competência corrente, sem lançar meses anteriores.
-- O Asaas emite Pix. Após confirmação, o Financeiro registra o recebimento. Se o controle de acesso estiver ligado, cobranças Asaas em aberto há mais de três dias geram bloqueio. A regularização desfaz o bloqueio gerado pela cobrança.
+- As cobranças já emitidas pelo Asaas permanecem no histórico e continuam sendo conciliadas. As mensalidades novas podem ser registradas e baixadas no Financeiro até a ativação da Stripe.
 - O repasse BPO é percentual por contrato e vira Conta a Pagar apenas após o recebimento da mensalidade correspondente.
 
 ## Homologação e publicação
@@ -56,7 +56,11 @@
 
 ### Financeiro
 
-- [ ] Configurar as credenciais de sandbox do Asaas e a rotina diária. Validar Pix, baixa, regularização de acesso e repasse BPO, incluindo o caso de contrato sem mensalidade.
+- [x] Retirar a emissão de novas cobranças Asaas da Gestão Arato e do fluxo legado do Arato. Preservar a conciliação das cobranças previamente emitidas e a integração independente do MentoraSys.
+- [ ] Configurar a credencial restrita da Stripe e o segredo do webhook no ambiente de homologação.
+- [ ] Implementar cobrança recorrente por contrato, cobrança avulsa e conciliação com o Financeiro da Gestão Arato.
+- [ ] Homologar cartão, Pix conforme a elegibilidade da conta e regularização de acesso. Validar estorno, repasse BPO e contratos sem mensalidade.
+- [ ] Confirmar com o responsável fiscal o fluxo de NFS-e no Brasil e a aplicabilidade do Stripe Tax antes de habilitar cálculo automático.
 
 ### Publicação
 

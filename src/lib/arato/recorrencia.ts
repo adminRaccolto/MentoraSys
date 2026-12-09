@@ -1,11 +1,9 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { asaasAratoConfigurado, asaasAratoProducao, buscarCobrancaArato, criarCobrancaArato, lerCobrancaArato } from "@/lib/arato/asaas";
+import { asaasAratoProducao, lerCobrancaArato } from "@/lib/arato/asaas";
 import { alterarAcessoContratoArato } from "@/lib/arato/catalogo";
 import { formatarCompetenciaArato } from "@/lib/arato/faturamento";
 import { hojeCuiaba } from "@/lib/arato/financeiro";
-import { cadastroContratante } from "@/lib/arato/fluxo-cliente";
-import { enviarEmailArato } from "@/lib/arato/mensagens";
 import { prisma } from "@/lib/prisma";
 
 export function vencimentoRecorrente(competencia: string, dia: number, hoje: string) {
@@ -38,49 +36,6 @@ export async function gerarMensalidadesArato(empresaId: string) {
       vencimento: new Date(`${vencimentoRecorrente(mes, contrato.dia_vencimento ?? 10, hoje)}T00:00:00Z`),
     })),
   });
-}
-
-export async function emitirMensalidadeArato(empresaId: string, id: string) {
-  const where = { id, empresa_id: empresaId };
-  const titulo = await prisma.aratoTituloFinanceiro.findFirst({
-    where: { ...where, tipo: "RECEBER", baixado_em: null }, include: { contrato: true },
-  });
-  if (!titulo?.contrato?.assinado_em || !asaasAratoConfigurado()) return false;
-  const cliente = cadastroContratante.safeParse(titulo.contrato);
-  if (!cliente.success) return false;
-  const ref = `arato-${titulo.id}`;
-  let link = titulo.asaas_link;
-
-  if (!titulo.asaas_pagamento_id) {
-    const corte = new Date(Date.now() - 5 * 60000);
-    const reserva = await prisma.aratoTituloFinanceiro.updateMany({
-      where: { ...where, asaas_pagamento_id: null, baixado_em: null, OR: [{ asaas_solicitado_em: null }, { asaas_solicitado_em: { lt: corte } }] },
-      data: { asaas_solicitado_em: new Date() },
-    });
-    if (!reserva.count) return false;
-
-    const vencimento = titulo.vencimento.toISOString().slice(0, 10);
-    const pagamento = await buscarCobrancaArato(ref) ?? await criarCobrancaArato({
-      nome: cliente.data.cliente_nome, documento: cliente.data.cliente_documento, email: cliente.data.cliente_email,
-      valor: Number(titulo.valor), descricao: titulo.descricao, ref,
-      vencimento: vencimento < hojeCuiaba() ? hojeCuiaba() : vencimento,
-    });
-    if (pagamento.externalReference !== ref || !titulo.valor.eq(pagamento.value)) {
-      throw new Error("Cobrança com referência ou valor diferente do título");
-    }
-    link = pagamento.invoiceUrl ?? null;
-    await prisma.aratoTituloFinanceiro.update({ where, data: { asaas_pagamento_id: pagamento.id, asaas_link: link, vencimento: new Date(`${pagamento.dueDate}T00:00:00Z`) } });
-  }
-
-  if (link && /^https:\/\//.test(link) && !titulo.aviso_cobranca_em && asaasAratoProducao()) {
-    const enviado = await enviarEmailArato(
-      cliente.data.cliente_email, titulo.descricao,
-      `Olá, ${cliente.data.cliente_nome}. Consulte a mensalidade do Arato neste endereço: ${link}\n\nRaccolto • Gestão Arato`,
-      `arato-cobranca-${titulo.id}`,
-    );
-    if (enviado) await prisma.aratoTituloFinanceiro.updateMany({ where, data: { aviso_cobranca_em: new Date() } });
-  }
-  return true;
 }
 
 export async function conciliarMensalidadeArato(empresaId: string, pagamentoId: string) {
