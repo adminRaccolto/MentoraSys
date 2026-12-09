@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { prepararAcessoVideo } from "@/lib/arato/acesso-video";
 import { buscarEmpresaArato } from "@/lib/arato/empresa";
 import { dadosOportunidade, eventoOportunidade } from "@/lib/arato/oportunidades";
 
@@ -39,14 +40,16 @@ export async function POST(request: Request) {
     await prisma.aratoOportunidade.upsert({
       where: { id: data.id },
       create: { ...data, preferencia_demonstracao: preferencia },
-      update: { preferencia_demonstracao: preferencia },
+      update: { preferencia_demonstracao: preferencia, ...(data.email ? { email: data.email } : {}) },
     });
   } else {
     const insercao = await prisma.aratoOportunidade.createMany({ data, skipDuplicates: true });
     if (insercao.count) status = 201;
   }
 
+  const video = preferencia === "IA" && data.email
+    ? await prepararAcessoVideo(empresa.id, data.id, data.email) : undefined;
   revalidatePath("/arato");
   revalidatePath("/arato/crm");
-  return Response.json({ ok: true, oportunidade_id: data.id, preferencia_demonstracao: preferencia }, { status });
+  return Response.json({ ok: true, oportunidade_id: data.id, preferencia_demonstracao: preferencia, video }, { status });
 }

@@ -27,6 +27,7 @@ export const eventoOportunidade = z.discriminatedUnion("interesse", [
     empresa,
     telefone: whatsapp,
     consentimento: z.literal(true),
+    email: email.optional(),
     origem: z.string().max(80).optional(),
     preferencia_demonstracao: z.enum(modalidadesDemonstracao).optional(),
   }),
@@ -49,7 +50,7 @@ export function dadosOportunidade(evento: EventoOportunidade, empresaId: string)
     conta_arato_id: teste ? evento.conta_id : null,
     nome: evento.nome,
     fazenda: evento.empresa || null,
-    email: teste ? evento.email : null,
+    email: evento.email ?? null,
     telefone: evento.telefone || null,
   };
 }

@@ -1805,6 +1805,7 @@ model AratoOportunidade {
 
   propostas AratoProposta[]
   demonstracao AratoDemonstracao?
+  acessos_video AratoVideoAcesso[]
 
   @@unique([empresa_id, id])
   @@index([empresa_id, interesse, criado_em])
@@ -1834,6 +1835,20 @@ model AratoDemonstracao {
   @@id([empresa_id, oportunidade_id])
   @@index([empresa_id, inicio])
   @@map("arato_demonstracoes")
+}
+
+model AratoVideoAcesso {
+  id              String   @id @default(uuid())
+  empresa_id      String
+  oportunidade_id String
+  email           String
+  segundos        Int[]    @default([])
+  ultimo_acesso   DateTime?
+
+  oportunidade AratoOportunidade @relation(fields: [empresa_id, oportunidade_id], references: [empresa_id, id], onDelete: Cascade)
+
+  @@unique([empresa_id, oportunidade_id, email])
+  @@map("arato_acessos_video")
 }
 
 model AratoVideoDemonstracao {

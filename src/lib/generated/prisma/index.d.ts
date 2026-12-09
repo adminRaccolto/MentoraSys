@@ -379,6 +379,11 @@ export type AratoOportunidade = $Result.DefaultSelection<Prisma.$AratoOportunida
  */
 export type AratoDemonstracao = $Result.DefaultSelection<Prisma.$AratoDemonstracaoPayload>
 /**
+ * Model AratoVideoAcesso
+ * 
+ */
+export type AratoVideoAcesso = $Result.DefaultSelection<Prisma.$AratoVideoAcessoPayload>
+/**
  * Model AratoVideoDemonstracao
  * 
  */
@@ -1672,6 +1677,16 @@ export class PrismaClient<
   get aratoDemonstracao(): Prisma.AratoDemonstracaoDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.aratoVideoAcesso`: Exposes CRUD operations for the **AratoVideoAcesso** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AratoVideoAcessos
+    * const aratoVideoAcessos = await prisma.aratoVideoAcesso.findMany()
+    * ```
+    */
+  get aratoVideoAcesso(): Prisma.AratoVideoAcessoDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.aratoVideoDemonstracao`: Exposes CRUD operations for the **AratoVideoDemonstracao** model.
     * Example usage:
     * ```ts
@@ -2227,6 +2242,7 @@ export namespace Prisma {
     PortalAlunoConvite: 'PortalAlunoConvite',
     AratoOportunidade: 'AratoOportunidade',
     AratoDemonstracao: 'AratoDemonstracao',
+    AratoVideoAcesso: 'AratoVideoAcesso',
     AratoVideoDemonstracao: 'AratoVideoDemonstracao',
     AratoProposta: 'AratoProposta',
     AratoImplantacao: 'AratoImplantacao',
@@ -2247,7 +2263,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "empresa" | "usuario" | "membroEmpresa" | "perfil" | "permissao" | "perfilPermissao" | "conviteEmpresa" | "conviteCliente" | "cliente" | "contato" | "servico" | "etapaCrm" | "comentarioCrm" | "lead" | "proposta" | "aceiteOtp" | "itemProposta" | "contrato" | "contratoAditivo" | "projeto" | "etapa" | "tarefa" | "tarefaResponsavel" | "comentarioTarefa" | "anexoTarefa" | "atividadeTarefa" | "aprovacaoTarefa" | "itemChecklist" | "etiquetaTarefa" | "tarefaEtiqueta" | "pastaDocumento" | "documento" | "planoDeContas" | "banco" | "contaBancaria" | "transferenciaTesouraria" | "centroCusto" | "recebivel" | "contaPagar" | "fornecedor" | "modeloDocumento" | "evento" | "registroAuditoria" | "notificacao" | "notaFiscal" | "boleto" | "diagnostico" | "tokenPortal" | "aplicacaoDiagnostico" | "campanhaDiagnostico" | "diagnosticoParticipante" | "diagnosticoTemplate" | "campanhaCupom" | "assinatura" | "reembolso" | "reembolsoItem" | "mentoria" | "mentoriaAluno" | "mentoriaEncontro" | "mentoriaPost" | "mentoriaPresenca" | "mentoriaTarefa" | "mentoriaArquivo" | "mentoriaPagina" | "mentoriaItem" | "mentoriaMaterial" | "integracaoZoomMentoria" | "portalAlunoAcesso" | "portalAlunoSessao" | "portalAlunoLimite" | "portalAlunoConvite" | "aratoOportunidade" | "aratoDemonstracao" | "aratoVideoDemonstracao" | "aratoProposta" | "aratoImplantacao" | "aratoTituloFinanceiro" | "aratoContrato"
+      modelProps: "empresa" | "usuario" | "membroEmpresa" | "perfil" | "permissao" | "perfilPermissao" | "conviteEmpresa" | "conviteCliente" | "cliente" | "contato" | "servico" | "etapaCrm" | "comentarioCrm" | "lead" | "proposta" | "aceiteOtp" | "itemProposta" | "contrato" | "contratoAditivo" | "projeto" | "etapa" | "tarefa" | "tarefaResponsavel" | "comentarioTarefa" | "anexoTarefa" | "atividadeTarefa" | "aprovacaoTarefa" | "itemChecklist" | "etiquetaTarefa" | "tarefaEtiqueta" | "pastaDocumento" | "documento" | "planoDeContas" | "banco" | "contaBancaria" | "transferenciaTesouraria" | "centroCusto" | "recebivel" | "contaPagar" | "fornecedor" | "modeloDocumento" | "evento" | "registroAuditoria" | "notificacao" | "notaFiscal" | "boleto" | "diagnostico" | "tokenPortal" | "aplicacaoDiagnostico" | "campanhaDiagnostico" | "diagnosticoParticipante" | "diagnosticoTemplate" | "campanhaCupom" | "assinatura" | "reembolso" | "reembolsoItem" | "mentoria" | "mentoriaAluno" | "mentoriaEncontro" | "mentoriaPost" | "mentoriaPresenca" | "mentoriaTarefa" | "mentoriaArquivo" | "mentoriaPagina" | "mentoriaItem" | "mentoriaMaterial" | "integracaoZoomMentoria" | "portalAlunoAcesso" | "portalAlunoSessao" | "portalAlunoLimite" | "portalAlunoConvite" | "aratoOportunidade" | "aratoDemonstracao" | "aratoVideoAcesso" | "aratoVideoDemonstracao" | "aratoProposta" | "aratoImplantacao" | "aratoTituloFinanceiro" | "aratoContrato"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -7653,6 +7669,80 @@ export namespace Prisma {
           }
         }
       }
+      AratoVideoAcesso: {
+        payload: Prisma.$AratoVideoAcessoPayload<ExtArgs>
+        fields: Prisma.AratoVideoAcessoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AratoVideoAcessoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoVideoAcessoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AratoVideoAcessoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoVideoAcessoPayload>
+          }
+          findFirst: {
+            args: Prisma.AratoVideoAcessoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoVideoAcessoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AratoVideoAcessoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoVideoAcessoPayload>
+          }
+          findMany: {
+            args: Prisma.AratoVideoAcessoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoVideoAcessoPayload>[]
+          }
+          create: {
+            args: Prisma.AratoVideoAcessoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoVideoAcessoPayload>
+          }
+          createMany: {
+            args: Prisma.AratoVideoAcessoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AratoVideoAcessoCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoVideoAcessoPayload>[]
+          }
+          delete: {
+            args: Prisma.AratoVideoAcessoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoVideoAcessoPayload>
+          }
+          update: {
+            args: Prisma.AratoVideoAcessoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoVideoAcessoPayload>
+          }
+          deleteMany: {
+            args: Prisma.AratoVideoAcessoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AratoVideoAcessoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AratoVideoAcessoUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoVideoAcessoPayload>[]
+          }
+          upsert: {
+            args: Prisma.AratoVideoAcessoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoVideoAcessoPayload>
+          }
+          aggregate: {
+            args: Prisma.AratoVideoAcessoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAratoVideoAcesso>
+          }
+          groupBy: {
+            args: Prisma.AratoVideoAcessoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AratoVideoAcessoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AratoVideoAcessoCountArgs<ExtArgs>
+            result: $Utils.Optional<AratoVideoAcessoCountAggregateOutputType> | number
+          }
+        }
+      }
       AratoVideoDemonstracao: {
         payload: Prisma.$AratoVideoDemonstracaoPayload<ExtArgs>
         fields: Prisma.AratoVideoDemonstracaoFieldRefs
@@ -8204,6 +8294,7 @@ export namespace Prisma {
     portalAlunoConvite?: PortalAlunoConviteOmit
     aratoOportunidade?: AratoOportunidadeOmit
     aratoDemonstracao?: AratoDemonstracaoOmit
+    aratoVideoAcesso?: AratoVideoAcessoOmit
     aratoVideoDemonstracao?: AratoVideoDemonstracaoOmit
     aratoProposta?: AratoPropostaOmit
     aratoImplantacao?: AratoImplantacaoOmit
@@ -10113,10 +10204,12 @@ export namespace Prisma {
 
   export type AratoOportunidadeCountOutputType = {
     propostas: number
+    acessos_video: number
   }
 
   export type AratoOportunidadeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     propostas?: boolean | AratoOportunidadeCountOutputTypeCountPropostasArgs
+    acessos_video?: boolean | AratoOportunidadeCountOutputTypeCountAcessos_videoArgs
   }
 
   // Custom InputTypes
@@ -10135,6 +10228,13 @@ export namespace Prisma {
    */
   export type AratoOportunidadeCountOutputTypeCountPropostasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AratoPropostaWhereInput
+  }
+
+  /**
+   * AratoOportunidadeCountOutputType without action
+   */
+  export type AratoOportunidadeCountOutputTypeCountAcessos_videoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AratoVideoAcessoWhereInput
   }
 
 
@@ -98008,6 +98108,7 @@ export namespace Prisma {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     propostas?: boolean | AratoOportunidade$propostasArgs<ExtArgs>
     demonstracao?: boolean | AratoOportunidade$demonstracaoArgs<ExtArgs>
+    acessos_video?: boolean | AratoOportunidade$acessos_videoArgs<ExtArgs>
     _count?: boolean | AratoOportunidadeCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["aratoOportunidade"]>
 
@@ -98063,6 +98164,7 @@ export namespace Prisma {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     propostas?: boolean | AratoOportunidade$propostasArgs<ExtArgs>
     demonstracao?: boolean | AratoOportunidade$demonstracaoArgs<ExtArgs>
+    acessos_video?: boolean | AratoOportunidade$acessos_videoArgs<ExtArgs>
     _count?: boolean | AratoOportunidadeCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AratoOportunidadeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -98078,6 +98180,7 @@ export namespace Prisma {
       empresa: Prisma.$EmpresaPayload<ExtArgs>
       propostas: Prisma.$AratoPropostaPayload<ExtArgs>[]
       demonstracao: Prisma.$AratoDemonstracaoPayload<ExtArgs> | null
+      acessos_video: Prisma.$AratoVideoAcessoPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -98489,6 +98592,7 @@ export namespace Prisma {
     empresa<T extends EmpresaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmpresaDefaultArgs<ExtArgs>>): Prisma__EmpresaClient<$Result.GetResult<Prisma.$EmpresaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     propostas<T extends AratoOportunidade$propostasArgs<ExtArgs> = {}>(args?: Subset<T, AratoOportunidade$propostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     demonstracao<T extends AratoOportunidade$demonstracaoArgs<ExtArgs> = {}>(args?: Subset<T, AratoOportunidade$demonstracaoArgs<ExtArgs>>): Prisma__AratoDemonstracaoClient<$Result.GetResult<Prisma.$AratoDemonstracaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    acessos_video<T extends AratoOportunidade$acessos_videoArgs<ExtArgs> = {}>(args?: Subset<T, AratoOportunidade$acessos_videoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoVideoAcessoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -98971,6 +99075,30 @@ export namespace Prisma {
      */
     include?: AratoDemonstracaoInclude<ExtArgs> | null
     where?: AratoDemonstracaoWhereInput
+  }
+
+  /**
+   * AratoOportunidade.acessos_video
+   */
+  export type AratoOportunidade$acessos_videoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoVideoAcesso
+     */
+    select?: AratoVideoAcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoVideoAcesso
+     */
+    omit?: AratoVideoAcessoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoVideoAcessoInclude<ExtArgs> | null
+    where?: AratoVideoAcessoWhereInput
+    orderBy?: AratoVideoAcessoOrderByWithRelationInput | AratoVideoAcessoOrderByWithRelationInput[]
+    cursor?: AratoVideoAcessoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AratoVideoAcessoScalarFieldEnum | AratoVideoAcessoScalarFieldEnum[]
   }
 
   /**
@@ -100151,6 +100279,1112 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: AratoDemonstracaoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AratoVideoAcesso
+   */
+
+  export type AggregateAratoVideoAcesso = {
+    _count: AratoVideoAcessoCountAggregateOutputType | null
+    _avg: AratoVideoAcessoAvgAggregateOutputType | null
+    _sum: AratoVideoAcessoSumAggregateOutputType | null
+    _min: AratoVideoAcessoMinAggregateOutputType | null
+    _max: AratoVideoAcessoMaxAggregateOutputType | null
+  }
+
+  export type AratoVideoAcessoAvgAggregateOutputType = {
+    segundos: number | null
+  }
+
+  export type AratoVideoAcessoSumAggregateOutputType = {
+    segundos: number[]
+  }
+
+  export type AratoVideoAcessoMinAggregateOutputType = {
+    id: string | null
+    empresa_id: string | null
+    oportunidade_id: string | null
+    email: string | null
+    ultimo_acesso: Date | null
+  }
+
+  export type AratoVideoAcessoMaxAggregateOutputType = {
+    id: string | null
+    empresa_id: string | null
+    oportunidade_id: string | null
+    email: string | null
+    ultimo_acesso: Date | null
+  }
+
+  export type AratoVideoAcessoCountAggregateOutputType = {
+    id: number
+    empresa_id: number
+    oportunidade_id: number
+    email: number
+    segundos: number
+    ultimo_acesso: number
+    _all: number
+  }
+
+
+  export type AratoVideoAcessoAvgAggregateInputType = {
+    segundos?: true
+  }
+
+  export type AratoVideoAcessoSumAggregateInputType = {
+    segundos?: true
+  }
+
+  export type AratoVideoAcessoMinAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    oportunidade_id?: true
+    email?: true
+    ultimo_acesso?: true
+  }
+
+  export type AratoVideoAcessoMaxAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    oportunidade_id?: true
+    email?: true
+    ultimo_acesso?: true
+  }
+
+  export type AratoVideoAcessoCountAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    oportunidade_id?: true
+    email?: true
+    segundos?: true
+    ultimo_acesso?: true
+    _all?: true
+  }
+
+  export type AratoVideoAcessoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AratoVideoAcesso to aggregate.
+     */
+    where?: AratoVideoAcessoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoVideoAcessos to fetch.
+     */
+    orderBy?: AratoVideoAcessoOrderByWithRelationInput | AratoVideoAcessoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AratoVideoAcessoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoVideoAcessos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoVideoAcessos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AratoVideoAcessos
+    **/
+    _count?: true | AratoVideoAcessoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AratoVideoAcessoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AratoVideoAcessoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AratoVideoAcessoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AratoVideoAcessoMaxAggregateInputType
+  }
+
+  export type GetAratoVideoAcessoAggregateType<T extends AratoVideoAcessoAggregateArgs> = {
+        [P in keyof T & keyof AggregateAratoVideoAcesso]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAratoVideoAcesso[P]>
+      : GetScalarType<T[P], AggregateAratoVideoAcesso[P]>
+  }
+
+
+
+
+  export type AratoVideoAcessoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AratoVideoAcessoWhereInput
+    orderBy?: AratoVideoAcessoOrderByWithAggregationInput | AratoVideoAcessoOrderByWithAggregationInput[]
+    by: AratoVideoAcessoScalarFieldEnum[] | AratoVideoAcessoScalarFieldEnum
+    having?: AratoVideoAcessoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AratoVideoAcessoCountAggregateInputType | true
+    _avg?: AratoVideoAcessoAvgAggregateInputType
+    _sum?: AratoVideoAcessoSumAggregateInputType
+    _min?: AratoVideoAcessoMinAggregateInputType
+    _max?: AratoVideoAcessoMaxAggregateInputType
+  }
+
+  export type AratoVideoAcessoGroupByOutputType = {
+    id: string
+    empresa_id: string
+    oportunidade_id: string
+    email: string
+    segundos: number[]
+    ultimo_acesso: Date | null
+    _count: AratoVideoAcessoCountAggregateOutputType | null
+    _avg: AratoVideoAcessoAvgAggregateOutputType | null
+    _sum: AratoVideoAcessoSumAggregateOutputType | null
+    _min: AratoVideoAcessoMinAggregateOutputType | null
+    _max: AratoVideoAcessoMaxAggregateOutputType | null
+  }
+
+  type GetAratoVideoAcessoGroupByPayload<T extends AratoVideoAcessoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AratoVideoAcessoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AratoVideoAcessoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AratoVideoAcessoGroupByOutputType[P]>
+            : GetScalarType<T[P], AratoVideoAcessoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AratoVideoAcessoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    oportunidade_id?: boolean
+    email?: boolean
+    segundos?: boolean
+    ultimo_acesso?: boolean
+    oportunidade?: boolean | AratoOportunidadeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoVideoAcesso"]>
+
+  export type AratoVideoAcessoSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    oportunidade_id?: boolean
+    email?: boolean
+    segundos?: boolean
+    ultimo_acesso?: boolean
+    oportunidade?: boolean | AratoOportunidadeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoVideoAcesso"]>
+
+  export type AratoVideoAcessoSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    oportunidade_id?: boolean
+    email?: boolean
+    segundos?: boolean
+    ultimo_acesso?: boolean
+    oportunidade?: boolean | AratoOportunidadeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoVideoAcesso"]>
+
+  export type AratoVideoAcessoSelectScalar = {
+    id?: boolean
+    empresa_id?: boolean
+    oportunidade_id?: boolean
+    email?: boolean
+    segundos?: boolean
+    ultimo_acesso?: boolean
+  }
+
+  export type AratoVideoAcessoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "oportunidade_id" | "email" | "segundos" | "ultimo_acesso", ExtArgs["result"]["aratoVideoAcesso"]>
+  export type AratoVideoAcessoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    oportunidade?: boolean | AratoOportunidadeDefaultArgs<ExtArgs>
+  }
+  export type AratoVideoAcessoIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    oportunidade?: boolean | AratoOportunidadeDefaultArgs<ExtArgs>
+  }
+  export type AratoVideoAcessoIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    oportunidade?: boolean | AratoOportunidadeDefaultArgs<ExtArgs>
+  }
+
+  export type $AratoVideoAcessoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AratoVideoAcesso"
+    objects: {
+      oportunidade: Prisma.$AratoOportunidadePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      empresa_id: string
+      oportunidade_id: string
+      email: string
+      segundos: number[]
+      ultimo_acesso: Date | null
+    }, ExtArgs["result"]["aratoVideoAcesso"]>
+    composites: {}
+  }
+
+  type AratoVideoAcessoGetPayload<S extends boolean | null | undefined | AratoVideoAcessoDefaultArgs> = $Result.GetResult<Prisma.$AratoVideoAcessoPayload, S>
+
+  type AratoVideoAcessoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AratoVideoAcessoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AratoVideoAcessoCountAggregateInputType | true
+    }
+
+  export interface AratoVideoAcessoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AratoVideoAcesso'], meta: { name: 'AratoVideoAcesso' } }
+    /**
+     * Find zero or one AratoVideoAcesso that matches the filter.
+     * @param {AratoVideoAcessoFindUniqueArgs} args - Arguments to find a AratoVideoAcesso
+     * @example
+     * // Get one AratoVideoAcesso
+     * const aratoVideoAcesso = await prisma.aratoVideoAcesso.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AratoVideoAcessoFindUniqueArgs>(args: SelectSubset<T, AratoVideoAcessoFindUniqueArgs<ExtArgs>>): Prisma__AratoVideoAcessoClient<$Result.GetResult<Prisma.$AratoVideoAcessoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AratoVideoAcesso that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AratoVideoAcessoFindUniqueOrThrowArgs} args - Arguments to find a AratoVideoAcesso
+     * @example
+     * // Get one AratoVideoAcesso
+     * const aratoVideoAcesso = await prisma.aratoVideoAcesso.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AratoVideoAcessoFindUniqueOrThrowArgs>(args: SelectSubset<T, AratoVideoAcessoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AratoVideoAcessoClient<$Result.GetResult<Prisma.$AratoVideoAcessoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AratoVideoAcesso that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoVideoAcessoFindFirstArgs} args - Arguments to find a AratoVideoAcesso
+     * @example
+     * // Get one AratoVideoAcesso
+     * const aratoVideoAcesso = await prisma.aratoVideoAcesso.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AratoVideoAcessoFindFirstArgs>(args?: SelectSubset<T, AratoVideoAcessoFindFirstArgs<ExtArgs>>): Prisma__AratoVideoAcessoClient<$Result.GetResult<Prisma.$AratoVideoAcessoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AratoVideoAcesso that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoVideoAcessoFindFirstOrThrowArgs} args - Arguments to find a AratoVideoAcesso
+     * @example
+     * // Get one AratoVideoAcesso
+     * const aratoVideoAcesso = await prisma.aratoVideoAcesso.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AratoVideoAcessoFindFirstOrThrowArgs>(args?: SelectSubset<T, AratoVideoAcessoFindFirstOrThrowArgs<ExtArgs>>): Prisma__AratoVideoAcessoClient<$Result.GetResult<Prisma.$AratoVideoAcessoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AratoVideoAcessos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoVideoAcessoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AratoVideoAcessos
+     * const aratoVideoAcessos = await prisma.aratoVideoAcesso.findMany()
+     * 
+     * // Get first 10 AratoVideoAcessos
+     * const aratoVideoAcessos = await prisma.aratoVideoAcesso.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aratoVideoAcessoWithIdOnly = await prisma.aratoVideoAcesso.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AratoVideoAcessoFindManyArgs>(args?: SelectSubset<T, AratoVideoAcessoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoVideoAcessoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AratoVideoAcesso.
+     * @param {AratoVideoAcessoCreateArgs} args - Arguments to create a AratoVideoAcesso.
+     * @example
+     * // Create one AratoVideoAcesso
+     * const AratoVideoAcesso = await prisma.aratoVideoAcesso.create({
+     *   data: {
+     *     // ... data to create a AratoVideoAcesso
+     *   }
+     * })
+     * 
+     */
+    create<T extends AratoVideoAcessoCreateArgs>(args: SelectSubset<T, AratoVideoAcessoCreateArgs<ExtArgs>>): Prisma__AratoVideoAcessoClient<$Result.GetResult<Prisma.$AratoVideoAcessoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AratoVideoAcessos.
+     * @param {AratoVideoAcessoCreateManyArgs} args - Arguments to create many AratoVideoAcessos.
+     * @example
+     * // Create many AratoVideoAcessos
+     * const aratoVideoAcesso = await prisma.aratoVideoAcesso.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AratoVideoAcessoCreateManyArgs>(args?: SelectSubset<T, AratoVideoAcessoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AratoVideoAcessos and returns the data saved in the database.
+     * @param {AratoVideoAcessoCreateManyAndReturnArgs} args - Arguments to create many AratoVideoAcessos.
+     * @example
+     * // Create many AratoVideoAcessos
+     * const aratoVideoAcesso = await prisma.aratoVideoAcesso.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AratoVideoAcessos and only return the `id`
+     * const aratoVideoAcessoWithIdOnly = await prisma.aratoVideoAcesso.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AratoVideoAcessoCreateManyAndReturnArgs>(args?: SelectSubset<T, AratoVideoAcessoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoVideoAcessoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AratoVideoAcesso.
+     * @param {AratoVideoAcessoDeleteArgs} args - Arguments to delete one AratoVideoAcesso.
+     * @example
+     * // Delete one AratoVideoAcesso
+     * const AratoVideoAcesso = await prisma.aratoVideoAcesso.delete({
+     *   where: {
+     *     // ... filter to delete one AratoVideoAcesso
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AratoVideoAcessoDeleteArgs>(args: SelectSubset<T, AratoVideoAcessoDeleteArgs<ExtArgs>>): Prisma__AratoVideoAcessoClient<$Result.GetResult<Prisma.$AratoVideoAcessoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AratoVideoAcesso.
+     * @param {AratoVideoAcessoUpdateArgs} args - Arguments to update one AratoVideoAcesso.
+     * @example
+     * // Update one AratoVideoAcesso
+     * const aratoVideoAcesso = await prisma.aratoVideoAcesso.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AratoVideoAcessoUpdateArgs>(args: SelectSubset<T, AratoVideoAcessoUpdateArgs<ExtArgs>>): Prisma__AratoVideoAcessoClient<$Result.GetResult<Prisma.$AratoVideoAcessoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AratoVideoAcessos.
+     * @param {AratoVideoAcessoDeleteManyArgs} args - Arguments to filter AratoVideoAcessos to delete.
+     * @example
+     * // Delete a few AratoVideoAcessos
+     * const { count } = await prisma.aratoVideoAcesso.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AratoVideoAcessoDeleteManyArgs>(args?: SelectSubset<T, AratoVideoAcessoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AratoVideoAcessos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoVideoAcessoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AratoVideoAcessos
+     * const aratoVideoAcesso = await prisma.aratoVideoAcesso.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AratoVideoAcessoUpdateManyArgs>(args: SelectSubset<T, AratoVideoAcessoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AratoVideoAcessos and returns the data updated in the database.
+     * @param {AratoVideoAcessoUpdateManyAndReturnArgs} args - Arguments to update many AratoVideoAcessos.
+     * @example
+     * // Update many AratoVideoAcessos
+     * const aratoVideoAcesso = await prisma.aratoVideoAcesso.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AratoVideoAcessos and only return the `id`
+     * const aratoVideoAcessoWithIdOnly = await prisma.aratoVideoAcesso.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AratoVideoAcessoUpdateManyAndReturnArgs>(args: SelectSubset<T, AratoVideoAcessoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoVideoAcessoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AratoVideoAcesso.
+     * @param {AratoVideoAcessoUpsertArgs} args - Arguments to update or create a AratoVideoAcesso.
+     * @example
+     * // Update or create a AratoVideoAcesso
+     * const aratoVideoAcesso = await prisma.aratoVideoAcesso.upsert({
+     *   create: {
+     *     // ... data to create a AratoVideoAcesso
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AratoVideoAcesso we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AratoVideoAcessoUpsertArgs>(args: SelectSubset<T, AratoVideoAcessoUpsertArgs<ExtArgs>>): Prisma__AratoVideoAcessoClient<$Result.GetResult<Prisma.$AratoVideoAcessoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AratoVideoAcessos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoVideoAcessoCountArgs} args - Arguments to filter AratoVideoAcessos to count.
+     * @example
+     * // Count the number of AratoVideoAcessos
+     * const count = await prisma.aratoVideoAcesso.count({
+     *   where: {
+     *     // ... the filter for the AratoVideoAcessos we want to count
+     *   }
+     * })
+    **/
+    count<T extends AratoVideoAcessoCountArgs>(
+      args?: Subset<T, AratoVideoAcessoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AratoVideoAcessoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AratoVideoAcesso.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoVideoAcessoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AratoVideoAcessoAggregateArgs>(args: Subset<T, AratoVideoAcessoAggregateArgs>): Prisma.PrismaPromise<GetAratoVideoAcessoAggregateType<T>>
+
+    /**
+     * Group by AratoVideoAcesso.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoVideoAcessoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AratoVideoAcessoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AratoVideoAcessoGroupByArgs['orderBy'] }
+        : { orderBy?: AratoVideoAcessoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AratoVideoAcessoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAratoVideoAcessoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AratoVideoAcesso model
+   */
+  readonly fields: AratoVideoAcessoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AratoVideoAcesso.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AratoVideoAcessoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    oportunidade<T extends AratoOportunidadeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AratoOportunidadeDefaultArgs<ExtArgs>>): Prisma__AratoOportunidadeClient<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AratoVideoAcesso model
+   */
+  interface AratoVideoAcessoFieldRefs {
+    readonly id: FieldRef<"AratoVideoAcesso", 'String'>
+    readonly empresa_id: FieldRef<"AratoVideoAcesso", 'String'>
+    readonly oportunidade_id: FieldRef<"AratoVideoAcesso", 'String'>
+    readonly email: FieldRef<"AratoVideoAcesso", 'String'>
+    readonly segundos: FieldRef<"AratoVideoAcesso", 'Int[]'>
+    readonly ultimo_acesso: FieldRef<"AratoVideoAcesso", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AratoVideoAcesso findUnique
+   */
+  export type AratoVideoAcessoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoVideoAcesso
+     */
+    select?: AratoVideoAcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoVideoAcesso
+     */
+    omit?: AratoVideoAcessoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoVideoAcessoInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoVideoAcesso to fetch.
+     */
+    where: AratoVideoAcessoWhereUniqueInput
+  }
+
+  /**
+   * AratoVideoAcesso findUniqueOrThrow
+   */
+  export type AratoVideoAcessoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoVideoAcesso
+     */
+    select?: AratoVideoAcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoVideoAcesso
+     */
+    omit?: AratoVideoAcessoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoVideoAcessoInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoVideoAcesso to fetch.
+     */
+    where: AratoVideoAcessoWhereUniqueInput
+  }
+
+  /**
+   * AratoVideoAcesso findFirst
+   */
+  export type AratoVideoAcessoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoVideoAcesso
+     */
+    select?: AratoVideoAcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoVideoAcesso
+     */
+    omit?: AratoVideoAcessoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoVideoAcessoInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoVideoAcesso to fetch.
+     */
+    where?: AratoVideoAcessoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoVideoAcessos to fetch.
+     */
+    orderBy?: AratoVideoAcessoOrderByWithRelationInput | AratoVideoAcessoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AratoVideoAcessos.
+     */
+    cursor?: AratoVideoAcessoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoVideoAcessos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoVideoAcessos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoVideoAcessos.
+     */
+    distinct?: AratoVideoAcessoScalarFieldEnum | AratoVideoAcessoScalarFieldEnum[]
+  }
+
+  /**
+   * AratoVideoAcesso findFirstOrThrow
+   */
+  export type AratoVideoAcessoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoVideoAcesso
+     */
+    select?: AratoVideoAcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoVideoAcesso
+     */
+    omit?: AratoVideoAcessoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoVideoAcessoInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoVideoAcesso to fetch.
+     */
+    where?: AratoVideoAcessoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoVideoAcessos to fetch.
+     */
+    orderBy?: AratoVideoAcessoOrderByWithRelationInput | AratoVideoAcessoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AratoVideoAcessos.
+     */
+    cursor?: AratoVideoAcessoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoVideoAcessos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoVideoAcessos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoVideoAcessos.
+     */
+    distinct?: AratoVideoAcessoScalarFieldEnum | AratoVideoAcessoScalarFieldEnum[]
+  }
+
+  /**
+   * AratoVideoAcesso findMany
+   */
+  export type AratoVideoAcessoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoVideoAcesso
+     */
+    select?: AratoVideoAcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoVideoAcesso
+     */
+    omit?: AratoVideoAcessoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoVideoAcessoInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoVideoAcessos to fetch.
+     */
+    where?: AratoVideoAcessoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoVideoAcessos to fetch.
+     */
+    orderBy?: AratoVideoAcessoOrderByWithRelationInput | AratoVideoAcessoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AratoVideoAcessos.
+     */
+    cursor?: AratoVideoAcessoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoVideoAcessos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoVideoAcessos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoVideoAcessos.
+     */
+    distinct?: AratoVideoAcessoScalarFieldEnum | AratoVideoAcessoScalarFieldEnum[]
+  }
+
+  /**
+   * AratoVideoAcesso create
+   */
+  export type AratoVideoAcessoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoVideoAcesso
+     */
+    select?: AratoVideoAcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoVideoAcesso
+     */
+    omit?: AratoVideoAcessoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoVideoAcessoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AratoVideoAcesso.
+     */
+    data: XOR<AratoVideoAcessoCreateInput, AratoVideoAcessoUncheckedCreateInput>
+  }
+
+  /**
+   * AratoVideoAcesso createMany
+   */
+  export type AratoVideoAcessoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AratoVideoAcessos.
+     */
+    data: AratoVideoAcessoCreateManyInput | AratoVideoAcessoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AratoVideoAcesso createManyAndReturn
+   */
+  export type AratoVideoAcessoCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoVideoAcesso
+     */
+    select?: AratoVideoAcessoSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoVideoAcesso
+     */
+    omit?: AratoVideoAcessoOmit<ExtArgs> | null
+    /**
+     * The data used to create many AratoVideoAcessos.
+     */
+    data: AratoVideoAcessoCreateManyInput | AratoVideoAcessoCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoVideoAcessoIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AratoVideoAcesso update
+   */
+  export type AratoVideoAcessoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoVideoAcesso
+     */
+    select?: AratoVideoAcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoVideoAcesso
+     */
+    omit?: AratoVideoAcessoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoVideoAcessoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AratoVideoAcesso.
+     */
+    data: XOR<AratoVideoAcessoUpdateInput, AratoVideoAcessoUncheckedUpdateInput>
+    /**
+     * Choose, which AratoVideoAcesso to update.
+     */
+    where: AratoVideoAcessoWhereUniqueInput
+  }
+
+  /**
+   * AratoVideoAcesso updateMany
+   */
+  export type AratoVideoAcessoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AratoVideoAcessos.
+     */
+    data: XOR<AratoVideoAcessoUpdateManyMutationInput, AratoVideoAcessoUncheckedUpdateManyInput>
+    /**
+     * Filter which AratoVideoAcessos to update
+     */
+    where?: AratoVideoAcessoWhereInput
+    /**
+     * Limit how many AratoVideoAcessos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AratoVideoAcesso updateManyAndReturn
+   */
+  export type AratoVideoAcessoUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoVideoAcesso
+     */
+    select?: AratoVideoAcessoSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoVideoAcesso
+     */
+    omit?: AratoVideoAcessoOmit<ExtArgs> | null
+    /**
+     * The data used to update AratoVideoAcessos.
+     */
+    data: XOR<AratoVideoAcessoUpdateManyMutationInput, AratoVideoAcessoUncheckedUpdateManyInput>
+    /**
+     * Filter which AratoVideoAcessos to update
+     */
+    where?: AratoVideoAcessoWhereInput
+    /**
+     * Limit how many AratoVideoAcessos to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoVideoAcessoIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AratoVideoAcesso upsert
+   */
+  export type AratoVideoAcessoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoVideoAcesso
+     */
+    select?: AratoVideoAcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoVideoAcesso
+     */
+    omit?: AratoVideoAcessoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoVideoAcessoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AratoVideoAcesso to update in case it exists.
+     */
+    where: AratoVideoAcessoWhereUniqueInput
+    /**
+     * In case the AratoVideoAcesso found by the `where` argument doesn't exist, create a new AratoVideoAcesso with this data.
+     */
+    create: XOR<AratoVideoAcessoCreateInput, AratoVideoAcessoUncheckedCreateInput>
+    /**
+     * In case the AratoVideoAcesso was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AratoVideoAcessoUpdateInput, AratoVideoAcessoUncheckedUpdateInput>
+  }
+
+  /**
+   * AratoVideoAcesso delete
+   */
+  export type AratoVideoAcessoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoVideoAcesso
+     */
+    select?: AratoVideoAcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoVideoAcesso
+     */
+    omit?: AratoVideoAcessoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoVideoAcessoInclude<ExtArgs> | null
+    /**
+     * Filter which AratoVideoAcesso to delete.
+     */
+    where: AratoVideoAcessoWhereUniqueInput
+  }
+
+  /**
+   * AratoVideoAcesso deleteMany
+   */
+  export type AratoVideoAcessoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AratoVideoAcessos to delete
+     */
+    where?: AratoVideoAcessoWhereInput
+    /**
+     * Limit how many AratoVideoAcessos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AratoVideoAcesso without action
+   */
+  export type AratoVideoAcessoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoVideoAcesso
+     */
+    select?: AratoVideoAcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoVideoAcesso
+     */
+    omit?: AratoVideoAcessoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoVideoAcessoInclude<ExtArgs> | null
   }
 
 
@@ -107676,6 +108910,18 @@ export namespace Prisma {
   export type AratoDemonstracaoScalarFieldEnum = (typeof AratoDemonstracaoScalarFieldEnum)[keyof typeof AratoDemonstracaoScalarFieldEnum]
 
 
+  export const AratoVideoAcessoScalarFieldEnum: {
+    id: 'id',
+    empresa_id: 'empresa_id',
+    oportunidade_id: 'oportunidade_id',
+    email: 'email',
+    segundos: 'segundos',
+    ultimo_acesso: 'ultimo_acesso'
+  };
+
+  export type AratoVideoAcessoScalarFieldEnum = (typeof AratoVideoAcessoScalarFieldEnum)[keyof typeof AratoVideoAcessoScalarFieldEnum]
+
+
   export const AratoVideoDemonstracaoScalarFieldEnum: {
     empresa_id: 'empresa_id',
     topico: 'topico',
@@ -115016,6 +116262,7 @@ export namespace Prisma {
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
     propostas?: AratoPropostaListRelationFilter
     demonstracao?: XOR<AratoDemonstracaoNullableScalarRelationFilter, AratoDemonstracaoWhereInput> | null
+    acessos_video?: AratoVideoAcessoListRelationFilter
   }
 
   export type AratoOportunidadeOrderByWithRelationInput = {
@@ -115034,6 +116281,7 @@ export namespace Prisma {
     empresa?: EmpresaOrderByWithRelationInput
     propostas?: AratoPropostaOrderByRelationAggregateInput
     demonstracao?: AratoDemonstracaoOrderByWithRelationInput
+    acessos_video?: AratoVideoAcessoOrderByRelationAggregateInput
   }
 
   export type AratoOportunidadeWhereUniqueInput = Prisma.AtLeast<{
@@ -115056,6 +116304,7 @@ export namespace Prisma {
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
     propostas?: AratoPropostaListRelationFilter
     demonstracao?: XOR<AratoDemonstracaoNullableScalarRelationFilter, AratoDemonstracaoWhereInput> | null
+    acessos_video?: AratoVideoAcessoListRelationFilter
   }, "id" | "empresa_id_id">
 
   export type AratoOportunidadeOrderByWithAggregationInput = {
@@ -115175,6 +116424,69 @@ export namespace Prisma {
     telefone_implantador?: StringNullableWithAggregatesFilter<"AratoDemonstracao"> | string | null
     link_reuniao?: StringNullableWithAggregatesFilter<"AratoDemonstracao"> | string | null
     atualizado_em?: DateTimeWithAggregatesFilter<"AratoDemonstracao"> | Date | string
+  }
+
+  export type AratoVideoAcessoWhereInput = {
+    AND?: AratoVideoAcessoWhereInput | AratoVideoAcessoWhereInput[]
+    OR?: AratoVideoAcessoWhereInput[]
+    NOT?: AratoVideoAcessoWhereInput | AratoVideoAcessoWhereInput[]
+    id?: StringFilter<"AratoVideoAcesso"> | string
+    empresa_id?: StringFilter<"AratoVideoAcesso"> | string
+    oportunidade_id?: StringFilter<"AratoVideoAcesso"> | string
+    email?: StringFilter<"AratoVideoAcesso"> | string
+    segundos?: IntNullableListFilter<"AratoVideoAcesso">
+    ultimo_acesso?: DateTimeNullableFilter<"AratoVideoAcesso"> | Date | string | null
+    oportunidade?: XOR<AratoOportunidadeScalarRelationFilter, AratoOportunidadeWhereInput>
+  }
+
+  export type AratoVideoAcessoOrderByWithRelationInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    oportunidade_id?: SortOrder
+    email?: SortOrder
+    segundos?: SortOrder
+    ultimo_acesso?: SortOrderInput | SortOrder
+    oportunidade?: AratoOportunidadeOrderByWithRelationInput
+  }
+
+  export type AratoVideoAcessoWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    empresa_id_oportunidade_id_email?: AratoVideoAcessoEmpresa_idOportunidade_idEmailCompoundUniqueInput
+    AND?: AratoVideoAcessoWhereInput | AratoVideoAcessoWhereInput[]
+    OR?: AratoVideoAcessoWhereInput[]
+    NOT?: AratoVideoAcessoWhereInput | AratoVideoAcessoWhereInput[]
+    empresa_id?: StringFilter<"AratoVideoAcesso"> | string
+    oportunidade_id?: StringFilter<"AratoVideoAcesso"> | string
+    email?: StringFilter<"AratoVideoAcesso"> | string
+    segundos?: IntNullableListFilter<"AratoVideoAcesso">
+    ultimo_acesso?: DateTimeNullableFilter<"AratoVideoAcesso"> | Date | string | null
+    oportunidade?: XOR<AratoOportunidadeScalarRelationFilter, AratoOportunidadeWhereInput>
+  }, "id" | "empresa_id_oportunidade_id_email">
+
+  export type AratoVideoAcessoOrderByWithAggregationInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    oportunidade_id?: SortOrder
+    email?: SortOrder
+    segundos?: SortOrder
+    ultimo_acesso?: SortOrderInput | SortOrder
+    _count?: AratoVideoAcessoCountOrderByAggregateInput
+    _avg?: AratoVideoAcessoAvgOrderByAggregateInput
+    _max?: AratoVideoAcessoMaxOrderByAggregateInput
+    _min?: AratoVideoAcessoMinOrderByAggregateInput
+    _sum?: AratoVideoAcessoSumOrderByAggregateInput
+  }
+
+  export type AratoVideoAcessoScalarWhereWithAggregatesInput = {
+    AND?: AratoVideoAcessoScalarWhereWithAggregatesInput | AratoVideoAcessoScalarWhereWithAggregatesInput[]
+    OR?: AratoVideoAcessoScalarWhereWithAggregatesInput[]
+    NOT?: AratoVideoAcessoScalarWhereWithAggregatesInput | AratoVideoAcessoScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AratoVideoAcesso"> | string
+    empresa_id?: StringWithAggregatesFilter<"AratoVideoAcesso"> | string
+    oportunidade_id?: StringWithAggregatesFilter<"AratoVideoAcesso"> | string
+    email?: StringWithAggregatesFilter<"AratoVideoAcesso"> | string
+    segundos?: IntNullableListFilter<"AratoVideoAcesso">
+    ultimo_acesso?: DateTimeNullableWithAggregatesFilter<"AratoVideoAcesso"> | Date | string | null
   }
 
   export type AratoVideoDemonstracaoWhereInput = {
@@ -123023,6 +124335,7 @@ export namespace Prisma {
     empresa: EmpresaCreateNestedOneWithoutArato_oportunidadesInput
     propostas?: AratoPropostaCreateNestedManyWithoutOportunidadeInput
     demonstracao?: AratoDemonstracaoCreateNestedOneWithoutOportunidadeInput
+    acessos_video?: AratoVideoAcessoCreateNestedManyWithoutOportunidadeInput
   }
 
   export type AratoOportunidadeUncheckedCreateInput = {
@@ -123040,6 +124353,7 @@ export namespace Prisma {
     criado_em?: Date | string
     propostas?: AratoPropostaUncheckedCreateNestedManyWithoutOportunidadeInput
     demonstracao?: AratoDemonstracaoUncheckedCreateNestedOneWithoutOportunidadeInput
+    acessos_video?: AratoVideoAcessoUncheckedCreateNestedManyWithoutOportunidadeInput
   }
 
   export type AratoOportunidadeUpdateInput = {
@@ -123057,6 +124371,7 @@ export namespace Prisma {
     empresa?: EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput
     propostas?: AratoPropostaUpdateManyWithoutOportunidadeNestedInput
     demonstracao?: AratoDemonstracaoUpdateOneWithoutOportunidadeNestedInput
+    acessos_video?: AratoVideoAcessoUpdateManyWithoutOportunidadeNestedInput
   }
 
   export type AratoOportunidadeUncheckedUpdateInput = {
@@ -123074,6 +124389,7 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     propostas?: AratoPropostaUncheckedUpdateManyWithoutOportunidadeNestedInput
     demonstracao?: AratoDemonstracaoUncheckedUpdateOneWithoutOportunidadeNestedInput
+    acessos_video?: AratoVideoAcessoUncheckedUpdateManyWithoutOportunidadeNestedInput
   }
 
   export type AratoOportunidadeCreateManyInput = {
@@ -123205,6 +124521,65 @@ export namespace Prisma {
     telefone_implantador?: NullableStringFieldUpdateOperationsInput | string | null
     link_reuniao?: NullableStringFieldUpdateOperationsInput | string | null
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoVideoAcessoCreateInput = {
+    id?: string
+    email: string
+    segundos?: AratoVideoAcessoCreatesegundosInput | number[]
+    ultimo_acesso?: Date | string | null
+    oportunidade: AratoOportunidadeCreateNestedOneWithoutAcessos_videoInput
+  }
+
+  export type AratoVideoAcessoUncheckedCreateInput = {
+    id?: string
+    empresa_id: string
+    oportunidade_id: string
+    email: string
+    segundos?: AratoVideoAcessoCreatesegundosInput | number[]
+    ultimo_acesso?: Date | string | null
+  }
+
+  export type AratoVideoAcessoUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    segundos?: AratoVideoAcessoUpdatesegundosInput | number[]
+    ultimo_acesso?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    oportunidade?: AratoOportunidadeUpdateOneRequiredWithoutAcessos_videoNestedInput
+  }
+
+  export type AratoVideoAcessoUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    oportunidade_id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    segundos?: AratoVideoAcessoUpdatesegundosInput | number[]
+    ultimo_acesso?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AratoVideoAcessoCreateManyInput = {
+    id?: string
+    empresa_id: string
+    oportunidade_id: string
+    email: string
+    segundos?: AratoVideoAcessoCreatesegundosInput | number[]
+    ultimo_acesso?: Date | string | null
+  }
+
+  export type AratoVideoAcessoUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    segundos?: AratoVideoAcessoUpdatesegundosInput | number[]
+    ultimo_acesso?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AratoVideoAcessoUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    oportunidade_id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    segundos?: AratoVideoAcessoUpdatesegundosInput | number[]
+    ultimo_acesso?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type AratoVideoDemonstracaoCreateInput = {
@@ -128901,6 +130276,16 @@ export namespace Prisma {
     isNot?: AratoDemonstracaoWhereInput | null
   }
 
+  export type AratoVideoAcessoListRelationFilter = {
+    every?: AratoVideoAcessoWhereInput
+    some?: AratoVideoAcessoWhereInput
+    none?: AratoVideoAcessoWhereInput
+  }
+
+  export type AratoVideoAcessoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type AratoOportunidadeEmpresa_idIdCompoundUniqueInput = {
     empresa_id: string
     id: string
@@ -129046,6 +130431,53 @@ export namespace Prisma {
 
   export type AratoDemonstracaoSumOrderByAggregateInput = {
     duracao_minutos?: SortOrder
+  }
+
+  export type IntNullableListFilter<$PrismaModel = never> = {
+    equals?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    has?: number | IntFieldRefInput<$PrismaModel> | null
+    hasEvery?: number[] | ListIntFieldRefInput<$PrismaModel>
+    hasSome?: number[] | ListIntFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type AratoVideoAcessoEmpresa_idOportunidade_idEmailCompoundUniqueInput = {
+    empresa_id: string
+    oportunidade_id: string
+    email: string
+  }
+
+  export type AratoVideoAcessoCountOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    oportunidade_id?: SortOrder
+    email?: SortOrder
+    segundos?: SortOrder
+    ultimo_acesso?: SortOrder
+  }
+
+  export type AratoVideoAcessoAvgOrderByAggregateInput = {
+    segundos?: SortOrder
+  }
+
+  export type AratoVideoAcessoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    oportunidade_id?: SortOrder
+    email?: SortOrder
+    ultimo_acesso?: SortOrder
+  }
+
+  export type AratoVideoAcessoMinOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    oportunidade_id?: SortOrder
+    email?: SortOrder
+    ultimo_acesso?: SortOrder
+  }
+
+  export type AratoVideoAcessoSumOrderByAggregateInput = {
+    segundos?: SortOrder
   }
 
   export type AratoVideoDemonstracaoEmpresa_idTopicoCompoundUniqueInput = {
@@ -137859,6 +139291,13 @@ export namespace Prisma {
     connect?: AratoDemonstracaoWhereUniqueInput
   }
 
+  export type AratoVideoAcessoCreateNestedManyWithoutOportunidadeInput = {
+    create?: XOR<AratoVideoAcessoCreateWithoutOportunidadeInput, AratoVideoAcessoUncheckedCreateWithoutOportunidadeInput> | AratoVideoAcessoCreateWithoutOportunidadeInput[] | AratoVideoAcessoUncheckedCreateWithoutOportunidadeInput[]
+    connectOrCreate?: AratoVideoAcessoCreateOrConnectWithoutOportunidadeInput | AratoVideoAcessoCreateOrConnectWithoutOportunidadeInput[]
+    createMany?: AratoVideoAcessoCreateManyOportunidadeInputEnvelope
+    connect?: AratoVideoAcessoWhereUniqueInput | AratoVideoAcessoWhereUniqueInput[]
+  }
+
   export type AratoPropostaUncheckedCreateNestedManyWithoutOportunidadeInput = {
     create?: XOR<AratoPropostaCreateWithoutOportunidadeInput, AratoPropostaUncheckedCreateWithoutOportunidadeInput> | AratoPropostaCreateWithoutOportunidadeInput[] | AratoPropostaUncheckedCreateWithoutOportunidadeInput[]
     connectOrCreate?: AratoPropostaCreateOrConnectWithoutOportunidadeInput | AratoPropostaCreateOrConnectWithoutOportunidadeInput[]
@@ -137870,6 +139309,13 @@ export namespace Prisma {
     create?: XOR<AratoDemonstracaoCreateWithoutOportunidadeInput, AratoDemonstracaoUncheckedCreateWithoutOportunidadeInput>
     connectOrCreate?: AratoDemonstracaoCreateOrConnectWithoutOportunidadeInput
     connect?: AratoDemonstracaoWhereUniqueInput
+  }
+
+  export type AratoVideoAcessoUncheckedCreateNestedManyWithoutOportunidadeInput = {
+    create?: XOR<AratoVideoAcessoCreateWithoutOportunidadeInput, AratoVideoAcessoUncheckedCreateWithoutOportunidadeInput> | AratoVideoAcessoCreateWithoutOportunidadeInput[] | AratoVideoAcessoUncheckedCreateWithoutOportunidadeInput[]
+    connectOrCreate?: AratoVideoAcessoCreateOrConnectWithoutOportunidadeInput | AratoVideoAcessoCreateOrConnectWithoutOportunidadeInput[]
+    createMany?: AratoVideoAcessoCreateManyOportunidadeInputEnvelope
+    connect?: AratoVideoAcessoWhereUniqueInput | AratoVideoAcessoWhereUniqueInput[]
   }
 
   export type EnumAratoInteresseFieldUpdateOperationsInput = {
@@ -137920,6 +139366,20 @@ export namespace Prisma {
     update?: XOR<XOR<AratoDemonstracaoUpdateToOneWithWhereWithoutOportunidadeInput, AratoDemonstracaoUpdateWithoutOportunidadeInput>, AratoDemonstracaoUncheckedUpdateWithoutOportunidadeInput>
   }
 
+  export type AratoVideoAcessoUpdateManyWithoutOportunidadeNestedInput = {
+    create?: XOR<AratoVideoAcessoCreateWithoutOportunidadeInput, AratoVideoAcessoUncheckedCreateWithoutOportunidadeInput> | AratoVideoAcessoCreateWithoutOportunidadeInput[] | AratoVideoAcessoUncheckedCreateWithoutOportunidadeInput[]
+    connectOrCreate?: AratoVideoAcessoCreateOrConnectWithoutOportunidadeInput | AratoVideoAcessoCreateOrConnectWithoutOportunidadeInput[]
+    upsert?: AratoVideoAcessoUpsertWithWhereUniqueWithoutOportunidadeInput | AratoVideoAcessoUpsertWithWhereUniqueWithoutOportunidadeInput[]
+    createMany?: AratoVideoAcessoCreateManyOportunidadeInputEnvelope
+    set?: AratoVideoAcessoWhereUniqueInput | AratoVideoAcessoWhereUniqueInput[]
+    disconnect?: AratoVideoAcessoWhereUniqueInput | AratoVideoAcessoWhereUniqueInput[]
+    delete?: AratoVideoAcessoWhereUniqueInput | AratoVideoAcessoWhereUniqueInput[]
+    connect?: AratoVideoAcessoWhereUniqueInput | AratoVideoAcessoWhereUniqueInput[]
+    update?: AratoVideoAcessoUpdateWithWhereUniqueWithoutOportunidadeInput | AratoVideoAcessoUpdateWithWhereUniqueWithoutOportunidadeInput[]
+    updateMany?: AratoVideoAcessoUpdateManyWithWhereWithoutOportunidadeInput | AratoVideoAcessoUpdateManyWithWhereWithoutOportunidadeInput[]
+    deleteMany?: AratoVideoAcessoScalarWhereInput | AratoVideoAcessoScalarWhereInput[]
+  }
+
   export type AratoPropostaUncheckedUpdateManyWithoutOportunidadeNestedInput = {
     create?: XOR<AratoPropostaCreateWithoutOportunidadeInput, AratoPropostaUncheckedCreateWithoutOportunidadeInput> | AratoPropostaCreateWithoutOportunidadeInput[] | AratoPropostaUncheckedCreateWithoutOportunidadeInput[]
     connectOrCreate?: AratoPropostaCreateOrConnectWithoutOportunidadeInput | AratoPropostaCreateOrConnectWithoutOportunidadeInput[]
@@ -137944,6 +139404,20 @@ export namespace Prisma {
     update?: XOR<XOR<AratoDemonstracaoUpdateToOneWithWhereWithoutOportunidadeInput, AratoDemonstracaoUpdateWithoutOportunidadeInput>, AratoDemonstracaoUncheckedUpdateWithoutOportunidadeInput>
   }
 
+  export type AratoVideoAcessoUncheckedUpdateManyWithoutOportunidadeNestedInput = {
+    create?: XOR<AratoVideoAcessoCreateWithoutOportunidadeInput, AratoVideoAcessoUncheckedCreateWithoutOportunidadeInput> | AratoVideoAcessoCreateWithoutOportunidadeInput[] | AratoVideoAcessoUncheckedCreateWithoutOportunidadeInput[]
+    connectOrCreate?: AratoVideoAcessoCreateOrConnectWithoutOportunidadeInput | AratoVideoAcessoCreateOrConnectWithoutOportunidadeInput[]
+    upsert?: AratoVideoAcessoUpsertWithWhereUniqueWithoutOportunidadeInput | AratoVideoAcessoUpsertWithWhereUniqueWithoutOportunidadeInput[]
+    createMany?: AratoVideoAcessoCreateManyOportunidadeInputEnvelope
+    set?: AratoVideoAcessoWhereUniqueInput | AratoVideoAcessoWhereUniqueInput[]
+    disconnect?: AratoVideoAcessoWhereUniqueInput | AratoVideoAcessoWhereUniqueInput[]
+    delete?: AratoVideoAcessoWhereUniqueInput | AratoVideoAcessoWhereUniqueInput[]
+    connect?: AratoVideoAcessoWhereUniqueInput | AratoVideoAcessoWhereUniqueInput[]
+    update?: AratoVideoAcessoUpdateWithWhereUniqueWithoutOportunidadeInput | AratoVideoAcessoUpdateWithWhereUniqueWithoutOportunidadeInput[]
+    updateMany?: AratoVideoAcessoUpdateManyWithWhereWithoutOportunidadeInput | AratoVideoAcessoUpdateManyWithWhereWithoutOportunidadeInput[]
+    deleteMany?: AratoVideoAcessoScalarWhereInput | AratoVideoAcessoScalarWhereInput[]
+  }
+
   export type AratoOportunidadeCreateNestedOneWithoutDemonstracaoInput = {
     create?: XOR<AratoOportunidadeCreateWithoutDemonstracaoInput, AratoOportunidadeUncheckedCreateWithoutDemonstracaoInput>
     connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutDemonstracaoInput
@@ -137956,6 +139430,29 @@ export namespace Prisma {
     upsert?: AratoOportunidadeUpsertWithoutDemonstracaoInput
     connect?: AratoOportunidadeWhereUniqueInput
     update?: XOR<XOR<AratoOportunidadeUpdateToOneWithWhereWithoutDemonstracaoInput, AratoOportunidadeUpdateWithoutDemonstracaoInput>, AratoOportunidadeUncheckedUpdateWithoutDemonstracaoInput>
+  }
+
+  export type AratoVideoAcessoCreatesegundosInput = {
+    set: number[]
+  }
+
+  export type AratoOportunidadeCreateNestedOneWithoutAcessos_videoInput = {
+    create?: XOR<AratoOportunidadeCreateWithoutAcessos_videoInput, AratoOportunidadeUncheckedCreateWithoutAcessos_videoInput>
+    connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutAcessos_videoInput
+    connect?: AratoOportunidadeWhereUniqueInput
+  }
+
+  export type AratoVideoAcessoUpdatesegundosInput = {
+    set?: number[]
+    push?: number | number[]
+  }
+
+  export type AratoOportunidadeUpdateOneRequiredWithoutAcessos_videoNestedInput = {
+    create?: XOR<AratoOportunidadeCreateWithoutAcessos_videoInput, AratoOportunidadeUncheckedCreateWithoutAcessos_videoInput>
+    connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutAcessos_videoInput
+    upsert?: AratoOportunidadeUpsertWithoutAcessos_videoInput
+    connect?: AratoOportunidadeWhereUniqueInput
+    update?: XOR<XOR<AratoOportunidadeUpdateToOneWithWhereWithoutAcessos_videoInput, AratoOportunidadeUpdateWithoutAcessos_videoInput>, AratoOportunidadeUncheckedUpdateWithoutAcessos_videoInput>
   }
 
   export type EmpresaCreateNestedOneWithoutArato_videos_demonstracaoInput = {
@@ -139320,6 +140817,7 @@ export namespace Prisma {
     criado_em?: Date | string
     propostas?: AratoPropostaCreateNestedManyWithoutOportunidadeInput
     demonstracao?: AratoDemonstracaoCreateNestedOneWithoutOportunidadeInput
+    acessos_video?: AratoVideoAcessoCreateNestedManyWithoutOportunidadeInput
   }
 
   export type AratoOportunidadeUncheckedCreateWithoutEmpresaInput = {
@@ -139336,6 +140834,7 @@ export namespace Prisma {
     criado_em?: Date | string
     propostas?: AratoPropostaUncheckedCreateNestedManyWithoutOportunidadeInput
     demonstracao?: AratoDemonstracaoUncheckedCreateNestedOneWithoutOportunidadeInput
+    acessos_video?: AratoVideoAcessoUncheckedCreateNestedManyWithoutOportunidadeInput
   }
 
   export type AratoOportunidadeCreateOrConnectWithoutEmpresaInput = {
@@ -171616,6 +173115,30 @@ export namespace Prisma {
     create: XOR<AratoDemonstracaoCreateWithoutOportunidadeInput, AratoDemonstracaoUncheckedCreateWithoutOportunidadeInput>
   }
 
+  export type AratoVideoAcessoCreateWithoutOportunidadeInput = {
+    id?: string
+    email: string
+    segundos?: AratoVideoAcessoCreatesegundosInput | number[]
+    ultimo_acesso?: Date | string | null
+  }
+
+  export type AratoVideoAcessoUncheckedCreateWithoutOportunidadeInput = {
+    id?: string
+    email: string
+    segundos?: AratoVideoAcessoCreatesegundosInput | number[]
+    ultimo_acesso?: Date | string | null
+  }
+
+  export type AratoVideoAcessoCreateOrConnectWithoutOportunidadeInput = {
+    where: AratoVideoAcessoWhereUniqueInput
+    create: XOR<AratoVideoAcessoCreateWithoutOportunidadeInput, AratoVideoAcessoUncheckedCreateWithoutOportunidadeInput>
+  }
+
+  export type AratoVideoAcessoCreateManyOportunidadeInputEnvelope = {
+    data: AratoVideoAcessoCreateManyOportunidadeInput | AratoVideoAcessoCreateManyOportunidadeInput[]
+    skipDuplicates?: boolean
+  }
+
   export type EmpresaUpsertWithoutArato_oportunidadesInput = {
     update: XOR<EmpresaUpdateWithoutArato_oportunidadesInput, EmpresaUncheckedUpdateWithoutArato_oportunidadesInput>
     create: XOR<EmpresaCreateWithoutArato_oportunidadesInput, EmpresaUncheckedCreateWithoutArato_oportunidadesInput>
@@ -171788,6 +173311,34 @@ export namespace Prisma {
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AratoVideoAcessoUpsertWithWhereUniqueWithoutOportunidadeInput = {
+    where: AratoVideoAcessoWhereUniqueInput
+    update: XOR<AratoVideoAcessoUpdateWithoutOportunidadeInput, AratoVideoAcessoUncheckedUpdateWithoutOportunidadeInput>
+    create: XOR<AratoVideoAcessoCreateWithoutOportunidadeInput, AratoVideoAcessoUncheckedCreateWithoutOportunidadeInput>
+  }
+
+  export type AratoVideoAcessoUpdateWithWhereUniqueWithoutOportunidadeInput = {
+    where: AratoVideoAcessoWhereUniqueInput
+    data: XOR<AratoVideoAcessoUpdateWithoutOportunidadeInput, AratoVideoAcessoUncheckedUpdateWithoutOportunidadeInput>
+  }
+
+  export type AratoVideoAcessoUpdateManyWithWhereWithoutOportunidadeInput = {
+    where: AratoVideoAcessoScalarWhereInput
+    data: XOR<AratoVideoAcessoUpdateManyMutationInput, AratoVideoAcessoUncheckedUpdateManyWithoutOportunidadeInput>
+  }
+
+  export type AratoVideoAcessoScalarWhereInput = {
+    AND?: AratoVideoAcessoScalarWhereInput | AratoVideoAcessoScalarWhereInput[]
+    OR?: AratoVideoAcessoScalarWhereInput[]
+    NOT?: AratoVideoAcessoScalarWhereInput | AratoVideoAcessoScalarWhereInput[]
+    id?: StringFilter<"AratoVideoAcesso"> | string
+    empresa_id?: StringFilter<"AratoVideoAcesso"> | string
+    oportunidade_id?: StringFilter<"AratoVideoAcesso"> | string
+    email?: StringFilter<"AratoVideoAcesso"> | string
+    segundos?: IntNullableListFilter<"AratoVideoAcesso">
+    ultimo_acesso?: DateTimeNullableFilter<"AratoVideoAcesso"> | Date | string | null
+  }
+
   export type AratoOportunidadeCreateWithoutDemonstracaoInput = {
     id: string
     interesse: $Enums.AratoInteresse
@@ -171802,6 +173353,7 @@ export namespace Prisma {
     criado_em?: Date | string
     empresa: EmpresaCreateNestedOneWithoutArato_oportunidadesInput
     propostas?: AratoPropostaCreateNestedManyWithoutOportunidadeInput
+    acessos_video?: AratoVideoAcessoCreateNestedManyWithoutOportunidadeInput
   }
 
   export type AratoOportunidadeUncheckedCreateWithoutDemonstracaoInput = {
@@ -171818,6 +173370,7 @@ export namespace Prisma {
     telefone?: string | null
     criado_em?: Date | string
     propostas?: AratoPropostaUncheckedCreateNestedManyWithoutOportunidadeInput
+    acessos_video?: AratoVideoAcessoUncheckedCreateNestedManyWithoutOportunidadeInput
   }
 
   export type AratoOportunidadeCreateOrConnectWithoutDemonstracaoInput = {
@@ -171850,6 +173403,7 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     empresa?: EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput
     propostas?: AratoPropostaUpdateManyWithoutOportunidadeNestedInput
+    acessos_video?: AratoVideoAcessoUpdateManyWithoutOportunidadeNestedInput
   }
 
   export type AratoOportunidadeUncheckedUpdateWithoutDemonstracaoInput = {
@@ -171866,6 +173420,91 @@ export namespace Prisma {
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     propostas?: AratoPropostaUncheckedUpdateManyWithoutOportunidadeNestedInput
+    acessos_video?: AratoVideoAcessoUncheckedUpdateManyWithoutOportunidadeNestedInput
+  }
+
+  export type AratoOportunidadeCreateWithoutAcessos_videoInput = {
+    id: string
+    interesse: $Enums.AratoInteresse
+    fase?: $Enums.AratoFaseCrm
+    origem?: $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: $Enums.AratoModalidadeDemonstracao | null
+    conta_arato_id?: string | null
+    nome: string
+    fazenda?: string | null
+    email?: string | null
+    telefone?: string | null
+    criado_em?: Date | string
+    empresa: EmpresaCreateNestedOneWithoutArato_oportunidadesInput
+    propostas?: AratoPropostaCreateNestedManyWithoutOportunidadeInput
+    demonstracao?: AratoDemonstracaoCreateNestedOneWithoutOportunidadeInput
+  }
+
+  export type AratoOportunidadeUncheckedCreateWithoutAcessos_videoInput = {
+    id: string
+    empresa_id: string
+    interesse: $Enums.AratoInteresse
+    fase?: $Enums.AratoFaseCrm
+    origem?: $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: $Enums.AratoModalidadeDemonstracao | null
+    conta_arato_id?: string | null
+    nome: string
+    fazenda?: string | null
+    email?: string | null
+    telefone?: string | null
+    criado_em?: Date | string
+    propostas?: AratoPropostaUncheckedCreateNestedManyWithoutOportunidadeInput
+    demonstracao?: AratoDemonstracaoUncheckedCreateNestedOneWithoutOportunidadeInput
+  }
+
+  export type AratoOportunidadeCreateOrConnectWithoutAcessos_videoInput = {
+    where: AratoOportunidadeWhereUniqueInput
+    create: XOR<AratoOportunidadeCreateWithoutAcessos_videoInput, AratoOportunidadeUncheckedCreateWithoutAcessos_videoInput>
+  }
+
+  export type AratoOportunidadeUpsertWithoutAcessos_videoInput = {
+    update: XOR<AratoOportunidadeUpdateWithoutAcessos_videoInput, AratoOportunidadeUncheckedUpdateWithoutAcessos_videoInput>
+    create: XOR<AratoOportunidadeCreateWithoutAcessos_videoInput, AratoOportunidadeUncheckedCreateWithoutAcessos_videoInput>
+    where?: AratoOportunidadeWhereInput
+  }
+
+  export type AratoOportunidadeUpdateToOneWithWhereWithoutAcessos_videoInput = {
+    where?: AratoOportunidadeWhereInput
+    data: XOR<AratoOportunidadeUpdateWithoutAcessos_videoInput, AratoOportunidadeUncheckedUpdateWithoutAcessos_videoInput>
+  }
+
+  export type AratoOportunidadeUpdateWithoutAcessos_videoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    fazenda?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    empresa?: EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput
+    propostas?: AratoPropostaUpdateManyWithoutOportunidadeNestedInput
+    demonstracao?: AratoDemonstracaoUpdateOneWithoutOportunidadeNestedInput
+  }
+
+  export type AratoOportunidadeUncheckedUpdateWithoutAcessos_videoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    fazenda?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    propostas?: AratoPropostaUncheckedUpdateManyWithoutOportunidadeNestedInput
+    demonstracao?: AratoDemonstracaoUncheckedUpdateOneWithoutOportunidadeNestedInput
   }
 
   export type EmpresaCreateWithoutArato_videos_demonstracaoInput = {
@@ -172239,6 +173878,7 @@ export namespace Prisma {
     criado_em?: Date | string
     empresa: EmpresaCreateNestedOneWithoutArato_oportunidadesInput
     demonstracao?: AratoDemonstracaoCreateNestedOneWithoutOportunidadeInput
+    acessos_video?: AratoVideoAcessoCreateNestedManyWithoutOportunidadeInput
   }
 
   export type AratoOportunidadeUncheckedCreateWithoutPropostasInput = {
@@ -172255,6 +173895,7 @@ export namespace Prisma {
     telefone?: string | null
     criado_em?: Date | string
     demonstracao?: AratoDemonstracaoUncheckedCreateNestedOneWithoutOportunidadeInput
+    acessos_video?: AratoVideoAcessoUncheckedCreateNestedManyWithoutOportunidadeInput
   }
 
   export type AratoOportunidadeCreateOrConnectWithoutPropostasInput = {
@@ -172494,6 +174135,7 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     empresa?: EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput
     demonstracao?: AratoDemonstracaoUpdateOneWithoutOportunidadeNestedInput
+    acessos_video?: AratoVideoAcessoUpdateManyWithoutOportunidadeNestedInput
   }
 
   export type AratoOportunidadeUncheckedUpdateWithoutPropostasInput = {
@@ -172510,6 +174152,7 @@ export namespace Prisma {
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     demonstracao?: AratoDemonstracaoUncheckedUpdateOneWithoutOportunidadeNestedInput
+    acessos_video?: AratoVideoAcessoUncheckedUpdateManyWithoutOportunidadeNestedInput
   }
 
   export type AratoContratoUpsertWithoutPropostaInput = {
@@ -174747,6 +176390,7 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     propostas?: AratoPropostaUpdateManyWithoutOportunidadeNestedInput
     demonstracao?: AratoDemonstracaoUpdateOneWithoutOportunidadeNestedInput
+    acessos_video?: AratoVideoAcessoUpdateManyWithoutOportunidadeNestedInput
   }
 
   export type AratoOportunidadeUncheckedUpdateWithoutEmpresaInput = {
@@ -174763,6 +176407,7 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     propostas?: AratoPropostaUncheckedUpdateManyWithoutOportunidadeNestedInput
     demonstracao?: AratoDemonstracaoUncheckedUpdateOneWithoutOportunidadeNestedInput
+    acessos_video?: AratoVideoAcessoUncheckedUpdateManyWithoutOportunidadeNestedInput
   }
 
   export type AratoOportunidadeUncheckedUpdateManyWithoutEmpresaInput = {
@@ -183065,6 +184710,13 @@ export namespace Prisma {
     atualizado_em?: Date | string
   }
 
+  export type AratoVideoAcessoCreateManyOportunidadeInput = {
+    id?: string
+    email: string
+    segundos?: AratoVideoAcessoCreatesegundosInput | number[]
+    ultimo_acesso?: Date | string | null
+  }
+
   export type AratoPropostaUpdateWithoutOportunidadeInput = {
     id?: StringFieldUpdateOperationsInput | string
     pacote_id?: StringFieldUpdateOperationsInput | string
@@ -183120,6 +184772,27 @@ export namespace Prisma {
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoVideoAcessoUpdateWithoutOportunidadeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    segundos?: AratoVideoAcessoUpdatesegundosInput | number[]
+    ultimo_acesso?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AratoVideoAcessoUncheckedUpdateWithoutOportunidadeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    segundos?: AratoVideoAcessoUpdatesegundosInput | number[]
+    ultimo_acesso?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AratoVideoAcessoUncheckedUpdateManyWithoutOportunidadeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    segundos?: AratoVideoAcessoUpdatesegundosInput | number[]
+    ultimo_acesso?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type AratoTituloFinanceiroCreateManyContratoInput = {

@@ -5,6 +5,7 @@ import {
   exibirHorarioDemonstracao, horarioParaFormulario, linkWhatsappDemonstracao,
   nomesModalidadesDemonstracao,
 } from "@/lib/arato/demonstracao";
+import { percentualApresentacao } from "@/lib/arato/video-apresentacao";
 import { idLeadArato } from "@/lib/arato/demonstracao-validacao";
 import { exigirAcessoArato } from "@/lib/arato/empresa";
 import { prisma } from "@/lib/prisma";
@@ -20,7 +21,10 @@ export default async function DemonstracaoLead({ params }: { params: Promise<{ i
   const [lead, video] = await Promise.all([
     prisma.aratoOportunidade.findUnique({
       where: { empresa_id_id: { empresa_id: empresa.id, id } },
-      select: { nome: true, fazenda: true, telefone: true, preferencia_demonstracao: true, demonstracao: true },
+      select: {
+        nome: true, fazenda: true, telefone: true, preferencia_demonstracao: true, demonstracao: true,
+        acessos_video: { select: { id: true, email: true, segundos: true, ultimo_acesso: true }, orderBy: { email: "asc" } },
+      },
     }),
     prisma.aratoVideoDemonstracao.findUnique({
       where: { empresa_id_topico: { empresa_id: empresa.id, topico: "geral" } },
@@ -78,6 +82,23 @@ export default async function DemonstracaoLead({ params }: { params: Promise<{ i
             {contato && <a href={contato} target="_blank" rel="noopener noreferrer" className={`mt-2 ${linkAcao}`}>Abrir mensagem de primeiro contato</a>}
             {agenda?.contato_em && <p className="mt-2 text-sm text-[#496278]">Contato registrado em {exibirHorarioDemonstracao(agenda.contato_em)}.</p>}
           </div>
+          {lead.acessos_video.length > 0 && (
+            <div className="border-t border-[#dce6ef] pt-4">
+              <h2 className="font-semibold">Visualização da apresentação</h2>
+              <ul className="mt-2 space-y-2 text-sm text-[#496278]">
+                {lead.acessos_video.map(acesso => {
+                  const percentual = percentualApresentacao(acesso.segundos.length);
+                  return (
+                    <li key={acesso.id}>
+                      <p className="break-all">{acesso.email}</p>
+                      <p>{percentual === 100 ? "Concluída · 100%" : acesso.segundos.length ? `Assistindo · ${percentual}%` : "Aguardando reprodução"}</p>
+                      {acesso.ultimo_acesso && <p>Última reprodução · {exibirHorarioDemonstracao(acesso.ultimo_acesso)} (Cuiabá)</p>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
           <div className="border-t border-[#dce6ef] pt-4">
             <h2 className="font-semibold">Convite</h2>
             {inicio && agenda.modalidade ? (

@@ -31,6 +31,8 @@ Em **CRM → Leads por origem**, a equipe pode comparar a quantidade e a partici
 
 ## Contato e demonstrações
 
+O pedido de demonstração em vídeo solicita um e-mail para enviar o link individual reutilizável. A equipe encontra o percentual e a última reprodução em **CRM → Demonstração → Visualização da apresentação**. O player registra trechos reproduzidos, acumulados por e-mail entre sessões, sem contar trechos pulados. Um link encaminhado mantém a atribuição ao e-mail original. O envio usa o remetente do Arato e, enquanto ele não for configurado, usa a integração Resend da Raccolto. A migração `20261209000002_gestao_arato_acessos_video` cria os registros de acesso.
+
 No formulário do site, o lead pode assistir ao vídeo ou solicitar uma demonstração com um consultor. O CRM exibe a preferência no quadro e na lista, mantém o lead em **Lead recebido** e sugere o tipo de atendimento ao abrir **Demonstração**. Um novo pedido com o mesmo WhatsApp atualiza a preferência na oportunidade existente e preserva a fase e o agendamento. A equipe combina o horário pelo WhatsApp. A migração `20261209000001_gestao_arato_preferencia_demonstracao` deve ser aplicada ao publicar o CRM.
 
 A migração `20261204000002_gestao_arato_demonstracoes` cria a agenda e o catálogo próprios. No quadro ou na lista do CRM, abra **Demonstração** no lead. Abra a mensagem de primeiro contato no WhatsApp e registre o contato após conversar com o lead.

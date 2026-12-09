@@ -1116,6 +1116,15 @@ exports.Prisma.AratoDemonstracaoScalarFieldEnum = {
   atualizado_em: 'atualizado_em'
 };
 
+exports.Prisma.AratoVideoAcessoScalarFieldEnum = {
+  id: 'id',
+  empresa_id: 'empresa_id',
+  oportunidade_id: 'oportunidade_id',
+  email: 'email',
+  segundos: 'segundos',
+  ultimo_acesso: 'ultimo_acesso'
+};
+
 exports.Prisma.AratoVideoDemonstracaoScalarFieldEnum = {
   empresa_id: 'empresa_id',
   topico: 'topico',
@@ -1520,6 +1529,7 @@ exports.Prisma.ModelName = {
   PortalAlunoConvite: 'PortalAlunoConvite',
   AratoOportunidade: 'AratoOportunidade',
   AratoDemonstracao: 'AratoDemonstracao',
+  AratoVideoAcesso: 'AratoVideoAcesso',
   AratoVideoDemonstracao: 'AratoVideoDemonstracao',
   AratoProposta: 'AratoProposta',
   AratoImplantacao: 'AratoImplantacao',

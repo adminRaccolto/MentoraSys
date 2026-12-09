@@ -39,6 +39,8 @@ export async function proxy(request: NextRequest) {
     pathname.startsWith("/p/") ||
     pathname.startsWith("/arato-proposta/") ||
     pathname === "/arato-demonstracao" ||
+    pathname.startsWith("/arato-assistir/") ||
+    pathname === "/api/arato/publico/progresso-video" ||
     pathname === "/api/arato/publico/videos" ||
     pathname.startsWith("/portal") ||
     pathname.startsWith("/convite/") ||
