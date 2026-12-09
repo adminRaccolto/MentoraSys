@@ -5,6 +5,8 @@ import { exigirAcessoArato } from "@/lib/arato/empresa";
 import { fasesCrmArato, nomesFasesCrmArato, type FaseCrmArato } from "@/lib/arato/fases-crm";
 import { hojeCuiaba } from "@/lib/arato/financeiro";
 import { EditarFase } from "./editar-fase";
+import { ExcluirLead } from "./excluir-lead";
+import { FiltroFases } from "./filtro-fases";
 import { EtiquetaOrigem, PainelOrigens, origensCrm, type OrigemCrm } from "./origens";
 import { acaoOportunidade } from "./acao-oportunidade";
 import { QuadroCrm, type ColunaCrm } from "./quadro";
@@ -123,15 +125,14 @@ export default async function CrmArato({ searchParams }: {
 
   const filtrosOportunidades = (
     <div className="min-w-0">
-      <nav aria-label="Fases do CRM" className="flex flex-wrap gap-2">
-        {(["", ...fasesCrmArato] as const).map(item => (
-          <Link key={item} href={linkCrm({ fase: item })} aria-current={item === (fase ?? "") ? "page" : undefined}
-            className={estiloFiltro}>
-            {item ? nomesFasesCrmArato[item] : "Todas as fases"}
-            <span className="ml-2 tabular-nums">{item ? (totaisPorFase.get(item) ?? 0) : totalGeral}</span>
-          </Link>
-        ))}
-      </nav>
+      <FiltroFases
+        hrefAtual={linkCrm()}
+        opcoes={(["", ...fasesCrmArato] as const).map(item => ({
+          href: linkCrm({ fase: item }),
+          nome: item ? nomesFasesCrmArato[item] : "Todas as fases",
+          total: item ? (totaisPorFase.get(item) ?? 0) : totalGeral,
+        }))}
+      />
       <nav aria-label="Demonstrações do CRM" className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#194b76]">
         <Link href="/arato/crm/agenda" className="underline underline-offset-2">Agenda de demonstrações</Link>
         <Link href="/arato/crm/videos" className="underline underline-offset-2">Catálogo de vídeos</Link>
@@ -220,6 +221,7 @@ export default async function CrmArato({ searchParams }: {
                           <td className="whitespace-nowrap px-4 py-3">
                             <Link href={acao.href} className="block underline">{acao.nome}</Link>
                             <Link href={`/arato/crm/demonstracao/${item.id}`} className="mt-1 block underline">Demonstração</Link>
+                            <div className="mt-1"><ExcluirLead id={item.id} nome={item.nome} /></div>
                           </td>
                         </tr>
                       );

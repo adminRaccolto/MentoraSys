@@ -6,6 +6,7 @@ import { useRef, useState, type DragEvent } from "react";
 import { nomesFasesCrmArato, type FaseCrmArato } from "@/lib/arato/fases-crm";
 import { acaoOportunidade } from "./acao-oportunidade";
 import { EditarFase } from "./editar-fase";
+import { ExcluirLead } from "./excluir-lead";
 import { moverFase } from "./mover-fase";
 import { EtiquetaOrigem, type OrigemCrm } from "./origens";
 
@@ -126,6 +127,7 @@ export function QuadroCrm({ colunas }: { colunas: ColunaCrm[] }) {
                     <div className="flex flex-wrap gap-2 text-xs font-medium text-[#174f7d]">
                       <Link href={acao.href} className="underline underline-offset-2">{acao.nome}</Link>
                       <Link href={`/arato/crm/demonstracao/${card.id}`} className="underline underline-offset-2">Demonstração</Link>
+                      <ExcluirLead id={card.id} nome={card.nome} />
                     </div>
                   </li>
                 );

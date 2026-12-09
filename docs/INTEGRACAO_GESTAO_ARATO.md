@@ -29,6 +29,8 @@ A migração usa os registros existentes de proposta, envio de contrato, assinat
 
 Em **CRM → Leads por origem**, a equipe pode comparar a quantidade e a participação de cada canal por período, fase e interesse. Selecione um canal para filtrar a lista. A etiqueta abaixo do nome do lead mostra a origem registrada na entrada.
 
+Use o seletor **Fase** para filtrar o quadro ou a lista. Para remover um cadastro do CRM, escolha **Excluir lead** e confirme. A exclusão remove a oportunidade, a agenda e os acessos ao vídeo da demonstração vinculados. O CRM impede a exclusão de oportunidades associadas a propostas.
+
 ## Contato e demonstrações
 
 O pedido de demonstração em vídeo solicita um e-mail para enviar o link individual reutilizável em `www.arato.agr.br/demonstracao/…`. Links anteriores em `app.raccolto.com.br/arato-assistir/…` redirecionam para o mesmo acesso no domínio do Arato. A equipe encontra o percentual e a última reprodução em **CRM → Demonstração → Visualização da apresentação**. O player registra trechos reproduzidos, acumulados por e-mail entre sessões, sem contar trechos pulados. Um link encaminhado mantém a atribuição ao e-mail original. O envio usa o remetente do Arato e, enquanto ele não for configurado, usa a integração Resend da Raccolto. A migração `20261209000002_gestao_arato_acessos_video` cria os registros de acesso.

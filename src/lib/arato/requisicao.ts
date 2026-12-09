@@ -2,7 +2,10 @@ import "server-only";
 
 export async function lerDadosArato(request: Request, limite: number) {
   const origem = request.headers.get("origin");
-  if (origem && origem !== new URL(request.url).origin) {
+  const url = new URL(request.url);
+  const host = request.headers.get("host");
+  const origemDestino = host ? `${url.protocol}//${host}` : url.origin;
+  if (origem && origem !== origemDestino) {
     return { erro: Response.json({ erro: "Origem não permitida." }, { status: 403 }) };
   }
   if (!request.headers.get("content-type")?.includes("application/json")) {
