@@ -31,6 +31,8 @@ Em **CRM → Leads por origem**, a equipe pode comparar a quantidade e a partici
 
 ## Contato e demonstrações
 
+No formulário do site, o lead pode assistir ao vídeo ou solicitar uma demonstração com um consultor. O CRM exibe a preferência no quadro e na lista, mantém o lead em **Lead recebido** e sugere o tipo de atendimento ao abrir **Demonstração**. Um novo pedido com o mesmo WhatsApp atualiza a preferência na oportunidade existente e preserva a fase e o agendamento. A equipe combina o horário pelo WhatsApp. A migração `20261209000001_gestao_arato_preferencia_demonstracao` deve ser aplicada ao publicar o CRM.
+
 A migração `20261204000002_gestao_arato_demonstracoes` cria a agenda e o catálogo próprios. No quadro ou na lista do CRM, abra **Demonstração** no lead. Abra a mensagem de primeiro contato no WhatsApp e registre o contato após conversar com o lead.
 
 - Em **Apresentação em vídeo**, salve a data e o horário. O convite pelo WhatsApp inclui o vídeo geral quando o link estiver cadastrado e indica o catálogo por assunto.

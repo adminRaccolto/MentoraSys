@@ -20,7 +20,7 @@ export default async function DemonstracaoLead({ params }: { params: Promise<{ i
   const [lead, video] = await Promise.all([
     prisma.aratoOportunidade.findUnique({
       where: { empresa_id_id: { empresa_id: empresa.id, id } },
-      select: { nome: true, fazenda: true, telefone: true, demonstracao: true },
+      select: { nome: true, fazenda: true, telefone: true, preferencia_demonstracao: true, demonstracao: true },
     }),
     prisma.aratoVideoDemonstracao.findUnique({
       where: { empresa_id_topico: { empresa_id: empresa.id, topico: "geral" } },
@@ -33,8 +33,14 @@ export default async function DemonstracaoLead({ params }: { params: Promise<{ i
   const inicio = agenda?.inicio;
   const horario = inicio ? exibirHorarioDemonstracao(inicio) : "";
   const saudacao = `Olá, ${lead.nome.split(/\s+/)[0]}! Aqui é a equipe do Arato.`;
-  const contato = linkWhatsappDemonstracao(lead.telefone,
-    `${saudacao} Podemos combinar um horário para você conhecer o Arato em vídeo ou conversar com um implantador?`);
+  const primeiroContato = {
+    HUMANA: "Recebemos seu pedido para falar com um consultor. Qual horário funciona melhor para você?",
+    IA: "Recebemos seu pedido de demonstração em vídeo. Posso ajudar você a conhecer o Arato?",
+  };
+  const mensagem = lead.preferencia_demonstracao
+    ? primeiroContato[lead.preferencia_demonstracao]
+    : "Podemos combinar um horário para você conhecer o Arato em vídeo ou conversar com um consultor?";
+  const contato = linkWhatsappDemonstracao(lead.telefone, `${saudacao} ${mensagem}`);
   const destino = agenda?.modalidade === "HUMANA" ? agenda.link_reuniao : video?.url;
   const nomeDestinatario = agenda?.modalidade === "HUMANA" ? "reunião" : "apresentação em vídeo";
   const basePublica = URL.parse(process.env.ARATO_GESTAO_PUBLIC_URL ?? "https://app.raccolto.com.br");
@@ -61,7 +67,7 @@ export default async function DemonstracaoLead({ params }: { params: Promise<{ i
       <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(17rem,1fr)]">
         <FormularioDemonstracao key={agenda?.atualizado_em.toISOString() ?? id} id={id} inicial={{
           versao: agenda?.atualizado_em.toISOString() ?? null, contato: Boolean(agenda?.contato_em),
-          ...formulario, modalidade: agenda?.modalidade ?? "IA", duracao: agenda?.duracao_minutos ?? 30,
+          ...formulario, modalidade: agenda?.modalidade ?? lead.preferencia_demonstracao ?? "IA", duracao: agenda?.duracao_minutos ?? 30,
           implantador: agenda?.implantador ?? "", telefoneImplantador: agenda?.telefone_implantador ?? "",
           linkReuniao: agenda?.link_reuniao ?? "",
         }} />

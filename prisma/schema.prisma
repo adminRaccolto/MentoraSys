@@ -1793,6 +1793,7 @@ model AratoOportunidade {
   interesse     AratoInteresse
   fase          AratoFaseCrm  @default(LEAD_RECEBIDO)
   origem        AratoOrigemCrm @default(SITE)
+  preferencia_demonstracao AratoModalidadeDemonstracao?
   conta_arato_id String?
   nome          String
   fazenda       String?

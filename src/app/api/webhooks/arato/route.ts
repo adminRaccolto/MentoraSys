@@ -32,9 +32,21 @@ export async function POST(request: Request) {
   if (!empresa) return Response.json({ erro: "Empresa da Gestão Arato indisponível." }, { status: 503 });
 
   const data = dadosOportunidade(resultado.data, empresa.id);
-  const insercao = await prisma.aratoOportunidade.createMany({ data, skipDuplicates: true });
+  const preferencia = resultado.data.interesse === "demonstracao"
+    ? resultado.data.preferencia_demonstracao : undefined;
+  let status = 200;
+  if (preferencia) {
+    await prisma.aratoOportunidade.upsert({
+      where: { id: data.id },
+      create: { ...data, preferencia_demonstracao: preferencia },
+      update: { preferencia_demonstracao: preferencia },
+    });
+  } else {
+    const insercao = await prisma.aratoOportunidade.createMany({ data, skipDuplicates: true });
+    if (insercao.count) status = 201;
+  }
 
   revalidatePath("/arato");
   revalidatePath("/arato/crm");
-  return Response.json({ ok: true, oportunidade_id: data.id }, { status: insercao.count ? 201 : 200 });
+  return Response.json({ ok: true, oportunidade_id: data.id, preferencia_demonstracao: preferencia }, { status });
 }

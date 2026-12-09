@@ -17,6 +17,13 @@ const filtros = [
   { valor: "demonstracao", nome: "Quer agendar uma demonstração" },
 ];
 
+function descricaoInteresse(item: { interesse: "TESTE" | "DEMONSTRACAO"; preferencia_demonstracao: "IA" | "HUMANA" | null }) {
+  if (item.interesse === "TESTE") return filtros[1].nome;
+  if (item.preferencia_demonstracao === "HUMANA") return "Quer agendar com um consultor";
+  if (item.preferencia_demonstracao === "IA") return "Quer assistir ao vídeo";
+  return filtros[2].nome;
+}
+
 const dataLocal = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeZone: "America/Cuiaba" });
 const periodos = [
   { valor: "", nome: "Todo o período" },
@@ -107,7 +114,7 @@ export default async function CrmArato({ searchParams }: {
         href: linkCrm({ fase: faseAtual, visao: "lista" }),
         cartoes: registros.map(item => ({
           id: item.id, nome: item.nome, fazenda: item.fazenda, email: item.email, telefone: item.telefone,
-          interesse: item.interesse === "TESTE" ? filtros[1].nome : filtros[2].nome,
+          interesse: descricaoInteresse(item),
           data: dataLocal.format(item.criado_em), origem: item.origem, conta: contaVinculada(item),
         })),
       };
@@ -207,7 +214,7 @@ export default async function CrmArato({ searchParams }: {
                             {item.telefone && <a href={`tel:${item.telefone}`} className="block hover:underline">{item.telefone}</a>}
                             {!item.email && !item.telefone && "—"}
                           </td>
-                          <td className="px-4 py-3">{item.interesse === "TESTE" ? filtros[1].nome : filtros[2].nome}</td>
+                          <td className="px-4 py-3">{descricaoInteresse(item)}</td>
                           <td className="whitespace-nowrap px-4 py-3">{dataLocal.format(item.criado_em)}</td>
                           <td className="px-4 py-3"><EditarFase key={item.fase} id={item.id} fase={item.fase} nome={item.nome} /></td>
                           <td className="whitespace-nowrap px-4 py-3">

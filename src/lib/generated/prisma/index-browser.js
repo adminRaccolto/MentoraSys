@@ -1094,6 +1094,7 @@ exports.Prisma.AratoOportunidadeScalarFieldEnum = {
   interesse: 'interesse',
   fase: 'fase',
   origem: 'origem',
+  preferencia_demonstracao: 'preferencia_demonstracao',
   conta_arato_id: 'conta_arato_id',
   nome: 'nome',
   fazenda: 'fazenda',

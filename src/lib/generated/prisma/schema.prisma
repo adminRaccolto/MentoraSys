@@ -1788,17 +1788,18 @@ enum AratoOrigemCrm {
 }
 
 model AratoOportunidade {
-  id             String         @id
-  empresa_id     String
-  interesse      AratoInteresse
-  fase           AratoFaseCrm   @default(LEAD_RECEBIDO)
-  origem         AratoOrigemCrm @default(SITE)
-  conta_arato_id String?
-  nome           String
-  fazenda        String?
-  email          String?
-  telefone       String?
-  criado_em      DateTime       @default(now())
+  id                       String                       @id
+  empresa_id               String
+  interesse                AratoInteresse
+  fase                     AratoFaseCrm                 @default(LEAD_RECEBIDO)
+  origem                   AratoOrigemCrm               @default(SITE)
+  preferencia_demonstracao AratoModalidadeDemonstracao?
+  conta_arato_id           String?
+  nome                     String
+  fazenda                  String?
+  email                    String?
+  telefone                 String?
+  criado_em                DateTime                     @default(now())
 
   empresa Empresa @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
 

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
+import { modalidadesDemonstracao } from "./demonstracao";
 
 const nome = z.string().trim().min(1).max(150);
 const empresa = z.string().trim().max(150).optional().nullable();
@@ -27,6 +28,7 @@ export const eventoOportunidade = z.discriminatedUnion("interesse", [
     telefone: whatsapp,
     consentimento: z.literal(true),
     origem: z.string().max(80).optional(),
+    preferencia_demonstracao: z.enum(modalidadesDemonstracao).optional(),
   }),
 ]);
 
@@ -36,7 +38,7 @@ export function dadosOportunidade(evento: EventoOportunidade, empresaId: string)
   const teste = evento.interesse === "teste";
   const referencia = teste ? evento.conta_id : evento.telefone;
   const canal = teste ? "" : evento.origem?.toLowerCase().trim();
-  // O mesmo WhatsApp pode pedir o vídeo novamente sem gerar outra oportunidade.
+  // O mesmo WhatsApp pode solicitar outra modalidade sem gerar outra oportunidade.
   const id = createHash("sha256").update(JSON.stringify([empresaId, evento.interesse, referencia])).digest("hex");
 
   return {

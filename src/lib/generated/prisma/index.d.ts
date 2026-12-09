@@ -375,12 +375,12 @@ export type PortalAlunoConvite = $Result.DefaultSelection<Prisma.$PortalAlunoCon
 export type AratoOportunidade = $Result.DefaultSelection<Prisma.$AratoOportunidadePayload>
 /**
  * Model AratoDemonstracao
- *
+ * 
  */
 export type AratoDemonstracao = $Result.DefaultSelection<Prisma.$AratoDemonstracaoPayload>
 /**
  * Model AratoVideoDemonstracao
- *
+ * 
  */
 export type AratoVideoDemonstracao = $Result.DefaultSelection<Prisma.$AratoVideoDemonstracaoPayload>
 /**
@@ -97801,6 +97801,7 @@ export namespace Prisma {
     interesse: $Enums.AratoInteresse | null
     fase: $Enums.AratoFaseCrm | null
     origem: $Enums.AratoOrigemCrm | null
+    preferencia_demonstracao: $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id: string | null
     nome: string | null
     fazenda: string | null
@@ -97815,6 +97816,7 @@ export namespace Prisma {
     interesse: $Enums.AratoInteresse | null
     fase: $Enums.AratoFaseCrm | null
     origem: $Enums.AratoOrigemCrm | null
+    preferencia_demonstracao: $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id: string | null
     nome: string | null
     fazenda: string | null
@@ -97829,6 +97831,7 @@ export namespace Prisma {
     interesse: number
     fase: number
     origem: number
+    preferencia_demonstracao: number
     conta_arato_id: number
     nome: number
     fazenda: number
@@ -97845,6 +97848,7 @@ export namespace Prisma {
     interesse?: true
     fase?: true
     origem?: true
+    preferencia_demonstracao?: true
     conta_arato_id?: true
     nome?: true
     fazenda?: true
@@ -97859,6 +97863,7 @@ export namespace Prisma {
     interesse?: true
     fase?: true
     origem?: true
+    preferencia_demonstracao?: true
     conta_arato_id?: true
     nome?: true
     fazenda?: true
@@ -97873,6 +97878,7 @@ export namespace Prisma {
     interesse?: true
     fase?: true
     origem?: true
+    preferencia_demonstracao?: true
     conta_arato_id?: true
     nome?: true
     fazenda?: true
@@ -97960,6 +97966,7 @@ export namespace Prisma {
     interesse: $Enums.AratoInteresse
     fase: $Enums.AratoFaseCrm
     origem: $Enums.AratoOrigemCrm
+    preferencia_demonstracao: $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id: string | null
     nome: string
     fazenda: string | null
@@ -97991,6 +97998,7 @@ export namespace Prisma {
     interesse?: boolean
     fase?: boolean
     origem?: boolean
+    preferencia_demonstracao?: boolean
     conta_arato_id?: boolean
     nome?: boolean
     fazenda?: boolean
@@ -98009,6 +98017,7 @@ export namespace Prisma {
     interesse?: boolean
     fase?: boolean
     origem?: boolean
+    preferencia_demonstracao?: boolean
     conta_arato_id?: boolean
     nome?: boolean
     fazenda?: boolean
@@ -98024,6 +98033,7 @@ export namespace Prisma {
     interesse?: boolean
     fase?: boolean
     origem?: boolean
+    preferencia_demonstracao?: boolean
     conta_arato_id?: boolean
     nome?: boolean
     fazenda?: boolean
@@ -98039,6 +98049,7 @@ export namespace Prisma {
     interesse?: boolean
     fase?: boolean
     origem?: boolean
+    preferencia_demonstracao?: boolean
     conta_arato_id?: boolean
     nome?: boolean
     fazenda?: boolean
@@ -98047,7 +98058,7 @@ export namespace Prisma {
     criado_em?: boolean
   }
 
-  export type AratoOportunidadeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "interesse" | "fase" | "origem" | "conta_arato_id" | "nome" | "fazenda" | "email" | "telefone" | "criado_em", ExtArgs["result"]["aratoOportunidade"]>
+  export type AratoOportunidadeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "interesse" | "fase" | "origem" | "preferencia_demonstracao" | "conta_arato_id" | "nome" | "fazenda" | "email" | "telefone" | "criado_em", ExtArgs["result"]["aratoOportunidade"]>
   export type AratoOportunidadeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     propostas?: boolean | AratoOportunidade$propostasArgs<ExtArgs>
@@ -98074,6 +98085,7 @@ export namespace Prisma {
       interesse: $Enums.AratoInteresse
       fase: $Enums.AratoFaseCrm
       origem: $Enums.AratoOrigemCrm
+      preferencia_demonstracao: $Enums.AratoModalidadeDemonstracao | null
       conta_arato_id: string | null
       nome: string
       fazenda: string | null
@@ -98511,6 +98523,7 @@ export namespace Prisma {
     readonly interesse: FieldRef<"AratoOportunidade", 'AratoInteresse'>
     readonly fase: FieldRef<"AratoOportunidade", 'AratoFaseCrm'>
     readonly origem: FieldRef<"AratoOportunidade", 'AratoOrigemCrm'>
+    readonly preferencia_demonstracao: FieldRef<"AratoOportunidade", 'AratoModalidadeDemonstracao'>
     readonly conta_arato_id: FieldRef<"AratoOportunidade", 'String'>
     readonly nome: FieldRef<"AratoOportunidade", 'String'>
     readonly fazenda: FieldRef<"AratoOportunidade", 'String'>
@@ -98518,7 +98531,7 @@ export namespace Prisma {
     readonly telefone: FieldRef<"AratoOportunidade", 'String'>
     readonly criado_em: FieldRef<"AratoOportunidade", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -98587,31 +98600,31 @@ export namespace Prisma {
     where?: AratoOportunidadeWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of AratoOportunidades to fetch.
      */
     orderBy?: AratoOportunidadeOrderByWithRelationInput | AratoOportunidadeOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for AratoOportunidades.
      */
     cursor?: AratoOportunidadeWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` AratoOportunidades from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` AratoOportunidades.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of AratoOportunidades.
      */
     distinct?: AratoOportunidadeScalarFieldEnum | AratoOportunidadeScalarFieldEnum[]
@@ -98639,31 +98652,31 @@ export namespace Prisma {
     where?: AratoOportunidadeWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of AratoOportunidades to fetch.
      */
     orderBy?: AratoOportunidadeOrderByWithRelationInput | AratoOportunidadeOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for AratoOportunidades.
      */
     cursor?: AratoOportunidadeWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` AratoOportunidades from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` AratoOportunidades.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of AratoOportunidades.
      */
     distinct?: AratoOportunidadeScalarFieldEnum | AratoOportunidadeScalarFieldEnum[]
@@ -98691,31 +98704,31 @@ export namespace Prisma {
     where?: AratoOportunidadeWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of AratoOportunidades to fetch.
      */
     orderBy?: AratoOportunidadeOrderByWithRelationInput | AratoOportunidadeOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing AratoOportunidades.
      */
     cursor?: AratoOportunidadeWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` AratoOportunidades from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` AratoOportunidades.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of AratoOportunidades.
      */
     distinct?: AratoOportunidadeScalarFieldEnum | AratoOportunidadeScalarFieldEnum[]
@@ -99095,55 +99108,55 @@ export namespace Prisma {
     where?: AratoDemonstracaoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of AratoDemonstracaos to fetch.
      */
     orderBy?: AratoDemonstracaoOrderByWithRelationInput | AratoDemonstracaoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: AratoDemonstracaoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` AratoDemonstracaos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` AratoDemonstracaos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned AratoDemonstracaos
     **/
     _count?: true | AratoDemonstracaoCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to average
     **/
     _avg?: AratoDemonstracaoAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to sum
     **/
     _sum?: AratoDemonstracaoSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: AratoDemonstracaoMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: AratoDemonstracaoMaxAggregateInputType
@@ -99367,13 +99380,13 @@ export namespace Prisma {
      * @example
      * // Get all AratoDemonstracaos
      * const aratoDemonstracaos = await prisma.aratoDemonstracao.findMany()
-     *
+     * 
      * // Get first 10 AratoDemonstracaos
      * const aratoDemonstracaos = await prisma.aratoDemonstracao.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `empresa_id`
      * const aratoDemonstracaoWithEmpresa_idOnly = await prisma.aratoDemonstracao.findMany({ select: { empresa_id: true } })
-     *
+     * 
      */
     findMany<T extends AratoDemonstracaoFindManyArgs>(args?: SelectSubset<T, AratoDemonstracaoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoDemonstracaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -99387,7 +99400,7 @@ export namespace Prisma {
      *     // ... data to create a AratoDemonstracao
      *   }
      * })
-     *
+     * 
      */
     create<T extends AratoDemonstracaoCreateArgs>(args: SelectSubset<T, AratoDemonstracaoCreateArgs<ExtArgs>>): Prisma__AratoDemonstracaoClient<$Result.GetResult<Prisma.$AratoDemonstracaoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -99401,7 +99414,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends AratoDemonstracaoCreateManyArgs>(args?: SelectSubset<T, AratoDemonstracaoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -99415,7 +99428,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many AratoDemonstracaos and only return the `empresa_id`
      * const aratoDemonstracaoWithEmpresa_idOnly = await prisma.aratoDemonstracao.createManyAndReturn({
      *   select: { empresa_id: true },
@@ -99425,7 +99438,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends AratoDemonstracaoCreateManyAndReturnArgs>(args?: SelectSubset<T, AratoDemonstracaoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoDemonstracaoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -99439,7 +99452,7 @@ export namespace Prisma {
      *     // ... filter to delete one AratoDemonstracao
      *   }
      * })
-     *
+     * 
      */
     delete<T extends AratoDemonstracaoDeleteArgs>(args: SelectSubset<T, AratoDemonstracaoDeleteArgs<ExtArgs>>): Prisma__AratoDemonstracaoClient<$Result.GetResult<Prisma.$AratoDemonstracaoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -99456,7 +99469,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends AratoDemonstracaoUpdateArgs>(args: SelectSubset<T, AratoDemonstracaoUpdateArgs<ExtArgs>>): Prisma__AratoDemonstracaoClient<$Result.GetResult<Prisma.$AratoDemonstracaoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -99470,7 +99483,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends AratoDemonstracaoDeleteManyArgs>(args?: SelectSubset<T, AratoDemonstracaoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -99489,7 +99502,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends AratoDemonstracaoUpdateManyArgs>(args: SelectSubset<T, AratoDemonstracaoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -99506,7 +99519,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more AratoDemonstracaos and only return the `empresa_id`
      * const aratoDemonstracaoWithEmpresa_idOnly = await prisma.aratoDemonstracao.updateManyAndReturn({
      *   select: { empresa_id: true },
@@ -99519,7 +99532,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends AratoDemonstracaoUpdateManyAndReturnArgs>(args: SelectSubset<T, AratoDemonstracaoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoDemonstracaoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -99608,7 +99621,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends AratoDemonstracaoGroupByArgs,
@@ -99723,7 +99736,7 @@ export namespace Prisma {
     readonly link_reuniao: FieldRef<"AratoDemonstracao", 'String'>
     readonly atualizado_em: FieldRef<"AratoDemonstracao", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -99792,31 +99805,31 @@ export namespace Prisma {
     where?: AratoDemonstracaoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of AratoDemonstracaos to fetch.
      */
     orderBy?: AratoDemonstracaoOrderByWithRelationInput | AratoDemonstracaoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for AratoDemonstracaos.
      */
     cursor?: AratoDemonstracaoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` AratoDemonstracaos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` AratoDemonstracaos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of AratoDemonstracaos.
      */
     distinct?: AratoDemonstracaoScalarFieldEnum | AratoDemonstracaoScalarFieldEnum[]
@@ -99844,31 +99857,31 @@ export namespace Prisma {
     where?: AratoDemonstracaoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of AratoDemonstracaos to fetch.
      */
     orderBy?: AratoDemonstracaoOrderByWithRelationInput | AratoDemonstracaoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for AratoDemonstracaos.
      */
     cursor?: AratoDemonstracaoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` AratoDemonstracaos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` AratoDemonstracaos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of AratoDemonstracaos.
      */
     distinct?: AratoDemonstracaoScalarFieldEnum | AratoDemonstracaoScalarFieldEnum[]
@@ -99896,31 +99909,31 @@ export namespace Prisma {
     where?: AratoDemonstracaoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of AratoDemonstracaos to fetch.
      */
     orderBy?: AratoDemonstracaoOrderByWithRelationInput | AratoDemonstracaoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing AratoDemonstracaos.
      */
     cursor?: AratoDemonstracaoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` AratoDemonstracaos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` AratoDemonstracaos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of AratoDemonstracaos.
      */
     distinct?: AratoDemonstracaoScalarFieldEnum | AratoDemonstracaoScalarFieldEnum[]
@@ -100203,43 +100216,43 @@ export namespace Prisma {
     where?: AratoVideoDemonstracaoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of AratoVideoDemonstracaos to fetch.
      */
     orderBy?: AratoVideoDemonstracaoOrderByWithRelationInput | AratoVideoDemonstracaoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: AratoVideoDemonstracaoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` AratoVideoDemonstracaos from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` AratoVideoDemonstracaos.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned AratoVideoDemonstracaos
     **/
     _count?: true | AratoVideoDemonstracaoCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: AratoVideoDemonstracaoMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: AratoVideoDemonstracaoMaxAggregateInputType
@@ -100423,13 +100436,13 @@ export namespace Prisma {
      * @example
      * // Get all AratoVideoDemonstracaos
      * const aratoVideoDemonstracaos = await prisma.aratoVideoDemonstracao.findMany()
-     *
+     * 
      * // Get first 10 AratoVideoDemonstracaos
      * const aratoVideoDemonstracaos = await prisma.aratoVideoDemonstracao.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `empresa_id`
      * const aratoVideoDemonstracaoWithEmpresa_idOnly = await prisma.aratoVideoDemonstracao.findMany({ select: { empresa_id: true } })
-     *
+     * 
      */
     findMany<T extends AratoVideoDemonstracaoFindManyArgs>(args?: SelectSubset<T, AratoVideoDemonstracaoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoVideoDemonstracaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -100443,7 +100456,7 @@ export namespace Prisma {
      *     // ... data to create a AratoVideoDemonstracao
      *   }
      * })
-     *
+     * 
      */
     create<T extends AratoVideoDemonstracaoCreateArgs>(args: SelectSubset<T, AratoVideoDemonstracaoCreateArgs<ExtArgs>>): Prisma__AratoVideoDemonstracaoClient<$Result.GetResult<Prisma.$AratoVideoDemonstracaoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -100457,7 +100470,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends AratoVideoDemonstracaoCreateManyArgs>(args?: SelectSubset<T, AratoVideoDemonstracaoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -100471,7 +100484,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many AratoVideoDemonstracaos and only return the `empresa_id`
      * const aratoVideoDemonstracaoWithEmpresa_idOnly = await prisma.aratoVideoDemonstracao.createManyAndReturn({
      *   select: { empresa_id: true },
@@ -100481,7 +100494,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends AratoVideoDemonstracaoCreateManyAndReturnArgs>(args?: SelectSubset<T, AratoVideoDemonstracaoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoVideoDemonstracaoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -100495,7 +100508,7 @@ export namespace Prisma {
      *     // ... filter to delete one AratoVideoDemonstracao
      *   }
      * })
-     *
+     * 
      */
     delete<T extends AratoVideoDemonstracaoDeleteArgs>(args: SelectSubset<T, AratoVideoDemonstracaoDeleteArgs<ExtArgs>>): Prisma__AratoVideoDemonstracaoClient<$Result.GetResult<Prisma.$AratoVideoDemonstracaoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -100512,7 +100525,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends AratoVideoDemonstracaoUpdateArgs>(args: SelectSubset<T, AratoVideoDemonstracaoUpdateArgs<ExtArgs>>): Prisma__AratoVideoDemonstracaoClient<$Result.GetResult<Prisma.$AratoVideoDemonstracaoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -100526,7 +100539,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends AratoVideoDemonstracaoDeleteManyArgs>(args?: SelectSubset<T, AratoVideoDemonstracaoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -100545,7 +100558,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends AratoVideoDemonstracaoUpdateManyArgs>(args: SelectSubset<T, AratoVideoDemonstracaoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -100562,7 +100575,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more AratoVideoDemonstracaos and only return the `empresa_id`
      * const aratoVideoDemonstracaoWithEmpresa_idOnly = await prisma.aratoVideoDemonstracao.updateManyAndReturn({
      *   select: { empresa_id: true },
@@ -100575,7 +100588,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends AratoVideoDemonstracaoUpdateManyAndReturnArgs>(args: SelectSubset<T, AratoVideoDemonstracaoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoVideoDemonstracaoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -100664,7 +100677,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends AratoVideoDemonstracaoGroupByArgs,
@@ -107635,6 +107648,7 @@ export namespace Prisma {
     interesse: 'interesse',
     fase: 'fase',
     origem: 'origem',
+    preferencia_demonstracao: 'preferencia_demonstracao',
     conta_arato_id: 'conta_arato_id',
     nome: 'nome',
     fazenda: 'fazenda',
@@ -108275,42 +108289,42 @@ export namespace Prisma {
    * Reference to a field of type 'AratoFaseCrm'
    */
   export type EnumAratoFaseCrmFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AratoFaseCrm'>
-
+    
 
 
   /**
    * Reference to a field of type 'AratoFaseCrm[]'
    */
   export type ListEnumAratoFaseCrmFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AratoFaseCrm[]'>
-
+    
 
 
   /**
    * Reference to a field of type 'AratoOrigemCrm'
    */
   export type EnumAratoOrigemCrmFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AratoOrigemCrm'>
-
+    
 
 
   /**
    * Reference to a field of type 'AratoOrigemCrm[]'
    */
   export type ListEnumAratoOrigemCrmFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AratoOrigemCrm[]'>
-
+    
 
 
   /**
    * Reference to a field of type 'AratoModalidadeDemonstracao'
    */
   export type EnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AratoModalidadeDemonstracao'>
-
+    
 
 
   /**
    * Reference to a field of type 'AratoModalidadeDemonstracao[]'
    */
   export type ListEnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AratoModalidadeDemonstracao[]'>
-
+    
 
 
   /**
@@ -114992,6 +115006,7 @@ export namespace Prisma {
     interesse?: EnumAratoInteresseFilter<"AratoOportunidade"> | $Enums.AratoInteresse
     fase?: EnumAratoFaseCrmFilter<"AratoOportunidade"> | $Enums.AratoFaseCrm
     origem?: EnumAratoOrigemCrmFilter<"AratoOportunidade"> | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: EnumAratoModalidadeDemonstracaoNullableFilter<"AratoOportunidade"> | $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: StringNullableFilter<"AratoOportunidade"> | string | null
     nome?: StringFilter<"AratoOportunidade"> | string
     fazenda?: StringNullableFilter<"AratoOportunidade"> | string | null
@@ -115009,6 +115024,7 @@ export namespace Prisma {
     interesse?: SortOrder
     fase?: SortOrder
     origem?: SortOrder
+    preferencia_demonstracao?: SortOrderInput | SortOrder
     conta_arato_id?: SortOrderInput | SortOrder
     nome?: SortOrder
     fazenda?: SortOrderInput | SortOrder
@@ -115030,6 +115046,7 @@ export namespace Prisma {
     interesse?: EnumAratoInteresseFilter<"AratoOportunidade"> | $Enums.AratoInteresse
     fase?: EnumAratoFaseCrmFilter<"AratoOportunidade"> | $Enums.AratoFaseCrm
     origem?: EnumAratoOrigemCrmFilter<"AratoOportunidade"> | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: EnumAratoModalidadeDemonstracaoNullableFilter<"AratoOportunidade"> | $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: StringNullableFilter<"AratoOportunidade"> | string | null
     nome?: StringFilter<"AratoOportunidade"> | string
     fazenda?: StringNullableFilter<"AratoOportunidade"> | string | null
@@ -115047,6 +115064,7 @@ export namespace Prisma {
     interesse?: SortOrder
     fase?: SortOrder
     origem?: SortOrder
+    preferencia_demonstracao?: SortOrderInput | SortOrder
     conta_arato_id?: SortOrderInput | SortOrder
     nome?: SortOrder
     fazenda?: SortOrderInput | SortOrder
@@ -115067,6 +115085,7 @@ export namespace Prisma {
     interesse?: EnumAratoInteresseWithAggregatesFilter<"AratoOportunidade"> | $Enums.AratoInteresse
     fase?: EnumAratoFaseCrmWithAggregatesFilter<"AratoOportunidade"> | $Enums.AratoFaseCrm
     origem?: EnumAratoOrigemCrmWithAggregatesFilter<"AratoOportunidade"> | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: EnumAratoModalidadeDemonstracaoNullableWithAggregatesFilter<"AratoOportunidade"> | $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: StringNullableWithAggregatesFilter<"AratoOportunidade"> | string | null
     nome?: StringWithAggregatesFilter<"AratoOportunidade"> | string
     fazenda?: StringNullableWithAggregatesFilter<"AratoOportunidade"> | string | null
@@ -122994,6 +123013,7 @@ export namespace Prisma {
     interesse: $Enums.AratoInteresse
     fase?: $Enums.AratoFaseCrm
     origem?: $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -123011,6 +123031,7 @@ export namespace Prisma {
     interesse: $Enums.AratoInteresse
     fase?: $Enums.AratoFaseCrm
     origem?: $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -123026,6 +123047,7 @@ export namespace Prisma {
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
     fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
     origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -123043,6 +123065,7 @@ export namespace Prisma {
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
     fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
     origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -123059,6 +123082,7 @@ export namespace Prisma {
     interesse: $Enums.AratoInteresse
     fase?: $Enums.AratoFaseCrm
     origem?: $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -123072,6 +123096,7 @@ export namespace Prisma {
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
     fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
     origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -123086,6 +123111,7 @@ export namespace Prisma {
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
     fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
     origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -128863,6 +128889,13 @@ export namespace Prisma {
     not?: NestedEnumAratoOrigemCrmFilter<$PrismaModel> | $Enums.AratoOrigemCrm
   }
 
+  export type EnumAratoModalidadeDemonstracaoNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoModalidadeDemonstracao | EnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> | null
+    in?: $Enums.AratoModalidadeDemonstracao[] | ListEnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.AratoModalidadeDemonstracao[] | ListEnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumAratoModalidadeDemonstracaoNullableFilter<$PrismaModel> | $Enums.AratoModalidadeDemonstracao | null
+  }
+
   export type AratoDemonstracaoNullableScalarRelationFilter = {
     is?: AratoDemonstracaoWhereInput | null
     isNot?: AratoDemonstracaoWhereInput | null
@@ -128879,6 +128912,7 @@ export namespace Prisma {
     interesse?: SortOrder
     fase?: SortOrder
     origem?: SortOrder
+    preferencia_demonstracao?: SortOrder
     conta_arato_id?: SortOrder
     nome?: SortOrder
     fazenda?: SortOrder
@@ -128893,6 +128927,7 @@ export namespace Prisma {
     interesse?: SortOrder
     fase?: SortOrder
     origem?: SortOrder
+    preferencia_demonstracao?: SortOrder
     conta_arato_id?: SortOrder
     nome?: SortOrder
     fazenda?: SortOrder
@@ -128907,6 +128942,7 @@ export namespace Prisma {
     interesse?: SortOrder
     fase?: SortOrder
     origem?: SortOrder
+    preferencia_demonstracao?: SortOrder
     conta_arato_id?: SortOrder
     nome?: SortOrder
     fazenda?: SortOrder
@@ -128945,11 +128981,14 @@ export namespace Prisma {
     _max?: NestedEnumAratoOrigemCrmFilter<$PrismaModel>
   }
 
-  export type EnumAratoModalidadeDemonstracaoNullableFilter<$PrismaModel = never> = {
+  export type EnumAratoModalidadeDemonstracaoNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.AratoModalidadeDemonstracao | EnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> | null
     in?: $Enums.AratoModalidadeDemonstracao[] | ListEnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> | null
     notIn?: $Enums.AratoModalidadeDemonstracao[] | ListEnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> | null
-    not?: NestedEnumAratoModalidadeDemonstracaoNullableFilter<$PrismaModel> | $Enums.AratoModalidadeDemonstracao | null
+    not?: NestedEnumAratoModalidadeDemonstracaoNullableWithAggregatesFilter<$PrismaModel> | $Enums.AratoModalidadeDemonstracao | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumAratoModalidadeDemonstracaoNullableFilter<$PrismaModel>
+    _max?: NestedEnumAratoModalidadeDemonstracaoNullableFilter<$PrismaModel>
   }
 
   export type AratoOportunidadeScalarRelationFilter = {
@@ -129007,16 +129046,6 @@ export namespace Prisma {
 
   export type AratoDemonstracaoSumOrderByAggregateInput = {
     duracao_minutos?: SortOrder
-  }
-
-  export type EnumAratoModalidadeDemonstracaoNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.AratoModalidadeDemonstracao | EnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> | null
-    in?: $Enums.AratoModalidadeDemonstracao[] | ListEnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> | null
-    notIn?: $Enums.AratoModalidadeDemonstracao[] | ListEnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> | null
-    not?: NestedEnumAratoModalidadeDemonstracaoNullableWithAggregatesFilter<$PrismaModel> | $Enums.AratoModalidadeDemonstracao | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedEnumAratoModalidadeDemonstracaoNullableFilter<$PrismaModel>
-    _max?: NestedEnumAratoModalidadeDemonstracaoNullableFilter<$PrismaModel>
   }
 
   export type AratoVideoDemonstracaoEmpresa_idTopicoCompoundUniqueInput = {
@@ -137855,6 +137884,10 @@ export namespace Prisma {
     set?: $Enums.AratoOrigemCrm
   }
 
+  export type NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput = {
+    set?: $Enums.AratoModalidadeDemonstracao | null
+  }
+
   export type EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput = {
     create?: XOR<EmpresaCreateWithoutArato_oportunidadesInput, EmpresaUncheckedCreateWithoutArato_oportunidadesInput>
     connectOrCreate?: EmpresaCreateOrConnectWithoutArato_oportunidadesInput
@@ -137915,10 +137948,6 @@ export namespace Prisma {
     create?: XOR<AratoOportunidadeCreateWithoutDemonstracaoInput, AratoOportunidadeUncheckedCreateWithoutDemonstracaoInput>
     connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutDemonstracaoInput
     connect?: AratoOportunidadeWhereUniqueInput
-  }
-
-  export type NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput = {
-    set?: $Enums.AratoModalidadeDemonstracao | null
   }
 
   export type AratoOportunidadeUpdateOneRequiredWithoutDemonstracaoNestedInput = {
@@ -138881,6 +138910,13 @@ export namespace Prisma {
     not?: NestedEnumAratoOrigemCrmFilter<$PrismaModel> | $Enums.AratoOrigemCrm
   }
 
+  export type NestedEnumAratoModalidadeDemonstracaoNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.AratoModalidadeDemonstracao | EnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> | null
+    in?: $Enums.AratoModalidadeDemonstracao[] | ListEnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.AratoModalidadeDemonstracao[] | ListEnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumAratoModalidadeDemonstracaoNullableFilter<$PrismaModel> | $Enums.AratoModalidadeDemonstracao | null
+  }
+
   export type NestedEnumAratoInteresseWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.AratoInteresse | EnumAratoInteresseFieldRefInput<$PrismaModel>
     in?: $Enums.AratoInteresse[] | ListEnumAratoInteresseFieldRefInput<$PrismaModel>
@@ -138909,13 +138945,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAratoOrigemCrmFilter<$PrismaModel>
     _max?: NestedEnumAratoOrigemCrmFilter<$PrismaModel>
-  }
-
-  export type NestedEnumAratoModalidadeDemonstracaoNullableFilter<$PrismaModel = never> = {
-    equals?: $Enums.AratoModalidadeDemonstracao | EnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> | null
-    in?: $Enums.AratoModalidadeDemonstracao[] | ListEnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> | null
-    notIn?: $Enums.AratoModalidadeDemonstracao[] | ListEnumAratoModalidadeDemonstracaoFieldRefInput<$PrismaModel> | null
-    not?: NestedEnumAratoModalidadeDemonstracaoNullableFilter<$PrismaModel> | $Enums.AratoModalidadeDemonstracao | null
   }
 
   export type NestedEnumAratoModalidadeDemonstracaoNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -139282,6 +139311,7 @@ export namespace Prisma {
     interesse: $Enums.AratoInteresse
     fase?: $Enums.AratoFaseCrm
     origem?: $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -139297,6 +139327,7 @@ export namespace Prisma {
     interesse: $Enums.AratoInteresse
     fase?: $Enums.AratoFaseCrm
     origem?: $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -141200,6 +141231,7 @@ export namespace Prisma {
     interesse?: EnumAratoInteresseFilter<"AratoOportunidade"> | $Enums.AratoInteresse
     fase?: EnumAratoFaseCrmFilter<"AratoOportunidade"> | $Enums.AratoFaseCrm
     origem?: EnumAratoOrigemCrmFilter<"AratoOportunidade"> | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: EnumAratoModalidadeDemonstracaoNullableFilter<"AratoOportunidade"> | $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: StringNullableFilter<"AratoOportunidade"> | string | null
     nome?: StringFilter<"AratoOportunidade"> | string
     fazenda?: StringNullableFilter<"AratoOportunidade"> | string | null
@@ -171761,6 +171793,7 @@ export namespace Prisma {
     interesse: $Enums.AratoInteresse
     fase?: $Enums.AratoFaseCrm
     origem?: $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -171777,6 +171810,7 @@ export namespace Prisma {
     interesse: $Enums.AratoInteresse
     fase?: $Enums.AratoFaseCrm
     origem?: $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -171807,6 +171841,7 @@ export namespace Prisma {
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
     fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
     origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -171823,6 +171858,7 @@ export namespace Prisma {
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
     fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
     origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -172194,6 +172230,7 @@ export namespace Prisma {
     interesse: $Enums.AratoInteresse
     fase?: $Enums.AratoFaseCrm
     origem?: $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -172210,6 +172247,7 @@ export namespace Prisma {
     interesse: $Enums.AratoInteresse
     fase?: $Enums.AratoFaseCrm
     origem?: $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -172447,6 +172485,7 @@ export namespace Prisma {
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
     fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
     origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -172463,6 +172502,7 @@ export namespace Prisma {
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
     fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
     origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -173731,6 +173771,7 @@ export namespace Prisma {
     interesse: $Enums.AratoInteresse
     fase?: $Enums.AratoFaseCrm
     origem?: $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: string | null
     nome: string
     fazenda?: string | null
@@ -174697,6 +174738,7 @@ export namespace Prisma {
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
     fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
     origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -174712,6 +174754,7 @@ export namespace Prisma {
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
     fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
     origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
@@ -174727,6 +174770,7 @@ export namespace Prisma {
     interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
     fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
     origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
     conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
     fazenda?: NullableStringFieldUpdateOperationsInput | string | null
