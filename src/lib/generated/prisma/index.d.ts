@@ -239,6 +239,16 @@ export type Notificacao = $Result.DefaultSelection<Prisma.$NotificacaoPayload>
  */
 export type NotaFiscal = $Result.DefaultSelection<Prisma.$NotaFiscalPayload>
 /**
+ * Model ConfigFiscal
+ * 
+ */
+export type ConfigFiscal = $Result.DefaultSelection<Prisma.$ConfigFiscalPayload>
+/**
+ * Model PerfilTributario
+ * 
+ */
+export type PerfilTributario = $Result.DefaultSelection<Prisma.$PerfilTributarioPayload>
+/**
  * Model Boleto
  * 
  */
@@ -1397,6 +1407,26 @@ export class PrismaClient<
   get notaFiscal(): Prisma.NotaFiscalDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.configFiscal`: Exposes CRUD operations for the **ConfigFiscal** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ConfigFiscals
+    * const configFiscals = await prisma.configFiscal.findMany()
+    * ```
+    */
+  get configFiscal(): Prisma.ConfigFiscalDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.perfilTributario`: Exposes CRUD operations for the **PerfilTributario** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PerfilTributarios
+    * const perfilTributarios = await prisma.perfilTributario.findMany()
+    * ```
+    */
+  get perfilTributario(): Prisma.PerfilTributarioDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.boleto`: Exposes CRUD operations for the **Boleto** model.
     * Example usage:
     * ```ts
@@ -2214,6 +2244,8 @@ export namespace Prisma {
     RegistroAuditoria: 'RegistroAuditoria',
     Notificacao: 'Notificacao',
     NotaFiscal: 'NotaFiscal',
+    ConfigFiscal: 'ConfigFiscal',
+    PerfilTributario: 'PerfilTributario',
     Boleto: 'Boleto',
     Diagnostico: 'Diagnostico',
     TokenPortal: 'TokenPortal',
@@ -2263,7 +2295,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "empresa" | "usuario" | "membroEmpresa" | "perfil" | "permissao" | "perfilPermissao" | "conviteEmpresa" | "conviteCliente" | "cliente" | "contato" | "servico" | "etapaCrm" | "comentarioCrm" | "lead" | "proposta" | "aceiteOtp" | "itemProposta" | "contrato" | "contratoAditivo" | "projeto" | "etapa" | "tarefa" | "tarefaResponsavel" | "comentarioTarefa" | "anexoTarefa" | "atividadeTarefa" | "aprovacaoTarefa" | "itemChecklist" | "etiquetaTarefa" | "tarefaEtiqueta" | "pastaDocumento" | "documento" | "planoDeContas" | "banco" | "contaBancaria" | "transferenciaTesouraria" | "centroCusto" | "recebivel" | "contaPagar" | "fornecedor" | "modeloDocumento" | "evento" | "registroAuditoria" | "notificacao" | "notaFiscal" | "boleto" | "diagnostico" | "tokenPortal" | "aplicacaoDiagnostico" | "campanhaDiagnostico" | "diagnosticoParticipante" | "diagnosticoTemplate" | "campanhaCupom" | "assinatura" | "reembolso" | "reembolsoItem" | "mentoria" | "mentoriaAluno" | "mentoriaEncontro" | "mentoriaPost" | "mentoriaPresenca" | "mentoriaTarefa" | "mentoriaArquivo" | "mentoriaPagina" | "mentoriaItem" | "mentoriaMaterial" | "integracaoZoomMentoria" | "portalAlunoAcesso" | "portalAlunoSessao" | "portalAlunoLimite" | "portalAlunoConvite" | "aratoOportunidade" | "aratoDemonstracao" | "aratoVideoAcesso" | "aratoVideoDemonstracao" | "aratoProposta" | "aratoImplantacao" | "aratoTituloFinanceiro" | "aratoContrato"
+      modelProps: "empresa" | "usuario" | "membroEmpresa" | "perfil" | "permissao" | "perfilPermissao" | "conviteEmpresa" | "conviteCliente" | "cliente" | "contato" | "servico" | "etapaCrm" | "comentarioCrm" | "lead" | "proposta" | "aceiteOtp" | "itemProposta" | "contrato" | "contratoAditivo" | "projeto" | "etapa" | "tarefa" | "tarefaResponsavel" | "comentarioTarefa" | "anexoTarefa" | "atividadeTarefa" | "aprovacaoTarefa" | "itemChecklist" | "etiquetaTarefa" | "tarefaEtiqueta" | "pastaDocumento" | "documento" | "planoDeContas" | "banco" | "contaBancaria" | "transferenciaTesouraria" | "centroCusto" | "recebivel" | "contaPagar" | "fornecedor" | "modeloDocumento" | "evento" | "registroAuditoria" | "notificacao" | "notaFiscal" | "configFiscal" | "perfilTributario" | "boleto" | "diagnostico" | "tokenPortal" | "aplicacaoDiagnostico" | "campanhaDiagnostico" | "diagnosticoParticipante" | "diagnosticoTemplate" | "campanhaCupom" | "assinatura" | "reembolso" | "reembolsoItem" | "mentoria" | "mentoriaAluno" | "mentoriaEncontro" | "mentoriaPost" | "mentoriaPresenca" | "mentoriaTarefa" | "mentoriaArquivo" | "mentoriaPagina" | "mentoriaItem" | "mentoriaMaterial" | "integracaoZoomMentoria" | "portalAlunoAcesso" | "portalAlunoSessao" | "portalAlunoLimite" | "portalAlunoConvite" | "aratoOportunidade" | "aratoDemonstracao" | "aratoVideoAcesso" | "aratoVideoDemonstracao" | "aratoProposta" | "aratoImplantacao" | "aratoTituloFinanceiro" | "aratoContrato"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -5597,6 +5629,154 @@ export namespace Prisma {
           }
         }
       }
+      ConfigFiscal: {
+        payload: Prisma.$ConfigFiscalPayload<ExtArgs>
+        fields: Prisma.ConfigFiscalFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ConfigFiscalFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConfigFiscalPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ConfigFiscalFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConfigFiscalPayload>
+          }
+          findFirst: {
+            args: Prisma.ConfigFiscalFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConfigFiscalPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ConfigFiscalFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConfigFiscalPayload>
+          }
+          findMany: {
+            args: Prisma.ConfigFiscalFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConfigFiscalPayload>[]
+          }
+          create: {
+            args: Prisma.ConfigFiscalCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConfigFiscalPayload>
+          }
+          createMany: {
+            args: Prisma.ConfigFiscalCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ConfigFiscalCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConfigFiscalPayload>[]
+          }
+          delete: {
+            args: Prisma.ConfigFiscalDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConfigFiscalPayload>
+          }
+          update: {
+            args: Prisma.ConfigFiscalUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConfigFiscalPayload>
+          }
+          deleteMany: {
+            args: Prisma.ConfigFiscalDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ConfigFiscalUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ConfigFiscalUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConfigFiscalPayload>[]
+          }
+          upsert: {
+            args: Prisma.ConfigFiscalUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConfigFiscalPayload>
+          }
+          aggregate: {
+            args: Prisma.ConfigFiscalAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateConfigFiscal>
+          }
+          groupBy: {
+            args: Prisma.ConfigFiscalGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ConfigFiscalGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ConfigFiscalCountArgs<ExtArgs>
+            result: $Utils.Optional<ConfigFiscalCountAggregateOutputType> | number
+          }
+        }
+      }
+      PerfilTributario: {
+        payload: Prisma.$PerfilTributarioPayload<ExtArgs>
+        fields: Prisma.PerfilTributarioFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PerfilTributarioFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PerfilTributarioPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PerfilTributarioFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PerfilTributarioPayload>
+          }
+          findFirst: {
+            args: Prisma.PerfilTributarioFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PerfilTributarioPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PerfilTributarioFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PerfilTributarioPayload>
+          }
+          findMany: {
+            args: Prisma.PerfilTributarioFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PerfilTributarioPayload>[]
+          }
+          create: {
+            args: Prisma.PerfilTributarioCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PerfilTributarioPayload>
+          }
+          createMany: {
+            args: Prisma.PerfilTributarioCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PerfilTributarioCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PerfilTributarioPayload>[]
+          }
+          delete: {
+            args: Prisma.PerfilTributarioDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PerfilTributarioPayload>
+          }
+          update: {
+            args: Prisma.PerfilTributarioUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PerfilTributarioPayload>
+          }
+          deleteMany: {
+            args: Prisma.PerfilTributarioDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PerfilTributarioUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PerfilTributarioUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PerfilTributarioPayload>[]
+          }
+          upsert: {
+            args: Prisma.PerfilTributarioUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PerfilTributarioPayload>
+          }
+          aggregate: {
+            args: Prisma.PerfilTributarioAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePerfilTributario>
+          }
+          groupBy: {
+            args: Prisma.PerfilTributarioGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PerfilTributarioGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PerfilTributarioCountArgs<ExtArgs>
+            result: $Utils.Optional<PerfilTributarioCountAggregateOutputType> | number
+          }
+        }
+      }
       Boleto: {
         payload: Prisma.$BoletoPayload<ExtArgs>
         fields: Prisma.BoletoFieldRefs
@@ -8266,6 +8446,8 @@ export namespace Prisma {
     registroAuditoria?: RegistroAuditoriaOmit
     notificacao?: NotificacaoOmit
     notaFiscal?: NotaFiscalOmit
+    configFiscal?: ConfigFiscalOmit
+    perfilTributario?: PerfilTributarioOmit
     boleto?: BoletoOmit
     diagnostico?: DiagnosticoOmit
     tokenPortal?: TokenPortalOmit
@@ -8396,6 +8578,7 @@ export namespace Prisma {
     propostas: number
     contratos: number
     contrato_aditivos: number
+    perfis_tributarios: number
     projetos: number
     documentos: number
     pastas_documento: number
@@ -8441,6 +8624,7 @@ export namespace Prisma {
     propostas?: boolean | EmpresaCountOutputTypeCountPropostasArgs
     contratos?: boolean | EmpresaCountOutputTypeCountContratosArgs
     contrato_aditivos?: boolean | EmpresaCountOutputTypeCountContrato_aditivosArgs
+    perfis_tributarios?: boolean | EmpresaCountOutputTypeCountPerfis_tributariosArgs
     projetos?: boolean | EmpresaCountOutputTypeCountProjetosArgs
     documentos?: boolean | EmpresaCountOutputTypeCountDocumentosArgs
     pastas_documento?: boolean | EmpresaCountOutputTypeCountPastas_documentoArgs
@@ -8590,6 +8774,13 @@ export namespace Prisma {
    */
   export type EmpresaCountOutputTypeCountContrato_aditivosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ContratoAditivoWhereInput
+  }
+
+  /**
+   * EmpresaCountOutputType without action
+   */
+  export type EmpresaCountOutputTypeCountPerfis_tributariosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PerfilTributarioWhereInput
   }
 
   /**
@@ -9932,6 +10123,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type PerfilTributarioCountOutputType
+   */
+
+  export type PerfilTributarioCountOutputType = {
+    notas_fiscais: number
+  }
+
+  export type PerfilTributarioCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    notas_fiscais?: boolean | PerfilTributarioCountOutputTypeCountNotas_fiscaisArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PerfilTributarioCountOutputType without action
+   */
+  export type PerfilTributarioCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PerfilTributarioCountOutputType
+     */
+    select?: PerfilTributarioCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PerfilTributarioCountOutputType without action
+   */
+  export type PerfilTributarioCountOutputTypeCountNotas_fiscaisArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotaFiscalWhereInput
+  }
+
+
+  /**
    * Count Type CampanhaDiagnosticoCountOutputType
    */
 
@@ -10497,6 +10719,8 @@ export namespace Prisma {
     propostas?: boolean | Empresa$propostasArgs<ExtArgs>
     contratos?: boolean | Empresa$contratosArgs<ExtArgs>
     contrato_aditivos?: boolean | Empresa$contrato_aditivosArgs<ExtArgs>
+    config_fiscal?: boolean | Empresa$config_fiscalArgs<ExtArgs>
+    perfis_tributarios?: boolean | Empresa$perfis_tributariosArgs<ExtArgs>
     projetos?: boolean | Empresa$projetosArgs<ExtArgs>
     documentos?: boolean | Empresa$documentosArgs<ExtArgs>
     pastas_documento?: boolean | Empresa$pastas_documentoArgs<ExtArgs>
@@ -10587,6 +10811,8 @@ export namespace Prisma {
     propostas?: boolean | Empresa$propostasArgs<ExtArgs>
     contratos?: boolean | Empresa$contratosArgs<ExtArgs>
     contrato_aditivos?: boolean | Empresa$contrato_aditivosArgs<ExtArgs>
+    config_fiscal?: boolean | Empresa$config_fiscalArgs<ExtArgs>
+    perfis_tributarios?: boolean | Empresa$perfis_tributariosArgs<ExtArgs>
     projetos?: boolean | Empresa$projetosArgs<ExtArgs>
     documentos?: boolean | Empresa$documentosArgs<ExtArgs>
     pastas_documento?: boolean | Empresa$pastas_documentoArgs<ExtArgs>
@@ -10638,6 +10864,8 @@ export namespace Prisma {
       propostas: Prisma.$PropostaPayload<ExtArgs>[]
       contratos: Prisma.$ContratoPayload<ExtArgs>[]
       contrato_aditivos: Prisma.$ContratoAditivoPayload<ExtArgs>[]
+      config_fiscal: Prisma.$ConfigFiscalPayload<ExtArgs> | null
+      perfis_tributarios: Prisma.$PerfilTributarioPayload<ExtArgs>[]
       projetos: Prisma.$ProjetoPayload<ExtArgs>[]
       documentos: Prisma.$DocumentoPayload<ExtArgs>[]
       pastas_documento: Prisma.$PastaDocumentoPayload<ExtArgs>[]
@@ -11088,6 +11316,8 @@ export namespace Prisma {
     propostas<T extends Empresa$propostasArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$propostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contratos<T extends Empresa$contratosArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$contratosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contrato_aditivos<T extends Empresa$contrato_aditivosArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$contrato_aditivosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContratoAditivoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    config_fiscal<T extends Empresa$config_fiscalArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$config_fiscalArgs<ExtArgs>>): Prisma__ConfigFiscalClient<$Result.GetResult<Prisma.$ConfigFiscalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    perfis_tributarios<T extends Empresa$perfis_tributariosArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$perfis_tributariosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PerfilTributarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     projetos<T extends Empresa$projetosArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$projetosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjetoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     documentos<T extends Empresa$documentosArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$documentosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     pastas_documento<T extends Empresa$pastas_documentoArgs<ExtArgs> = {}>(args?: Subset<T, Empresa$pastas_documentoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PastaDocumentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -11929,6 +12159,49 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ContratoAditivoScalarFieldEnum | ContratoAditivoScalarFieldEnum[]
+  }
+
+  /**
+   * Empresa.config_fiscal
+   */
+  export type Empresa$config_fiscalArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConfigFiscal
+     */
+    select?: ConfigFiscalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConfigFiscal
+     */
+    omit?: ConfigFiscalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConfigFiscalInclude<ExtArgs> | null
+    where?: ConfigFiscalWhereInput
+  }
+
+  /**
+   * Empresa.perfis_tributarios
+   */
+  export type Empresa$perfis_tributariosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PerfilTributario
+     */
+    select?: PerfilTributarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PerfilTributario
+     */
+    omit?: PerfilTributarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PerfilTributarioInclude<ExtArgs> | null
+    where?: PerfilTributarioWhereInput
+    orderBy?: PerfilTributarioOrderByWithRelationInput | PerfilTributarioOrderByWithRelationInput[]
+    cursor?: PerfilTributarioWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PerfilTributarioScalarFieldEnum | PerfilTributarioScalarFieldEnum[]
   }
 
   /**
@@ -66555,11 +66828,13 @@ export namespace Prisma {
 
   export type NotaFiscalAvgAggregateOutputType = {
     valor: Decimal | null
+    dps_numero: number | null
     aliquota_iss: Decimal | null
   }
 
   export type NotaFiscalSumAggregateOutputType = {
     valor: Decimal | null
+    dps_numero: number | null
     aliquota_iss: Decimal | null
   }
 
@@ -66580,6 +66855,13 @@ export namespace Prisma {
     criado_em: Date | null
     atualizado_em: Date | null
     recebivel_id: string | null
+    perfil_tributario_id: string | null
+    nfse_chave_acesso: string | null
+    nfse_ambiente: string | null
+    dps_serie: string | null
+    dps_numero: number | null
+    nfse_xml: string | null
+    nfse_rejeicao: string | null
     nfsio_id: string | null
     asaas_invoice_id: string | null
     nfse_provider: string | null
@@ -66609,6 +66891,13 @@ export namespace Prisma {
     criado_em: Date | null
     atualizado_em: Date | null
     recebivel_id: string | null
+    perfil_tributario_id: string | null
+    nfse_chave_acesso: string | null
+    nfse_ambiente: string | null
+    dps_serie: string | null
+    dps_numero: number | null
+    nfse_xml: string | null
+    nfse_rejeicao: string | null
     nfsio_id: string | null
     asaas_invoice_id: string | null
     nfse_provider: string | null
@@ -66638,6 +66927,13 @@ export namespace Prisma {
     criado_em: number
     atualizado_em: number
     recebivel_id: number
+    perfil_tributario_id: number
+    nfse_chave_acesso: number
+    nfse_ambiente: number
+    dps_serie: number
+    dps_numero: number
+    nfse_xml: number
+    nfse_rejeicao: number
     nfsio_id: number
     asaas_invoice_id: number
     nfse_provider: number
@@ -66654,11 +66950,13 @@ export namespace Prisma {
 
   export type NotaFiscalAvgAggregateInputType = {
     valor?: true
+    dps_numero?: true
     aliquota_iss?: true
   }
 
   export type NotaFiscalSumAggregateInputType = {
     valor?: true
+    dps_numero?: true
     aliquota_iss?: true
   }
 
@@ -66679,6 +66977,13 @@ export namespace Prisma {
     criado_em?: true
     atualizado_em?: true
     recebivel_id?: true
+    perfil_tributario_id?: true
+    nfse_chave_acesso?: true
+    nfse_ambiente?: true
+    dps_serie?: true
+    dps_numero?: true
+    nfse_xml?: true
+    nfse_rejeicao?: true
     nfsio_id?: true
     asaas_invoice_id?: true
     nfse_provider?: true
@@ -66708,6 +67013,13 @@ export namespace Prisma {
     criado_em?: true
     atualizado_em?: true
     recebivel_id?: true
+    perfil_tributario_id?: true
+    nfse_chave_acesso?: true
+    nfse_ambiente?: true
+    dps_serie?: true
+    dps_numero?: true
+    nfse_xml?: true
+    nfse_rejeicao?: true
     nfsio_id?: true
     asaas_invoice_id?: true
     nfse_provider?: true
@@ -66737,6 +67049,13 @@ export namespace Prisma {
     criado_em?: true
     atualizado_em?: true
     recebivel_id?: true
+    perfil_tributario_id?: true
+    nfse_chave_acesso?: true
+    nfse_ambiente?: true
+    dps_serie?: true
+    dps_numero?: true
+    nfse_xml?: true
+    nfse_rejeicao?: true
     nfsio_id?: true
     asaas_invoice_id?: true
     nfse_provider?: true
@@ -66853,6 +67172,13 @@ export namespace Prisma {
     criado_em: Date
     atualizado_em: Date
     recebivel_id: string | null
+    perfil_tributario_id: string | null
+    nfse_chave_acesso: string | null
+    nfse_ambiente: string | null
+    dps_serie: string | null
+    dps_numero: number | null
+    nfse_xml: string | null
+    nfse_rejeicao: string | null
     nfsio_id: string | null
     asaas_invoice_id: string | null
     nfse_provider: string | null
@@ -66901,6 +67227,13 @@ export namespace Prisma {
     criado_em?: boolean
     atualizado_em?: boolean
     recebivel_id?: boolean
+    perfil_tributario_id?: boolean
+    nfse_chave_acesso?: boolean
+    nfse_ambiente?: boolean
+    dps_serie?: boolean
+    dps_numero?: boolean
+    nfse_xml?: boolean
+    nfse_rejeicao?: boolean
     nfsio_id?: boolean
     asaas_invoice_id?: boolean
     nfse_provider?: boolean
@@ -66915,6 +67248,7 @@ export namespace Prisma {
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     contrato?: boolean | NotaFiscal$contratoArgs<ExtArgs>
     recebivel?: boolean | NotaFiscal$recebivelArgs<ExtArgs>
+    perfil_tributario?: boolean | NotaFiscal$perfil_tributarioArgs<ExtArgs>
   }, ExtArgs["result"]["notaFiscal"]>
 
   export type NotaFiscalSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -66934,6 +67268,13 @@ export namespace Prisma {
     criado_em?: boolean
     atualizado_em?: boolean
     recebivel_id?: boolean
+    perfil_tributario_id?: boolean
+    nfse_chave_acesso?: boolean
+    nfse_ambiente?: boolean
+    dps_serie?: boolean
+    dps_numero?: boolean
+    nfse_xml?: boolean
+    nfse_rejeicao?: boolean
     nfsio_id?: boolean
     asaas_invoice_id?: boolean
     nfse_provider?: boolean
@@ -66948,6 +67289,7 @@ export namespace Prisma {
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     contrato?: boolean | NotaFiscal$contratoArgs<ExtArgs>
     recebivel?: boolean | NotaFiscal$recebivelArgs<ExtArgs>
+    perfil_tributario?: boolean | NotaFiscal$perfil_tributarioArgs<ExtArgs>
   }, ExtArgs["result"]["notaFiscal"]>
 
   export type NotaFiscalSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -66967,6 +67309,13 @@ export namespace Prisma {
     criado_em?: boolean
     atualizado_em?: boolean
     recebivel_id?: boolean
+    perfil_tributario_id?: boolean
+    nfse_chave_acesso?: boolean
+    nfse_ambiente?: boolean
+    dps_serie?: boolean
+    dps_numero?: boolean
+    nfse_xml?: boolean
+    nfse_rejeicao?: boolean
     nfsio_id?: boolean
     asaas_invoice_id?: boolean
     nfse_provider?: boolean
@@ -66981,6 +67330,7 @@ export namespace Prisma {
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     contrato?: boolean | NotaFiscal$contratoArgs<ExtArgs>
     recebivel?: boolean | NotaFiscal$recebivelArgs<ExtArgs>
+    perfil_tributario?: boolean | NotaFiscal$perfil_tributarioArgs<ExtArgs>
   }, ExtArgs["result"]["notaFiscal"]>
 
   export type NotaFiscalSelectScalar = {
@@ -67000,6 +67350,13 @@ export namespace Prisma {
     criado_em?: boolean
     atualizado_em?: boolean
     recebivel_id?: boolean
+    perfil_tributario_id?: boolean
+    nfse_chave_acesso?: boolean
+    nfse_ambiente?: boolean
+    dps_serie?: boolean
+    dps_numero?: boolean
+    nfse_xml?: boolean
+    nfse_rejeicao?: boolean
     nfsio_id?: boolean
     asaas_invoice_id?: boolean
     nfse_provider?: boolean
@@ -67012,24 +67369,27 @@ export namespace Prisma {
     email_enviado_em?: boolean
   }
 
-  export type NotaFiscalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "cliente_id" | "contrato_id" | "criado_por" | "numero" | "competencia" | "valor" | "descricao" | "status" | "data_emissao" | "data_vencimento" | "observacoes" | "criado_em" | "atualizado_em" | "recebivel_id" | "nfsio_id" | "asaas_invoice_id" | "nfse_provider" | "numero_nfse" | "codigo_servico" | "aliquota_iss" | "pdf_url" | "xml_url" | "email_enviado" | "email_enviado_em", ExtArgs["result"]["notaFiscal"]>
+  export type NotaFiscalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "cliente_id" | "contrato_id" | "criado_por" | "numero" | "competencia" | "valor" | "descricao" | "status" | "data_emissao" | "data_vencimento" | "observacoes" | "criado_em" | "atualizado_em" | "recebivel_id" | "perfil_tributario_id" | "nfse_chave_acesso" | "nfse_ambiente" | "dps_serie" | "dps_numero" | "nfse_xml" | "nfse_rejeicao" | "nfsio_id" | "asaas_invoice_id" | "nfse_provider" | "numero_nfse" | "codigo_servico" | "aliquota_iss" | "pdf_url" | "xml_url" | "email_enviado" | "email_enviado_em", ExtArgs["result"]["notaFiscal"]>
   export type NotaFiscalInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     contrato?: boolean | NotaFiscal$contratoArgs<ExtArgs>
     recebivel?: boolean | NotaFiscal$recebivelArgs<ExtArgs>
+    perfil_tributario?: boolean | NotaFiscal$perfil_tributarioArgs<ExtArgs>
   }
   export type NotaFiscalIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     contrato?: boolean | NotaFiscal$contratoArgs<ExtArgs>
     recebivel?: boolean | NotaFiscal$recebivelArgs<ExtArgs>
+    perfil_tributario?: boolean | NotaFiscal$perfil_tributarioArgs<ExtArgs>
   }
   export type NotaFiscalIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     contrato?: boolean | NotaFiscal$contratoArgs<ExtArgs>
     recebivel?: boolean | NotaFiscal$recebivelArgs<ExtArgs>
+    perfil_tributario?: boolean | NotaFiscal$perfil_tributarioArgs<ExtArgs>
   }
 
   export type $NotaFiscalPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -67039,6 +67399,7 @@ export namespace Prisma {
       cliente: Prisma.$ClientePayload<ExtArgs>
       contrato: Prisma.$ContratoPayload<ExtArgs> | null
       recebivel: Prisma.$RecebivelPayload<ExtArgs> | null
+      perfil_tributario: Prisma.$PerfilTributarioPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -67057,6 +67418,13 @@ export namespace Prisma {
       criado_em: Date
       atualizado_em: Date
       recebivel_id: string | null
+      perfil_tributario_id: string | null
+      nfse_chave_acesso: string | null
+      nfse_ambiente: string | null
+      dps_serie: string | null
+      dps_numero: number | null
+      nfse_xml: string | null
+      nfse_rejeicao: string | null
       nfsio_id: string | null
       asaas_invoice_id: string | null
       nfse_provider: string | null
@@ -67465,6 +67833,7 @@ export namespace Prisma {
     cliente<T extends ClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClienteDefaultArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     contrato<T extends NotaFiscal$contratoArgs<ExtArgs> = {}>(args?: Subset<T, NotaFiscal$contratoArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     recebivel<T extends NotaFiscal$recebivelArgs<ExtArgs> = {}>(args?: Subset<T, NotaFiscal$recebivelArgs<ExtArgs>>): Prisma__RecebivelClient<$Result.GetResult<Prisma.$RecebivelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    perfil_tributario<T extends NotaFiscal$perfil_tributarioArgs<ExtArgs> = {}>(args?: Subset<T, NotaFiscal$perfil_tributarioArgs<ExtArgs>>): Prisma__PerfilTributarioClient<$Result.GetResult<Prisma.$PerfilTributarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -67510,6 +67879,13 @@ export namespace Prisma {
     readonly criado_em: FieldRef<"NotaFiscal", 'DateTime'>
     readonly atualizado_em: FieldRef<"NotaFiscal", 'DateTime'>
     readonly recebivel_id: FieldRef<"NotaFiscal", 'String'>
+    readonly perfil_tributario_id: FieldRef<"NotaFiscal", 'String'>
+    readonly nfse_chave_acesso: FieldRef<"NotaFiscal", 'String'>
+    readonly nfse_ambiente: FieldRef<"NotaFiscal", 'String'>
+    readonly dps_serie: FieldRef<"NotaFiscal", 'String'>
+    readonly dps_numero: FieldRef<"NotaFiscal", 'Int'>
+    readonly nfse_xml: FieldRef<"NotaFiscal", 'String'>
+    readonly nfse_rejeicao: FieldRef<"NotaFiscal", 'String'>
     readonly nfsio_id: FieldRef<"NotaFiscal", 'String'>
     readonly asaas_invoice_id: FieldRef<"NotaFiscal", 'String'>
     readonly nfse_provider: FieldRef<"NotaFiscal", 'String'>
@@ -67959,6 +68335,25 @@ export namespace Prisma {
   }
 
   /**
+   * NotaFiscal.perfil_tributario
+   */
+  export type NotaFiscal$perfil_tributarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PerfilTributario
+     */
+    select?: PerfilTributarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PerfilTributario
+     */
+    omit?: PerfilTributarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PerfilTributarioInclude<ExtArgs> | null
+    where?: PerfilTributarioWhereInput
+  }
+
+  /**
    * NotaFiscal without action
    */
   export type NotaFiscalDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -67974,6 +68369,2977 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: NotaFiscalInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ConfigFiscal
+   */
+
+  export type AggregateConfigFiscal = {
+    _count: ConfigFiscalCountAggregateOutputType | null
+    _avg: ConfigFiscalAvgAggregateOutputType | null
+    _sum: ConfigFiscalSumAggregateOutputType | null
+    _min: ConfigFiscalMinAggregateOutputType | null
+    _max: ConfigFiscalMaxAggregateOutputType | null
+  }
+
+  export type ConfigFiscalAvgAggregateOutputType = {
+    aliquota_simples: Decimal | null
+    lp_aliq_pis: Decimal | null
+    lp_aliq_cofins: Decimal | null
+    lp_presuncao_irpj: Decimal | null
+    lp_presuncao_csll: Decimal | null
+    lp_aliq_irpj: Decimal | null
+    lp_aliq_irpj_adicional: Decimal | null
+    lp_limite_adicional_mensal: Decimal | null
+    lp_aliq_csll: Decimal | null
+    proximo_dps_homologacao: number | null
+    proximo_dps_producao: number | null
+  }
+
+  export type ConfigFiscalSumAggregateOutputType = {
+    aliquota_simples: Decimal | null
+    lp_aliq_pis: Decimal | null
+    lp_aliq_cofins: Decimal | null
+    lp_presuncao_irpj: Decimal | null
+    lp_presuncao_csll: Decimal | null
+    lp_aliq_irpj: Decimal | null
+    lp_aliq_irpj_adicional: Decimal | null
+    lp_limite_adicional_mensal: Decimal | null
+    lp_aliq_csll: Decimal | null
+    proximo_dps_homologacao: number | null
+    proximo_dps_producao: number | null
+  }
+
+  export type ConfigFiscalMinAggregateOutputType = {
+    id: string | null
+    empresa_id: string | null
+    inscricao_municipal: string | null
+    municipio_ibge: string | null
+    regime_tributario: string | null
+    op_simples_nacional: string | null
+    regime_apuracao_sn: string | null
+    regime_especial: string | null
+    aliquota_simples: Decimal | null
+    lp_aliq_pis: Decimal | null
+    lp_aliq_cofins: Decimal | null
+    lp_presuncao_irpj: Decimal | null
+    lp_presuncao_csll: Decimal | null
+    lp_aliq_irpj: Decimal | null
+    lp_aliq_irpj_adicional: Decimal | null
+    lp_limite_adicional_mensal: Decimal | null
+    lp_aliq_csll: Decimal | null
+    ambiente: string | null
+    versao_leiaute: string | null
+    serie_dps: string | null
+    proximo_dps_homologacao: number | null
+    proximo_dps_producao: number | null
+    certificado_path: string | null
+    certificado_senha: string | null
+    certificado_titular: string | null
+    certificado_cnpj: string | null
+    certificado_validade: Date | null
+    criado_em: Date | null
+    atualizado_em: Date | null
+  }
+
+  export type ConfigFiscalMaxAggregateOutputType = {
+    id: string | null
+    empresa_id: string | null
+    inscricao_municipal: string | null
+    municipio_ibge: string | null
+    regime_tributario: string | null
+    op_simples_nacional: string | null
+    regime_apuracao_sn: string | null
+    regime_especial: string | null
+    aliquota_simples: Decimal | null
+    lp_aliq_pis: Decimal | null
+    lp_aliq_cofins: Decimal | null
+    lp_presuncao_irpj: Decimal | null
+    lp_presuncao_csll: Decimal | null
+    lp_aliq_irpj: Decimal | null
+    lp_aliq_irpj_adicional: Decimal | null
+    lp_limite_adicional_mensal: Decimal | null
+    lp_aliq_csll: Decimal | null
+    ambiente: string | null
+    versao_leiaute: string | null
+    serie_dps: string | null
+    proximo_dps_homologacao: number | null
+    proximo_dps_producao: number | null
+    certificado_path: string | null
+    certificado_senha: string | null
+    certificado_titular: string | null
+    certificado_cnpj: string | null
+    certificado_validade: Date | null
+    criado_em: Date | null
+    atualizado_em: Date | null
+  }
+
+  export type ConfigFiscalCountAggregateOutputType = {
+    id: number
+    empresa_id: number
+    inscricao_municipal: number
+    municipio_ibge: number
+    regime_tributario: number
+    op_simples_nacional: number
+    regime_apuracao_sn: number
+    regime_especial: number
+    aliquota_simples: number
+    lp_aliq_pis: number
+    lp_aliq_cofins: number
+    lp_presuncao_irpj: number
+    lp_presuncao_csll: number
+    lp_aliq_irpj: number
+    lp_aliq_irpj_adicional: number
+    lp_limite_adicional_mensal: number
+    lp_aliq_csll: number
+    ambiente: number
+    versao_leiaute: number
+    serie_dps: number
+    proximo_dps_homologacao: number
+    proximo_dps_producao: number
+    certificado_path: number
+    certificado_senha: number
+    certificado_titular: number
+    certificado_cnpj: number
+    certificado_validade: number
+    criado_em: number
+    atualizado_em: number
+    _all: number
+  }
+
+
+  export type ConfigFiscalAvgAggregateInputType = {
+    aliquota_simples?: true
+    lp_aliq_pis?: true
+    lp_aliq_cofins?: true
+    lp_presuncao_irpj?: true
+    lp_presuncao_csll?: true
+    lp_aliq_irpj?: true
+    lp_aliq_irpj_adicional?: true
+    lp_limite_adicional_mensal?: true
+    lp_aliq_csll?: true
+    proximo_dps_homologacao?: true
+    proximo_dps_producao?: true
+  }
+
+  export type ConfigFiscalSumAggregateInputType = {
+    aliquota_simples?: true
+    lp_aliq_pis?: true
+    lp_aliq_cofins?: true
+    lp_presuncao_irpj?: true
+    lp_presuncao_csll?: true
+    lp_aliq_irpj?: true
+    lp_aliq_irpj_adicional?: true
+    lp_limite_adicional_mensal?: true
+    lp_aliq_csll?: true
+    proximo_dps_homologacao?: true
+    proximo_dps_producao?: true
+  }
+
+  export type ConfigFiscalMinAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    inscricao_municipal?: true
+    municipio_ibge?: true
+    regime_tributario?: true
+    op_simples_nacional?: true
+    regime_apuracao_sn?: true
+    regime_especial?: true
+    aliquota_simples?: true
+    lp_aliq_pis?: true
+    lp_aliq_cofins?: true
+    lp_presuncao_irpj?: true
+    lp_presuncao_csll?: true
+    lp_aliq_irpj?: true
+    lp_aliq_irpj_adicional?: true
+    lp_limite_adicional_mensal?: true
+    lp_aliq_csll?: true
+    ambiente?: true
+    versao_leiaute?: true
+    serie_dps?: true
+    proximo_dps_homologacao?: true
+    proximo_dps_producao?: true
+    certificado_path?: true
+    certificado_senha?: true
+    certificado_titular?: true
+    certificado_cnpj?: true
+    certificado_validade?: true
+    criado_em?: true
+    atualizado_em?: true
+  }
+
+  export type ConfigFiscalMaxAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    inscricao_municipal?: true
+    municipio_ibge?: true
+    regime_tributario?: true
+    op_simples_nacional?: true
+    regime_apuracao_sn?: true
+    regime_especial?: true
+    aliquota_simples?: true
+    lp_aliq_pis?: true
+    lp_aliq_cofins?: true
+    lp_presuncao_irpj?: true
+    lp_presuncao_csll?: true
+    lp_aliq_irpj?: true
+    lp_aliq_irpj_adicional?: true
+    lp_limite_adicional_mensal?: true
+    lp_aliq_csll?: true
+    ambiente?: true
+    versao_leiaute?: true
+    serie_dps?: true
+    proximo_dps_homologacao?: true
+    proximo_dps_producao?: true
+    certificado_path?: true
+    certificado_senha?: true
+    certificado_titular?: true
+    certificado_cnpj?: true
+    certificado_validade?: true
+    criado_em?: true
+    atualizado_em?: true
+  }
+
+  export type ConfigFiscalCountAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    inscricao_municipal?: true
+    municipio_ibge?: true
+    regime_tributario?: true
+    op_simples_nacional?: true
+    regime_apuracao_sn?: true
+    regime_especial?: true
+    aliquota_simples?: true
+    lp_aliq_pis?: true
+    lp_aliq_cofins?: true
+    lp_presuncao_irpj?: true
+    lp_presuncao_csll?: true
+    lp_aliq_irpj?: true
+    lp_aliq_irpj_adicional?: true
+    lp_limite_adicional_mensal?: true
+    lp_aliq_csll?: true
+    ambiente?: true
+    versao_leiaute?: true
+    serie_dps?: true
+    proximo_dps_homologacao?: true
+    proximo_dps_producao?: true
+    certificado_path?: true
+    certificado_senha?: true
+    certificado_titular?: true
+    certificado_cnpj?: true
+    certificado_validade?: true
+    criado_em?: true
+    atualizado_em?: true
+    _all?: true
+  }
+
+  export type ConfigFiscalAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConfigFiscal to aggregate.
+     */
+    where?: ConfigFiscalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConfigFiscals to fetch.
+     */
+    orderBy?: ConfigFiscalOrderByWithRelationInput | ConfigFiscalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ConfigFiscalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConfigFiscals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConfigFiscals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ConfigFiscals
+    **/
+    _count?: true | ConfigFiscalCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ConfigFiscalAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ConfigFiscalSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ConfigFiscalMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ConfigFiscalMaxAggregateInputType
+  }
+
+  export type GetConfigFiscalAggregateType<T extends ConfigFiscalAggregateArgs> = {
+        [P in keyof T & keyof AggregateConfigFiscal]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateConfigFiscal[P]>
+      : GetScalarType<T[P], AggregateConfigFiscal[P]>
+  }
+
+
+
+
+  export type ConfigFiscalGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConfigFiscalWhereInput
+    orderBy?: ConfigFiscalOrderByWithAggregationInput | ConfigFiscalOrderByWithAggregationInput[]
+    by: ConfigFiscalScalarFieldEnum[] | ConfigFiscalScalarFieldEnum
+    having?: ConfigFiscalScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ConfigFiscalCountAggregateInputType | true
+    _avg?: ConfigFiscalAvgAggregateInputType
+    _sum?: ConfigFiscalSumAggregateInputType
+    _min?: ConfigFiscalMinAggregateInputType
+    _max?: ConfigFiscalMaxAggregateInputType
+  }
+
+  export type ConfigFiscalGroupByOutputType = {
+    id: string
+    empresa_id: string
+    inscricao_municipal: string | null
+    municipio_ibge: string | null
+    regime_tributario: string
+    op_simples_nacional: string
+    regime_apuracao_sn: string | null
+    regime_especial: string
+    aliquota_simples: Decimal | null
+    lp_aliq_pis: Decimal
+    lp_aliq_cofins: Decimal
+    lp_presuncao_irpj: Decimal
+    lp_presuncao_csll: Decimal
+    lp_aliq_irpj: Decimal
+    lp_aliq_irpj_adicional: Decimal
+    lp_limite_adicional_mensal: Decimal
+    lp_aliq_csll: Decimal
+    ambiente: string
+    versao_leiaute: string
+    serie_dps: string
+    proximo_dps_homologacao: number
+    proximo_dps_producao: number
+    certificado_path: string | null
+    certificado_senha: string | null
+    certificado_titular: string | null
+    certificado_cnpj: string | null
+    certificado_validade: Date | null
+    criado_em: Date
+    atualizado_em: Date
+    _count: ConfigFiscalCountAggregateOutputType | null
+    _avg: ConfigFiscalAvgAggregateOutputType | null
+    _sum: ConfigFiscalSumAggregateOutputType | null
+    _min: ConfigFiscalMinAggregateOutputType | null
+    _max: ConfigFiscalMaxAggregateOutputType | null
+  }
+
+  type GetConfigFiscalGroupByPayload<T extends ConfigFiscalGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ConfigFiscalGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ConfigFiscalGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ConfigFiscalGroupByOutputType[P]>
+            : GetScalarType<T[P], ConfigFiscalGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ConfigFiscalSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    inscricao_municipal?: boolean
+    municipio_ibge?: boolean
+    regime_tributario?: boolean
+    op_simples_nacional?: boolean
+    regime_apuracao_sn?: boolean
+    regime_especial?: boolean
+    aliquota_simples?: boolean
+    lp_aliq_pis?: boolean
+    lp_aliq_cofins?: boolean
+    lp_presuncao_irpj?: boolean
+    lp_presuncao_csll?: boolean
+    lp_aliq_irpj?: boolean
+    lp_aliq_irpj_adicional?: boolean
+    lp_limite_adicional_mensal?: boolean
+    lp_aliq_csll?: boolean
+    ambiente?: boolean
+    versao_leiaute?: boolean
+    serie_dps?: boolean
+    proximo_dps_homologacao?: boolean
+    proximo_dps_producao?: boolean
+    certificado_path?: boolean
+    certificado_senha?: boolean
+    certificado_titular?: boolean
+    certificado_cnpj?: boolean
+    certificado_validade?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["configFiscal"]>
+
+  export type ConfigFiscalSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    inscricao_municipal?: boolean
+    municipio_ibge?: boolean
+    regime_tributario?: boolean
+    op_simples_nacional?: boolean
+    regime_apuracao_sn?: boolean
+    regime_especial?: boolean
+    aliquota_simples?: boolean
+    lp_aliq_pis?: boolean
+    lp_aliq_cofins?: boolean
+    lp_presuncao_irpj?: boolean
+    lp_presuncao_csll?: boolean
+    lp_aliq_irpj?: boolean
+    lp_aliq_irpj_adicional?: boolean
+    lp_limite_adicional_mensal?: boolean
+    lp_aliq_csll?: boolean
+    ambiente?: boolean
+    versao_leiaute?: boolean
+    serie_dps?: boolean
+    proximo_dps_homologacao?: boolean
+    proximo_dps_producao?: boolean
+    certificado_path?: boolean
+    certificado_senha?: boolean
+    certificado_titular?: boolean
+    certificado_cnpj?: boolean
+    certificado_validade?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["configFiscal"]>
+
+  export type ConfigFiscalSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    inscricao_municipal?: boolean
+    municipio_ibge?: boolean
+    regime_tributario?: boolean
+    op_simples_nacional?: boolean
+    regime_apuracao_sn?: boolean
+    regime_especial?: boolean
+    aliquota_simples?: boolean
+    lp_aliq_pis?: boolean
+    lp_aliq_cofins?: boolean
+    lp_presuncao_irpj?: boolean
+    lp_presuncao_csll?: boolean
+    lp_aliq_irpj?: boolean
+    lp_aliq_irpj_adicional?: boolean
+    lp_limite_adicional_mensal?: boolean
+    lp_aliq_csll?: boolean
+    ambiente?: boolean
+    versao_leiaute?: boolean
+    serie_dps?: boolean
+    proximo_dps_homologacao?: boolean
+    proximo_dps_producao?: boolean
+    certificado_path?: boolean
+    certificado_senha?: boolean
+    certificado_titular?: boolean
+    certificado_cnpj?: boolean
+    certificado_validade?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["configFiscal"]>
+
+  export type ConfigFiscalSelectScalar = {
+    id?: boolean
+    empresa_id?: boolean
+    inscricao_municipal?: boolean
+    municipio_ibge?: boolean
+    regime_tributario?: boolean
+    op_simples_nacional?: boolean
+    regime_apuracao_sn?: boolean
+    regime_especial?: boolean
+    aliquota_simples?: boolean
+    lp_aliq_pis?: boolean
+    lp_aliq_cofins?: boolean
+    lp_presuncao_irpj?: boolean
+    lp_presuncao_csll?: boolean
+    lp_aliq_irpj?: boolean
+    lp_aliq_irpj_adicional?: boolean
+    lp_limite_adicional_mensal?: boolean
+    lp_aliq_csll?: boolean
+    ambiente?: boolean
+    versao_leiaute?: boolean
+    serie_dps?: boolean
+    proximo_dps_homologacao?: boolean
+    proximo_dps_producao?: boolean
+    certificado_path?: boolean
+    certificado_senha?: boolean
+    certificado_titular?: boolean
+    certificado_cnpj?: boolean
+    certificado_validade?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+  }
+
+  export type ConfigFiscalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "inscricao_municipal" | "municipio_ibge" | "regime_tributario" | "op_simples_nacional" | "regime_apuracao_sn" | "regime_especial" | "aliquota_simples" | "lp_aliq_pis" | "lp_aliq_cofins" | "lp_presuncao_irpj" | "lp_presuncao_csll" | "lp_aliq_irpj" | "lp_aliq_irpj_adicional" | "lp_limite_adicional_mensal" | "lp_aliq_csll" | "ambiente" | "versao_leiaute" | "serie_dps" | "proximo_dps_homologacao" | "proximo_dps_producao" | "certificado_path" | "certificado_senha" | "certificado_titular" | "certificado_cnpj" | "certificado_validade" | "criado_em" | "atualizado_em", ExtArgs["result"]["configFiscal"]>
+  export type ConfigFiscalInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }
+  export type ConfigFiscalIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }
+  export type ConfigFiscalIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }
+
+  export type $ConfigFiscalPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ConfigFiscal"
+    objects: {
+      empresa: Prisma.$EmpresaPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      empresa_id: string
+      inscricao_municipal: string | null
+      municipio_ibge: string | null
+      regime_tributario: string
+      op_simples_nacional: string
+      regime_apuracao_sn: string | null
+      regime_especial: string
+      aliquota_simples: Prisma.Decimal | null
+      lp_aliq_pis: Prisma.Decimal
+      lp_aliq_cofins: Prisma.Decimal
+      lp_presuncao_irpj: Prisma.Decimal
+      lp_presuncao_csll: Prisma.Decimal
+      lp_aliq_irpj: Prisma.Decimal
+      lp_aliq_irpj_adicional: Prisma.Decimal
+      lp_limite_adicional_mensal: Prisma.Decimal
+      lp_aliq_csll: Prisma.Decimal
+      ambiente: string
+      versao_leiaute: string
+      serie_dps: string
+      proximo_dps_homologacao: number
+      proximo_dps_producao: number
+      certificado_path: string | null
+      certificado_senha: string | null
+      certificado_titular: string | null
+      certificado_cnpj: string | null
+      certificado_validade: Date | null
+      criado_em: Date
+      atualizado_em: Date
+    }, ExtArgs["result"]["configFiscal"]>
+    composites: {}
+  }
+
+  type ConfigFiscalGetPayload<S extends boolean | null | undefined | ConfigFiscalDefaultArgs> = $Result.GetResult<Prisma.$ConfigFiscalPayload, S>
+
+  type ConfigFiscalCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ConfigFiscalFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ConfigFiscalCountAggregateInputType | true
+    }
+
+  export interface ConfigFiscalDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ConfigFiscal'], meta: { name: 'ConfigFiscal' } }
+    /**
+     * Find zero or one ConfigFiscal that matches the filter.
+     * @param {ConfigFiscalFindUniqueArgs} args - Arguments to find a ConfigFiscal
+     * @example
+     * // Get one ConfigFiscal
+     * const configFiscal = await prisma.configFiscal.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ConfigFiscalFindUniqueArgs>(args: SelectSubset<T, ConfigFiscalFindUniqueArgs<ExtArgs>>): Prisma__ConfigFiscalClient<$Result.GetResult<Prisma.$ConfigFiscalPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ConfigFiscal that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ConfigFiscalFindUniqueOrThrowArgs} args - Arguments to find a ConfigFiscal
+     * @example
+     * // Get one ConfigFiscal
+     * const configFiscal = await prisma.configFiscal.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ConfigFiscalFindUniqueOrThrowArgs>(args: SelectSubset<T, ConfigFiscalFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ConfigFiscalClient<$Result.GetResult<Prisma.$ConfigFiscalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ConfigFiscal that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConfigFiscalFindFirstArgs} args - Arguments to find a ConfigFiscal
+     * @example
+     * // Get one ConfigFiscal
+     * const configFiscal = await prisma.configFiscal.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ConfigFiscalFindFirstArgs>(args?: SelectSubset<T, ConfigFiscalFindFirstArgs<ExtArgs>>): Prisma__ConfigFiscalClient<$Result.GetResult<Prisma.$ConfigFiscalPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ConfigFiscal that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConfigFiscalFindFirstOrThrowArgs} args - Arguments to find a ConfigFiscal
+     * @example
+     * // Get one ConfigFiscal
+     * const configFiscal = await prisma.configFiscal.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ConfigFiscalFindFirstOrThrowArgs>(args?: SelectSubset<T, ConfigFiscalFindFirstOrThrowArgs<ExtArgs>>): Prisma__ConfigFiscalClient<$Result.GetResult<Prisma.$ConfigFiscalPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ConfigFiscals that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConfigFiscalFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ConfigFiscals
+     * const configFiscals = await prisma.configFiscal.findMany()
+     * 
+     * // Get first 10 ConfigFiscals
+     * const configFiscals = await prisma.configFiscal.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const configFiscalWithIdOnly = await prisma.configFiscal.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ConfigFiscalFindManyArgs>(args?: SelectSubset<T, ConfigFiscalFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConfigFiscalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ConfigFiscal.
+     * @param {ConfigFiscalCreateArgs} args - Arguments to create a ConfigFiscal.
+     * @example
+     * // Create one ConfigFiscal
+     * const ConfigFiscal = await prisma.configFiscal.create({
+     *   data: {
+     *     // ... data to create a ConfigFiscal
+     *   }
+     * })
+     * 
+     */
+    create<T extends ConfigFiscalCreateArgs>(args: SelectSubset<T, ConfigFiscalCreateArgs<ExtArgs>>): Prisma__ConfigFiscalClient<$Result.GetResult<Prisma.$ConfigFiscalPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ConfigFiscals.
+     * @param {ConfigFiscalCreateManyArgs} args - Arguments to create many ConfigFiscals.
+     * @example
+     * // Create many ConfigFiscals
+     * const configFiscal = await prisma.configFiscal.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ConfigFiscalCreateManyArgs>(args?: SelectSubset<T, ConfigFiscalCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ConfigFiscals and returns the data saved in the database.
+     * @param {ConfigFiscalCreateManyAndReturnArgs} args - Arguments to create many ConfigFiscals.
+     * @example
+     * // Create many ConfigFiscals
+     * const configFiscal = await prisma.configFiscal.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ConfigFiscals and only return the `id`
+     * const configFiscalWithIdOnly = await prisma.configFiscal.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ConfigFiscalCreateManyAndReturnArgs>(args?: SelectSubset<T, ConfigFiscalCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConfigFiscalPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ConfigFiscal.
+     * @param {ConfigFiscalDeleteArgs} args - Arguments to delete one ConfigFiscal.
+     * @example
+     * // Delete one ConfigFiscal
+     * const ConfigFiscal = await prisma.configFiscal.delete({
+     *   where: {
+     *     // ... filter to delete one ConfigFiscal
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ConfigFiscalDeleteArgs>(args: SelectSubset<T, ConfigFiscalDeleteArgs<ExtArgs>>): Prisma__ConfigFiscalClient<$Result.GetResult<Prisma.$ConfigFiscalPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ConfigFiscal.
+     * @param {ConfigFiscalUpdateArgs} args - Arguments to update one ConfigFiscal.
+     * @example
+     * // Update one ConfigFiscal
+     * const configFiscal = await prisma.configFiscal.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ConfigFiscalUpdateArgs>(args: SelectSubset<T, ConfigFiscalUpdateArgs<ExtArgs>>): Prisma__ConfigFiscalClient<$Result.GetResult<Prisma.$ConfigFiscalPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ConfigFiscals.
+     * @param {ConfigFiscalDeleteManyArgs} args - Arguments to filter ConfigFiscals to delete.
+     * @example
+     * // Delete a few ConfigFiscals
+     * const { count } = await prisma.configFiscal.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ConfigFiscalDeleteManyArgs>(args?: SelectSubset<T, ConfigFiscalDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ConfigFiscals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConfigFiscalUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ConfigFiscals
+     * const configFiscal = await prisma.configFiscal.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ConfigFiscalUpdateManyArgs>(args: SelectSubset<T, ConfigFiscalUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ConfigFiscals and returns the data updated in the database.
+     * @param {ConfigFiscalUpdateManyAndReturnArgs} args - Arguments to update many ConfigFiscals.
+     * @example
+     * // Update many ConfigFiscals
+     * const configFiscal = await prisma.configFiscal.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ConfigFiscals and only return the `id`
+     * const configFiscalWithIdOnly = await prisma.configFiscal.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ConfigFiscalUpdateManyAndReturnArgs>(args: SelectSubset<T, ConfigFiscalUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConfigFiscalPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ConfigFiscal.
+     * @param {ConfigFiscalUpsertArgs} args - Arguments to update or create a ConfigFiscal.
+     * @example
+     * // Update or create a ConfigFiscal
+     * const configFiscal = await prisma.configFiscal.upsert({
+     *   create: {
+     *     // ... data to create a ConfigFiscal
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ConfigFiscal we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ConfigFiscalUpsertArgs>(args: SelectSubset<T, ConfigFiscalUpsertArgs<ExtArgs>>): Prisma__ConfigFiscalClient<$Result.GetResult<Prisma.$ConfigFiscalPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ConfigFiscals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConfigFiscalCountArgs} args - Arguments to filter ConfigFiscals to count.
+     * @example
+     * // Count the number of ConfigFiscals
+     * const count = await prisma.configFiscal.count({
+     *   where: {
+     *     // ... the filter for the ConfigFiscals we want to count
+     *   }
+     * })
+    **/
+    count<T extends ConfigFiscalCountArgs>(
+      args?: Subset<T, ConfigFiscalCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ConfigFiscalCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ConfigFiscal.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConfigFiscalAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ConfigFiscalAggregateArgs>(args: Subset<T, ConfigFiscalAggregateArgs>): Prisma.PrismaPromise<GetConfigFiscalAggregateType<T>>
+
+    /**
+     * Group by ConfigFiscal.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConfigFiscalGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ConfigFiscalGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ConfigFiscalGroupByArgs['orderBy'] }
+        : { orderBy?: ConfigFiscalGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ConfigFiscalGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetConfigFiscalGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ConfigFiscal model
+   */
+  readonly fields: ConfigFiscalFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ConfigFiscal.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ConfigFiscalClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    empresa<T extends EmpresaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmpresaDefaultArgs<ExtArgs>>): Prisma__EmpresaClient<$Result.GetResult<Prisma.$EmpresaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ConfigFiscal model
+   */
+  interface ConfigFiscalFieldRefs {
+    readonly id: FieldRef<"ConfigFiscal", 'String'>
+    readonly empresa_id: FieldRef<"ConfigFiscal", 'String'>
+    readonly inscricao_municipal: FieldRef<"ConfigFiscal", 'String'>
+    readonly municipio_ibge: FieldRef<"ConfigFiscal", 'String'>
+    readonly regime_tributario: FieldRef<"ConfigFiscal", 'String'>
+    readonly op_simples_nacional: FieldRef<"ConfigFiscal", 'String'>
+    readonly regime_apuracao_sn: FieldRef<"ConfigFiscal", 'String'>
+    readonly regime_especial: FieldRef<"ConfigFiscal", 'String'>
+    readonly aliquota_simples: FieldRef<"ConfigFiscal", 'Decimal'>
+    readonly lp_aliq_pis: FieldRef<"ConfigFiscal", 'Decimal'>
+    readonly lp_aliq_cofins: FieldRef<"ConfigFiscal", 'Decimal'>
+    readonly lp_presuncao_irpj: FieldRef<"ConfigFiscal", 'Decimal'>
+    readonly lp_presuncao_csll: FieldRef<"ConfigFiscal", 'Decimal'>
+    readonly lp_aliq_irpj: FieldRef<"ConfigFiscal", 'Decimal'>
+    readonly lp_aliq_irpj_adicional: FieldRef<"ConfigFiscal", 'Decimal'>
+    readonly lp_limite_adicional_mensal: FieldRef<"ConfigFiscal", 'Decimal'>
+    readonly lp_aliq_csll: FieldRef<"ConfigFiscal", 'Decimal'>
+    readonly ambiente: FieldRef<"ConfigFiscal", 'String'>
+    readonly versao_leiaute: FieldRef<"ConfigFiscal", 'String'>
+    readonly serie_dps: FieldRef<"ConfigFiscal", 'String'>
+    readonly proximo_dps_homologacao: FieldRef<"ConfigFiscal", 'Int'>
+    readonly proximo_dps_producao: FieldRef<"ConfigFiscal", 'Int'>
+    readonly certificado_path: FieldRef<"ConfigFiscal", 'String'>
+    readonly certificado_senha: FieldRef<"ConfigFiscal", 'String'>
+    readonly certificado_titular: FieldRef<"ConfigFiscal", 'String'>
+    readonly certificado_cnpj: FieldRef<"ConfigFiscal", 'String'>
+    readonly certificado_validade: FieldRef<"ConfigFiscal", 'DateTime'>
+    readonly criado_em: FieldRef<"ConfigFiscal", 'DateTime'>
+    readonly atualizado_em: FieldRef<"ConfigFiscal", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ConfigFiscal findUnique
+   */
+  export type ConfigFiscalFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConfigFiscal
+     */
+    select?: ConfigFiscalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConfigFiscal
+     */
+    omit?: ConfigFiscalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConfigFiscalInclude<ExtArgs> | null
+    /**
+     * Filter, which ConfigFiscal to fetch.
+     */
+    where: ConfigFiscalWhereUniqueInput
+  }
+
+  /**
+   * ConfigFiscal findUniqueOrThrow
+   */
+  export type ConfigFiscalFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConfigFiscal
+     */
+    select?: ConfigFiscalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConfigFiscal
+     */
+    omit?: ConfigFiscalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConfigFiscalInclude<ExtArgs> | null
+    /**
+     * Filter, which ConfigFiscal to fetch.
+     */
+    where: ConfigFiscalWhereUniqueInput
+  }
+
+  /**
+   * ConfigFiscal findFirst
+   */
+  export type ConfigFiscalFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConfigFiscal
+     */
+    select?: ConfigFiscalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConfigFiscal
+     */
+    omit?: ConfigFiscalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConfigFiscalInclude<ExtArgs> | null
+    /**
+     * Filter, which ConfigFiscal to fetch.
+     */
+    where?: ConfigFiscalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConfigFiscals to fetch.
+     */
+    orderBy?: ConfigFiscalOrderByWithRelationInput | ConfigFiscalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConfigFiscals.
+     */
+    cursor?: ConfigFiscalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConfigFiscals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConfigFiscals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConfigFiscals.
+     */
+    distinct?: ConfigFiscalScalarFieldEnum | ConfigFiscalScalarFieldEnum[]
+  }
+
+  /**
+   * ConfigFiscal findFirstOrThrow
+   */
+  export type ConfigFiscalFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConfigFiscal
+     */
+    select?: ConfigFiscalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConfigFiscal
+     */
+    omit?: ConfigFiscalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConfigFiscalInclude<ExtArgs> | null
+    /**
+     * Filter, which ConfigFiscal to fetch.
+     */
+    where?: ConfigFiscalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConfigFiscals to fetch.
+     */
+    orderBy?: ConfigFiscalOrderByWithRelationInput | ConfigFiscalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConfigFiscals.
+     */
+    cursor?: ConfigFiscalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConfigFiscals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConfigFiscals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConfigFiscals.
+     */
+    distinct?: ConfigFiscalScalarFieldEnum | ConfigFiscalScalarFieldEnum[]
+  }
+
+  /**
+   * ConfigFiscal findMany
+   */
+  export type ConfigFiscalFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConfigFiscal
+     */
+    select?: ConfigFiscalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConfigFiscal
+     */
+    omit?: ConfigFiscalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConfigFiscalInclude<ExtArgs> | null
+    /**
+     * Filter, which ConfigFiscals to fetch.
+     */
+    where?: ConfigFiscalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConfigFiscals to fetch.
+     */
+    orderBy?: ConfigFiscalOrderByWithRelationInput | ConfigFiscalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ConfigFiscals.
+     */
+    cursor?: ConfigFiscalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConfigFiscals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConfigFiscals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConfigFiscals.
+     */
+    distinct?: ConfigFiscalScalarFieldEnum | ConfigFiscalScalarFieldEnum[]
+  }
+
+  /**
+   * ConfigFiscal create
+   */
+  export type ConfigFiscalCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConfigFiscal
+     */
+    select?: ConfigFiscalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConfigFiscal
+     */
+    omit?: ConfigFiscalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConfigFiscalInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ConfigFiscal.
+     */
+    data: XOR<ConfigFiscalCreateInput, ConfigFiscalUncheckedCreateInput>
+  }
+
+  /**
+   * ConfigFiscal createMany
+   */
+  export type ConfigFiscalCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ConfigFiscals.
+     */
+    data: ConfigFiscalCreateManyInput | ConfigFiscalCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ConfigFiscal createManyAndReturn
+   */
+  export type ConfigFiscalCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConfigFiscal
+     */
+    select?: ConfigFiscalSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConfigFiscal
+     */
+    omit?: ConfigFiscalOmit<ExtArgs> | null
+    /**
+     * The data used to create many ConfigFiscals.
+     */
+    data: ConfigFiscalCreateManyInput | ConfigFiscalCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConfigFiscalIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ConfigFiscal update
+   */
+  export type ConfigFiscalUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConfigFiscal
+     */
+    select?: ConfigFiscalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConfigFiscal
+     */
+    omit?: ConfigFiscalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConfigFiscalInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ConfigFiscal.
+     */
+    data: XOR<ConfigFiscalUpdateInput, ConfigFiscalUncheckedUpdateInput>
+    /**
+     * Choose, which ConfigFiscal to update.
+     */
+    where: ConfigFiscalWhereUniqueInput
+  }
+
+  /**
+   * ConfigFiscal updateMany
+   */
+  export type ConfigFiscalUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ConfigFiscals.
+     */
+    data: XOR<ConfigFiscalUpdateManyMutationInput, ConfigFiscalUncheckedUpdateManyInput>
+    /**
+     * Filter which ConfigFiscals to update
+     */
+    where?: ConfigFiscalWhereInput
+    /**
+     * Limit how many ConfigFiscals to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConfigFiscal updateManyAndReturn
+   */
+  export type ConfigFiscalUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConfigFiscal
+     */
+    select?: ConfigFiscalSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConfigFiscal
+     */
+    omit?: ConfigFiscalOmit<ExtArgs> | null
+    /**
+     * The data used to update ConfigFiscals.
+     */
+    data: XOR<ConfigFiscalUpdateManyMutationInput, ConfigFiscalUncheckedUpdateManyInput>
+    /**
+     * Filter which ConfigFiscals to update
+     */
+    where?: ConfigFiscalWhereInput
+    /**
+     * Limit how many ConfigFiscals to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConfigFiscalIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ConfigFiscal upsert
+   */
+  export type ConfigFiscalUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConfigFiscal
+     */
+    select?: ConfigFiscalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConfigFiscal
+     */
+    omit?: ConfigFiscalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConfigFiscalInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ConfigFiscal to update in case it exists.
+     */
+    where: ConfigFiscalWhereUniqueInput
+    /**
+     * In case the ConfigFiscal found by the `where` argument doesn't exist, create a new ConfigFiscal with this data.
+     */
+    create: XOR<ConfigFiscalCreateInput, ConfigFiscalUncheckedCreateInput>
+    /**
+     * In case the ConfigFiscal was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ConfigFiscalUpdateInput, ConfigFiscalUncheckedUpdateInput>
+  }
+
+  /**
+   * ConfigFiscal delete
+   */
+  export type ConfigFiscalDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConfigFiscal
+     */
+    select?: ConfigFiscalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConfigFiscal
+     */
+    omit?: ConfigFiscalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConfigFiscalInclude<ExtArgs> | null
+    /**
+     * Filter which ConfigFiscal to delete.
+     */
+    where: ConfigFiscalWhereUniqueInput
+  }
+
+  /**
+   * ConfigFiscal deleteMany
+   */
+  export type ConfigFiscalDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConfigFiscals to delete
+     */
+    where?: ConfigFiscalWhereInput
+    /**
+     * Limit how many ConfigFiscals to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConfigFiscal without action
+   */
+  export type ConfigFiscalDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConfigFiscal
+     */
+    select?: ConfigFiscalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConfigFiscal
+     */
+    omit?: ConfigFiscalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConfigFiscalInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PerfilTributario
+   */
+
+  export type AggregatePerfilTributario = {
+    _count: PerfilTributarioCountAggregateOutputType | null
+    _avg: PerfilTributarioAvgAggregateOutputType | null
+    _sum: PerfilTributarioSumAggregateOutputType | null
+    _min: PerfilTributarioMinAggregateOutputType | null
+    _max: PerfilTributarioMaxAggregateOutputType | null
+  }
+
+  export type PerfilTributarioAvgAggregateOutputType = {
+    aliquota_iss: Decimal | null
+    aliquota_pis: Decimal | null
+    aliquota_cofins: Decimal | null
+    ret_irrf: Decimal | null
+    ret_csll: Decimal | null
+    ret_inss: Decimal | null
+    aliq_ref_cbs: Decimal | null
+    aliq_ref_ibs_uf: Decimal | null
+    aliq_ref_ibs_mun: Decimal | null
+    p_tot_trib_fed: Decimal | null
+    p_tot_trib_est: Decimal | null
+    p_tot_trib_mun: Decimal | null
+  }
+
+  export type PerfilTributarioSumAggregateOutputType = {
+    aliquota_iss: Decimal | null
+    aliquota_pis: Decimal | null
+    aliquota_cofins: Decimal | null
+    ret_irrf: Decimal | null
+    ret_csll: Decimal | null
+    ret_inss: Decimal | null
+    aliq_ref_cbs: Decimal | null
+    aliq_ref_ibs_uf: Decimal | null
+    aliq_ref_ibs_mun: Decimal | null
+    p_tot_trib_fed: Decimal | null
+    p_tot_trib_est: Decimal | null
+    p_tot_trib_mun: Decimal | null
+  }
+
+  export type PerfilTributarioMinAggregateOutputType = {
+    id: string | null
+    empresa_id: string | null
+    nome: string | null
+    padrao: boolean | null
+    ativo: boolean | null
+    codigo_trib_nacional: string | null
+    codigo_trib_municipal: string | null
+    codigo_nbs: string | null
+    descricao_servico: string | null
+    trib_issqn: string | null
+    aliquota_iss: Decimal | null
+    ret_issqn: string | null
+    cst_pis_cofins: string | null
+    aliquota_pis: Decimal | null
+    aliquota_cofins: Decimal | null
+    ret_pis_cofins: string | null
+    ret_irrf: Decimal | null
+    ret_csll: Decimal | null
+    ret_inss: Decimal | null
+    ibscbs_cst: string | null
+    ibscbs_class_trib: string | null
+    ibscbs_ind_operacao: string | null
+    ibscbs_ind_final: string | null
+    ibscbs_tp_oper: string | null
+    aliq_ref_cbs: Decimal | null
+    aliq_ref_ibs_uf: Decimal | null
+    aliq_ref_ibs_mun: Decimal | null
+    p_tot_trib_fed: Decimal | null
+    p_tot_trib_est: Decimal | null
+    p_tot_trib_mun: Decimal | null
+    criado_em: Date | null
+    atualizado_em: Date | null
+  }
+
+  export type PerfilTributarioMaxAggregateOutputType = {
+    id: string | null
+    empresa_id: string | null
+    nome: string | null
+    padrao: boolean | null
+    ativo: boolean | null
+    codigo_trib_nacional: string | null
+    codigo_trib_municipal: string | null
+    codigo_nbs: string | null
+    descricao_servico: string | null
+    trib_issqn: string | null
+    aliquota_iss: Decimal | null
+    ret_issqn: string | null
+    cst_pis_cofins: string | null
+    aliquota_pis: Decimal | null
+    aliquota_cofins: Decimal | null
+    ret_pis_cofins: string | null
+    ret_irrf: Decimal | null
+    ret_csll: Decimal | null
+    ret_inss: Decimal | null
+    ibscbs_cst: string | null
+    ibscbs_class_trib: string | null
+    ibscbs_ind_operacao: string | null
+    ibscbs_ind_final: string | null
+    ibscbs_tp_oper: string | null
+    aliq_ref_cbs: Decimal | null
+    aliq_ref_ibs_uf: Decimal | null
+    aliq_ref_ibs_mun: Decimal | null
+    p_tot_trib_fed: Decimal | null
+    p_tot_trib_est: Decimal | null
+    p_tot_trib_mun: Decimal | null
+    criado_em: Date | null
+    atualizado_em: Date | null
+  }
+
+  export type PerfilTributarioCountAggregateOutputType = {
+    id: number
+    empresa_id: number
+    nome: number
+    padrao: number
+    ativo: number
+    codigo_trib_nacional: number
+    codigo_trib_municipal: number
+    codigo_nbs: number
+    descricao_servico: number
+    trib_issqn: number
+    aliquota_iss: number
+    ret_issqn: number
+    cst_pis_cofins: number
+    aliquota_pis: number
+    aliquota_cofins: number
+    ret_pis_cofins: number
+    ret_irrf: number
+    ret_csll: number
+    ret_inss: number
+    ibscbs_cst: number
+    ibscbs_class_trib: number
+    ibscbs_ind_operacao: number
+    ibscbs_ind_final: number
+    ibscbs_tp_oper: number
+    aliq_ref_cbs: number
+    aliq_ref_ibs_uf: number
+    aliq_ref_ibs_mun: number
+    p_tot_trib_fed: number
+    p_tot_trib_est: number
+    p_tot_trib_mun: number
+    criado_em: number
+    atualizado_em: number
+    _all: number
+  }
+
+
+  export type PerfilTributarioAvgAggregateInputType = {
+    aliquota_iss?: true
+    aliquota_pis?: true
+    aliquota_cofins?: true
+    ret_irrf?: true
+    ret_csll?: true
+    ret_inss?: true
+    aliq_ref_cbs?: true
+    aliq_ref_ibs_uf?: true
+    aliq_ref_ibs_mun?: true
+    p_tot_trib_fed?: true
+    p_tot_trib_est?: true
+    p_tot_trib_mun?: true
+  }
+
+  export type PerfilTributarioSumAggregateInputType = {
+    aliquota_iss?: true
+    aliquota_pis?: true
+    aliquota_cofins?: true
+    ret_irrf?: true
+    ret_csll?: true
+    ret_inss?: true
+    aliq_ref_cbs?: true
+    aliq_ref_ibs_uf?: true
+    aliq_ref_ibs_mun?: true
+    p_tot_trib_fed?: true
+    p_tot_trib_est?: true
+    p_tot_trib_mun?: true
+  }
+
+  export type PerfilTributarioMinAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    nome?: true
+    padrao?: true
+    ativo?: true
+    codigo_trib_nacional?: true
+    codigo_trib_municipal?: true
+    codigo_nbs?: true
+    descricao_servico?: true
+    trib_issqn?: true
+    aliquota_iss?: true
+    ret_issqn?: true
+    cst_pis_cofins?: true
+    aliquota_pis?: true
+    aliquota_cofins?: true
+    ret_pis_cofins?: true
+    ret_irrf?: true
+    ret_csll?: true
+    ret_inss?: true
+    ibscbs_cst?: true
+    ibscbs_class_trib?: true
+    ibscbs_ind_operacao?: true
+    ibscbs_ind_final?: true
+    ibscbs_tp_oper?: true
+    aliq_ref_cbs?: true
+    aliq_ref_ibs_uf?: true
+    aliq_ref_ibs_mun?: true
+    p_tot_trib_fed?: true
+    p_tot_trib_est?: true
+    p_tot_trib_mun?: true
+    criado_em?: true
+    atualizado_em?: true
+  }
+
+  export type PerfilTributarioMaxAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    nome?: true
+    padrao?: true
+    ativo?: true
+    codigo_trib_nacional?: true
+    codigo_trib_municipal?: true
+    codigo_nbs?: true
+    descricao_servico?: true
+    trib_issqn?: true
+    aliquota_iss?: true
+    ret_issqn?: true
+    cst_pis_cofins?: true
+    aliquota_pis?: true
+    aliquota_cofins?: true
+    ret_pis_cofins?: true
+    ret_irrf?: true
+    ret_csll?: true
+    ret_inss?: true
+    ibscbs_cst?: true
+    ibscbs_class_trib?: true
+    ibscbs_ind_operacao?: true
+    ibscbs_ind_final?: true
+    ibscbs_tp_oper?: true
+    aliq_ref_cbs?: true
+    aliq_ref_ibs_uf?: true
+    aliq_ref_ibs_mun?: true
+    p_tot_trib_fed?: true
+    p_tot_trib_est?: true
+    p_tot_trib_mun?: true
+    criado_em?: true
+    atualizado_em?: true
+  }
+
+  export type PerfilTributarioCountAggregateInputType = {
+    id?: true
+    empresa_id?: true
+    nome?: true
+    padrao?: true
+    ativo?: true
+    codigo_trib_nacional?: true
+    codigo_trib_municipal?: true
+    codigo_nbs?: true
+    descricao_servico?: true
+    trib_issqn?: true
+    aliquota_iss?: true
+    ret_issqn?: true
+    cst_pis_cofins?: true
+    aliquota_pis?: true
+    aliquota_cofins?: true
+    ret_pis_cofins?: true
+    ret_irrf?: true
+    ret_csll?: true
+    ret_inss?: true
+    ibscbs_cst?: true
+    ibscbs_class_trib?: true
+    ibscbs_ind_operacao?: true
+    ibscbs_ind_final?: true
+    ibscbs_tp_oper?: true
+    aliq_ref_cbs?: true
+    aliq_ref_ibs_uf?: true
+    aliq_ref_ibs_mun?: true
+    p_tot_trib_fed?: true
+    p_tot_trib_est?: true
+    p_tot_trib_mun?: true
+    criado_em?: true
+    atualizado_em?: true
+    _all?: true
+  }
+
+  export type PerfilTributarioAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PerfilTributario to aggregate.
+     */
+    where?: PerfilTributarioWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PerfilTributarios to fetch.
+     */
+    orderBy?: PerfilTributarioOrderByWithRelationInput | PerfilTributarioOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PerfilTributarioWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PerfilTributarios from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PerfilTributarios.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PerfilTributarios
+    **/
+    _count?: true | PerfilTributarioCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PerfilTributarioAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PerfilTributarioSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PerfilTributarioMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PerfilTributarioMaxAggregateInputType
+  }
+
+  export type GetPerfilTributarioAggregateType<T extends PerfilTributarioAggregateArgs> = {
+        [P in keyof T & keyof AggregatePerfilTributario]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePerfilTributario[P]>
+      : GetScalarType<T[P], AggregatePerfilTributario[P]>
+  }
+
+
+
+
+  export type PerfilTributarioGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PerfilTributarioWhereInput
+    orderBy?: PerfilTributarioOrderByWithAggregationInput | PerfilTributarioOrderByWithAggregationInput[]
+    by: PerfilTributarioScalarFieldEnum[] | PerfilTributarioScalarFieldEnum
+    having?: PerfilTributarioScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PerfilTributarioCountAggregateInputType | true
+    _avg?: PerfilTributarioAvgAggregateInputType
+    _sum?: PerfilTributarioSumAggregateInputType
+    _min?: PerfilTributarioMinAggregateInputType
+    _max?: PerfilTributarioMaxAggregateInputType
+  }
+
+  export type PerfilTributarioGroupByOutputType = {
+    id: string
+    empresa_id: string
+    nome: string
+    padrao: boolean
+    ativo: boolean
+    codigo_trib_nacional: string
+    codigo_trib_municipal: string | null
+    codigo_nbs: string | null
+    descricao_servico: string | null
+    trib_issqn: string
+    aliquota_iss: Decimal | null
+    ret_issqn: string
+    cst_pis_cofins: string | null
+    aliquota_pis: Decimal | null
+    aliquota_cofins: Decimal | null
+    ret_pis_cofins: string | null
+    ret_irrf: Decimal | null
+    ret_csll: Decimal | null
+    ret_inss: Decimal | null
+    ibscbs_cst: string | null
+    ibscbs_class_trib: string | null
+    ibscbs_ind_operacao: string | null
+    ibscbs_ind_final: string
+    ibscbs_tp_oper: string | null
+    aliq_ref_cbs: Decimal | null
+    aliq_ref_ibs_uf: Decimal | null
+    aliq_ref_ibs_mun: Decimal | null
+    p_tot_trib_fed: Decimal | null
+    p_tot_trib_est: Decimal | null
+    p_tot_trib_mun: Decimal | null
+    criado_em: Date
+    atualizado_em: Date
+    _count: PerfilTributarioCountAggregateOutputType | null
+    _avg: PerfilTributarioAvgAggregateOutputType | null
+    _sum: PerfilTributarioSumAggregateOutputType | null
+    _min: PerfilTributarioMinAggregateOutputType | null
+    _max: PerfilTributarioMaxAggregateOutputType | null
+  }
+
+  type GetPerfilTributarioGroupByPayload<T extends PerfilTributarioGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PerfilTributarioGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PerfilTributarioGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PerfilTributarioGroupByOutputType[P]>
+            : GetScalarType<T[P], PerfilTributarioGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PerfilTributarioSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    nome?: boolean
+    padrao?: boolean
+    ativo?: boolean
+    codigo_trib_nacional?: boolean
+    codigo_trib_municipal?: boolean
+    codigo_nbs?: boolean
+    descricao_servico?: boolean
+    trib_issqn?: boolean
+    aliquota_iss?: boolean
+    ret_issqn?: boolean
+    cst_pis_cofins?: boolean
+    aliquota_pis?: boolean
+    aliquota_cofins?: boolean
+    ret_pis_cofins?: boolean
+    ret_irrf?: boolean
+    ret_csll?: boolean
+    ret_inss?: boolean
+    ibscbs_cst?: boolean
+    ibscbs_class_trib?: boolean
+    ibscbs_ind_operacao?: boolean
+    ibscbs_ind_final?: boolean
+    ibscbs_tp_oper?: boolean
+    aliq_ref_cbs?: boolean
+    aliq_ref_ibs_uf?: boolean
+    aliq_ref_ibs_mun?: boolean
+    p_tot_trib_fed?: boolean
+    p_tot_trib_est?: boolean
+    p_tot_trib_mun?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    notas_fiscais?: boolean | PerfilTributario$notas_fiscaisArgs<ExtArgs>
+    _count?: boolean | PerfilTributarioCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["perfilTributario"]>
+
+  export type PerfilTributarioSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    nome?: boolean
+    padrao?: boolean
+    ativo?: boolean
+    codigo_trib_nacional?: boolean
+    codigo_trib_municipal?: boolean
+    codigo_nbs?: boolean
+    descricao_servico?: boolean
+    trib_issqn?: boolean
+    aliquota_iss?: boolean
+    ret_issqn?: boolean
+    cst_pis_cofins?: boolean
+    aliquota_pis?: boolean
+    aliquota_cofins?: boolean
+    ret_pis_cofins?: boolean
+    ret_irrf?: boolean
+    ret_csll?: boolean
+    ret_inss?: boolean
+    ibscbs_cst?: boolean
+    ibscbs_class_trib?: boolean
+    ibscbs_ind_operacao?: boolean
+    ibscbs_ind_final?: boolean
+    ibscbs_tp_oper?: boolean
+    aliq_ref_cbs?: boolean
+    aliq_ref_ibs_uf?: boolean
+    aliq_ref_ibs_mun?: boolean
+    p_tot_trib_fed?: boolean
+    p_tot_trib_est?: boolean
+    p_tot_trib_mun?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["perfilTributario"]>
+
+  export type PerfilTributarioSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    empresa_id?: boolean
+    nome?: boolean
+    padrao?: boolean
+    ativo?: boolean
+    codigo_trib_nacional?: boolean
+    codigo_trib_municipal?: boolean
+    codigo_nbs?: boolean
+    descricao_servico?: boolean
+    trib_issqn?: boolean
+    aliquota_iss?: boolean
+    ret_issqn?: boolean
+    cst_pis_cofins?: boolean
+    aliquota_pis?: boolean
+    aliquota_cofins?: boolean
+    ret_pis_cofins?: boolean
+    ret_irrf?: boolean
+    ret_csll?: boolean
+    ret_inss?: boolean
+    ibscbs_cst?: boolean
+    ibscbs_class_trib?: boolean
+    ibscbs_ind_operacao?: boolean
+    ibscbs_ind_final?: boolean
+    ibscbs_tp_oper?: boolean
+    aliq_ref_cbs?: boolean
+    aliq_ref_ibs_uf?: boolean
+    aliq_ref_ibs_mun?: boolean
+    p_tot_trib_fed?: boolean
+    p_tot_trib_est?: boolean
+    p_tot_trib_mun?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["perfilTributario"]>
+
+  export type PerfilTributarioSelectScalar = {
+    id?: boolean
+    empresa_id?: boolean
+    nome?: boolean
+    padrao?: boolean
+    ativo?: boolean
+    codigo_trib_nacional?: boolean
+    codigo_trib_municipal?: boolean
+    codigo_nbs?: boolean
+    descricao_servico?: boolean
+    trib_issqn?: boolean
+    aliquota_iss?: boolean
+    ret_issqn?: boolean
+    cst_pis_cofins?: boolean
+    aliquota_pis?: boolean
+    aliquota_cofins?: boolean
+    ret_pis_cofins?: boolean
+    ret_irrf?: boolean
+    ret_csll?: boolean
+    ret_inss?: boolean
+    ibscbs_cst?: boolean
+    ibscbs_class_trib?: boolean
+    ibscbs_ind_operacao?: boolean
+    ibscbs_ind_final?: boolean
+    ibscbs_tp_oper?: boolean
+    aliq_ref_cbs?: boolean
+    aliq_ref_ibs_uf?: boolean
+    aliq_ref_ibs_mun?: boolean
+    p_tot_trib_fed?: boolean
+    p_tot_trib_est?: boolean
+    p_tot_trib_mun?: boolean
+    criado_em?: boolean
+    atualizado_em?: boolean
+  }
+
+  export type PerfilTributarioOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "nome" | "padrao" | "ativo" | "codigo_trib_nacional" | "codigo_trib_municipal" | "codigo_nbs" | "descricao_servico" | "trib_issqn" | "aliquota_iss" | "ret_issqn" | "cst_pis_cofins" | "aliquota_pis" | "aliquota_cofins" | "ret_pis_cofins" | "ret_irrf" | "ret_csll" | "ret_inss" | "ibscbs_cst" | "ibscbs_class_trib" | "ibscbs_ind_operacao" | "ibscbs_ind_final" | "ibscbs_tp_oper" | "aliq_ref_cbs" | "aliq_ref_ibs_uf" | "aliq_ref_ibs_mun" | "p_tot_trib_fed" | "p_tot_trib_est" | "p_tot_trib_mun" | "criado_em" | "atualizado_em", ExtArgs["result"]["perfilTributario"]>
+  export type PerfilTributarioInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+    notas_fiscais?: boolean | PerfilTributario$notas_fiscaisArgs<ExtArgs>
+    _count?: boolean | PerfilTributarioCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PerfilTributarioIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }
+  export type PerfilTributarioIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
+  }
+
+  export type $PerfilTributarioPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PerfilTributario"
+    objects: {
+      empresa: Prisma.$EmpresaPayload<ExtArgs>
+      notas_fiscais: Prisma.$NotaFiscalPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      empresa_id: string
+      nome: string
+      padrao: boolean
+      ativo: boolean
+      codigo_trib_nacional: string
+      codigo_trib_municipal: string | null
+      codigo_nbs: string | null
+      descricao_servico: string | null
+      trib_issqn: string
+      aliquota_iss: Prisma.Decimal | null
+      ret_issqn: string
+      cst_pis_cofins: string | null
+      aliquota_pis: Prisma.Decimal | null
+      aliquota_cofins: Prisma.Decimal | null
+      ret_pis_cofins: string | null
+      ret_irrf: Prisma.Decimal | null
+      ret_csll: Prisma.Decimal | null
+      ret_inss: Prisma.Decimal | null
+      ibscbs_cst: string | null
+      ibscbs_class_trib: string | null
+      ibscbs_ind_operacao: string | null
+      ibscbs_ind_final: string
+      ibscbs_tp_oper: string | null
+      aliq_ref_cbs: Prisma.Decimal | null
+      aliq_ref_ibs_uf: Prisma.Decimal | null
+      aliq_ref_ibs_mun: Prisma.Decimal | null
+      p_tot_trib_fed: Prisma.Decimal | null
+      p_tot_trib_est: Prisma.Decimal | null
+      p_tot_trib_mun: Prisma.Decimal | null
+      criado_em: Date
+      atualizado_em: Date
+    }, ExtArgs["result"]["perfilTributario"]>
+    composites: {}
+  }
+
+  type PerfilTributarioGetPayload<S extends boolean | null | undefined | PerfilTributarioDefaultArgs> = $Result.GetResult<Prisma.$PerfilTributarioPayload, S>
+
+  type PerfilTributarioCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PerfilTributarioFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PerfilTributarioCountAggregateInputType | true
+    }
+
+  export interface PerfilTributarioDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PerfilTributario'], meta: { name: 'PerfilTributario' } }
+    /**
+     * Find zero or one PerfilTributario that matches the filter.
+     * @param {PerfilTributarioFindUniqueArgs} args - Arguments to find a PerfilTributario
+     * @example
+     * // Get one PerfilTributario
+     * const perfilTributario = await prisma.perfilTributario.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PerfilTributarioFindUniqueArgs>(args: SelectSubset<T, PerfilTributarioFindUniqueArgs<ExtArgs>>): Prisma__PerfilTributarioClient<$Result.GetResult<Prisma.$PerfilTributarioPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PerfilTributario that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PerfilTributarioFindUniqueOrThrowArgs} args - Arguments to find a PerfilTributario
+     * @example
+     * // Get one PerfilTributario
+     * const perfilTributario = await prisma.perfilTributario.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PerfilTributarioFindUniqueOrThrowArgs>(args: SelectSubset<T, PerfilTributarioFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PerfilTributarioClient<$Result.GetResult<Prisma.$PerfilTributarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PerfilTributario that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PerfilTributarioFindFirstArgs} args - Arguments to find a PerfilTributario
+     * @example
+     * // Get one PerfilTributario
+     * const perfilTributario = await prisma.perfilTributario.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PerfilTributarioFindFirstArgs>(args?: SelectSubset<T, PerfilTributarioFindFirstArgs<ExtArgs>>): Prisma__PerfilTributarioClient<$Result.GetResult<Prisma.$PerfilTributarioPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PerfilTributario that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PerfilTributarioFindFirstOrThrowArgs} args - Arguments to find a PerfilTributario
+     * @example
+     * // Get one PerfilTributario
+     * const perfilTributario = await prisma.perfilTributario.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PerfilTributarioFindFirstOrThrowArgs>(args?: SelectSubset<T, PerfilTributarioFindFirstOrThrowArgs<ExtArgs>>): Prisma__PerfilTributarioClient<$Result.GetResult<Prisma.$PerfilTributarioPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PerfilTributarios that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PerfilTributarioFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PerfilTributarios
+     * const perfilTributarios = await prisma.perfilTributario.findMany()
+     * 
+     * // Get first 10 PerfilTributarios
+     * const perfilTributarios = await prisma.perfilTributario.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const perfilTributarioWithIdOnly = await prisma.perfilTributario.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PerfilTributarioFindManyArgs>(args?: SelectSubset<T, PerfilTributarioFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PerfilTributarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PerfilTributario.
+     * @param {PerfilTributarioCreateArgs} args - Arguments to create a PerfilTributario.
+     * @example
+     * // Create one PerfilTributario
+     * const PerfilTributario = await prisma.perfilTributario.create({
+     *   data: {
+     *     // ... data to create a PerfilTributario
+     *   }
+     * })
+     * 
+     */
+    create<T extends PerfilTributarioCreateArgs>(args: SelectSubset<T, PerfilTributarioCreateArgs<ExtArgs>>): Prisma__PerfilTributarioClient<$Result.GetResult<Prisma.$PerfilTributarioPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PerfilTributarios.
+     * @param {PerfilTributarioCreateManyArgs} args - Arguments to create many PerfilTributarios.
+     * @example
+     * // Create many PerfilTributarios
+     * const perfilTributario = await prisma.perfilTributario.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PerfilTributarioCreateManyArgs>(args?: SelectSubset<T, PerfilTributarioCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PerfilTributarios and returns the data saved in the database.
+     * @param {PerfilTributarioCreateManyAndReturnArgs} args - Arguments to create many PerfilTributarios.
+     * @example
+     * // Create many PerfilTributarios
+     * const perfilTributario = await prisma.perfilTributario.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PerfilTributarios and only return the `id`
+     * const perfilTributarioWithIdOnly = await prisma.perfilTributario.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PerfilTributarioCreateManyAndReturnArgs>(args?: SelectSubset<T, PerfilTributarioCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PerfilTributarioPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PerfilTributario.
+     * @param {PerfilTributarioDeleteArgs} args - Arguments to delete one PerfilTributario.
+     * @example
+     * // Delete one PerfilTributario
+     * const PerfilTributario = await prisma.perfilTributario.delete({
+     *   where: {
+     *     // ... filter to delete one PerfilTributario
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PerfilTributarioDeleteArgs>(args: SelectSubset<T, PerfilTributarioDeleteArgs<ExtArgs>>): Prisma__PerfilTributarioClient<$Result.GetResult<Prisma.$PerfilTributarioPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PerfilTributario.
+     * @param {PerfilTributarioUpdateArgs} args - Arguments to update one PerfilTributario.
+     * @example
+     * // Update one PerfilTributario
+     * const perfilTributario = await prisma.perfilTributario.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PerfilTributarioUpdateArgs>(args: SelectSubset<T, PerfilTributarioUpdateArgs<ExtArgs>>): Prisma__PerfilTributarioClient<$Result.GetResult<Prisma.$PerfilTributarioPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PerfilTributarios.
+     * @param {PerfilTributarioDeleteManyArgs} args - Arguments to filter PerfilTributarios to delete.
+     * @example
+     * // Delete a few PerfilTributarios
+     * const { count } = await prisma.perfilTributario.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PerfilTributarioDeleteManyArgs>(args?: SelectSubset<T, PerfilTributarioDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PerfilTributarios.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PerfilTributarioUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PerfilTributarios
+     * const perfilTributario = await prisma.perfilTributario.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PerfilTributarioUpdateManyArgs>(args: SelectSubset<T, PerfilTributarioUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PerfilTributarios and returns the data updated in the database.
+     * @param {PerfilTributarioUpdateManyAndReturnArgs} args - Arguments to update many PerfilTributarios.
+     * @example
+     * // Update many PerfilTributarios
+     * const perfilTributario = await prisma.perfilTributario.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PerfilTributarios and only return the `id`
+     * const perfilTributarioWithIdOnly = await prisma.perfilTributario.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PerfilTributarioUpdateManyAndReturnArgs>(args: SelectSubset<T, PerfilTributarioUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PerfilTributarioPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PerfilTributario.
+     * @param {PerfilTributarioUpsertArgs} args - Arguments to update or create a PerfilTributario.
+     * @example
+     * // Update or create a PerfilTributario
+     * const perfilTributario = await prisma.perfilTributario.upsert({
+     *   create: {
+     *     // ... data to create a PerfilTributario
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PerfilTributario we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PerfilTributarioUpsertArgs>(args: SelectSubset<T, PerfilTributarioUpsertArgs<ExtArgs>>): Prisma__PerfilTributarioClient<$Result.GetResult<Prisma.$PerfilTributarioPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PerfilTributarios.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PerfilTributarioCountArgs} args - Arguments to filter PerfilTributarios to count.
+     * @example
+     * // Count the number of PerfilTributarios
+     * const count = await prisma.perfilTributario.count({
+     *   where: {
+     *     // ... the filter for the PerfilTributarios we want to count
+     *   }
+     * })
+    **/
+    count<T extends PerfilTributarioCountArgs>(
+      args?: Subset<T, PerfilTributarioCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PerfilTributarioCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PerfilTributario.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PerfilTributarioAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PerfilTributarioAggregateArgs>(args: Subset<T, PerfilTributarioAggregateArgs>): Prisma.PrismaPromise<GetPerfilTributarioAggregateType<T>>
+
+    /**
+     * Group by PerfilTributario.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PerfilTributarioGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PerfilTributarioGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PerfilTributarioGroupByArgs['orderBy'] }
+        : { orderBy?: PerfilTributarioGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PerfilTributarioGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPerfilTributarioGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PerfilTributario model
+   */
+  readonly fields: PerfilTributarioFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PerfilTributario.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PerfilTributarioClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    empresa<T extends EmpresaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmpresaDefaultArgs<ExtArgs>>): Prisma__EmpresaClient<$Result.GetResult<Prisma.$EmpresaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    notas_fiscais<T extends PerfilTributario$notas_fiscaisArgs<ExtArgs> = {}>(args?: Subset<T, PerfilTributario$notas_fiscaisArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotaFiscalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PerfilTributario model
+   */
+  interface PerfilTributarioFieldRefs {
+    readonly id: FieldRef<"PerfilTributario", 'String'>
+    readonly empresa_id: FieldRef<"PerfilTributario", 'String'>
+    readonly nome: FieldRef<"PerfilTributario", 'String'>
+    readonly padrao: FieldRef<"PerfilTributario", 'Boolean'>
+    readonly ativo: FieldRef<"PerfilTributario", 'Boolean'>
+    readonly codigo_trib_nacional: FieldRef<"PerfilTributario", 'String'>
+    readonly codigo_trib_municipal: FieldRef<"PerfilTributario", 'String'>
+    readonly codigo_nbs: FieldRef<"PerfilTributario", 'String'>
+    readonly descricao_servico: FieldRef<"PerfilTributario", 'String'>
+    readonly trib_issqn: FieldRef<"PerfilTributario", 'String'>
+    readonly aliquota_iss: FieldRef<"PerfilTributario", 'Decimal'>
+    readonly ret_issqn: FieldRef<"PerfilTributario", 'String'>
+    readonly cst_pis_cofins: FieldRef<"PerfilTributario", 'String'>
+    readonly aliquota_pis: FieldRef<"PerfilTributario", 'Decimal'>
+    readonly aliquota_cofins: FieldRef<"PerfilTributario", 'Decimal'>
+    readonly ret_pis_cofins: FieldRef<"PerfilTributario", 'String'>
+    readonly ret_irrf: FieldRef<"PerfilTributario", 'Decimal'>
+    readonly ret_csll: FieldRef<"PerfilTributario", 'Decimal'>
+    readonly ret_inss: FieldRef<"PerfilTributario", 'Decimal'>
+    readonly ibscbs_cst: FieldRef<"PerfilTributario", 'String'>
+    readonly ibscbs_class_trib: FieldRef<"PerfilTributario", 'String'>
+    readonly ibscbs_ind_operacao: FieldRef<"PerfilTributario", 'String'>
+    readonly ibscbs_ind_final: FieldRef<"PerfilTributario", 'String'>
+    readonly ibscbs_tp_oper: FieldRef<"PerfilTributario", 'String'>
+    readonly aliq_ref_cbs: FieldRef<"PerfilTributario", 'Decimal'>
+    readonly aliq_ref_ibs_uf: FieldRef<"PerfilTributario", 'Decimal'>
+    readonly aliq_ref_ibs_mun: FieldRef<"PerfilTributario", 'Decimal'>
+    readonly p_tot_trib_fed: FieldRef<"PerfilTributario", 'Decimal'>
+    readonly p_tot_trib_est: FieldRef<"PerfilTributario", 'Decimal'>
+    readonly p_tot_trib_mun: FieldRef<"PerfilTributario", 'Decimal'>
+    readonly criado_em: FieldRef<"PerfilTributario", 'DateTime'>
+    readonly atualizado_em: FieldRef<"PerfilTributario", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PerfilTributario findUnique
+   */
+  export type PerfilTributarioFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PerfilTributario
+     */
+    select?: PerfilTributarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PerfilTributario
+     */
+    omit?: PerfilTributarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PerfilTributarioInclude<ExtArgs> | null
+    /**
+     * Filter, which PerfilTributario to fetch.
+     */
+    where: PerfilTributarioWhereUniqueInput
+  }
+
+  /**
+   * PerfilTributario findUniqueOrThrow
+   */
+  export type PerfilTributarioFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PerfilTributario
+     */
+    select?: PerfilTributarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PerfilTributario
+     */
+    omit?: PerfilTributarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PerfilTributarioInclude<ExtArgs> | null
+    /**
+     * Filter, which PerfilTributario to fetch.
+     */
+    where: PerfilTributarioWhereUniqueInput
+  }
+
+  /**
+   * PerfilTributario findFirst
+   */
+  export type PerfilTributarioFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PerfilTributario
+     */
+    select?: PerfilTributarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PerfilTributario
+     */
+    omit?: PerfilTributarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PerfilTributarioInclude<ExtArgs> | null
+    /**
+     * Filter, which PerfilTributario to fetch.
+     */
+    where?: PerfilTributarioWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PerfilTributarios to fetch.
+     */
+    orderBy?: PerfilTributarioOrderByWithRelationInput | PerfilTributarioOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PerfilTributarios.
+     */
+    cursor?: PerfilTributarioWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PerfilTributarios from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PerfilTributarios.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PerfilTributarios.
+     */
+    distinct?: PerfilTributarioScalarFieldEnum | PerfilTributarioScalarFieldEnum[]
+  }
+
+  /**
+   * PerfilTributario findFirstOrThrow
+   */
+  export type PerfilTributarioFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PerfilTributario
+     */
+    select?: PerfilTributarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PerfilTributario
+     */
+    omit?: PerfilTributarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PerfilTributarioInclude<ExtArgs> | null
+    /**
+     * Filter, which PerfilTributario to fetch.
+     */
+    where?: PerfilTributarioWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PerfilTributarios to fetch.
+     */
+    orderBy?: PerfilTributarioOrderByWithRelationInput | PerfilTributarioOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PerfilTributarios.
+     */
+    cursor?: PerfilTributarioWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PerfilTributarios from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PerfilTributarios.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PerfilTributarios.
+     */
+    distinct?: PerfilTributarioScalarFieldEnum | PerfilTributarioScalarFieldEnum[]
+  }
+
+  /**
+   * PerfilTributario findMany
+   */
+  export type PerfilTributarioFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PerfilTributario
+     */
+    select?: PerfilTributarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PerfilTributario
+     */
+    omit?: PerfilTributarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PerfilTributarioInclude<ExtArgs> | null
+    /**
+     * Filter, which PerfilTributarios to fetch.
+     */
+    where?: PerfilTributarioWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PerfilTributarios to fetch.
+     */
+    orderBy?: PerfilTributarioOrderByWithRelationInput | PerfilTributarioOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PerfilTributarios.
+     */
+    cursor?: PerfilTributarioWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PerfilTributarios from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PerfilTributarios.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PerfilTributarios.
+     */
+    distinct?: PerfilTributarioScalarFieldEnum | PerfilTributarioScalarFieldEnum[]
+  }
+
+  /**
+   * PerfilTributario create
+   */
+  export type PerfilTributarioCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PerfilTributario
+     */
+    select?: PerfilTributarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PerfilTributario
+     */
+    omit?: PerfilTributarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PerfilTributarioInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PerfilTributario.
+     */
+    data: XOR<PerfilTributarioCreateInput, PerfilTributarioUncheckedCreateInput>
+  }
+
+  /**
+   * PerfilTributario createMany
+   */
+  export type PerfilTributarioCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PerfilTributarios.
+     */
+    data: PerfilTributarioCreateManyInput | PerfilTributarioCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PerfilTributario createManyAndReturn
+   */
+  export type PerfilTributarioCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PerfilTributario
+     */
+    select?: PerfilTributarioSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PerfilTributario
+     */
+    omit?: PerfilTributarioOmit<ExtArgs> | null
+    /**
+     * The data used to create many PerfilTributarios.
+     */
+    data: PerfilTributarioCreateManyInput | PerfilTributarioCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PerfilTributarioIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PerfilTributario update
+   */
+  export type PerfilTributarioUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PerfilTributario
+     */
+    select?: PerfilTributarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PerfilTributario
+     */
+    omit?: PerfilTributarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PerfilTributarioInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PerfilTributario.
+     */
+    data: XOR<PerfilTributarioUpdateInput, PerfilTributarioUncheckedUpdateInput>
+    /**
+     * Choose, which PerfilTributario to update.
+     */
+    where: PerfilTributarioWhereUniqueInput
+  }
+
+  /**
+   * PerfilTributario updateMany
+   */
+  export type PerfilTributarioUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PerfilTributarios.
+     */
+    data: XOR<PerfilTributarioUpdateManyMutationInput, PerfilTributarioUncheckedUpdateManyInput>
+    /**
+     * Filter which PerfilTributarios to update
+     */
+    where?: PerfilTributarioWhereInput
+    /**
+     * Limit how many PerfilTributarios to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PerfilTributario updateManyAndReturn
+   */
+  export type PerfilTributarioUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PerfilTributario
+     */
+    select?: PerfilTributarioSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PerfilTributario
+     */
+    omit?: PerfilTributarioOmit<ExtArgs> | null
+    /**
+     * The data used to update PerfilTributarios.
+     */
+    data: XOR<PerfilTributarioUpdateManyMutationInput, PerfilTributarioUncheckedUpdateManyInput>
+    /**
+     * Filter which PerfilTributarios to update
+     */
+    where?: PerfilTributarioWhereInput
+    /**
+     * Limit how many PerfilTributarios to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PerfilTributarioIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PerfilTributario upsert
+   */
+  export type PerfilTributarioUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PerfilTributario
+     */
+    select?: PerfilTributarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PerfilTributario
+     */
+    omit?: PerfilTributarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PerfilTributarioInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PerfilTributario to update in case it exists.
+     */
+    where: PerfilTributarioWhereUniqueInput
+    /**
+     * In case the PerfilTributario found by the `where` argument doesn't exist, create a new PerfilTributario with this data.
+     */
+    create: XOR<PerfilTributarioCreateInput, PerfilTributarioUncheckedCreateInput>
+    /**
+     * In case the PerfilTributario was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PerfilTributarioUpdateInput, PerfilTributarioUncheckedUpdateInput>
+  }
+
+  /**
+   * PerfilTributario delete
+   */
+  export type PerfilTributarioDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PerfilTributario
+     */
+    select?: PerfilTributarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PerfilTributario
+     */
+    omit?: PerfilTributarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PerfilTributarioInclude<ExtArgs> | null
+    /**
+     * Filter which PerfilTributario to delete.
+     */
+    where: PerfilTributarioWhereUniqueInput
+  }
+
+  /**
+   * PerfilTributario deleteMany
+   */
+  export type PerfilTributarioDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PerfilTributarios to delete
+     */
+    where?: PerfilTributarioWhereInput
+    /**
+     * Limit how many PerfilTributarios to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PerfilTributario.notas_fiscais
+   */
+  export type PerfilTributario$notas_fiscaisArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotaFiscal
+     */
+    select?: NotaFiscalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotaFiscal
+     */
+    omit?: NotaFiscalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotaFiscalInclude<ExtArgs> | null
+    where?: NotaFiscalWhereInput
+    orderBy?: NotaFiscalOrderByWithRelationInput | NotaFiscalOrderByWithRelationInput[]
+    cursor?: NotaFiscalWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NotaFiscalScalarFieldEnum | NotaFiscalScalarFieldEnum[]
+  }
+
+  /**
+   * PerfilTributario without action
+   */
+  export type PerfilTributarioDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PerfilTributario
+     */
+    select?: PerfilTributarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PerfilTributario
+     */
+    omit?: PerfilTributarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PerfilTributarioInclude<ExtArgs> | null
   }
 
 
@@ -108481,6 +111847,13 @@ export namespace Prisma {
     criado_em: 'criado_em',
     atualizado_em: 'atualizado_em',
     recebivel_id: 'recebivel_id',
+    perfil_tributario_id: 'perfil_tributario_id',
+    nfse_chave_acesso: 'nfse_chave_acesso',
+    nfse_ambiente: 'nfse_ambiente',
+    dps_serie: 'dps_serie',
+    dps_numero: 'dps_numero',
+    nfse_xml: 'nfse_xml',
+    nfse_rejeicao: 'nfse_rejeicao',
     nfsio_id: 'nfsio_id',
     asaas_invoice_id: 'asaas_invoice_id',
     nfse_provider: 'nfse_provider',
@@ -108494,6 +111867,79 @@ export namespace Prisma {
   };
 
   export type NotaFiscalScalarFieldEnum = (typeof NotaFiscalScalarFieldEnum)[keyof typeof NotaFiscalScalarFieldEnum]
+
+
+  export const ConfigFiscalScalarFieldEnum: {
+    id: 'id',
+    empresa_id: 'empresa_id',
+    inscricao_municipal: 'inscricao_municipal',
+    municipio_ibge: 'municipio_ibge',
+    regime_tributario: 'regime_tributario',
+    op_simples_nacional: 'op_simples_nacional',
+    regime_apuracao_sn: 'regime_apuracao_sn',
+    regime_especial: 'regime_especial',
+    aliquota_simples: 'aliquota_simples',
+    lp_aliq_pis: 'lp_aliq_pis',
+    lp_aliq_cofins: 'lp_aliq_cofins',
+    lp_presuncao_irpj: 'lp_presuncao_irpj',
+    lp_presuncao_csll: 'lp_presuncao_csll',
+    lp_aliq_irpj: 'lp_aliq_irpj',
+    lp_aliq_irpj_adicional: 'lp_aliq_irpj_adicional',
+    lp_limite_adicional_mensal: 'lp_limite_adicional_mensal',
+    lp_aliq_csll: 'lp_aliq_csll',
+    ambiente: 'ambiente',
+    versao_leiaute: 'versao_leiaute',
+    serie_dps: 'serie_dps',
+    proximo_dps_homologacao: 'proximo_dps_homologacao',
+    proximo_dps_producao: 'proximo_dps_producao',
+    certificado_path: 'certificado_path',
+    certificado_senha: 'certificado_senha',
+    certificado_titular: 'certificado_titular',
+    certificado_cnpj: 'certificado_cnpj',
+    certificado_validade: 'certificado_validade',
+    criado_em: 'criado_em',
+    atualizado_em: 'atualizado_em'
+  };
+
+  export type ConfigFiscalScalarFieldEnum = (typeof ConfigFiscalScalarFieldEnum)[keyof typeof ConfigFiscalScalarFieldEnum]
+
+
+  export const PerfilTributarioScalarFieldEnum: {
+    id: 'id',
+    empresa_id: 'empresa_id',
+    nome: 'nome',
+    padrao: 'padrao',
+    ativo: 'ativo',
+    codigo_trib_nacional: 'codigo_trib_nacional',
+    codigo_trib_municipal: 'codigo_trib_municipal',
+    codigo_nbs: 'codigo_nbs',
+    descricao_servico: 'descricao_servico',
+    trib_issqn: 'trib_issqn',
+    aliquota_iss: 'aliquota_iss',
+    ret_issqn: 'ret_issqn',
+    cst_pis_cofins: 'cst_pis_cofins',
+    aliquota_pis: 'aliquota_pis',
+    aliquota_cofins: 'aliquota_cofins',
+    ret_pis_cofins: 'ret_pis_cofins',
+    ret_irrf: 'ret_irrf',
+    ret_csll: 'ret_csll',
+    ret_inss: 'ret_inss',
+    ibscbs_cst: 'ibscbs_cst',
+    ibscbs_class_trib: 'ibscbs_class_trib',
+    ibscbs_ind_operacao: 'ibscbs_ind_operacao',
+    ibscbs_ind_final: 'ibscbs_ind_final',
+    ibscbs_tp_oper: 'ibscbs_tp_oper',
+    aliq_ref_cbs: 'aliq_ref_cbs',
+    aliq_ref_ibs_uf: 'aliq_ref_ibs_uf',
+    aliq_ref_ibs_mun: 'aliq_ref_ibs_mun',
+    p_tot_trib_fed: 'p_tot_trib_fed',
+    p_tot_trib_est: 'p_tot_trib_est',
+    p_tot_trib_mun: 'p_tot_trib_mun',
+    criado_em: 'criado_em',
+    atualizado_em: 'atualizado_em'
+  };
+
+  export type PerfilTributarioScalarFieldEnum = (typeof PerfilTributarioScalarFieldEnum)[keyof typeof PerfilTributarioScalarFieldEnum]
 
 
   export const BoletoScalarFieldEnum: {
@@ -109635,6 +113081,8 @@ export namespace Prisma {
     propostas?: PropostaListRelationFilter
     contratos?: ContratoListRelationFilter
     contrato_aditivos?: ContratoAditivoListRelationFilter
+    config_fiscal?: XOR<ConfigFiscalNullableScalarRelationFilter, ConfigFiscalWhereInput> | null
+    perfis_tributarios?: PerfilTributarioListRelationFilter
     projetos?: ProjetoListRelationFilter
     documentos?: DocumentoListRelationFilter
     pastas_documento?: PastaDocumentoListRelationFilter
@@ -109692,6 +113140,8 @@ export namespace Prisma {
     propostas?: PropostaOrderByRelationAggregateInput
     contratos?: ContratoOrderByRelationAggregateInput
     contrato_aditivos?: ContratoAditivoOrderByRelationAggregateInput
+    config_fiscal?: ConfigFiscalOrderByWithRelationInput
+    perfis_tributarios?: PerfilTributarioOrderByRelationAggregateInput
     projetos?: ProjetoOrderByRelationAggregateInput
     documentos?: DocumentoOrderByRelationAggregateInput
     pastas_documento?: PastaDocumentoOrderByRelationAggregateInput
@@ -109752,6 +113202,8 @@ export namespace Prisma {
     propostas?: PropostaListRelationFilter
     contratos?: ContratoListRelationFilter
     contrato_aditivos?: ContratoAditivoListRelationFilter
+    config_fiscal?: XOR<ConfigFiscalNullableScalarRelationFilter, ConfigFiscalWhereInput> | null
+    perfis_tributarios?: PerfilTributarioListRelationFilter
     projetos?: ProjetoListRelationFilter
     documentos?: DocumentoListRelationFilter
     pastas_documento?: PastaDocumentoListRelationFilter
@@ -114082,6 +117534,13 @@ export namespace Prisma {
     criado_em?: DateTimeFilter<"NotaFiscal"> | Date | string
     atualizado_em?: DateTimeFilter<"NotaFiscal"> | Date | string
     recebivel_id?: StringNullableFilter<"NotaFiscal"> | string | null
+    perfil_tributario_id?: StringNullableFilter<"NotaFiscal"> | string | null
+    nfse_chave_acesso?: StringNullableFilter<"NotaFiscal"> | string | null
+    nfse_ambiente?: StringNullableFilter<"NotaFiscal"> | string | null
+    dps_serie?: StringNullableFilter<"NotaFiscal"> | string | null
+    dps_numero?: IntNullableFilter<"NotaFiscal"> | number | null
+    nfse_xml?: StringNullableFilter<"NotaFiscal"> | string | null
+    nfse_rejeicao?: StringNullableFilter<"NotaFiscal"> | string | null
     nfsio_id?: StringNullableFilter<"NotaFiscal"> | string | null
     asaas_invoice_id?: StringNullableFilter<"NotaFiscal"> | string | null
     nfse_provider?: StringNullableFilter<"NotaFiscal"> | string | null
@@ -114096,6 +117555,7 @@ export namespace Prisma {
     cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
     contrato?: XOR<ContratoNullableScalarRelationFilter, ContratoWhereInput> | null
     recebivel?: XOR<RecebivelNullableScalarRelationFilter, RecebivelWhereInput> | null
+    perfil_tributario?: XOR<PerfilTributarioNullableScalarRelationFilter, PerfilTributarioWhereInput> | null
   }
 
   export type NotaFiscalOrderByWithRelationInput = {
@@ -114115,6 +117575,13 @@ export namespace Prisma {
     criado_em?: SortOrder
     atualizado_em?: SortOrder
     recebivel_id?: SortOrderInput | SortOrder
+    perfil_tributario_id?: SortOrderInput | SortOrder
+    nfse_chave_acesso?: SortOrderInput | SortOrder
+    nfse_ambiente?: SortOrderInput | SortOrder
+    dps_serie?: SortOrderInput | SortOrder
+    dps_numero?: SortOrderInput | SortOrder
+    nfse_xml?: SortOrderInput | SortOrder
+    nfse_rejeicao?: SortOrderInput | SortOrder
     nfsio_id?: SortOrderInput | SortOrder
     asaas_invoice_id?: SortOrderInput | SortOrder
     nfse_provider?: SortOrderInput | SortOrder
@@ -114129,6 +117596,7 @@ export namespace Prisma {
     cliente?: ClienteOrderByWithRelationInput
     contrato?: ContratoOrderByWithRelationInput
     recebivel?: RecebivelOrderByWithRelationInput
+    perfil_tributario?: PerfilTributarioOrderByWithRelationInput
   }
 
   export type NotaFiscalWhereUniqueInput = Prisma.AtLeast<{
@@ -114151,6 +117619,13 @@ export namespace Prisma {
     observacoes?: StringNullableFilter<"NotaFiscal"> | string | null
     criado_em?: DateTimeFilter<"NotaFiscal"> | Date | string
     atualizado_em?: DateTimeFilter<"NotaFiscal"> | Date | string
+    perfil_tributario_id?: StringNullableFilter<"NotaFiscal"> | string | null
+    nfse_chave_acesso?: StringNullableFilter<"NotaFiscal"> | string | null
+    nfse_ambiente?: StringNullableFilter<"NotaFiscal"> | string | null
+    dps_serie?: StringNullableFilter<"NotaFiscal"> | string | null
+    dps_numero?: IntNullableFilter<"NotaFiscal"> | number | null
+    nfse_xml?: StringNullableFilter<"NotaFiscal"> | string | null
+    nfse_rejeicao?: StringNullableFilter<"NotaFiscal"> | string | null
     nfsio_id?: StringNullableFilter<"NotaFiscal"> | string | null
     asaas_invoice_id?: StringNullableFilter<"NotaFiscal"> | string | null
     nfse_provider?: StringNullableFilter<"NotaFiscal"> | string | null
@@ -114165,6 +117640,7 @@ export namespace Prisma {
     cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
     contrato?: XOR<ContratoNullableScalarRelationFilter, ContratoWhereInput> | null
     recebivel?: XOR<RecebivelNullableScalarRelationFilter, RecebivelWhereInput> | null
+    perfil_tributario?: XOR<PerfilTributarioNullableScalarRelationFilter, PerfilTributarioWhereInput> | null
   }, "id" | "recebivel_id">
 
   export type NotaFiscalOrderByWithAggregationInput = {
@@ -114184,6 +117660,13 @@ export namespace Prisma {
     criado_em?: SortOrder
     atualizado_em?: SortOrder
     recebivel_id?: SortOrderInput | SortOrder
+    perfil_tributario_id?: SortOrderInput | SortOrder
+    nfse_chave_acesso?: SortOrderInput | SortOrder
+    nfse_ambiente?: SortOrderInput | SortOrder
+    dps_serie?: SortOrderInput | SortOrder
+    dps_numero?: SortOrderInput | SortOrder
+    nfse_xml?: SortOrderInput | SortOrder
+    nfse_rejeicao?: SortOrderInput | SortOrder
     nfsio_id?: SortOrderInput | SortOrder
     asaas_invoice_id?: SortOrderInput | SortOrder
     nfse_provider?: SortOrderInput | SortOrder
@@ -114221,6 +117704,13 @@ export namespace Prisma {
     criado_em?: DateTimeWithAggregatesFilter<"NotaFiscal"> | Date | string
     atualizado_em?: DateTimeWithAggregatesFilter<"NotaFiscal"> | Date | string
     recebivel_id?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
+    perfil_tributario_id?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
+    nfse_chave_acesso?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
+    nfse_ambiente?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
+    dps_serie?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
+    dps_numero?: IntNullableWithAggregatesFilter<"NotaFiscal"> | number | null
+    nfse_xml?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
+    nfse_rejeicao?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
     nfsio_id?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
     asaas_invoice_id?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
     nfse_provider?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
@@ -114231,6 +117721,378 @@ export namespace Prisma {
     xml_url?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
     email_enviado?: BoolWithAggregatesFilter<"NotaFiscal"> | boolean
     email_enviado_em?: DateTimeNullableWithAggregatesFilter<"NotaFiscal"> | Date | string | null
+  }
+
+  export type ConfigFiscalWhereInput = {
+    AND?: ConfigFiscalWhereInput | ConfigFiscalWhereInput[]
+    OR?: ConfigFiscalWhereInput[]
+    NOT?: ConfigFiscalWhereInput | ConfigFiscalWhereInput[]
+    id?: StringFilter<"ConfigFiscal"> | string
+    empresa_id?: StringFilter<"ConfigFiscal"> | string
+    inscricao_municipal?: StringNullableFilter<"ConfigFiscal"> | string | null
+    municipio_ibge?: StringNullableFilter<"ConfigFiscal"> | string | null
+    regime_tributario?: StringFilter<"ConfigFiscal"> | string
+    op_simples_nacional?: StringFilter<"ConfigFiscal"> | string
+    regime_apuracao_sn?: StringNullableFilter<"ConfigFiscal"> | string | null
+    regime_especial?: StringFilter<"ConfigFiscal"> | string
+    aliquota_simples?: DecimalNullableFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string | null
+    lp_aliq_pis?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_aliq_cofins?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_presuncao_irpj?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_presuncao_csll?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj_adicional?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_limite_adicional_mensal?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_aliq_csll?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    ambiente?: StringFilter<"ConfigFiscal"> | string
+    versao_leiaute?: StringFilter<"ConfigFiscal"> | string
+    serie_dps?: StringFilter<"ConfigFiscal"> | string
+    proximo_dps_homologacao?: IntFilter<"ConfigFiscal"> | number
+    proximo_dps_producao?: IntFilter<"ConfigFiscal"> | number
+    certificado_path?: StringNullableFilter<"ConfigFiscal"> | string | null
+    certificado_senha?: StringNullableFilter<"ConfigFiscal"> | string | null
+    certificado_titular?: StringNullableFilter<"ConfigFiscal"> | string | null
+    certificado_cnpj?: StringNullableFilter<"ConfigFiscal"> | string | null
+    certificado_validade?: DateTimeNullableFilter<"ConfigFiscal"> | Date | string | null
+    criado_em?: DateTimeFilter<"ConfigFiscal"> | Date | string
+    atualizado_em?: DateTimeFilter<"ConfigFiscal"> | Date | string
+    empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
+  }
+
+  export type ConfigFiscalOrderByWithRelationInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    inscricao_municipal?: SortOrderInput | SortOrder
+    municipio_ibge?: SortOrderInput | SortOrder
+    regime_tributario?: SortOrder
+    op_simples_nacional?: SortOrder
+    regime_apuracao_sn?: SortOrderInput | SortOrder
+    regime_especial?: SortOrder
+    aliquota_simples?: SortOrderInput | SortOrder
+    lp_aliq_pis?: SortOrder
+    lp_aliq_cofins?: SortOrder
+    lp_presuncao_irpj?: SortOrder
+    lp_presuncao_csll?: SortOrder
+    lp_aliq_irpj?: SortOrder
+    lp_aliq_irpj_adicional?: SortOrder
+    lp_limite_adicional_mensal?: SortOrder
+    lp_aliq_csll?: SortOrder
+    ambiente?: SortOrder
+    versao_leiaute?: SortOrder
+    serie_dps?: SortOrder
+    proximo_dps_homologacao?: SortOrder
+    proximo_dps_producao?: SortOrder
+    certificado_path?: SortOrderInput | SortOrder
+    certificado_senha?: SortOrderInput | SortOrder
+    certificado_titular?: SortOrderInput | SortOrder
+    certificado_cnpj?: SortOrderInput | SortOrder
+    certificado_validade?: SortOrderInput | SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+    empresa?: EmpresaOrderByWithRelationInput
+  }
+
+  export type ConfigFiscalWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    empresa_id?: string
+    AND?: ConfigFiscalWhereInput | ConfigFiscalWhereInput[]
+    OR?: ConfigFiscalWhereInput[]
+    NOT?: ConfigFiscalWhereInput | ConfigFiscalWhereInput[]
+    inscricao_municipal?: StringNullableFilter<"ConfigFiscal"> | string | null
+    municipio_ibge?: StringNullableFilter<"ConfigFiscal"> | string | null
+    regime_tributario?: StringFilter<"ConfigFiscal"> | string
+    op_simples_nacional?: StringFilter<"ConfigFiscal"> | string
+    regime_apuracao_sn?: StringNullableFilter<"ConfigFiscal"> | string | null
+    regime_especial?: StringFilter<"ConfigFiscal"> | string
+    aliquota_simples?: DecimalNullableFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string | null
+    lp_aliq_pis?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_aliq_cofins?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_presuncao_irpj?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_presuncao_csll?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj_adicional?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_limite_adicional_mensal?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_aliq_csll?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    ambiente?: StringFilter<"ConfigFiscal"> | string
+    versao_leiaute?: StringFilter<"ConfigFiscal"> | string
+    serie_dps?: StringFilter<"ConfigFiscal"> | string
+    proximo_dps_homologacao?: IntFilter<"ConfigFiscal"> | number
+    proximo_dps_producao?: IntFilter<"ConfigFiscal"> | number
+    certificado_path?: StringNullableFilter<"ConfigFiscal"> | string | null
+    certificado_senha?: StringNullableFilter<"ConfigFiscal"> | string | null
+    certificado_titular?: StringNullableFilter<"ConfigFiscal"> | string | null
+    certificado_cnpj?: StringNullableFilter<"ConfigFiscal"> | string | null
+    certificado_validade?: DateTimeNullableFilter<"ConfigFiscal"> | Date | string | null
+    criado_em?: DateTimeFilter<"ConfigFiscal"> | Date | string
+    atualizado_em?: DateTimeFilter<"ConfigFiscal"> | Date | string
+    empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
+  }, "id" | "empresa_id">
+
+  export type ConfigFiscalOrderByWithAggregationInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    inscricao_municipal?: SortOrderInput | SortOrder
+    municipio_ibge?: SortOrderInput | SortOrder
+    regime_tributario?: SortOrder
+    op_simples_nacional?: SortOrder
+    regime_apuracao_sn?: SortOrderInput | SortOrder
+    regime_especial?: SortOrder
+    aliquota_simples?: SortOrderInput | SortOrder
+    lp_aliq_pis?: SortOrder
+    lp_aliq_cofins?: SortOrder
+    lp_presuncao_irpj?: SortOrder
+    lp_presuncao_csll?: SortOrder
+    lp_aliq_irpj?: SortOrder
+    lp_aliq_irpj_adicional?: SortOrder
+    lp_limite_adicional_mensal?: SortOrder
+    lp_aliq_csll?: SortOrder
+    ambiente?: SortOrder
+    versao_leiaute?: SortOrder
+    serie_dps?: SortOrder
+    proximo_dps_homologacao?: SortOrder
+    proximo_dps_producao?: SortOrder
+    certificado_path?: SortOrderInput | SortOrder
+    certificado_senha?: SortOrderInput | SortOrder
+    certificado_titular?: SortOrderInput | SortOrder
+    certificado_cnpj?: SortOrderInput | SortOrder
+    certificado_validade?: SortOrderInput | SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+    _count?: ConfigFiscalCountOrderByAggregateInput
+    _avg?: ConfigFiscalAvgOrderByAggregateInput
+    _max?: ConfigFiscalMaxOrderByAggregateInput
+    _min?: ConfigFiscalMinOrderByAggregateInput
+    _sum?: ConfigFiscalSumOrderByAggregateInput
+  }
+
+  export type ConfigFiscalScalarWhereWithAggregatesInput = {
+    AND?: ConfigFiscalScalarWhereWithAggregatesInput | ConfigFiscalScalarWhereWithAggregatesInput[]
+    OR?: ConfigFiscalScalarWhereWithAggregatesInput[]
+    NOT?: ConfigFiscalScalarWhereWithAggregatesInput | ConfigFiscalScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ConfigFiscal"> | string
+    empresa_id?: StringWithAggregatesFilter<"ConfigFiscal"> | string
+    inscricao_municipal?: StringNullableWithAggregatesFilter<"ConfigFiscal"> | string | null
+    municipio_ibge?: StringNullableWithAggregatesFilter<"ConfigFiscal"> | string | null
+    regime_tributario?: StringWithAggregatesFilter<"ConfigFiscal"> | string
+    op_simples_nacional?: StringWithAggregatesFilter<"ConfigFiscal"> | string
+    regime_apuracao_sn?: StringNullableWithAggregatesFilter<"ConfigFiscal"> | string | null
+    regime_especial?: StringWithAggregatesFilter<"ConfigFiscal"> | string
+    aliquota_simples?: DecimalNullableWithAggregatesFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string | null
+    lp_aliq_pis?: DecimalWithAggregatesFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_aliq_cofins?: DecimalWithAggregatesFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_presuncao_irpj?: DecimalWithAggregatesFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_presuncao_csll?: DecimalWithAggregatesFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj?: DecimalWithAggregatesFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj_adicional?: DecimalWithAggregatesFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_limite_adicional_mensal?: DecimalWithAggregatesFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    lp_aliq_csll?: DecimalWithAggregatesFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
+    ambiente?: StringWithAggregatesFilter<"ConfigFiscal"> | string
+    versao_leiaute?: StringWithAggregatesFilter<"ConfigFiscal"> | string
+    serie_dps?: StringWithAggregatesFilter<"ConfigFiscal"> | string
+    proximo_dps_homologacao?: IntWithAggregatesFilter<"ConfigFiscal"> | number
+    proximo_dps_producao?: IntWithAggregatesFilter<"ConfigFiscal"> | number
+    certificado_path?: StringNullableWithAggregatesFilter<"ConfigFiscal"> | string | null
+    certificado_senha?: StringNullableWithAggregatesFilter<"ConfigFiscal"> | string | null
+    certificado_titular?: StringNullableWithAggregatesFilter<"ConfigFiscal"> | string | null
+    certificado_cnpj?: StringNullableWithAggregatesFilter<"ConfigFiscal"> | string | null
+    certificado_validade?: DateTimeNullableWithAggregatesFilter<"ConfigFiscal"> | Date | string | null
+    criado_em?: DateTimeWithAggregatesFilter<"ConfigFiscal"> | Date | string
+    atualizado_em?: DateTimeWithAggregatesFilter<"ConfigFiscal"> | Date | string
+  }
+
+  export type PerfilTributarioWhereInput = {
+    AND?: PerfilTributarioWhereInput | PerfilTributarioWhereInput[]
+    OR?: PerfilTributarioWhereInput[]
+    NOT?: PerfilTributarioWhereInput | PerfilTributarioWhereInput[]
+    id?: StringFilter<"PerfilTributario"> | string
+    empresa_id?: StringFilter<"PerfilTributario"> | string
+    nome?: StringFilter<"PerfilTributario"> | string
+    padrao?: BoolFilter<"PerfilTributario"> | boolean
+    ativo?: BoolFilter<"PerfilTributario"> | boolean
+    codigo_trib_nacional?: StringFilter<"PerfilTributario"> | string
+    codigo_trib_municipal?: StringNullableFilter<"PerfilTributario"> | string | null
+    codigo_nbs?: StringNullableFilter<"PerfilTributario"> | string | null
+    descricao_servico?: StringNullableFilter<"PerfilTributario"> | string | null
+    trib_issqn?: StringFilter<"PerfilTributario"> | string
+    aliquota_iss?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: StringFilter<"PerfilTributario"> | string
+    cst_pis_cofins?: StringNullableFilter<"PerfilTributario"> | string | null
+    aliquota_pis?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: StringNullableFilter<"PerfilTributario"> | string | null
+    ret_irrf?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_csll?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_inss?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: StringNullableFilter<"PerfilTributario"> | string | null
+    ibscbs_class_trib?: StringNullableFilter<"PerfilTributario"> | string | null
+    ibscbs_ind_operacao?: StringNullableFilter<"PerfilTributario"> | string | null
+    ibscbs_ind_final?: StringFilter<"PerfilTributario"> | string
+    ibscbs_tp_oper?: StringNullableFilter<"PerfilTributario"> | string | null
+    aliq_ref_cbs?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    criado_em?: DateTimeFilter<"PerfilTributario"> | Date | string
+    atualizado_em?: DateTimeFilter<"PerfilTributario"> | Date | string
+    empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
+    notas_fiscais?: NotaFiscalListRelationFilter
+  }
+
+  export type PerfilTributarioOrderByWithRelationInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    nome?: SortOrder
+    padrao?: SortOrder
+    ativo?: SortOrder
+    codigo_trib_nacional?: SortOrder
+    codigo_trib_municipal?: SortOrderInput | SortOrder
+    codigo_nbs?: SortOrderInput | SortOrder
+    descricao_servico?: SortOrderInput | SortOrder
+    trib_issqn?: SortOrder
+    aliquota_iss?: SortOrderInput | SortOrder
+    ret_issqn?: SortOrder
+    cst_pis_cofins?: SortOrderInput | SortOrder
+    aliquota_pis?: SortOrderInput | SortOrder
+    aliquota_cofins?: SortOrderInput | SortOrder
+    ret_pis_cofins?: SortOrderInput | SortOrder
+    ret_irrf?: SortOrderInput | SortOrder
+    ret_csll?: SortOrderInput | SortOrder
+    ret_inss?: SortOrderInput | SortOrder
+    ibscbs_cst?: SortOrderInput | SortOrder
+    ibscbs_class_trib?: SortOrderInput | SortOrder
+    ibscbs_ind_operacao?: SortOrderInput | SortOrder
+    ibscbs_ind_final?: SortOrder
+    ibscbs_tp_oper?: SortOrderInput | SortOrder
+    aliq_ref_cbs?: SortOrderInput | SortOrder
+    aliq_ref_ibs_uf?: SortOrderInput | SortOrder
+    aliq_ref_ibs_mun?: SortOrderInput | SortOrder
+    p_tot_trib_fed?: SortOrderInput | SortOrder
+    p_tot_trib_est?: SortOrderInput | SortOrder
+    p_tot_trib_mun?: SortOrderInput | SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+    empresa?: EmpresaOrderByWithRelationInput
+    notas_fiscais?: NotaFiscalOrderByRelationAggregateInput
+  }
+
+  export type PerfilTributarioWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PerfilTributarioWhereInput | PerfilTributarioWhereInput[]
+    OR?: PerfilTributarioWhereInput[]
+    NOT?: PerfilTributarioWhereInput | PerfilTributarioWhereInput[]
+    empresa_id?: StringFilter<"PerfilTributario"> | string
+    nome?: StringFilter<"PerfilTributario"> | string
+    padrao?: BoolFilter<"PerfilTributario"> | boolean
+    ativo?: BoolFilter<"PerfilTributario"> | boolean
+    codigo_trib_nacional?: StringFilter<"PerfilTributario"> | string
+    codigo_trib_municipal?: StringNullableFilter<"PerfilTributario"> | string | null
+    codigo_nbs?: StringNullableFilter<"PerfilTributario"> | string | null
+    descricao_servico?: StringNullableFilter<"PerfilTributario"> | string | null
+    trib_issqn?: StringFilter<"PerfilTributario"> | string
+    aliquota_iss?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: StringFilter<"PerfilTributario"> | string
+    cst_pis_cofins?: StringNullableFilter<"PerfilTributario"> | string | null
+    aliquota_pis?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: StringNullableFilter<"PerfilTributario"> | string | null
+    ret_irrf?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_csll?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_inss?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: StringNullableFilter<"PerfilTributario"> | string | null
+    ibscbs_class_trib?: StringNullableFilter<"PerfilTributario"> | string | null
+    ibscbs_ind_operacao?: StringNullableFilter<"PerfilTributario"> | string | null
+    ibscbs_ind_final?: StringFilter<"PerfilTributario"> | string
+    ibscbs_tp_oper?: StringNullableFilter<"PerfilTributario"> | string | null
+    aliq_ref_cbs?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    criado_em?: DateTimeFilter<"PerfilTributario"> | Date | string
+    atualizado_em?: DateTimeFilter<"PerfilTributario"> | Date | string
+    empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
+    notas_fiscais?: NotaFiscalListRelationFilter
+  }, "id">
+
+  export type PerfilTributarioOrderByWithAggregationInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    nome?: SortOrder
+    padrao?: SortOrder
+    ativo?: SortOrder
+    codigo_trib_nacional?: SortOrder
+    codigo_trib_municipal?: SortOrderInput | SortOrder
+    codigo_nbs?: SortOrderInput | SortOrder
+    descricao_servico?: SortOrderInput | SortOrder
+    trib_issqn?: SortOrder
+    aliquota_iss?: SortOrderInput | SortOrder
+    ret_issqn?: SortOrder
+    cst_pis_cofins?: SortOrderInput | SortOrder
+    aliquota_pis?: SortOrderInput | SortOrder
+    aliquota_cofins?: SortOrderInput | SortOrder
+    ret_pis_cofins?: SortOrderInput | SortOrder
+    ret_irrf?: SortOrderInput | SortOrder
+    ret_csll?: SortOrderInput | SortOrder
+    ret_inss?: SortOrderInput | SortOrder
+    ibscbs_cst?: SortOrderInput | SortOrder
+    ibscbs_class_trib?: SortOrderInput | SortOrder
+    ibscbs_ind_operacao?: SortOrderInput | SortOrder
+    ibscbs_ind_final?: SortOrder
+    ibscbs_tp_oper?: SortOrderInput | SortOrder
+    aliq_ref_cbs?: SortOrderInput | SortOrder
+    aliq_ref_ibs_uf?: SortOrderInput | SortOrder
+    aliq_ref_ibs_mun?: SortOrderInput | SortOrder
+    p_tot_trib_fed?: SortOrderInput | SortOrder
+    p_tot_trib_est?: SortOrderInput | SortOrder
+    p_tot_trib_mun?: SortOrderInput | SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+    _count?: PerfilTributarioCountOrderByAggregateInput
+    _avg?: PerfilTributarioAvgOrderByAggregateInput
+    _max?: PerfilTributarioMaxOrderByAggregateInput
+    _min?: PerfilTributarioMinOrderByAggregateInput
+    _sum?: PerfilTributarioSumOrderByAggregateInput
+  }
+
+  export type PerfilTributarioScalarWhereWithAggregatesInput = {
+    AND?: PerfilTributarioScalarWhereWithAggregatesInput | PerfilTributarioScalarWhereWithAggregatesInput[]
+    OR?: PerfilTributarioScalarWhereWithAggregatesInput[]
+    NOT?: PerfilTributarioScalarWhereWithAggregatesInput | PerfilTributarioScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PerfilTributario"> | string
+    empresa_id?: StringWithAggregatesFilter<"PerfilTributario"> | string
+    nome?: StringWithAggregatesFilter<"PerfilTributario"> | string
+    padrao?: BoolWithAggregatesFilter<"PerfilTributario"> | boolean
+    ativo?: BoolWithAggregatesFilter<"PerfilTributario"> | boolean
+    codigo_trib_nacional?: StringWithAggregatesFilter<"PerfilTributario"> | string
+    codigo_trib_municipal?: StringNullableWithAggregatesFilter<"PerfilTributario"> | string | null
+    codigo_nbs?: StringNullableWithAggregatesFilter<"PerfilTributario"> | string | null
+    descricao_servico?: StringNullableWithAggregatesFilter<"PerfilTributario"> | string | null
+    trib_issqn?: StringWithAggregatesFilter<"PerfilTributario"> | string
+    aliquota_iss?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: StringWithAggregatesFilter<"PerfilTributario"> | string
+    cst_pis_cofins?: StringNullableWithAggregatesFilter<"PerfilTributario"> | string | null
+    aliquota_pis?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: StringNullableWithAggregatesFilter<"PerfilTributario"> | string | null
+    ret_irrf?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_csll?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_inss?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: StringNullableWithAggregatesFilter<"PerfilTributario"> | string | null
+    ibscbs_class_trib?: StringNullableWithAggregatesFilter<"PerfilTributario"> | string | null
+    ibscbs_ind_operacao?: StringNullableWithAggregatesFilter<"PerfilTributario"> | string | null
+    ibscbs_ind_final?: StringWithAggregatesFilter<"PerfilTributario"> | string
+    ibscbs_tp_oper?: StringNullableWithAggregatesFilter<"PerfilTributario"> | string | null
+    aliq_ref_cbs?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    criado_em?: DateTimeWithAggregatesFilter<"PerfilTributario"> | Date | string
+    atualizado_em?: DateTimeWithAggregatesFilter<"PerfilTributario"> | Date | string
   }
 
   export type BoletoWhereInput = {
@@ -117119,6 +120981,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -117176,6 +121040,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -117233,6 +121099,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -117290,6 +121158,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -121998,6 +125868,12 @@ export namespace Prisma {
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -122012,6 +125888,7 @@ export namespace Prisma {
     cliente: ClienteCreateNestedOneWithoutNotas_fiscaisInput
     contrato?: ContratoCreateNestedOneWithoutNotas_fiscaisInput
     recebivel?: RecebivelCreateNestedOneWithoutNota_fiscalInput
+    perfil_tributario?: PerfilTributarioCreateNestedOneWithoutNotas_fiscaisInput
   }
 
   export type NotaFiscalUncheckedCreateInput = {
@@ -122031,6 +125908,13 @@ export namespace Prisma {
     criado_em?: Date | string
     atualizado_em?: Date | string
     recebivel_id?: string | null
+    perfil_tributario_id?: string | null
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -122056,6 +125940,12 @@ export namespace Prisma {
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -122070,6 +125960,7 @@ export namespace Prisma {
     cliente?: ClienteUpdateOneRequiredWithoutNotas_fiscaisNestedInput
     contrato?: ContratoUpdateOneWithoutNotas_fiscaisNestedInput
     recebivel?: RecebivelUpdateOneWithoutNota_fiscalNestedInput
+    perfil_tributario?: PerfilTributarioUpdateOneWithoutNotas_fiscaisNestedInput
   }
 
   export type NotaFiscalUncheckedUpdateInput = {
@@ -122089,6 +125980,13 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     recebivel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    perfil_tributario_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -122118,6 +126016,13 @@ export namespace Prisma {
     criado_em?: Date | string
     atualizado_em?: Date | string
     recebivel_id?: string | null
+    perfil_tributario_id?: string | null
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -122143,6 +126048,12 @@ export namespace Prisma {
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -122172,6 +126083,13 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     recebivel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    perfil_tributario_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -122182,6 +126100,477 @@ export namespace Prisma {
     xml_url?: NullableStringFieldUpdateOperationsInput | string | null
     email_enviado?: BoolFieldUpdateOperationsInput | boolean
     email_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ConfigFiscalCreateInput = {
+    id?: string
+    inscricao_municipal?: string | null
+    municipio_ibge?: string | null
+    regime_tributario?: string
+    op_simples_nacional?: string
+    regime_apuracao_sn?: string | null
+    regime_especial?: string
+    aliquota_simples?: Decimal | DecimalJsLike | number | string | null
+    lp_aliq_pis?: Decimal | DecimalJsLike | number | string
+    lp_aliq_cofins?: Decimal | DecimalJsLike | number | string
+    lp_presuncao_irpj?: Decimal | DecimalJsLike | number | string
+    lp_presuncao_csll?: Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj?: Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj_adicional?: Decimal | DecimalJsLike | number | string
+    lp_limite_adicional_mensal?: Decimal | DecimalJsLike | number | string
+    lp_aliq_csll?: Decimal | DecimalJsLike | number | string
+    ambiente?: string
+    versao_leiaute?: string
+    serie_dps?: string
+    proximo_dps_homologacao?: number
+    proximo_dps_producao?: number
+    certificado_path?: string | null
+    certificado_senha?: string | null
+    certificado_titular?: string | null
+    certificado_cnpj?: string | null
+    certificado_validade?: Date | string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    empresa: EmpresaCreateNestedOneWithoutConfig_fiscalInput
+  }
+
+  export type ConfigFiscalUncheckedCreateInput = {
+    id?: string
+    empresa_id: string
+    inscricao_municipal?: string | null
+    municipio_ibge?: string | null
+    regime_tributario?: string
+    op_simples_nacional?: string
+    regime_apuracao_sn?: string | null
+    regime_especial?: string
+    aliquota_simples?: Decimal | DecimalJsLike | number | string | null
+    lp_aliq_pis?: Decimal | DecimalJsLike | number | string
+    lp_aliq_cofins?: Decimal | DecimalJsLike | number | string
+    lp_presuncao_irpj?: Decimal | DecimalJsLike | number | string
+    lp_presuncao_csll?: Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj?: Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj_adicional?: Decimal | DecimalJsLike | number | string
+    lp_limite_adicional_mensal?: Decimal | DecimalJsLike | number | string
+    lp_aliq_csll?: Decimal | DecimalJsLike | number | string
+    ambiente?: string
+    versao_leiaute?: string
+    serie_dps?: string
+    proximo_dps_homologacao?: number
+    proximo_dps_producao?: number
+    certificado_path?: string | null
+    certificado_senha?: string | null
+    certificado_titular?: string | null
+    certificado_cnpj?: string | null
+    certificado_validade?: Date | string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type ConfigFiscalUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    inscricao_municipal?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
+    regime_tributario?: StringFieldUpdateOperationsInput | string
+    op_simples_nacional?: StringFieldUpdateOperationsInput | string
+    regime_apuracao_sn?: NullableStringFieldUpdateOperationsInput | string | null
+    regime_especial?: StringFieldUpdateOperationsInput | string
+    aliquota_simples?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    lp_aliq_pis?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_cofins?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_presuncao_irpj?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_presuncao_csll?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj_adicional?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_limite_adicional_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_csll?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ambiente?: StringFieldUpdateOperationsInput | string
+    versao_leiaute?: StringFieldUpdateOperationsInput | string
+    serie_dps?: StringFieldUpdateOperationsInput | string
+    proximo_dps_homologacao?: IntFieldUpdateOperationsInput | number
+    proximo_dps_producao?: IntFieldUpdateOperationsInput | number
+    certificado_path?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_senha?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_titular?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_validade?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    empresa?: EmpresaUpdateOneRequiredWithoutConfig_fiscalNestedInput
+  }
+
+  export type ConfigFiscalUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    inscricao_municipal?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
+    regime_tributario?: StringFieldUpdateOperationsInput | string
+    op_simples_nacional?: StringFieldUpdateOperationsInput | string
+    regime_apuracao_sn?: NullableStringFieldUpdateOperationsInput | string | null
+    regime_especial?: StringFieldUpdateOperationsInput | string
+    aliquota_simples?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    lp_aliq_pis?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_cofins?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_presuncao_irpj?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_presuncao_csll?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj_adicional?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_limite_adicional_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_csll?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ambiente?: StringFieldUpdateOperationsInput | string
+    versao_leiaute?: StringFieldUpdateOperationsInput | string
+    serie_dps?: StringFieldUpdateOperationsInput | string
+    proximo_dps_homologacao?: IntFieldUpdateOperationsInput | number
+    proximo_dps_producao?: IntFieldUpdateOperationsInput | number
+    certificado_path?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_senha?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_titular?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_validade?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConfigFiscalCreateManyInput = {
+    id?: string
+    empresa_id: string
+    inscricao_municipal?: string | null
+    municipio_ibge?: string | null
+    regime_tributario?: string
+    op_simples_nacional?: string
+    regime_apuracao_sn?: string | null
+    regime_especial?: string
+    aliquota_simples?: Decimal | DecimalJsLike | number | string | null
+    lp_aliq_pis?: Decimal | DecimalJsLike | number | string
+    lp_aliq_cofins?: Decimal | DecimalJsLike | number | string
+    lp_presuncao_irpj?: Decimal | DecimalJsLike | number | string
+    lp_presuncao_csll?: Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj?: Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj_adicional?: Decimal | DecimalJsLike | number | string
+    lp_limite_adicional_mensal?: Decimal | DecimalJsLike | number | string
+    lp_aliq_csll?: Decimal | DecimalJsLike | number | string
+    ambiente?: string
+    versao_leiaute?: string
+    serie_dps?: string
+    proximo_dps_homologacao?: number
+    proximo_dps_producao?: number
+    certificado_path?: string | null
+    certificado_senha?: string | null
+    certificado_titular?: string | null
+    certificado_cnpj?: string | null
+    certificado_validade?: Date | string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type ConfigFiscalUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    inscricao_municipal?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
+    regime_tributario?: StringFieldUpdateOperationsInput | string
+    op_simples_nacional?: StringFieldUpdateOperationsInput | string
+    regime_apuracao_sn?: NullableStringFieldUpdateOperationsInput | string | null
+    regime_especial?: StringFieldUpdateOperationsInput | string
+    aliquota_simples?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    lp_aliq_pis?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_cofins?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_presuncao_irpj?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_presuncao_csll?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj_adicional?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_limite_adicional_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_csll?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ambiente?: StringFieldUpdateOperationsInput | string
+    versao_leiaute?: StringFieldUpdateOperationsInput | string
+    serie_dps?: StringFieldUpdateOperationsInput | string
+    proximo_dps_homologacao?: IntFieldUpdateOperationsInput | number
+    proximo_dps_producao?: IntFieldUpdateOperationsInput | number
+    certificado_path?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_senha?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_titular?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_validade?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConfigFiscalUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    inscricao_municipal?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
+    regime_tributario?: StringFieldUpdateOperationsInput | string
+    op_simples_nacional?: StringFieldUpdateOperationsInput | string
+    regime_apuracao_sn?: NullableStringFieldUpdateOperationsInput | string | null
+    regime_especial?: StringFieldUpdateOperationsInput | string
+    aliquota_simples?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    lp_aliq_pis?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_cofins?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_presuncao_irpj?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_presuncao_csll?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj_adicional?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_limite_adicional_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_csll?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ambiente?: StringFieldUpdateOperationsInput | string
+    versao_leiaute?: StringFieldUpdateOperationsInput | string
+    serie_dps?: StringFieldUpdateOperationsInput | string
+    proximo_dps_homologacao?: IntFieldUpdateOperationsInput | number
+    proximo_dps_producao?: IntFieldUpdateOperationsInput | number
+    certificado_path?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_senha?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_titular?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_validade?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PerfilTributarioCreateInput = {
+    id?: string
+    nome: string
+    padrao?: boolean
+    ativo?: boolean
+    codigo_trib_nacional: string
+    codigo_trib_municipal?: string | null
+    codigo_nbs?: string | null
+    descricao_servico?: string | null
+    trib_issqn?: string
+    aliquota_iss?: Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: string
+    cst_pis_cofins?: string | null
+    aliquota_pis?: Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: string | null
+    ret_irrf?: Decimal | DecimalJsLike | number | string | null
+    ret_csll?: Decimal | DecimalJsLike | number | string | null
+    ret_inss?: Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: string | null
+    ibscbs_class_trib?: string | null
+    ibscbs_ind_operacao?: string | null
+    ibscbs_ind_final?: string
+    ibscbs_tp_oper?: string | null
+    aliq_ref_cbs?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: Decimal | DecimalJsLike | number | string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    empresa: EmpresaCreateNestedOneWithoutPerfis_tributariosInput
+    notas_fiscais?: NotaFiscalCreateNestedManyWithoutPerfil_tributarioInput
+  }
+
+  export type PerfilTributarioUncheckedCreateInput = {
+    id?: string
+    empresa_id: string
+    nome: string
+    padrao?: boolean
+    ativo?: boolean
+    codigo_trib_nacional: string
+    codigo_trib_municipal?: string | null
+    codigo_nbs?: string | null
+    descricao_servico?: string | null
+    trib_issqn?: string
+    aliquota_iss?: Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: string
+    cst_pis_cofins?: string | null
+    aliquota_pis?: Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: string | null
+    ret_irrf?: Decimal | DecimalJsLike | number | string | null
+    ret_csll?: Decimal | DecimalJsLike | number | string | null
+    ret_inss?: Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: string | null
+    ibscbs_class_trib?: string | null
+    ibscbs_ind_operacao?: string | null
+    ibscbs_ind_final?: string
+    ibscbs_tp_oper?: string | null
+    aliq_ref_cbs?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: Decimal | DecimalJsLike | number | string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    notas_fiscais?: NotaFiscalUncheckedCreateNestedManyWithoutPerfil_tributarioInput
+  }
+
+  export type PerfilTributarioUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    padrao?: BoolFieldUpdateOperationsInput | boolean
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    codigo_trib_nacional?: StringFieldUpdateOperationsInput | string
+    codigo_trib_municipal?: NullableStringFieldUpdateOperationsInput | string | null
+    codigo_nbs?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao_servico?: NullableStringFieldUpdateOperationsInput | string | null
+    trib_issqn?: StringFieldUpdateOperationsInput | string
+    aliquota_iss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: StringFieldUpdateOperationsInput | string
+    cst_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_class_trib?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_operacao?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_final?: StringFieldUpdateOperationsInput | string
+    ibscbs_tp_oper?: NullableStringFieldUpdateOperationsInput | string | null
+    aliq_ref_cbs?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    empresa?: EmpresaUpdateOneRequiredWithoutPerfis_tributariosNestedInput
+    notas_fiscais?: NotaFiscalUpdateManyWithoutPerfil_tributarioNestedInput
+  }
+
+  export type PerfilTributarioUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    padrao?: BoolFieldUpdateOperationsInput | boolean
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    codigo_trib_nacional?: StringFieldUpdateOperationsInput | string
+    codigo_trib_municipal?: NullableStringFieldUpdateOperationsInput | string | null
+    codigo_nbs?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao_servico?: NullableStringFieldUpdateOperationsInput | string | null
+    trib_issqn?: StringFieldUpdateOperationsInput | string
+    aliquota_iss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: StringFieldUpdateOperationsInput | string
+    cst_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_class_trib?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_operacao?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_final?: StringFieldUpdateOperationsInput | string
+    ibscbs_tp_oper?: NullableStringFieldUpdateOperationsInput | string | null
+    aliq_ref_cbs?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    notas_fiscais?: NotaFiscalUncheckedUpdateManyWithoutPerfil_tributarioNestedInput
+  }
+
+  export type PerfilTributarioCreateManyInput = {
+    id?: string
+    empresa_id: string
+    nome: string
+    padrao?: boolean
+    ativo?: boolean
+    codigo_trib_nacional: string
+    codigo_trib_municipal?: string | null
+    codigo_nbs?: string | null
+    descricao_servico?: string | null
+    trib_issqn?: string
+    aliquota_iss?: Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: string
+    cst_pis_cofins?: string | null
+    aliquota_pis?: Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: string | null
+    ret_irrf?: Decimal | DecimalJsLike | number | string | null
+    ret_csll?: Decimal | DecimalJsLike | number | string | null
+    ret_inss?: Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: string | null
+    ibscbs_class_trib?: string | null
+    ibscbs_ind_operacao?: string | null
+    ibscbs_ind_final?: string
+    ibscbs_tp_oper?: string | null
+    aliq_ref_cbs?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: Decimal | DecimalJsLike | number | string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type PerfilTributarioUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    padrao?: BoolFieldUpdateOperationsInput | boolean
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    codigo_trib_nacional?: StringFieldUpdateOperationsInput | string
+    codigo_trib_municipal?: NullableStringFieldUpdateOperationsInput | string | null
+    codigo_nbs?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao_servico?: NullableStringFieldUpdateOperationsInput | string | null
+    trib_issqn?: StringFieldUpdateOperationsInput | string
+    aliquota_iss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: StringFieldUpdateOperationsInput | string
+    cst_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_class_trib?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_operacao?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_final?: StringFieldUpdateOperationsInput | string
+    ibscbs_tp_oper?: NullableStringFieldUpdateOperationsInput | string | null
+    aliq_ref_cbs?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PerfilTributarioUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    padrao?: BoolFieldUpdateOperationsInput | boolean
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    codigo_trib_nacional?: StringFieldUpdateOperationsInput | string
+    codigo_trib_municipal?: NullableStringFieldUpdateOperationsInput | string | null
+    codigo_nbs?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao_servico?: NullableStringFieldUpdateOperationsInput | string | null
+    trib_issqn?: StringFieldUpdateOperationsInput | string
+    aliquota_iss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: StringFieldUpdateOperationsInput | string
+    cst_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_class_trib?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_operacao?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_final?: StringFieldUpdateOperationsInput | string
+    ibscbs_tp_oper?: NullableStringFieldUpdateOperationsInput | string | null
+    aliq_ref_cbs?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type BoletoCreateInput = {
@@ -125456,6 +129845,17 @@ export namespace Prisma {
     none?: ContratoAditivoWhereInput
   }
 
+  export type ConfigFiscalNullableScalarRelationFilter = {
+    is?: ConfigFiscalWhereInput | null
+    isNot?: ConfigFiscalWhereInput | null
+  }
+
+  export type PerfilTributarioListRelationFilter = {
+    every?: PerfilTributarioWhereInput
+    some?: PerfilTributarioWhereInput
+    none?: PerfilTributarioWhereInput
+  }
+
   export type ProjetoListRelationFilter = {
     every?: ProjetoWhereInput
     some?: ProjetoWhereInput
@@ -125683,6 +130083,10 @@ export namespace Prisma {
   }
 
   export type ContratoAditivoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PerfilTributarioOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -128818,6 +133222,11 @@ export namespace Prisma {
     isNot?: RecebivelWhereInput | null
   }
 
+  export type PerfilTributarioNullableScalarRelationFilter = {
+    is?: PerfilTributarioWhereInput | null
+    isNot?: PerfilTributarioWhereInput | null
+  }
+
   export type NotaFiscalCountOrderByAggregateInput = {
     id?: SortOrder
     empresa_id?: SortOrder
@@ -128835,6 +133244,13 @@ export namespace Prisma {
     criado_em?: SortOrder
     atualizado_em?: SortOrder
     recebivel_id?: SortOrder
+    perfil_tributario_id?: SortOrder
+    nfse_chave_acesso?: SortOrder
+    nfse_ambiente?: SortOrder
+    dps_serie?: SortOrder
+    dps_numero?: SortOrder
+    nfse_xml?: SortOrder
+    nfse_rejeicao?: SortOrder
     nfsio_id?: SortOrder
     asaas_invoice_id?: SortOrder
     nfse_provider?: SortOrder
@@ -128849,6 +133265,7 @@ export namespace Prisma {
 
   export type NotaFiscalAvgOrderByAggregateInput = {
     valor?: SortOrder
+    dps_numero?: SortOrder
     aliquota_iss?: SortOrder
   }
 
@@ -128869,6 +133286,13 @@ export namespace Prisma {
     criado_em?: SortOrder
     atualizado_em?: SortOrder
     recebivel_id?: SortOrder
+    perfil_tributario_id?: SortOrder
+    nfse_chave_acesso?: SortOrder
+    nfse_ambiente?: SortOrder
+    dps_serie?: SortOrder
+    dps_numero?: SortOrder
+    nfse_xml?: SortOrder
+    nfse_rejeicao?: SortOrder
     nfsio_id?: SortOrder
     asaas_invoice_id?: SortOrder
     nfse_provider?: SortOrder
@@ -128898,6 +133322,13 @@ export namespace Prisma {
     criado_em?: SortOrder
     atualizado_em?: SortOrder
     recebivel_id?: SortOrder
+    perfil_tributario_id?: SortOrder
+    nfse_chave_acesso?: SortOrder
+    nfse_ambiente?: SortOrder
+    dps_serie?: SortOrder
+    dps_numero?: SortOrder
+    nfse_xml?: SortOrder
+    nfse_rejeicao?: SortOrder
     nfsio_id?: SortOrder
     asaas_invoice_id?: SortOrder
     nfse_provider?: SortOrder
@@ -128912,6 +133343,7 @@ export namespace Prisma {
 
   export type NotaFiscalSumOrderByAggregateInput = {
     valor?: SortOrder
+    dps_numero?: SortOrder
     aliquota_iss?: SortOrder
   }
 
@@ -128923,6 +133355,265 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumStatusNotaFilter<$PrismaModel>
     _max?: NestedEnumStatusNotaFilter<$PrismaModel>
+  }
+
+  export type ConfigFiscalCountOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    inscricao_municipal?: SortOrder
+    municipio_ibge?: SortOrder
+    regime_tributario?: SortOrder
+    op_simples_nacional?: SortOrder
+    regime_apuracao_sn?: SortOrder
+    regime_especial?: SortOrder
+    aliquota_simples?: SortOrder
+    lp_aliq_pis?: SortOrder
+    lp_aliq_cofins?: SortOrder
+    lp_presuncao_irpj?: SortOrder
+    lp_presuncao_csll?: SortOrder
+    lp_aliq_irpj?: SortOrder
+    lp_aliq_irpj_adicional?: SortOrder
+    lp_limite_adicional_mensal?: SortOrder
+    lp_aliq_csll?: SortOrder
+    ambiente?: SortOrder
+    versao_leiaute?: SortOrder
+    serie_dps?: SortOrder
+    proximo_dps_homologacao?: SortOrder
+    proximo_dps_producao?: SortOrder
+    certificado_path?: SortOrder
+    certificado_senha?: SortOrder
+    certificado_titular?: SortOrder
+    certificado_cnpj?: SortOrder
+    certificado_validade?: SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+  }
+
+  export type ConfigFiscalAvgOrderByAggregateInput = {
+    aliquota_simples?: SortOrder
+    lp_aliq_pis?: SortOrder
+    lp_aliq_cofins?: SortOrder
+    lp_presuncao_irpj?: SortOrder
+    lp_presuncao_csll?: SortOrder
+    lp_aliq_irpj?: SortOrder
+    lp_aliq_irpj_adicional?: SortOrder
+    lp_limite_adicional_mensal?: SortOrder
+    lp_aliq_csll?: SortOrder
+    proximo_dps_homologacao?: SortOrder
+    proximo_dps_producao?: SortOrder
+  }
+
+  export type ConfigFiscalMaxOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    inscricao_municipal?: SortOrder
+    municipio_ibge?: SortOrder
+    regime_tributario?: SortOrder
+    op_simples_nacional?: SortOrder
+    regime_apuracao_sn?: SortOrder
+    regime_especial?: SortOrder
+    aliquota_simples?: SortOrder
+    lp_aliq_pis?: SortOrder
+    lp_aliq_cofins?: SortOrder
+    lp_presuncao_irpj?: SortOrder
+    lp_presuncao_csll?: SortOrder
+    lp_aliq_irpj?: SortOrder
+    lp_aliq_irpj_adicional?: SortOrder
+    lp_limite_adicional_mensal?: SortOrder
+    lp_aliq_csll?: SortOrder
+    ambiente?: SortOrder
+    versao_leiaute?: SortOrder
+    serie_dps?: SortOrder
+    proximo_dps_homologacao?: SortOrder
+    proximo_dps_producao?: SortOrder
+    certificado_path?: SortOrder
+    certificado_senha?: SortOrder
+    certificado_titular?: SortOrder
+    certificado_cnpj?: SortOrder
+    certificado_validade?: SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+  }
+
+  export type ConfigFiscalMinOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    inscricao_municipal?: SortOrder
+    municipio_ibge?: SortOrder
+    regime_tributario?: SortOrder
+    op_simples_nacional?: SortOrder
+    regime_apuracao_sn?: SortOrder
+    regime_especial?: SortOrder
+    aliquota_simples?: SortOrder
+    lp_aliq_pis?: SortOrder
+    lp_aliq_cofins?: SortOrder
+    lp_presuncao_irpj?: SortOrder
+    lp_presuncao_csll?: SortOrder
+    lp_aliq_irpj?: SortOrder
+    lp_aliq_irpj_adicional?: SortOrder
+    lp_limite_adicional_mensal?: SortOrder
+    lp_aliq_csll?: SortOrder
+    ambiente?: SortOrder
+    versao_leiaute?: SortOrder
+    serie_dps?: SortOrder
+    proximo_dps_homologacao?: SortOrder
+    proximo_dps_producao?: SortOrder
+    certificado_path?: SortOrder
+    certificado_senha?: SortOrder
+    certificado_titular?: SortOrder
+    certificado_cnpj?: SortOrder
+    certificado_validade?: SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+  }
+
+  export type ConfigFiscalSumOrderByAggregateInput = {
+    aliquota_simples?: SortOrder
+    lp_aliq_pis?: SortOrder
+    lp_aliq_cofins?: SortOrder
+    lp_presuncao_irpj?: SortOrder
+    lp_presuncao_csll?: SortOrder
+    lp_aliq_irpj?: SortOrder
+    lp_aliq_irpj_adicional?: SortOrder
+    lp_limite_adicional_mensal?: SortOrder
+    lp_aliq_csll?: SortOrder
+    proximo_dps_homologacao?: SortOrder
+    proximo_dps_producao?: SortOrder
+  }
+
+  export type PerfilTributarioCountOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    nome?: SortOrder
+    padrao?: SortOrder
+    ativo?: SortOrder
+    codigo_trib_nacional?: SortOrder
+    codigo_trib_municipal?: SortOrder
+    codigo_nbs?: SortOrder
+    descricao_servico?: SortOrder
+    trib_issqn?: SortOrder
+    aliquota_iss?: SortOrder
+    ret_issqn?: SortOrder
+    cst_pis_cofins?: SortOrder
+    aliquota_pis?: SortOrder
+    aliquota_cofins?: SortOrder
+    ret_pis_cofins?: SortOrder
+    ret_irrf?: SortOrder
+    ret_csll?: SortOrder
+    ret_inss?: SortOrder
+    ibscbs_cst?: SortOrder
+    ibscbs_class_trib?: SortOrder
+    ibscbs_ind_operacao?: SortOrder
+    ibscbs_ind_final?: SortOrder
+    ibscbs_tp_oper?: SortOrder
+    aliq_ref_cbs?: SortOrder
+    aliq_ref_ibs_uf?: SortOrder
+    aliq_ref_ibs_mun?: SortOrder
+    p_tot_trib_fed?: SortOrder
+    p_tot_trib_est?: SortOrder
+    p_tot_trib_mun?: SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+  }
+
+  export type PerfilTributarioAvgOrderByAggregateInput = {
+    aliquota_iss?: SortOrder
+    aliquota_pis?: SortOrder
+    aliquota_cofins?: SortOrder
+    ret_irrf?: SortOrder
+    ret_csll?: SortOrder
+    ret_inss?: SortOrder
+    aliq_ref_cbs?: SortOrder
+    aliq_ref_ibs_uf?: SortOrder
+    aliq_ref_ibs_mun?: SortOrder
+    p_tot_trib_fed?: SortOrder
+    p_tot_trib_est?: SortOrder
+    p_tot_trib_mun?: SortOrder
+  }
+
+  export type PerfilTributarioMaxOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    nome?: SortOrder
+    padrao?: SortOrder
+    ativo?: SortOrder
+    codigo_trib_nacional?: SortOrder
+    codigo_trib_municipal?: SortOrder
+    codigo_nbs?: SortOrder
+    descricao_servico?: SortOrder
+    trib_issqn?: SortOrder
+    aliquota_iss?: SortOrder
+    ret_issqn?: SortOrder
+    cst_pis_cofins?: SortOrder
+    aliquota_pis?: SortOrder
+    aliquota_cofins?: SortOrder
+    ret_pis_cofins?: SortOrder
+    ret_irrf?: SortOrder
+    ret_csll?: SortOrder
+    ret_inss?: SortOrder
+    ibscbs_cst?: SortOrder
+    ibscbs_class_trib?: SortOrder
+    ibscbs_ind_operacao?: SortOrder
+    ibscbs_ind_final?: SortOrder
+    ibscbs_tp_oper?: SortOrder
+    aliq_ref_cbs?: SortOrder
+    aliq_ref_ibs_uf?: SortOrder
+    aliq_ref_ibs_mun?: SortOrder
+    p_tot_trib_fed?: SortOrder
+    p_tot_trib_est?: SortOrder
+    p_tot_trib_mun?: SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+  }
+
+  export type PerfilTributarioMinOrderByAggregateInput = {
+    id?: SortOrder
+    empresa_id?: SortOrder
+    nome?: SortOrder
+    padrao?: SortOrder
+    ativo?: SortOrder
+    codigo_trib_nacional?: SortOrder
+    codigo_trib_municipal?: SortOrder
+    codigo_nbs?: SortOrder
+    descricao_servico?: SortOrder
+    trib_issqn?: SortOrder
+    aliquota_iss?: SortOrder
+    ret_issqn?: SortOrder
+    cst_pis_cofins?: SortOrder
+    aliquota_pis?: SortOrder
+    aliquota_cofins?: SortOrder
+    ret_pis_cofins?: SortOrder
+    ret_irrf?: SortOrder
+    ret_csll?: SortOrder
+    ret_inss?: SortOrder
+    ibscbs_cst?: SortOrder
+    ibscbs_class_trib?: SortOrder
+    ibscbs_ind_operacao?: SortOrder
+    ibscbs_ind_final?: SortOrder
+    ibscbs_tp_oper?: SortOrder
+    aliq_ref_cbs?: SortOrder
+    aliq_ref_ibs_uf?: SortOrder
+    aliq_ref_ibs_mun?: SortOrder
+    p_tot_trib_fed?: SortOrder
+    p_tot_trib_est?: SortOrder
+    p_tot_trib_mun?: SortOrder
+    criado_em?: SortOrder
+    atualizado_em?: SortOrder
+  }
+
+  export type PerfilTributarioSumOrderByAggregateInput = {
+    aliquota_iss?: SortOrder
+    aliquota_pis?: SortOrder
+    aliquota_cofins?: SortOrder
+    ret_irrf?: SortOrder
+    ret_csll?: SortOrder
+    ret_inss?: SortOrder
+    aliq_ref_cbs?: SortOrder
+    aliq_ref_ibs_uf?: SortOrder
+    aliq_ref_ibs_mun?: SortOrder
+    p_tot_trib_fed?: SortOrder
+    p_tot_trib_est?: SortOrder
+    p_tot_trib_mun?: SortOrder
   }
 
   export type RecebivelScalarRelationFilter = {
@@ -130974,6 +135665,19 @@ export namespace Prisma {
     connect?: ContratoAditivoWhereUniqueInput | ContratoAditivoWhereUniqueInput[]
   }
 
+  export type ConfigFiscalCreateNestedOneWithoutEmpresaInput = {
+    create?: XOR<ConfigFiscalCreateWithoutEmpresaInput, ConfigFiscalUncheckedCreateWithoutEmpresaInput>
+    connectOrCreate?: ConfigFiscalCreateOrConnectWithoutEmpresaInput
+    connect?: ConfigFiscalWhereUniqueInput
+  }
+
+  export type PerfilTributarioCreateNestedManyWithoutEmpresaInput = {
+    create?: XOR<PerfilTributarioCreateWithoutEmpresaInput, PerfilTributarioUncheckedCreateWithoutEmpresaInput> | PerfilTributarioCreateWithoutEmpresaInput[] | PerfilTributarioUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: PerfilTributarioCreateOrConnectWithoutEmpresaInput | PerfilTributarioCreateOrConnectWithoutEmpresaInput[]
+    createMany?: PerfilTributarioCreateManyEmpresaInputEnvelope
+    connect?: PerfilTributarioWhereUniqueInput | PerfilTributarioWhereUniqueInput[]
+  }
+
   export type ProjetoCreateNestedManyWithoutEmpresaInput = {
     create?: XOR<ProjetoCreateWithoutEmpresaInput, ProjetoUncheckedCreateWithoutEmpresaInput> | ProjetoCreateWithoutEmpresaInput[] | ProjetoUncheckedCreateWithoutEmpresaInput[]
     connectOrCreate?: ProjetoCreateOrConnectWithoutEmpresaInput | ProjetoCreateOrConnectWithoutEmpresaInput[]
@@ -131272,6 +135976,19 @@ export namespace Prisma {
     connectOrCreate?: ContratoAditivoCreateOrConnectWithoutEmpresaInput | ContratoAditivoCreateOrConnectWithoutEmpresaInput[]
     createMany?: ContratoAditivoCreateManyEmpresaInputEnvelope
     connect?: ContratoAditivoWhereUniqueInput | ContratoAditivoWhereUniqueInput[]
+  }
+
+  export type ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput = {
+    create?: XOR<ConfigFiscalCreateWithoutEmpresaInput, ConfigFiscalUncheckedCreateWithoutEmpresaInput>
+    connectOrCreate?: ConfigFiscalCreateOrConnectWithoutEmpresaInput
+    connect?: ConfigFiscalWhereUniqueInput
+  }
+
+  export type PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput = {
+    create?: XOR<PerfilTributarioCreateWithoutEmpresaInput, PerfilTributarioUncheckedCreateWithoutEmpresaInput> | PerfilTributarioCreateWithoutEmpresaInput[] | PerfilTributarioUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: PerfilTributarioCreateOrConnectWithoutEmpresaInput | PerfilTributarioCreateOrConnectWithoutEmpresaInput[]
+    createMany?: PerfilTributarioCreateManyEmpresaInputEnvelope
+    connect?: PerfilTributarioWhereUniqueInput | PerfilTributarioWhereUniqueInput[]
   }
 
   export type ProjetoUncheckedCreateNestedManyWithoutEmpresaInput = {
@@ -131704,6 +136421,30 @@ export namespace Prisma {
     update?: ContratoAditivoUpdateWithWhereUniqueWithoutEmpresaInput | ContratoAditivoUpdateWithWhereUniqueWithoutEmpresaInput[]
     updateMany?: ContratoAditivoUpdateManyWithWhereWithoutEmpresaInput | ContratoAditivoUpdateManyWithWhereWithoutEmpresaInput[]
     deleteMany?: ContratoAditivoScalarWhereInput | ContratoAditivoScalarWhereInput[]
+  }
+
+  export type ConfigFiscalUpdateOneWithoutEmpresaNestedInput = {
+    create?: XOR<ConfigFiscalCreateWithoutEmpresaInput, ConfigFiscalUncheckedCreateWithoutEmpresaInput>
+    connectOrCreate?: ConfigFiscalCreateOrConnectWithoutEmpresaInput
+    upsert?: ConfigFiscalUpsertWithoutEmpresaInput
+    disconnect?: ConfigFiscalWhereInput | boolean
+    delete?: ConfigFiscalWhereInput | boolean
+    connect?: ConfigFiscalWhereUniqueInput
+    update?: XOR<XOR<ConfigFiscalUpdateToOneWithWhereWithoutEmpresaInput, ConfigFiscalUpdateWithoutEmpresaInput>, ConfigFiscalUncheckedUpdateWithoutEmpresaInput>
+  }
+
+  export type PerfilTributarioUpdateManyWithoutEmpresaNestedInput = {
+    create?: XOR<PerfilTributarioCreateWithoutEmpresaInput, PerfilTributarioUncheckedCreateWithoutEmpresaInput> | PerfilTributarioCreateWithoutEmpresaInput[] | PerfilTributarioUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: PerfilTributarioCreateOrConnectWithoutEmpresaInput | PerfilTributarioCreateOrConnectWithoutEmpresaInput[]
+    upsert?: PerfilTributarioUpsertWithWhereUniqueWithoutEmpresaInput | PerfilTributarioUpsertWithWhereUniqueWithoutEmpresaInput[]
+    createMany?: PerfilTributarioCreateManyEmpresaInputEnvelope
+    set?: PerfilTributarioWhereUniqueInput | PerfilTributarioWhereUniqueInput[]
+    disconnect?: PerfilTributarioWhereUniqueInput | PerfilTributarioWhereUniqueInput[]
+    delete?: PerfilTributarioWhereUniqueInput | PerfilTributarioWhereUniqueInput[]
+    connect?: PerfilTributarioWhereUniqueInput | PerfilTributarioWhereUniqueInput[]
+    update?: PerfilTributarioUpdateWithWhereUniqueWithoutEmpresaInput | PerfilTributarioUpdateWithWhereUniqueWithoutEmpresaInput[]
+    updateMany?: PerfilTributarioUpdateManyWithWhereWithoutEmpresaInput | PerfilTributarioUpdateManyWithWhereWithoutEmpresaInput[]
+    deleteMany?: PerfilTributarioScalarWhereInput | PerfilTributarioScalarWhereInput[]
   }
 
   export type ProjetoUpdateManyWithoutEmpresaNestedInput = {
@@ -132302,6 +137043,30 @@ export namespace Prisma {
     update?: ContratoAditivoUpdateWithWhereUniqueWithoutEmpresaInput | ContratoAditivoUpdateWithWhereUniqueWithoutEmpresaInput[]
     updateMany?: ContratoAditivoUpdateManyWithWhereWithoutEmpresaInput | ContratoAditivoUpdateManyWithWhereWithoutEmpresaInput[]
     deleteMany?: ContratoAditivoScalarWhereInput | ContratoAditivoScalarWhereInput[]
+  }
+
+  export type ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput = {
+    create?: XOR<ConfigFiscalCreateWithoutEmpresaInput, ConfigFiscalUncheckedCreateWithoutEmpresaInput>
+    connectOrCreate?: ConfigFiscalCreateOrConnectWithoutEmpresaInput
+    upsert?: ConfigFiscalUpsertWithoutEmpresaInput
+    disconnect?: ConfigFiscalWhereInput | boolean
+    delete?: ConfigFiscalWhereInput | boolean
+    connect?: ConfigFiscalWhereUniqueInput
+    update?: XOR<XOR<ConfigFiscalUpdateToOneWithWhereWithoutEmpresaInput, ConfigFiscalUpdateWithoutEmpresaInput>, ConfigFiscalUncheckedUpdateWithoutEmpresaInput>
+  }
+
+  export type PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput = {
+    create?: XOR<PerfilTributarioCreateWithoutEmpresaInput, PerfilTributarioUncheckedCreateWithoutEmpresaInput> | PerfilTributarioCreateWithoutEmpresaInput[] | PerfilTributarioUncheckedCreateWithoutEmpresaInput[]
+    connectOrCreate?: PerfilTributarioCreateOrConnectWithoutEmpresaInput | PerfilTributarioCreateOrConnectWithoutEmpresaInput[]
+    upsert?: PerfilTributarioUpsertWithWhereUniqueWithoutEmpresaInput | PerfilTributarioUpsertWithWhereUniqueWithoutEmpresaInput[]
+    createMany?: PerfilTributarioCreateManyEmpresaInputEnvelope
+    set?: PerfilTributarioWhereUniqueInput | PerfilTributarioWhereUniqueInput[]
+    disconnect?: PerfilTributarioWhereUniqueInput | PerfilTributarioWhereUniqueInput[]
+    delete?: PerfilTributarioWhereUniqueInput | PerfilTributarioWhereUniqueInput[]
+    connect?: PerfilTributarioWhereUniqueInput | PerfilTributarioWhereUniqueInput[]
+    update?: PerfilTributarioUpdateWithWhereUniqueWithoutEmpresaInput | PerfilTributarioUpdateWithWhereUniqueWithoutEmpresaInput[]
+    updateMany?: PerfilTributarioUpdateManyWithWhereWithoutEmpresaInput | PerfilTributarioUpdateManyWithWhereWithoutEmpresaInput[]
+    deleteMany?: PerfilTributarioScalarWhereInput | PerfilTributarioScalarWhereInput[]
   }
 
   export type ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput = {
@@ -138011,6 +142776,12 @@ export namespace Prisma {
     connect?: RecebivelWhereUniqueInput
   }
 
+  export type PerfilTributarioCreateNestedOneWithoutNotas_fiscaisInput = {
+    create?: XOR<PerfilTributarioCreateWithoutNotas_fiscaisInput, PerfilTributarioUncheckedCreateWithoutNotas_fiscaisInput>
+    connectOrCreate?: PerfilTributarioCreateOrConnectWithoutNotas_fiscaisInput
+    connect?: PerfilTributarioWhereUniqueInput
+  }
+
   export type EnumStatusNotaFieldUpdateOperationsInput = {
     set?: $Enums.StatusNota
   }
@@ -138049,6 +142820,86 @@ export namespace Prisma {
     delete?: RecebivelWhereInput | boolean
     connect?: RecebivelWhereUniqueInput
     update?: XOR<XOR<RecebivelUpdateToOneWithWhereWithoutNota_fiscalInput, RecebivelUpdateWithoutNota_fiscalInput>, RecebivelUncheckedUpdateWithoutNota_fiscalInput>
+  }
+
+  export type PerfilTributarioUpdateOneWithoutNotas_fiscaisNestedInput = {
+    create?: XOR<PerfilTributarioCreateWithoutNotas_fiscaisInput, PerfilTributarioUncheckedCreateWithoutNotas_fiscaisInput>
+    connectOrCreate?: PerfilTributarioCreateOrConnectWithoutNotas_fiscaisInput
+    upsert?: PerfilTributarioUpsertWithoutNotas_fiscaisInput
+    disconnect?: PerfilTributarioWhereInput | boolean
+    delete?: PerfilTributarioWhereInput | boolean
+    connect?: PerfilTributarioWhereUniqueInput
+    update?: XOR<XOR<PerfilTributarioUpdateToOneWithWhereWithoutNotas_fiscaisInput, PerfilTributarioUpdateWithoutNotas_fiscaisInput>, PerfilTributarioUncheckedUpdateWithoutNotas_fiscaisInput>
+  }
+
+  export type EmpresaCreateNestedOneWithoutConfig_fiscalInput = {
+    create?: XOR<EmpresaCreateWithoutConfig_fiscalInput, EmpresaUncheckedCreateWithoutConfig_fiscalInput>
+    connectOrCreate?: EmpresaCreateOrConnectWithoutConfig_fiscalInput
+    connect?: EmpresaWhereUniqueInput
+  }
+
+  export type EmpresaUpdateOneRequiredWithoutConfig_fiscalNestedInput = {
+    create?: XOR<EmpresaCreateWithoutConfig_fiscalInput, EmpresaUncheckedCreateWithoutConfig_fiscalInput>
+    connectOrCreate?: EmpresaCreateOrConnectWithoutConfig_fiscalInput
+    upsert?: EmpresaUpsertWithoutConfig_fiscalInput
+    connect?: EmpresaWhereUniqueInput
+    update?: XOR<XOR<EmpresaUpdateToOneWithWhereWithoutConfig_fiscalInput, EmpresaUpdateWithoutConfig_fiscalInput>, EmpresaUncheckedUpdateWithoutConfig_fiscalInput>
+  }
+
+  export type EmpresaCreateNestedOneWithoutPerfis_tributariosInput = {
+    create?: XOR<EmpresaCreateWithoutPerfis_tributariosInput, EmpresaUncheckedCreateWithoutPerfis_tributariosInput>
+    connectOrCreate?: EmpresaCreateOrConnectWithoutPerfis_tributariosInput
+    connect?: EmpresaWhereUniqueInput
+  }
+
+  export type NotaFiscalCreateNestedManyWithoutPerfil_tributarioInput = {
+    create?: XOR<NotaFiscalCreateWithoutPerfil_tributarioInput, NotaFiscalUncheckedCreateWithoutPerfil_tributarioInput> | NotaFiscalCreateWithoutPerfil_tributarioInput[] | NotaFiscalUncheckedCreateWithoutPerfil_tributarioInput[]
+    connectOrCreate?: NotaFiscalCreateOrConnectWithoutPerfil_tributarioInput | NotaFiscalCreateOrConnectWithoutPerfil_tributarioInput[]
+    createMany?: NotaFiscalCreateManyPerfil_tributarioInputEnvelope
+    connect?: NotaFiscalWhereUniqueInput | NotaFiscalWhereUniqueInput[]
+  }
+
+  export type NotaFiscalUncheckedCreateNestedManyWithoutPerfil_tributarioInput = {
+    create?: XOR<NotaFiscalCreateWithoutPerfil_tributarioInput, NotaFiscalUncheckedCreateWithoutPerfil_tributarioInput> | NotaFiscalCreateWithoutPerfil_tributarioInput[] | NotaFiscalUncheckedCreateWithoutPerfil_tributarioInput[]
+    connectOrCreate?: NotaFiscalCreateOrConnectWithoutPerfil_tributarioInput | NotaFiscalCreateOrConnectWithoutPerfil_tributarioInput[]
+    createMany?: NotaFiscalCreateManyPerfil_tributarioInputEnvelope
+    connect?: NotaFiscalWhereUniqueInput | NotaFiscalWhereUniqueInput[]
+  }
+
+  export type EmpresaUpdateOneRequiredWithoutPerfis_tributariosNestedInput = {
+    create?: XOR<EmpresaCreateWithoutPerfis_tributariosInput, EmpresaUncheckedCreateWithoutPerfis_tributariosInput>
+    connectOrCreate?: EmpresaCreateOrConnectWithoutPerfis_tributariosInput
+    upsert?: EmpresaUpsertWithoutPerfis_tributariosInput
+    connect?: EmpresaWhereUniqueInput
+    update?: XOR<XOR<EmpresaUpdateToOneWithWhereWithoutPerfis_tributariosInput, EmpresaUpdateWithoutPerfis_tributariosInput>, EmpresaUncheckedUpdateWithoutPerfis_tributariosInput>
+  }
+
+  export type NotaFiscalUpdateManyWithoutPerfil_tributarioNestedInput = {
+    create?: XOR<NotaFiscalCreateWithoutPerfil_tributarioInput, NotaFiscalUncheckedCreateWithoutPerfil_tributarioInput> | NotaFiscalCreateWithoutPerfil_tributarioInput[] | NotaFiscalUncheckedCreateWithoutPerfil_tributarioInput[]
+    connectOrCreate?: NotaFiscalCreateOrConnectWithoutPerfil_tributarioInput | NotaFiscalCreateOrConnectWithoutPerfil_tributarioInput[]
+    upsert?: NotaFiscalUpsertWithWhereUniqueWithoutPerfil_tributarioInput | NotaFiscalUpsertWithWhereUniqueWithoutPerfil_tributarioInput[]
+    createMany?: NotaFiscalCreateManyPerfil_tributarioInputEnvelope
+    set?: NotaFiscalWhereUniqueInput | NotaFiscalWhereUniqueInput[]
+    disconnect?: NotaFiscalWhereUniqueInput | NotaFiscalWhereUniqueInput[]
+    delete?: NotaFiscalWhereUniqueInput | NotaFiscalWhereUniqueInput[]
+    connect?: NotaFiscalWhereUniqueInput | NotaFiscalWhereUniqueInput[]
+    update?: NotaFiscalUpdateWithWhereUniqueWithoutPerfil_tributarioInput | NotaFiscalUpdateWithWhereUniqueWithoutPerfil_tributarioInput[]
+    updateMany?: NotaFiscalUpdateManyWithWhereWithoutPerfil_tributarioInput | NotaFiscalUpdateManyWithWhereWithoutPerfil_tributarioInput[]
+    deleteMany?: NotaFiscalScalarWhereInput | NotaFiscalScalarWhereInput[]
+  }
+
+  export type NotaFiscalUncheckedUpdateManyWithoutPerfil_tributarioNestedInput = {
+    create?: XOR<NotaFiscalCreateWithoutPerfil_tributarioInput, NotaFiscalUncheckedCreateWithoutPerfil_tributarioInput> | NotaFiscalCreateWithoutPerfil_tributarioInput[] | NotaFiscalUncheckedCreateWithoutPerfil_tributarioInput[]
+    connectOrCreate?: NotaFiscalCreateOrConnectWithoutPerfil_tributarioInput | NotaFiscalCreateOrConnectWithoutPerfil_tributarioInput[]
+    upsert?: NotaFiscalUpsertWithWhereUniqueWithoutPerfil_tributarioInput | NotaFiscalUpsertWithWhereUniqueWithoutPerfil_tributarioInput[]
+    createMany?: NotaFiscalCreateManyPerfil_tributarioInputEnvelope
+    set?: NotaFiscalWhereUniqueInput | NotaFiscalWhereUniqueInput[]
+    disconnect?: NotaFiscalWhereUniqueInput | NotaFiscalWhereUniqueInput[]
+    delete?: NotaFiscalWhereUniqueInput | NotaFiscalWhereUniqueInput[]
+    connect?: NotaFiscalWhereUniqueInput | NotaFiscalWhereUniqueInput[]
+    update?: NotaFiscalUpdateWithWhereUniqueWithoutPerfil_tributarioInput | NotaFiscalUpdateWithWhereUniqueWithoutPerfil_tributarioInput[]
+    updateMany?: NotaFiscalUpdateManyWithWhereWithoutPerfil_tributarioInput | NotaFiscalUpdateManyWithWhereWithoutPerfil_tributarioInput[]
+    deleteMany?: NotaFiscalScalarWhereInput | NotaFiscalScalarWhereInput[]
   }
 
   export type EmpresaCreateNestedOneWithoutBoletosInput = {
@@ -141337,6 +146188,153 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ConfigFiscalCreateWithoutEmpresaInput = {
+    id?: string
+    inscricao_municipal?: string | null
+    municipio_ibge?: string | null
+    regime_tributario?: string
+    op_simples_nacional?: string
+    regime_apuracao_sn?: string | null
+    regime_especial?: string
+    aliquota_simples?: Decimal | DecimalJsLike | number | string | null
+    lp_aliq_pis?: Decimal | DecimalJsLike | number | string
+    lp_aliq_cofins?: Decimal | DecimalJsLike | number | string
+    lp_presuncao_irpj?: Decimal | DecimalJsLike | number | string
+    lp_presuncao_csll?: Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj?: Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj_adicional?: Decimal | DecimalJsLike | number | string
+    lp_limite_adicional_mensal?: Decimal | DecimalJsLike | number | string
+    lp_aliq_csll?: Decimal | DecimalJsLike | number | string
+    ambiente?: string
+    versao_leiaute?: string
+    serie_dps?: string
+    proximo_dps_homologacao?: number
+    proximo_dps_producao?: number
+    certificado_path?: string | null
+    certificado_senha?: string | null
+    certificado_titular?: string | null
+    certificado_cnpj?: string | null
+    certificado_validade?: Date | string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type ConfigFiscalUncheckedCreateWithoutEmpresaInput = {
+    id?: string
+    inscricao_municipal?: string | null
+    municipio_ibge?: string | null
+    regime_tributario?: string
+    op_simples_nacional?: string
+    regime_apuracao_sn?: string | null
+    regime_especial?: string
+    aliquota_simples?: Decimal | DecimalJsLike | number | string | null
+    lp_aliq_pis?: Decimal | DecimalJsLike | number | string
+    lp_aliq_cofins?: Decimal | DecimalJsLike | number | string
+    lp_presuncao_irpj?: Decimal | DecimalJsLike | number | string
+    lp_presuncao_csll?: Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj?: Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj_adicional?: Decimal | DecimalJsLike | number | string
+    lp_limite_adicional_mensal?: Decimal | DecimalJsLike | number | string
+    lp_aliq_csll?: Decimal | DecimalJsLike | number | string
+    ambiente?: string
+    versao_leiaute?: string
+    serie_dps?: string
+    proximo_dps_homologacao?: number
+    proximo_dps_producao?: number
+    certificado_path?: string | null
+    certificado_senha?: string | null
+    certificado_titular?: string | null
+    certificado_cnpj?: string | null
+    certificado_validade?: Date | string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type ConfigFiscalCreateOrConnectWithoutEmpresaInput = {
+    where: ConfigFiscalWhereUniqueInput
+    create: XOR<ConfigFiscalCreateWithoutEmpresaInput, ConfigFiscalUncheckedCreateWithoutEmpresaInput>
+  }
+
+  export type PerfilTributarioCreateWithoutEmpresaInput = {
+    id?: string
+    nome: string
+    padrao?: boolean
+    ativo?: boolean
+    codigo_trib_nacional: string
+    codigo_trib_municipal?: string | null
+    codigo_nbs?: string | null
+    descricao_servico?: string | null
+    trib_issqn?: string
+    aliquota_iss?: Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: string
+    cst_pis_cofins?: string | null
+    aliquota_pis?: Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: string | null
+    ret_irrf?: Decimal | DecimalJsLike | number | string | null
+    ret_csll?: Decimal | DecimalJsLike | number | string | null
+    ret_inss?: Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: string | null
+    ibscbs_class_trib?: string | null
+    ibscbs_ind_operacao?: string | null
+    ibscbs_ind_final?: string
+    ibscbs_tp_oper?: string | null
+    aliq_ref_cbs?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: Decimal | DecimalJsLike | number | string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    notas_fiscais?: NotaFiscalCreateNestedManyWithoutPerfil_tributarioInput
+  }
+
+  export type PerfilTributarioUncheckedCreateWithoutEmpresaInput = {
+    id?: string
+    nome: string
+    padrao?: boolean
+    ativo?: boolean
+    codigo_trib_nacional: string
+    codigo_trib_municipal?: string | null
+    codigo_nbs?: string | null
+    descricao_servico?: string | null
+    trib_issqn?: string
+    aliquota_iss?: Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: string
+    cst_pis_cofins?: string | null
+    aliquota_pis?: Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: string | null
+    ret_irrf?: Decimal | DecimalJsLike | number | string | null
+    ret_csll?: Decimal | DecimalJsLike | number | string | null
+    ret_inss?: Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: string | null
+    ibscbs_class_trib?: string | null
+    ibscbs_ind_operacao?: string | null
+    ibscbs_ind_final?: string
+    ibscbs_tp_oper?: string | null
+    aliq_ref_cbs?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: Decimal | DecimalJsLike | number | string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    notas_fiscais?: NotaFiscalUncheckedCreateNestedManyWithoutPerfil_tributarioInput
+  }
+
+  export type PerfilTributarioCreateOrConnectWithoutEmpresaInput = {
+    where: PerfilTributarioWhereUniqueInput
+    create: XOR<PerfilTributarioCreateWithoutEmpresaInput, PerfilTributarioUncheckedCreateWithoutEmpresaInput>
+  }
+
+  export type PerfilTributarioCreateManyEmpresaInputEnvelope = {
+    data: PerfilTributarioCreateManyEmpresaInput | PerfilTributarioCreateManyEmpresaInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ProjetoCreateWithoutEmpresaInput = {
     id?: string
     interno?: boolean
@@ -141988,6 +146986,12 @@ export namespace Prisma {
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -142001,6 +147005,7 @@ export namespace Prisma {
     cliente: ClienteCreateNestedOneWithoutNotas_fiscaisInput
     contrato?: ContratoCreateNestedOneWithoutNotas_fiscaisInput
     recebivel?: RecebivelCreateNestedOneWithoutNota_fiscalInput
+    perfil_tributario?: PerfilTributarioCreateNestedOneWithoutNotas_fiscaisInput
   }
 
   export type NotaFiscalUncheckedCreateWithoutEmpresaInput = {
@@ -142019,6 +147024,13 @@ export namespace Prisma {
     criado_em?: Date | string
     atualizado_em?: Date | string
     recebivel_id?: string | null
+    perfil_tributario_id?: string | null
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -143093,6 +148105,133 @@ export namespace Prisma {
     atualizado_em?: DateTimeFilter<"ContratoAditivo"> | Date | string
   }
 
+  export type ConfigFiscalUpsertWithoutEmpresaInput = {
+    update: XOR<ConfigFiscalUpdateWithoutEmpresaInput, ConfigFiscalUncheckedUpdateWithoutEmpresaInput>
+    create: XOR<ConfigFiscalCreateWithoutEmpresaInput, ConfigFiscalUncheckedCreateWithoutEmpresaInput>
+    where?: ConfigFiscalWhereInput
+  }
+
+  export type ConfigFiscalUpdateToOneWithWhereWithoutEmpresaInput = {
+    where?: ConfigFiscalWhereInput
+    data: XOR<ConfigFiscalUpdateWithoutEmpresaInput, ConfigFiscalUncheckedUpdateWithoutEmpresaInput>
+  }
+
+  export type ConfigFiscalUpdateWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    inscricao_municipal?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
+    regime_tributario?: StringFieldUpdateOperationsInput | string
+    op_simples_nacional?: StringFieldUpdateOperationsInput | string
+    regime_apuracao_sn?: NullableStringFieldUpdateOperationsInput | string | null
+    regime_especial?: StringFieldUpdateOperationsInput | string
+    aliquota_simples?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    lp_aliq_pis?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_cofins?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_presuncao_irpj?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_presuncao_csll?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj_adicional?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_limite_adicional_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_csll?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ambiente?: StringFieldUpdateOperationsInput | string
+    versao_leiaute?: StringFieldUpdateOperationsInput | string
+    serie_dps?: StringFieldUpdateOperationsInput | string
+    proximo_dps_homologacao?: IntFieldUpdateOperationsInput | number
+    proximo_dps_producao?: IntFieldUpdateOperationsInput | number
+    certificado_path?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_senha?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_titular?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_validade?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConfigFiscalUncheckedUpdateWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    inscricao_municipal?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
+    regime_tributario?: StringFieldUpdateOperationsInput | string
+    op_simples_nacional?: StringFieldUpdateOperationsInput | string
+    regime_apuracao_sn?: NullableStringFieldUpdateOperationsInput | string | null
+    regime_especial?: StringFieldUpdateOperationsInput | string
+    aliquota_simples?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    lp_aliq_pis?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_cofins?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_presuncao_irpj?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_presuncao_csll?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_irpj_adicional?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_limite_adicional_mensal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lp_aliq_csll?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ambiente?: StringFieldUpdateOperationsInput | string
+    versao_leiaute?: StringFieldUpdateOperationsInput | string
+    serie_dps?: StringFieldUpdateOperationsInput | string
+    proximo_dps_homologacao?: IntFieldUpdateOperationsInput | number
+    proximo_dps_producao?: IntFieldUpdateOperationsInput | number
+    certificado_path?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_senha?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_titular?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    certificado_validade?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PerfilTributarioUpsertWithWhereUniqueWithoutEmpresaInput = {
+    where: PerfilTributarioWhereUniqueInput
+    update: XOR<PerfilTributarioUpdateWithoutEmpresaInput, PerfilTributarioUncheckedUpdateWithoutEmpresaInput>
+    create: XOR<PerfilTributarioCreateWithoutEmpresaInput, PerfilTributarioUncheckedCreateWithoutEmpresaInput>
+  }
+
+  export type PerfilTributarioUpdateWithWhereUniqueWithoutEmpresaInput = {
+    where: PerfilTributarioWhereUniqueInput
+    data: XOR<PerfilTributarioUpdateWithoutEmpresaInput, PerfilTributarioUncheckedUpdateWithoutEmpresaInput>
+  }
+
+  export type PerfilTributarioUpdateManyWithWhereWithoutEmpresaInput = {
+    where: PerfilTributarioScalarWhereInput
+    data: XOR<PerfilTributarioUpdateManyMutationInput, PerfilTributarioUncheckedUpdateManyWithoutEmpresaInput>
+  }
+
+  export type PerfilTributarioScalarWhereInput = {
+    AND?: PerfilTributarioScalarWhereInput | PerfilTributarioScalarWhereInput[]
+    OR?: PerfilTributarioScalarWhereInput[]
+    NOT?: PerfilTributarioScalarWhereInput | PerfilTributarioScalarWhereInput[]
+    id?: StringFilter<"PerfilTributario"> | string
+    empresa_id?: StringFilter<"PerfilTributario"> | string
+    nome?: StringFilter<"PerfilTributario"> | string
+    padrao?: BoolFilter<"PerfilTributario"> | boolean
+    ativo?: BoolFilter<"PerfilTributario"> | boolean
+    codigo_trib_nacional?: StringFilter<"PerfilTributario"> | string
+    codigo_trib_municipal?: StringNullableFilter<"PerfilTributario"> | string | null
+    codigo_nbs?: StringNullableFilter<"PerfilTributario"> | string | null
+    descricao_servico?: StringNullableFilter<"PerfilTributario"> | string | null
+    trib_issqn?: StringFilter<"PerfilTributario"> | string
+    aliquota_iss?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: StringFilter<"PerfilTributario"> | string
+    cst_pis_cofins?: StringNullableFilter<"PerfilTributario"> | string | null
+    aliquota_pis?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: StringNullableFilter<"PerfilTributario"> | string | null
+    ret_irrf?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_csll?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_inss?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: StringNullableFilter<"PerfilTributario"> | string | null
+    ibscbs_class_trib?: StringNullableFilter<"PerfilTributario"> | string | null
+    ibscbs_ind_operacao?: StringNullableFilter<"PerfilTributario"> | string | null
+    ibscbs_ind_final?: StringFilter<"PerfilTributario"> | string
+    ibscbs_tp_oper?: StringNullableFilter<"PerfilTributario"> | string | null
+    aliq_ref_cbs?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    criado_em?: DateTimeFilter<"PerfilTributario"> | Date | string
+    atualizado_em?: DateTimeFilter<"PerfilTributario"> | Date | string
+  }
+
   export type ProjetoUpsertWithWhereUniqueWithoutEmpresaInput = {
     where: ProjetoWhereUniqueInput
     update: XOR<ProjetoUpdateWithoutEmpresaInput, ProjetoUncheckedUpdateWithoutEmpresaInput>
@@ -143638,6 +148777,13 @@ export namespace Prisma {
     criado_em?: DateTimeFilter<"NotaFiscal"> | Date | string
     atualizado_em?: DateTimeFilter<"NotaFiscal"> | Date | string
     recebivel_id?: StringNullableFilter<"NotaFiscal"> | string | null
+    perfil_tributario_id?: StringNullableFilter<"NotaFiscal"> | string | null
+    nfse_chave_acesso?: StringNullableFilter<"NotaFiscal"> | string | null
+    nfse_ambiente?: StringNullableFilter<"NotaFiscal"> | string | null
+    dps_serie?: StringNullableFilter<"NotaFiscal"> | string | null
+    dps_numero?: IntNullableFilter<"NotaFiscal"> | number | null
+    nfse_xml?: StringNullableFilter<"NotaFiscal"> | string | null
+    nfse_rejeicao?: StringNullableFilter<"NotaFiscal"> | string | null
     nfsio_id?: StringNullableFilter<"NotaFiscal"> | string | null
     asaas_invoice_id?: StringNullableFilter<"NotaFiscal"> | string | null
     nfse_provider?: StringNullableFilter<"NotaFiscal"> | string | null
@@ -145606,6 +150752,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -145662,6 +150810,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -145828,6 +150978,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -145884,6 +151036,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -145971,6 +151125,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -146027,6 +151183,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -146143,6 +151301,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -146199,6 +151359,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -146429,6 +151591,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -146485,6 +151649,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -146620,6 +151786,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -146676,6 +151844,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -146801,6 +151971,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -146857,6 +152029,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -147085,6 +152259,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -147141,6 +152317,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -147365,6 +152543,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -147421,6 +152601,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -148041,6 +153223,12 @@ export namespace Prisma {
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -148054,6 +153242,7 @@ export namespace Prisma {
     empresa: EmpresaCreateNestedOneWithoutNotas_fiscaisInput
     contrato?: ContratoCreateNestedOneWithoutNotas_fiscaisInput
     recebivel?: RecebivelCreateNestedOneWithoutNota_fiscalInput
+    perfil_tributario?: PerfilTributarioCreateNestedOneWithoutNotas_fiscaisInput
   }
 
   export type NotaFiscalUncheckedCreateWithoutClienteInput = {
@@ -148072,6 +153261,13 @@ export namespace Prisma {
     criado_em?: Date | string
     atualizado_em?: Date | string
     recebivel_id?: string | null
+    perfil_tributario_id?: string | null
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -148363,6 +153559,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -148419,6 +153617,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -149004,6 +154204,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -149060,6 +154262,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -149361,6 +154565,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -149417,6 +154623,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -149593,6 +154801,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -149649,6 +154859,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -149789,6 +155001,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -149845,6 +155059,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -150180,6 +155396,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -150236,6 +155454,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -150671,6 +155891,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -150727,6 +155949,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -151106,6 +156330,8 @@ export namespace Prisma {
     arato_contratos?: AratoContratoCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -151162,6 +156388,8 @@ export namespace Prisma {
     arato_contratos?: AratoContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -151693,6 +156921,8 @@ export namespace Prisma {
     arato_contratos?: AratoContratoUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -151749,6 +156979,8 @@ export namespace Prisma {
     arato_contratos?: AratoContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -152669,6 +157901,8 @@ export namespace Prisma {
     arato_contratos?: AratoContratoCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -152725,6 +157959,8 @@ export namespace Prisma {
     arato_contratos?: AratoContratoUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -153235,6 +158471,12 @@ export namespace Prisma {
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -153248,6 +158490,7 @@ export namespace Prisma {
     empresa: EmpresaCreateNestedOneWithoutNotas_fiscaisInput
     cliente: ClienteCreateNestedOneWithoutNotas_fiscaisInput
     recebivel?: RecebivelCreateNestedOneWithoutNota_fiscalInput
+    perfil_tributario?: PerfilTributarioCreateNestedOneWithoutNotas_fiscaisInput
   }
 
   export type NotaFiscalUncheckedCreateWithoutContratoInput = {
@@ -153266,6 +158509,13 @@ export namespace Prisma {
     criado_em?: Date | string
     atualizado_em?: Date | string
     recebivel_id?: string | null
+    perfil_tributario_id?: string | null
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -153416,6 +158666,8 @@ export namespace Prisma {
     arato_contratos?: AratoContratoUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -153472,6 +158724,8 @@ export namespace Prisma {
     arato_contratos?: AratoContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -153979,6 +159233,8 @@ export namespace Prisma {
     arato_contratos?: AratoContratoCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -154035,6 +159291,8 @@ export namespace Prisma {
     arato_contratos?: AratoContratoUncheckedCreateNestedManyWithoutEmpresaInput
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -154226,6 +159484,8 @@ export namespace Prisma {
     arato_contratos?: AratoContratoUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -154282,6 +159542,8 @@ export namespace Prisma {
     arato_contratos?: AratoContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -154464,6 +159726,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
     plano_contas?: PlanoDeContasCreateNestedManyWithoutEmpresaInput
@@ -154520,6 +159784,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     plano_contas?: PlanoDeContasUncheckedCreateNestedManyWithoutEmpresaInput
@@ -155152,6 +160418,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
     plano_contas?: PlanoDeContasUpdateManyWithoutEmpresaNestedInput
@@ -155208,6 +160476,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     plano_contas?: PlanoDeContasUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -157912,6 +163182,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -157968,6 +163240,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -158058,6 +163332,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -158114,6 +163390,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -158334,6 +163612,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     plano_contas?: PlanoDeContasCreateNestedManyWithoutEmpresaInput
@@ -158390,6 +163670,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     plano_contas?: PlanoDeContasUncheckedCreateNestedManyWithoutEmpresaInput
@@ -158569,6 +163851,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     plano_contas?: PlanoDeContasUpdateManyWithoutEmpresaNestedInput
@@ -158625,6 +163909,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     plano_contas?: PlanoDeContasUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -158748,6 +164034,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
     plano_contas?: PlanoDeContasCreateNestedManyWithoutEmpresaInput
@@ -158804,6 +164092,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     plano_contas?: PlanoDeContasUncheckedCreateNestedManyWithoutEmpresaInput
@@ -159231,6 +164521,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
     plano_contas?: PlanoDeContasUpdateManyWithoutEmpresaNestedInput
@@ -159287,6 +164579,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     plano_contas?: PlanoDeContasUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -159728,6 +165022,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -159784,6 +165080,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -160105,6 +165403,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -160161,6 +165461,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -160388,6 +165690,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -160444,6 +165748,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -160721,6 +166027,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -160777,6 +166085,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -160922,6 +166232,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -160978,6 +166290,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -161140,6 +166454,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -161196,6 +166512,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -161354,6 +166672,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -161410,6 +166730,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -161659,6 +166981,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -161715,6 +167039,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -161860,6 +167186,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -161916,6 +167244,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -162389,6 +167719,12 @@ export namespace Prisma {
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -162402,6 +167738,7 @@ export namespace Prisma {
     empresa: EmpresaCreateNestedOneWithoutNotas_fiscaisInput
     cliente: ClienteCreateNestedOneWithoutNotas_fiscaisInput
     contrato?: ContratoCreateNestedOneWithoutNotas_fiscaisInput
+    perfil_tributario?: PerfilTributarioCreateNestedOneWithoutNotas_fiscaisInput
   }
 
   export type NotaFiscalUncheckedCreateWithoutRecebivelInput = {
@@ -162420,6 +167757,13 @@ export namespace Prisma {
     observacoes?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    perfil_tributario_id?: string | null
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -162476,6 +167820,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -162532,6 +167878,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -163053,6 +168401,12 @@ export namespace Prisma {
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -163066,6 +168420,7 @@ export namespace Prisma {
     empresa?: EmpresaUpdateOneRequiredWithoutNotas_fiscaisNestedInput
     cliente?: ClienteUpdateOneRequiredWithoutNotas_fiscaisNestedInput
     contrato?: ContratoUpdateOneWithoutNotas_fiscaisNestedInput
+    perfil_tributario?: PerfilTributarioUpdateOneWithoutNotas_fiscaisNestedInput
   }
 
   export type NotaFiscalUncheckedUpdateWithoutRecebivelInput = {
@@ -163084,6 +168439,13 @@ export namespace Prisma {
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    perfil_tributario_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -163124,6 +168486,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -163180,6 +168544,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -163489,6 +168855,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -163545,6 +168913,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -163868,6 +169238,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -163924,6 +169296,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -164046,6 +169420,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -164102,6 +169478,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -164174,6 +169552,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -164230,6 +169610,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -164302,6 +169684,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -164358,6 +169742,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -164414,6 +169800,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -164470,6 +169858,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -164868,6 +170258,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -164924,6 +170316,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -165330,6 +170724,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -165386,6 +170782,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -165458,6 +170856,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -165514,6 +170914,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -165570,6 +170972,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -165626,6 +171030,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -165698,6 +171104,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -165754,6 +171162,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -165810,6 +171220,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -165866,6 +171278,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -166182,6 +171596,81 @@ export namespace Prisma {
     create: XOR<RecebivelCreateWithoutNota_fiscalInput, RecebivelUncheckedCreateWithoutNota_fiscalInput>
   }
 
+  export type PerfilTributarioCreateWithoutNotas_fiscaisInput = {
+    id?: string
+    nome: string
+    padrao?: boolean
+    ativo?: boolean
+    codigo_trib_nacional: string
+    codigo_trib_municipal?: string | null
+    codigo_nbs?: string | null
+    descricao_servico?: string | null
+    trib_issqn?: string
+    aliquota_iss?: Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: string
+    cst_pis_cofins?: string | null
+    aliquota_pis?: Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: string | null
+    ret_irrf?: Decimal | DecimalJsLike | number | string | null
+    ret_csll?: Decimal | DecimalJsLike | number | string | null
+    ret_inss?: Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: string | null
+    ibscbs_class_trib?: string | null
+    ibscbs_ind_operacao?: string | null
+    ibscbs_ind_final?: string
+    ibscbs_tp_oper?: string | null
+    aliq_ref_cbs?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: Decimal | DecimalJsLike | number | string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    empresa: EmpresaCreateNestedOneWithoutPerfis_tributariosInput
+  }
+
+  export type PerfilTributarioUncheckedCreateWithoutNotas_fiscaisInput = {
+    id?: string
+    empresa_id: string
+    nome: string
+    padrao?: boolean
+    ativo?: boolean
+    codigo_trib_nacional: string
+    codigo_trib_municipal?: string | null
+    codigo_nbs?: string | null
+    descricao_servico?: string | null
+    trib_issqn?: string
+    aliquota_iss?: Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: string
+    cst_pis_cofins?: string | null
+    aliquota_pis?: Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: string | null
+    ret_irrf?: Decimal | DecimalJsLike | number | string | null
+    ret_csll?: Decimal | DecimalJsLike | number | string | null
+    ret_inss?: Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: string | null
+    ibscbs_class_trib?: string | null
+    ibscbs_ind_operacao?: string | null
+    ibscbs_ind_final?: string
+    ibscbs_tp_oper?: string | null
+    aliq_ref_cbs?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: Decimal | DecimalJsLike | number | string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type PerfilTributarioCreateOrConnectWithoutNotas_fiscaisInput = {
+    where: PerfilTributarioWhereUniqueInput
+    create: XOR<PerfilTributarioCreateWithoutNotas_fiscaisInput, PerfilTributarioUncheckedCreateWithoutNotas_fiscaisInput>
+  }
+
   export type EmpresaUpsertWithoutNotas_fiscaisInput = {
     update: XOR<EmpresaUpdateWithoutNotas_fiscaisInput, EmpresaUncheckedUpdateWithoutNotas_fiscaisInput>
     create: XOR<EmpresaCreateWithoutNotas_fiscaisInput, EmpresaUncheckedCreateWithoutNotas_fiscaisInput>
@@ -166221,6 +171710,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -166277,6 +171768,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -166606,6 +172099,679 @@ export namespace Prisma {
     boleto?: BoletoUncheckedUpdateOneWithoutRecebivelNestedInput
   }
 
+  export type PerfilTributarioUpsertWithoutNotas_fiscaisInput = {
+    update: XOR<PerfilTributarioUpdateWithoutNotas_fiscaisInput, PerfilTributarioUncheckedUpdateWithoutNotas_fiscaisInput>
+    create: XOR<PerfilTributarioCreateWithoutNotas_fiscaisInput, PerfilTributarioUncheckedCreateWithoutNotas_fiscaisInput>
+    where?: PerfilTributarioWhereInput
+  }
+
+  export type PerfilTributarioUpdateToOneWithWhereWithoutNotas_fiscaisInput = {
+    where?: PerfilTributarioWhereInput
+    data: XOR<PerfilTributarioUpdateWithoutNotas_fiscaisInput, PerfilTributarioUncheckedUpdateWithoutNotas_fiscaisInput>
+  }
+
+  export type PerfilTributarioUpdateWithoutNotas_fiscaisInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    padrao?: BoolFieldUpdateOperationsInput | boolean
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    codigo_trib_nacional?: StringFieldUpdateOperationsInput | string
+    codigo_trib_municipal?: NullableStringFieldUpdateOperationsInput | string | null
+    codigo_nbs?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao_servico?: NullableStringFieldUpdateOperationsInput | string | null
+    trib_issqn?: StringFieldUpdateOperationsInput | string
+    aliquota_iss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: StringFieldUpdateOperationsInput | string
+    cst_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_class_trib?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_operacao?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_final?: StringFieldUpdateOperationsInput | string
+    ibscbs_tp_oper?: NullableStringFieldUpdateOperationsInput | string | null
+    aliq_ref_cbs?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    empresa?: EmpresaUpdateOneRequiredWithoutPerfis_tributariosNestedInput
+  }
+
+  export type PerfilTributarioUncheckedUpdateWithoutNotas_fiscaisInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    padrao?: BoolFieldUpdateOperationsInput | boolean
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    codigo_trib_nacional?: StringFieldUpdateOperationsInput | string
+    codigo_trib_municipal?: NullableStringFieldUpdateOperationsInput | string | null
+    codigo_nbs?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao_servico?: NullableStringFieldUpdateOperationsInput | string | null
+    trib_issqn?: StringFieldUpdateOperationsInput | string
+    aliquota_iss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: StringFieldUpdateOperationsInput | string
+    cst_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_class_trib?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_operacao?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_final?: StringFieldUpdateOperationsInput | string
+    ibscbs_tp_oper?: NullableStringFieldUpdateOperationsInput | string | null
+    aliq_ref_cbs?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmpresaCreateWithoutConfig_fiscalInput = {
+    id?: string
+    nome: string
+    slug: string
+    cnpj?: string | null
+    logo_url?: string | null
+    plano?: $Enums.PlanoTipo
+    status?: $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    membros?: MembroEmpresaCreateNestedManyWithoutEmpresaInput
+    perfis?: PerfilCreateNestedManyWithoutEmpresaInput
+    convites?: ConviteEmpresaCreateNestedManyWithoutEmpresaInput
+    convites_cliente?: ConviteClienteCreateNestedManyWithoutEmpresaInput
+    clientes?: ClienteCreateNestedManyWithoutEmpresaInput
+    servicos?: ServicoCreateNestedManyWithoutEmpresaInput
+    leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_videos_demonstracao?: AratoVideoDemonstracaoCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
+    arato_contratos?: AratoContratoCreateNestedManyWithoutEmpresaInput
+    propostas?: PropostaCreateNestedManyWithoutEmpresaInput
+    contratos?: ContratoCreateNestedManyWithoutEmpresaInput
+    contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
+    projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
+    documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
+    pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
+    plano_contas?: PlanoDeContasCreateNestedManyWithoutEmpresaInput
+    contas_bancarias?: ContaBancariaCreateNestedManyWithoutEmpresaInput
+    transferencias_tesouraria?: TransferenciaTesourariaCreateNestedManyWithoutEmpresaInput
+    boletos?: BoletoCreateNestedManyWithoutEmpresaInput
+    recebiveis?: RecebivelCreateNestedManyWithoutEmpresaInput
+    contas_pagar?: ContaPagarCreateNestedManyWithoutEmpresaInput
+    fornecedores?: FornecedorCreateNestedManyWithoutEmpresaInput
+    modelos_documento?: ModeloDocumentoCreateNestedManyWithoutEmpresaInput
+    eventos?: EventoCreateNestedManyWithoutEmpresaInput
+    registros_auditoria?: RegistroAuditoriaCreateNestedManyWithoutEmpresaInput
+    notificacoes?: NotificacaoCreateNestedManyWithoutEmpresaInput
+    notas_fiscais?: NotaFiscalCreateNestedManyWithoutEmpresaInput
+    diagnosticos?: DiagnosticoCreateNestedManyWithoutEmpresaInput
+    etiquetas_tarefa?: EtiquetaTarefaCreateNestedManyWithoutEmpresaInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoCreateNestedManyWithoutEmpresaInput
+    etapas_crm?: EtapaCrmCreateNestedManyWithoutEmpresaInput
+    campanhas_diagnostico?: CampanhaDiagnosticoCreateNestedManyWithoutEmpresaInput
+    centros_custo?: CentroCustoCreateNestedManyWithoutEmpresaInput
+    diagnostico_templates?: DiagnosticoTemplateCreateNestedManyWithoutEmpresaInput
+    assinaturas?: AssinaturaCreateNestedManyWithoutEmpresaInput
+    campanhas_cupom?: CampanhaCupomCreateNestedManyWithoutEmpresaInput
+    reembolsos?: ReembolsoCreateNestedManyWithoutEmpresaInput
+    zoom_mentorias?: IntegracaoZoomMentoriaCreateNestedOneWithoutEmpresaInput
+    mentorias?: MentoriaCreateNestedManyWithoutEmpresaInput
+  }
+
+  export type EmpresaUncheckedCreateWithoutConfig_fiscalInput = {
+    id?: string
+    nome: string
+    slug: string
+    cnpj?: string | null
+    logo_url?: string | null
+    plano?: $Enums.PlanoTipo
+    status?: $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    membros?: MembroEmpresaUncheckedCreateNestedManyWithoutEmpresaInput
+    perfis?: PerfilUncheckedCreateNestedManyWithoutEmpresaInput
+    convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutEmpresaInput
+    convites_cliente?: ConviteClienteUncheckedCreateNestedManyWithoutEmpresaInput
+    clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
+    servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
+    leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_videos_demonstracao?: AratoVideoDemonstracaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_contratos?: AratoContratoUncheckedCreateNestedManyWithoutEmpresaInput
+    propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
+    contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
+    projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
+    documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    plano_contas?: PlanoDeContasUncheckedCreateNestedManyWithoutEmpresaInput
+    contas_bancarias?: ContaBancariaUncheckedCreateNestedManyWithoutEmpresaInput
+    transferencias_tesouraria?: TransferenciaTesourariaUncheckedCreateNestedManyWithoutEmpresaInput
+    boletos?: BoletoUncheckedCreateNestedManyWithoutEmpresaInput
+    recebiveis?: RecebivelUncheckedCreateNestedManyWithoutEmpresaInput
+    contas_pagar?: ContaPagarUncheckedCreateNestedManyWithoutEmpresaInput
+    fornecedores?: FornecedorUncheckedCreateNestedManyWithoutEmpresaInput
+    modelos_documento?: ModeloDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    eventos?: EventoUncheckedCreateNestedManyWithoutEmpresaInput
+    registros_auditoria?: RegistroAuditoriaUncheckedCreateNestedManyWithoutEmpresaInput
+    notificacoes?: NotificacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    notas_fiscais?: NotaFiscalUncheckedCreateNestedManyWithoutEmpresaInput
+    diagnosticos?: DiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    etiquetas_tarefa?: EtiquetaTarefaUncheckedCreateNestedManyWithoutEmpresaInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    etapas_crm?: EtapaCrmUncheckedCreateNestedManyWithoutEmpresaInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    centros_custo?: CentroCustoUncheckedCreateNestedManyWithoutEmpresaInput
+    diagnostico_templates?: DiagnosticoTemplateUncheckedCreateNestedManyWithoutEmpresaInput
+    assinaturas?: AssinaturaUncheckedCreateNestedManyWithoutEmpresaInput
+    campanhas_cupom?: CampanhaCupomUncheckedCreateNestedManyWithoutEmpresaInput
+    reembolsos?: ReembolsoUncheckedCreateNestedManyWithoutEmpresaInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUncheckedCreateNestedOneWithoutEmpresaInput
+    mentorias?: MentoriaUncheckedCreateNestedManyWithoutEmpresaInput
+  }
+
+  export type EmpresaCreateOrConnectWithoutConfig_fiscalInput = {
+    where: EmpresaWhereUniqueInput
+    create: XOR<EmpresaCreateWithoutConfig_fiscalInput, EmpresaUncheckedCreateWithoutConfig_fiscalInput>
+  }
+
+  export type EmpresaUpsertWithoutConfig_fiscalInput = {
+    update: XOR<EmpresaUpdateWithoutConfig_fiscalInput, EmpresaUncheckedUpdateWithoutConfig_fiscalInput>
+    create: XOR<EmpresaCreateWithoutConfig_fiscalInput, EmpresaUncheckedCreateWithoutConfig_fiscalInput>
+    where?: EmpresaWhereInput
+  }
+
+  export type EmpresaUpdateToOneWithWhereWithoutConfig_fiscalInput = {
+    where?: EmpresaWhereInput
+    data: XOR<EmpresaUpdateWithoutConfig_fiscalInput, EmpresaUncheckedUpdateWithoutConfig_fiscalInput>
+  }
+
+  export type EmpresaUpdateWithoutConfig_fiscalInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    logo_url?: NullableStringFieldUpdateOperationsInput | string | null
+    plano?: EnumPlanoTipoFieldUpdateOperationsInput | $Enums.PlanoTipo
+    status?: EnumStatusEmpresaFieldUpdateOperationsInput | $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    membros?: MembroEmpresaUpdateManyWithoutEmpresaNestedInput
+    perfis?: PerfilUpdateManyWithoutEmpresaNestedInput
+    convites?: ConviteEmpresaUpdateManyWithoutEmpresaNestedInput
+    convites_cliente?: ConviteClienteUpdateManyWithoutEmpresaNestedInput
+    clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
+    servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
+    leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_videos_demonstracao?: AratoVideoDemonstracaoUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
+    arato_contratos?: AratoContratoUpdateManyWithoutEmpresaNestedInput
+    propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
+    contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
+    contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
+    projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
+    documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
+    pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
+    plano_contas?: PlanoDeContasUpdateManyWithoutEmpresaNestedInput
+    contas_bancarias?: ContaBancariaUpdateManyWithoutEmpresaNestedInput
+    transferencias_tesouraria?: TransferenciaTesourariaUpdateManyWithoutEmpresaNestedInput
+    boletos?: BoletoUpdateManyWithoutEmpresaNestedInput
+    recebiveis?: RecebivelUpdateManyWithoutEmpresaNestedInput
+    contas_pagar?: ContaPagarUpdateManyWithoutEmpresaNestedInput
+    fornecedores?: FornecedorUpdateManyWithoutEmpresaNestedInput
+    modelos_documento?: ModeloDocumentoUpdateManyWithoutEmpresaNestedInput
+    eventos?: EventoUpdateManyWithoutEmpresaNestedInput
+    registros_auditoria?: RegistroAuditoriaUpdateManyWithoutEmpresaNestedInput
+    notificacoes?: NotificacaoUpdateManyWithoutEmpresaNestedInput
+    notas_fiscais?: NotaFiscalUpdateManyWithoutEmpresaNestedInput
+    diagnosticos?: DiagnosticoUpdateManyWithoutEmpresaNestedInput
+    etiquetas_tarefa?: EtiquetaTarefaUpdateManyWithoutEmpresaNestedInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUpdateManyWithoutEmpresaNestedInput
+    etapas_crm?: EtapaCrmUpdateManyWithoutEmpresaNestedInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUpdateManyWithoutEmpresaNestedInput
+    centros_custo?: CentroCustoUpdateManyWithoutEmpresaNestedInput
+    diagnostico_templates?: DiagnosticoTemplateUpdateManyWithoutEmpresaNestedInput
+    assinaturas?: AssinaturaUpdateManyWithoutEmpresaNestedInput
+    campanhas_cupom?: CampanhaCupomUpdateManyWithoutEmpresaNestedInput
+    reembolsos?: ReembolsoUpdateManyWithoutEmpresaNestedInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUpdateOneWithoutEmpresaNestedInput
+    mentorias?: MentoriaUpdateManyWithoutEmpresaNestedInput
+  }
+
+  export type EmpresaUncheckedUpdateWithoutConfig_fiscalInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    logo_url?: NullableStringFieldUpdateOperationsInput | string | null
+    plano?: EnumPlanoTipoFieldUpdateOperationsInput | $Enums.PlanoTipo
+    status?: EnumStatusEmpresaFieldUpdateOperationsInput | $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    membros?: MembroEmpresaUncheckedUpdateManyWithoutEmpresaNestedInput
+    perfis?: PerfilUncheckedUpdateManyWithoutEmpresaNestedInput
+    convites?: ConviteEmpresaUncheckedUpdateManyWithoutEmpresaNestedInput
+    convites_cliente?: ConviteClienteUncheckedUpdateManyWithoutEmpresaNestedInput
+    clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
+    servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_videos_demonstracao?: AratoVideoDemonstracaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_contratos?: AratoContratoUncheckedUpdateManyWithoutEmpresaNestedInput
+    propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
+    contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
+    projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
+    documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    plano_contas?: PlanoDeContasUncheckedUpdateManyWithoutEmpresaNestedInput
+    contas_bancarias?: ContaBancariaUncheckedUpdateManyWithoutEmpresaNestedInput
+    transferencias_tesouraria?: TransferenciaTesourariaUncheckedUpdateManyWithoutEmpresaNestedInput
+    boletos?: BoletoUncheckedUpdateManyWithoutEmpresaNestedInput
+    recebiveis?: RecebivelUncheckedUpdateManyWithoutEmpresaNestedInput
+    contas_pagar?: ContaPagarUncheckedUpdateManyWithoutEmpresaNestedInput
+    fornecedores?: FornecedorUncheckedUpdateManyWithoutEmpresaNestedInput
+    modelos_documento?: ModeloDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    eventos?: EventoUncheckedUpdateManyWithoutEmpresaNestedInput
+    registros_auditoria?: RegistroAuditoriaUncheckedUpdateManyWithoutEmpresaNestedInput
+    notificacoes?: NotificacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    notas_fiscais?: NotaFiscalUncheckedUpdateManyWithoutEmpresaNestedInput
+    diagnosticos?: DiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    etiquetas_tarefa?: EtiquetaTarefaUncheckedUpdateManyWithoutEmpresaNestedInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    etapas_crm?: EtapaCrmUncheckedUpdateManyWithoutEmpresaNestedInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    centros_custo?: CentroCustoUncheckedUpdateManyWithoutEmpresaNestedInput
+    diagnostico_templates?: DiagnosticoTemplateUncheckedUpdateManyWithoutEmpresaNestedInput
+    assinaturas?: AssinaturaUncheckedUpdateManyWithoutEmpresaNestedInput
+    campanhas_cupom?: CampanhaCupomUncheckedUpdateManyWithoutEmpresaNestedInput
+    reembolsos?: ReembolsoUncheckedUpdateManyWithoutEmpresaNestedInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUncheckedUpdateOneWithoutEmpresaNestedInput
+    mentorias?: MentoriaUncheckedUpdateManyWithoutEmpresaNestedInput
+  }
+
+  export type EmpresaCreateWithoutPerfis_tributariosInput = {
+    id?: string
+    nome: string
+    slug: string
+    cnpj?: string | null
+    logo_url?: string | null
+    plano?: $Enums.PlanoTipo
+    status?: $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    membros?: MembroEmpresaCreateNestedManyWithoutEmpresaInput
+    perfis?: PerfilCreateNestedManyWithoutEmpresaInput
+    convites?: ConviteEmpresaCreateNestedManyWithoutEmpresaInput
+    convites_cliente?: ConviteClienteCreateNestedManyWithoutEmpresaInput
+    clientes?: ClienteCreateNestedManyWithoutEmpresaInput
+    servicos?: ServicoCreateNestedManyWithoutEmpresaInput
+    leads?: LeadCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeCreateNestedManyWithoutEmpresaInput
+    arato_videos_demonstracao?: AratoVideoDemonstracaoCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroCreateNestedManyWithoutEmpresaInput
+    arato_contratos?: AratoContratoCreateNestedManyWithoutEmpresaInput
+    propostas?: PropostaCreateNestedManyWithoutEmpresaInput
+    contratos?: ContratoCreateNestedManyWithoutEmpresaInput
+    contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
+    documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
+    pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
+    plano_contas?: PlanoDeContasCreateNestedManyWithoutEmpresaInput
+    contas_bancarias?: ContaBancariaCreateNestedManyWithoutEmpresaInput
+    transferencias_tesouraria?: TransferenciaTesourariaCreateNestedManyWithoutEmpresaInput
+    boletos?: BoletoCreateNestedManyWithoutEmpresaInput
+    recebiveis?: RecebivelCreateNestedManyWithoutEmpresaInput
+    contas_pagar?: ContaPagarCreateNestedManyWithoutEmpresaInput
+    fornecedores?: FornecedorCreateNestedManyWithoutEmpresaInput
+    modelos_documento?: ModeloDocumentoCreateNestedManyWithoutEmpresaInput
+    eventos?: EventoCreateNestedManyWithoutEmpresaInput
+    registros_auditoria?: RegistroAuditoriaCreateNestedManyWithoutEmpresaInput
+    notificacoes?: NotificacaoCreateNestedManyWithoutEmpresaInput
+    notas_fiscais?: NotaFiscalCreateNestedManyWithoutEmpresaInput
+    diagnosticos?: DiagnosticoCreateNestedManyWithoutEmpresaInput
+    etiquetas_tarefa?: EtiquetaTarefaCreateNestedManyWithoutEmpresaInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoCreateNestedManyWithoutEmpresaInput
+    etapas_crm?: EtapaCrmCreateNestedManyWithoutEmpresaInput
+    campanhas_diagnostico?: CampanhaDiagnosticoCreateNestedManyWithoutEmpresaInput
+    centros_custo?: CentroCustoCreateNestedManyWithoutEmpresaInput
+    diagnostico_templates?: DiagnosticoTemplateCreateNestedManyWithoutEmpresaInput
+    assinaturas?: AssinaturaCreateNestedManyWithoutEmpresaInput
+    campanhas_cupom?: CampanhaCupomCreateNestedManyWithoutEmpresaInput
+    reembolsos?: ReembolsoCreateNestedManyWithoutEmpresaInput
+    zoom_mentorias?: IntegracaoZoomMentoriaCreateNestedOneWithoutEmpresaInput
+    mentorias?: MentoriaCreateNestedManyWithoutEmpresaInput
+  }
+
+  export type EmpresaUncheckedCreateWithoutPerfis_tributariosInput = {
+    id?: string
+    nome: string
+    slug: string
+    cnpj?: string | null
+    logo_url?: string | null
+    plano?: $Enums.PlanoTipo
+    status?: $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    membros?: MembroEmpresaUncheckedCreateNestedManyWithoutEmpresaInput
+    perfis?: PerfilUncheckedCreateNestedManyWithoutEmpresaInput
+    convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutEmpresaInput
+    convites_cliente?: ConviteClienteUncheckedCreateNestedManyWithoutEmpresaInput
+    clientes?: ClienteUncheckedCreateNestedManyWithoutEmpresaInput
+    servicos?: ServicoUncheckedCreateNestedManyWithoutEmpresaInput
+    leads?: LeadUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_oportunidades?: AratoOportunidadeUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_videos_demonstracao?: AratoVideoDemonstracaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_propostas?: AratoPropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_implantacoes?: AratoImplantacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedCreateNestedManyWithoutEmpresaInput
+    arato_contratos?: AratoContratoUncheckedCreateNestedManyWithoutEmpresaInput
+    propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
+    contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
+    contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
+    documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    plano_contas?: PlanoDeContasUncheckedCreateNestedManyWithoutEmpresaInput
+    contas_bancarias?: ContaBancariaUncheckedCreateNestedManyWithoutEmpresaInput
+    transferencias_tesouraria?: TransferenciaTesourariaUncheckedCreateNestedManyWithoutEmpresaInput
+    boletos?: BoletoUncheckedCreateNestedManyWithoutEmpresaInput
+    recebiveis?: RecebivelUncheckedCreateNestedManyWithoutEmpresaInput
+    contas_pagar?: ContaPagarUncheckedCreateNestedManyWithoutEmpresaInput
+    fornecedores?: FornecedorUncheckedCreateNestedManyWithoutEmpresaInput
+    modelos_documento?: ModeloDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
+    eventos?: EventoUncheckedCreateNestedManyWithoutEmpresaInput
+    registros_auditoria?: RegistroAuditoriaUncheckedCreateNestedManyWithoutEmpresaInput
+    notificacoes?: NotificacaoUncheckedCreateNestedManyWithoutEmpresaInput
+    notas_fiscais?: NotaFiscalUncheckedCreateNestedManyWithoutEmpresaInput
+    diagnosticos?: DiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    etiquetas_tarefa?: EtiquetaTarefaUncheckedCreateNestedManyWithoutEmpresaInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    etapas_crm?: EtapaCrmUncheckedCreateNestedManyWithoutEmpresaInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUncheckedCreateNestedManyWithoutEmpresaInput
+    centros_custo?: CentroCustoUncheckedCreateNestedManyWithoutEmpresaInput
+    diagnostico_templates?: DiagnosticoTemplateUncheckedCreateNestedManyWithoutEmpresaInput
+    assinaturas?: AssinaturaUncheckedCreateNestedManyWithoutEmpresaInput
+    campanhas_cupom?: CampanhaCupomUncheckedCreateNestedManyWithoutEmpresaInput
+    reembolsos?: ReembolsoUncheckedCreateNestedManyWithoutEmpresaInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUncheckedCreateNestedOneWithoutEmpresaInput
+    mentorias?: MentoriaUncheckedCreateNestedManyWithoutEmpresaInput
+  }
+
+  export type EmpresaCreateOrConnectWithoutPerfis_tributariosInput = {
+    where: EmpresaWhereUniqueInput
+    create: XOR<EmpresaCreateWithoutPerfis_tributariosInput, EmpresaUncheckedCreateWithoutPerfis_tributariosInput>
+  }
+
+  export type NotaFiscalCreateWithoutPerfil_tributarioInput = {
+    id?: string
+    criado_por?: string | null
+    numero?: string | null
+    competencia: Date | string
+    valor: Decimal | DecimalJsLike | number | string
+    descricao: string
+    status?: $Enums.StatusNota
+    data_emissao?: Date | string | null
+    data_vencimento?: Date | string | null
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
+    nfsio_id?: string | null
+    asaas_invoice_id?: string | null
+    nfse_provider?: string | null
+    numero_nfse?: string | null
+    codigo_servico?: string | null
+    aliquota_iss?: Decimal | DecimalJsLike | number | string | null
+    pdf_url?: string | null
+    xml_url?: string | null
+    email_enviado?: boolean
+    email_enviado_em?: Date | string | null
+    empresa: EmpresaCreateNestedOneWithoutNotas_fiscaisInput
+    cliente: ClienteCreateNestedOneWithoutNotas_fiscaisInput
+    contrato?: ContratoCreateNestedOneWithoutNotas_fiscaisInput
+    recebivel?: RecebivelCreateNestedOneWithoutNota_fiscalInput
+  }
+
+  export type NotaFiscalUncheckedCreateWithoutPerfil_tributarioInput = {
+    id?: string
+    empresa_id: string
+    cliente_id: string
+    contrato_id?: string | null
+    criado_por?: string | null
+    numero?: string | null
+    competencia: Date | string
+    valor: Decimal | DecimalJsLike | number | string
+    descricao: string
+    status?: $Enums.StatusNota
+    data_emissao?: Date | string | null
+    data_vencimento?: Date | string | null
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    recebivel_id?: string | null
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
+    nfsio_id?: string | null
+    asaas_invoice_id?: string | null
+    nfse_provider?: string | null
+    numero_nfse?: string | null
+    codigo_servico?: string | null
+    aliquota_iss?: Decimal | DecimalJsLike | number | string | null
+    pdf_url?: string | null
+    xml_url?: string | null
+    email_enviado?: boolean
+    email_enviado_em?: Date | string | null
+  }
+
+  export type NotaFiscalCreateOrConnectWithoutPerfil_tributarioInput = {
+    where: NotaFiscalWhereUniqueInput
+    create: XOR<NotaFiscalCreateWithoutPerfil_tributarioInput, NotaFiscalUncheckedCreateWithoutPerfil_tributarioInput>
+  }
+
+  export type NotaFiscalCreateManyPerfil_tributarioInputEnvelope = {
+    data: NotaFiscalCreateManyPerfil_tributarioInput | NotaFiscalCreateManyPerfil_tributarioInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EmpresaUpsertWithoutPerfis_tributariosInput = {
+    update: XOR<EmpresaUpdateWithoutPerfis_tributariosInput, EmpresaUncheckedUpdateWithoutPerfis_tributariosInput>
+    create: XOR<EmpresaCreateWithoutPerfis_tributariosInput, EmpresaUncheckedCreateWithoutPerfis_tributariosInput>
+    where?: EmpresaWhereInput
+  }
+
+  export type EmpresaUpdateToOneWithWhereWithoutPerfis_tributariosInput = {
+    where?: EmpresaWhereInput
+    data: XOR<EmpresaUpdateWithoutPerfis_tributariosInput, EmpresaUncheckedUpdateWithoutPerfis_tributariosInput>
+  }
+
+  export type EmpresaUpdateWithoutPerfis_tributariosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    logo_url?: NullableStringFieldUpdateOperationsInput | string | null
+    plano?: EnumPlanoTipoFieldUpdateOperationsInput | $Enums.PlanoTipo
+    status?: EnumStatusEmpresaFieldUpdateOperationsInput | $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    membros?: MembroEmpresaUpdateManyWithoutEmpresaNestedInput
+    perfis?: PerfilUpdateManyWithoutEmpresaNestedInput
+    convites?: ConviteEmpresaUpdateManyWithoutEmpresaNestedInput
+    convites_cliente?: ConviteClienteUpdateManyWithoutEmpresaNestedInput
+    clientes?: ClienteUpdateManyWithoutEmpresaNestedInput
+    servicos?: ServicoUpdateManyWithoutEmpresaNestedInput
+    leads?: LeadUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUpdateManyWithoutEmpresaNestedInput
+    arato_videos_demonstracao?: AratoVideoDemonstracaoUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUpdateManyWithoutEmpresaNestedInput
+    arato_contratos?: AratoContratoUpdateManyWithoutEmpresaNestedInput
+    propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
+    contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
+    contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
+    documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
+    pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
+    plano_contas?: PlanoDeContasUpdateManyWithoutEmpresaNestedInput
+    contas_bancarias?: ContaBancariaUpdateManyWithoutEmpresaNestedInput
+    transferencias_tesouraria?: TransferenciaTesourariaUpdateManyWithoutEmpresaNestedInput
+    boletos?: BoletoUpdateManyWithoutEmpresaNestedInput
+    recebiveis?: RecebivelUpdateManyWithoutEmpresaNestedInput
+    contas_pagar?: ContaPagarUpdateManyWithoutEmpresaNestedInput
+    fornecedores?: FornecedorUpdateManyWithoutEmpresaNestedInput
+    modelos_documento?: ModeloDocumentoUpdateManyWithoutEmpresaNestedInput
+    eventos?: EventoUpdateManyWithoutEmpresaNestedInput
+    registros_auditoria?: RegistroAuditoriaUpdateManyWithoutEmpresaNestedInput
+    notificacoes?: NotificacaoUpdateManyWithoutEmpresaNestedInput
+    notas_fiscais?: NotaFiscalUpdateManyWithoutEmpresaNestedInput
+    diagnosticos?: DiagnosticoUpdateManyWithoutEmpresaNestedInput
+    etiquetas_tarefa?: EtiquetaTarefaUpdateManyWithoutEmpresaNestedInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUpdateManyWithoutEmpresaNestedInput
+    etapas_crm?: EtapaCrmUpdateManyWithoutEmpresaNestedInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUpdateManyWithoutEmpresaNestedInput
+    centros_custo?: CentroCustoUpdateManyWithoutEmpresaNestedInput
+    diagnostico_templates?: DiagnosticoTemplateUpdateManyWithoutEmpresaNestedInput
+    assinaturas?: AssinaturaUpdateManyWithoutEmpresaNestedInput
+    campanhas_cupom?: CampanhaCupomUpdateManyWithoutEmpresaNestedInput
+    reembolsos?: ReembolsoUpdateManyWithoutEmpresaNestedInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUpdateOneWithoutEmpresaNestedInput
+    mentorias?: MentoriaUpdateManyWithoutEmpresaNestedInput
+  }
+
+  export type EmpresaUncheckedUpdateWithoutPerfis_tributariosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    logo_url?: NullableStringFieldUpdateOperationsInput | string | null
+    plano?: EnumPlanoTipoFieldUpdateOperationsInput | $Enums.PlanoTipo
+    status?: EnumStatusEmpresaFieldUpdateOperationsInput | $Enums.StatusEmpresa
+    configuracoes?: JsonNullValueInput | InputJsonValue
+    asaas_api_key?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    membros?: MembroEmpresaUncheckedUpdateManyWithoutEmpresaNestedInput
+    perfis?: PerfilUncheckedUpdateManyWithoutEmpresaNestedInput
+    convites?: ConviteEmpresaUncheckedUpdateManyWithoutEmpresaNestedInput
+    convites_cliente?: ConviteClienteUncheckedUpdateManyWithoutEmpresaNestedInput
+    clientes?: ClienteUncheckedUpdateManyWithoutEmpresaNestedInput
+    servicos?: ServicoUncheckedUpdateManyWithoutEmpresaNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_oportunidades?: AratoOportunidadeUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_videos_demonstracao?: AratoVideoDemonstracaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_propostas?: AratoPropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_implantacoes?: AratoImplantacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_titulos_financeiros?: AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaNestedInput
+    arato_contratos?: AratoContratoUncheckedUpdateManyWithoutEmpresaNestedInput
+    propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
+    contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
+    contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
+    documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    plano_contas?: PlanoDeContasUncheckedUpdateManyWithoutEmpresaNestedInput
+    contas_bancarias?: ContaBancariaUncheckedUpdateManyWithoutEmpresaNestedInput
+    transferencias_tesouraria?: TransferenciaTesourariaUncheckedUpdateManyWithoutEmpresaNestedInput
+    boletos?: BoletoUncheckedUpdateManyWithoutEmpresaNestedInput
+    recebiveis?: RecebivelUncheckedUpdateManyWithoutEmpresaNestedInput
+    contas_pagar?: ContaPagarUncheckedUpdateManyWithoutEmpresaNestedInput
+    fornecedores?: FornecedorUncheckedUpdateManyWithoutEmpresaNestedInput
+    modelos_documento?: ModeloDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
+    eventos?: EventoUncheckedUpdateManyWithoutEmpresaNestedInput
+    registros_auditoria?: RegistroAuditoriaUncheckedUpdateManyWithoutEmpresaNestedInput
+    notificacoes?: NotificacaoUncheckedUpdateManyWithoutEmpresaNestedInput
+    notas_fiscais?: NotaFiscalUncheckedUpdateManyWithoutEmpresaNestedInput
+    diagnosticos?: DiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    etiquetas_tarefa?: EtiquetaTarefaUncheckedUpdateManyWithoutEmpresaNestedInput
+    aplicacoes_diagnostico?: AplicacaoDiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    etapas_crm?: EtapaCrmUncheckedUpdateManyWithoutEmpresaNestedInput
+    campanhas_diagnostico?: CampanhaDiagnosticoUncheckedUpdateManyWithoutEmpresaNestedInput
+    centros_custo?: CentroCustoUncheckedUpdateManyWithoutEmpresaNestedInput
+    diagnostico_templates?: DiagnosticoTemplateUncheckedUpdateManyWithoutEmpresaNestedInput
+    assinaturas?: AssinaturaUncheckedUpdateManyWithoutEmpresaNestedInput
+    campanhas_cupom?: CampanhaCupomUncheckedUpdateManyWithoutEmpresaNestedInput
+    reembolsos?: ReembolsoUncheckedUpdateManyWithoutEmpresaNestedInput
+    zoom_mentorias?: IntegracaoZoomMentoriaUncheckedUpdateOneWithoutEmpresaNestedInput
+    mentorias?: MentoriaUncheckedUpdateManyWithoutEmpresaNestedInput
+  }
+
+  export type NotaFiscalUpsertWithWhereUniqueWithoutPerfil_tributarioInput = {
+    where: NotaFiscalWhereUniqueInput
+    update: XOR<NotaFiscalUpdateWithoutPerfil_tributarioInput, NotaFiscalUncheckedUpdateWithoutPerfil_tributarioInput>
+    create: XOR<NotaFiscalCreateWithoutPerfil_tributarioInput, NotaFiscalUncheckedCreateWithoutPerfil_tributarioInput>
+  }
+
+  export type NotaFiscalUpdateWithWhereUniqueWithoutPerfil_tributarioInput = {
+    where: NotaFiscalWhereUniqueInput
+    data: XOR<NotaFiscalUpdateWithoutPerfil_tributarioInput, NotaFiscalUncheckedUpdateWithoutPerfil_tributarioInput>
+  }
+
+  export type NotaFiscalUpdateManyWithWhereWithoutPerfil_tributarioInput = {
+    where: NotaFiscalScalarWhereInput
+    data: XOR<NotaFiscalUpdateManyMutationInput, NotaFiscalUncheckedUpdateManyWithoutPerfil_tributarioInput>
+  }
+
   export type EmpresaCreateWithoutBoletosInput = {
     id?: string
     nome: string
@@ -166634,6 +172800,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -166690,6 +172858,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -166926,6 +173096,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -166982,6 +173154,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -167214,6 +173388,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -167270,6 +173446,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -167486,6 +173664,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -167542,6 +173722,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -168026,6 +174208,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -168082,6 +174266,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -168298,6 +174484,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -168354,6 +174542,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -168566,6 +174756,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -168622,6 +174814,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -168736,6 +174930,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -168792,6 +174988,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -169084,6 +175282,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -169140,6 +175340,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -169212,6 +175414,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -169268,6 +175472,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -169324,6 +175530,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -169380,6 +175588,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -169495,6 +175705,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -169551,6 +175763,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -169656,6 +175870,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -169712,6 +175928,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -169920,6 +176138,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -169976,6 +176196,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -170180,6 +176402,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -170236,6 +176460,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -170342,6 +176568,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -170398,6 +176626,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -170542,6 +176772,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -170598,6 +176830,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -170886,6 +177120,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -170942,6 +177178,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -172362,6 +178600,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -172418,6 +178658,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -172490,6 +178732,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -172546,6 +178790,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -172949,6 +179195,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -173005,6 +179253,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -173177,6 +179427,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -173233,6 +179485,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -173534,6 +179788,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -173590,6 +179846,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -173662,6 +179920,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -173718,6 +179978,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -173774,6 +180036,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -173830,6 +180094,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -174025,6 +180291,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -174081,6 +180349,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -174272,6 +180542,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -174328,6 +180600,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -174400,6 +180674,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -174456,6 +180732,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -174512,6 +180790,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -174568,6 +180848,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -174725,6 +181007,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -174781,6 +181065,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -174928,6 +181214,8 @@ export namespace Prisma {
     propostas?: PropostaCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoCreateNestedManyWithoutEmpresaInput
@@ -174984,6 +181272,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedCreateNestedManyWithoutEmpresaInput
     contratos?: ContratoUncheckedCreateNestedManyWithoutEmpresaInput
     contrato_aditivos?: ContratoAditivoUncheckedCreateNestedManyWithoutEmpresaInput
+    config_fiscal?: ConfigFiscalUncheckedCreateNestedOneWithoutEmpresaInput
+    perfis_tributarios?: PerfilTributarioUncheckedCreateNestedManyWithoutEmpresaInput
     projetos?: ProjetoUncheckedCreateNestedManyWithoutEmpresaInput
     documentos?: DocumentoUncheckedCreateNestedManyWithoutEmpresaInput
     pastas_documento?: PastaDocumentoUncheckedCreateNestedManyWithoutEmpresaInput
@@ -175152,6 +181442,8 @@ export namespace Prisma {
     propostas?: PropostaUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUpdateManyWithoutEmpresaNestedInput
@@ -175208,6 +181500,8 @@ export namespace Prisma {
     propostas?: PropostaUncheckedUpdateManyWithoutEmpresaNestedInput
     contratos?: ContratoUncheckedUpdateManyWithoutEmpresaNestedInput
     contrato_aditivos?: ContratoAditivoUncheckedUpdateManyWithoutEmpresaNestedInput
+    config_fiscal?: ConfigFiscalUncheckedUpdateOneWithoutEmpresaNestedInput
+    perfis_tributarios?: PerfilTributarioUncheckedUpdateManyWithoutEmpresaNestedInput
     projetos?: ProjetoUncheckedUpdateManyWithoutEmpresaNestedInput
     documentos?: DocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
     pastas_documento?: PastaDocumentoUncheckedUpdateManyWithoutEmpresaNestedInput
@@ -175617,6 +181911,40 @@ export namespace Prisma {
     atualizado_em?: Date | string
   }
 
+  export type PerfilTributarioCreateManyEmpresaInput = {
+    id?: string
+    nome: string
+    padrao?: boolean
+    ativo?: boolean
+    codigo_trib_nacional: string
+    codigo_trib_municipal?: string | null
+    codigo_nbs?: string | null
+    descricao_servico?: string | null
+    trib_issqn?: string
+    aliquota_iss?: Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: string
+    cst_pis_cofins?: string | null
+    aliquota_pis?: Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: string | null
+    ret_irrf?: Decimal | DecimalJsLike | number | string | null
+    ret_csll?: Decimal | DecimalJsLike | number | string | null
+    ret_inss?: Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: string | null
+    ibscbs_class_trib?: string | null
+    ibscbs_ind_operacao?: string | null
+    ibscbs_ind_final?: string
+    ibscbs_tp_oper?: string | null
+    aliq_ref_cbs?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: Decimal | DecimalJsLike | number | string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
   export type ProjetoCreateManyEmpresaInput = {
     id?: string
     contrato_id?: string | null
@@ -175862,6 +182190,13 @@ export namespace Prisma {
     criado_em?: Date | string
     atualizado_em?: Date | string
     recebivel_id?: string | null
+    perfil_tributario_id?: string | null
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -177028,6 +183363,110 @@ export namespace Prisma {
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PerfilTributarioUpdateWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    padrao?: BoolFieldUpdateOperationsInput | boolean
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    codigo_trib_nacional?: StringFieldUpdateOperationsInput | string
+    codigo_trib_municipal?: NullableStringFieldUpdateOperationsInput | string | null
+    codigo_nbs?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao_servico?: NullableStringFieldUpdateOperationsInput | string | null
+    trib_issqn?: StringFieldUpdateOperationsInput | string
+    aliquota_iss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: StringFieldUpdateOperationsInput | string
+    cst_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_class_trib?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_operacao?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_final?: StringFieldUpdateOperationsInput | string
+    ibscbs_tp_oper?: NullableStringFieldUpdateOperationsInput | string | null
+    aliq_ref_cbs?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    notas_fiscais?: NotaFiscalUpdateManyWithoutPerfil_tributarioNestedInput
+  }
+
+  export type PerfilTributarioUncheckedUpdateWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    padrao?: BoolFieldUpdateOperationsInput | boolean
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    codigo_trib_nacional?: StringFieldUpdateOperationsInput | string
+    codigo_trib_municipal?: NullableStringFieldUpdateOperationsInput | string | null
+    codigo_nbs?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao_servico?: NullableStringFieldUpdateOperationsInput | string | null
+    trib_issqn?: StringFieldUpdateOperationsInput | string
+    aliquota_iss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: StringFieldUpdateOperationsInput | string
+    cst_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_class_trib?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_operacao?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_final?: StringFieldUpdateOperationsInput | string
+    ibscbs_tp_oper?: NullableStringFieldUpdateOperationsInput | string | null
+    aliq_ref_cbs?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    notas_fiscais?: NotaFiscalUncheckedUpdateManyWithoutPerfil_tributarioNestedInput
+  }
+
+  export type PerfilTributarioUncheckedUpdateManyWithoutEmpresaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    padrao?: BoolFieldUpdateOperationsInput | boolean
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    codigo_trib_nacional?: StringFieldUpdateOperationsInput | string
+    codigo_trib_municipal?: NullableStringFieldUpdateOperationsInput | string | null
+    codigo_nbs?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao_servico?: NullableStringFieldUpdateOperationsInput | string | null
+    trib_issqn?: StringFieldUpdateOperationsInput | string
+    aliquota_iss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_issqn?: StringFieldUpdateOperationsInput | string
+    cst_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ibscbs_cst?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_class_trib?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_operacao?: NullableStringFieldUpdateOperationsInput | string | null
+    ibscbs_ind_final?: StringFieldUpdateOperationsInput | string
+    ibscbs_tp_oper?: NullableStringFieldUpdateOperationsInput | string | null
+    aliq_ref_cbs?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_uf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    aliq_ref_ibs_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_fed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_est?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    p_tot_trib_mun?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ProjetoUpdateWithoutEmpresaInput = {
     id?: StringFieldUpdateOperationsInput | string
     interno?: BoolFieldUpdateOperationsInput | boolean
@@ -177768,6 +184207,12 @@ export namespace Prisma {
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -177781,6 +184226,7 @@ export namespace Prisma {
     cliente?: ClienteUpdateOneRequiredWithoutNotas_fiscaisNestedInput
     contrato?: ContratoUpdateOneWithoutNotas_fiscaisNestedInput
     recebivel?: RecebivelUpdateOneWithoutNota_fiscalNestedInput
+    perfil_tributario?: PerfilTributarioUpdateOneWithoutNotas_fiscaisNestedInput
   }
 
   export type NotaFiscalUncheckedUpdateWithoutEmpresaInput = {
@@ -177799,6 +184245,13 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     recebivel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    perfil_tributario_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -177827,6 +184280,13 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     recebivel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    perfil_tributario_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -180198,6 +186658,13 @@ export namespace Prisma {
     criado_em?: Date | string
     atualizado_em?: Date | string
     recebivel_id?: string | null
+    perfil_tributario_id?: string | null
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -180969,6 +187436,12 @@ export namespace Prisma {
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -180982,6 +187455,7 @@ export namespace Prisma {
     empresa?: EmpresaUpdateOneRequiredWithoutNotas_fiscaisNestedInput
     contrato?: ContratoUpdateOneWithoutNotas_fiscaisNestedInput
     recebivel?: RecebivelUpdateOneWithoutNota_fiscalNestedInput
+    perfil_tributario?: PerfilTributarioUpdateOneWithoutNotas_fiscaisNestedInput
   }
 
   export type NotaFiscalUncheckedUpdateWithoutClienteInput = {
@@ -181000,6 +187474,13 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     recebivel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    perfil_tributario_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -181028,6 +187509,13 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     recebivel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    perfil_tributario_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -181981,6 +188469,13 @@ export namespace Prisma {
     criado_em?: Date | string
     atualizado_em?: Date | string
     recebivel_id?: string | null
+    perfil_tributario_id?: string | null
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -182192,6 +188687,12 @@ export namespace Prisma {
     observacoes?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -182205,6 +188706,7 @@ export namespace Prisma {
     empresa?: EmpresaUpdateOneRequiredWithoutNotas_fiscaisNestedInput
     cliente?: ClienteUpdateOneRequiredWithoutNotas_fiscaisNestedInput
     recebivel?: RecebivelUpdateOneWithoutNota_fiscalNestedInput
+    perfil_tributario?: PerfilTributarioUpdateOneWithoutNotas_fiscaisNestedInput
   }
 
   export type NotaFiscalUncheckedUpdateWithoutContratoInput = {
@@ -182223,6 +188725,13 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     recebivel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    perfil_tributario_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -182251,6 +188760,13 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     recebivel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    perfil_tributario_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -184120,6 +190636,146 @@ export namespace Prisma {
     centro_custo_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotaFiscalCreateManyPerfil_tributarioInput = {
+    id?: string
+    empresa_id: string
+    cliente_id: string
+    contrato_id?: string | null
+    criado_por?: string | null
+    numero?: string | null
+    competencia: Date | string
+    valor: Decimal | DecimalJsLike | number | string
+    descricao: string
+    status?: $Enums.StatusNota
+    data_emissao?: Date | string | null
+    data_vencimento?: Date | string | null
+    observacoes?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    recebivel_id?: string | null
+    nfse_chave_acesso?: string | null
+    nfse_ambiente?: string | null
+    dps_serie?: string | null
+    dps_numero?: number | null
+    nfse_xml?: string | null
+    nfse_rejeicao?: string | null
+    nfsio_id?: string | null
+    asaas_invoice_id?: string | null
+    nfse_provider?: string | null
+    numero_nfse?: string | null
+    codigo_servico?: string | null
+    aliquota_iss?: Decimal | DecimalJsLike | number | string | null
+    pdf_url?: string | null
+    xml_url?: string | null
+    email_enviado?: boolean
+    email_enviado_em?: Date | string | null
+  }
+
+  export type NotaFiscalUpdateWithoutPerfil_tributarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    criado_por?: NullableStringFieldUpdateOperationsInput | string | null
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    competencia?: DateTimeFieldUpdateOperationsInput | Date | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricao?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusNotaFieldUpdateOperationsInput | $Enums.StatusNota
+    data_emissao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    data_vencimento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    numero_nfse?: NullableStringFieldUpdateOperationsInput | string | null
+    codigo_servico?: NullableStringFieldUpdateOperationsInput | string | null
+    aliquota_iss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    pdf_url?: NullableStringFieldUpdateOperationsInput | string | null
+    xml_url?: NullableStringFieldUpdateOperationsInput | string | null
+    email_enviado?: BoolFieldUpdateOperationsInput | boolean
+    email_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    empresa?: EmpresaUpdateOneRequiredWithoutNotas_fiscaisNestedInput
+    cliente?: ClienteUpdateOneRequiredWithoutNotas_fiscaisNestedInput
+    contrato?: ContratoUpdateOneWithoutNotas_fiscaisNestedInput
+    recebivel?: RecebivelUpdateOneWithoutNota_fiscalNestedInput
+  }
+
+  export type NotaFiscalUncheckedUpdateWithoutPerfil_tributarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    cliente_id?: StringFieldUpdateOperationsInput | string
+    contrato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_por?: NullableStringFieldUpdateOperationsInput | string | null
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    competencia?: DateTimeFieldUpdateOperationsInput | Date | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricao?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusNotaFieldUpdateOperationsInput | $Enums.StatusNota
+    data_emissao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    data_vencimento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    recebivel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    numero_nfse?: NullableStringFieldUpdateOperationsInput | string | null
+    codigo_servico?: NullableStringFieldUpdateOperationsInput | string | null
+    aliquota_iss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    pdf_url?: NullableStringFieldUpdateOperationsInput | string | null
+    xml_url?: NullableStringFieldUpdateOperationsInput | string | null
+    email_enviado?: BoolFieldUpdateOperationsInput | boolean
+    email_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type NotaFiscalUncheckedUpdateManyWithoutPerfil_tributarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    cliente_id?: StringFieldUpdateOperationsInput | string
+    contrato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_por?: NullableStringFieldUpdateOperationsInput | string | null
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    competencia?: DateTimeFieldUpdateOperationsInput | Date | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricao?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusNotaFieldUpdateOperationsInput | $Enums.StatusNota
+    data_emissao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    data_vencimento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    recebivel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_chave_acesso?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_ambiente?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_serie?: NullableStringFieldUpdateOperationsInput | string | null
+    dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
+    nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    numero_nfse?: NullableStringFieldUpdateOperationsInput | string | null
+    codigo_servico?: NullableStringFieldUpdateOperationsInput | string | null
+    aliquota_iss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    pdf_url?: NullableStringFieldUpdateOperationsInput | string | null
+    xml_url?: NullableStringFieldUpdateOperationsInput | string | null
+    email_enviado?: BoolFieldUpdateOperationsInput | boolean
+    email_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type DiagnosticoParticipanteCreateManyCampanhaInput = {

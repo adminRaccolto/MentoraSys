@@ -37,6 +37,8 @@ import {
   Ticket,
   Car,
   Percent,
+  Scale,
+  Calculator,
   ArrowRight,
   ChevronRight,
   ChevronDown,
@@ -99,11 +101,17 @@ const NAV_FINANCEIRO = [
   { label: "Assinaturas",      href: "/financeiro/assinaturas",      icon: Repeat2 },
 ];
 
+const NAV_TRIBUTACAO = [
+  { label: "Dados fiscais",          href: "/tributacao",          icon: Scale },
+  { label: "Serviços e tributação",  href: "/tributacao/servicos", icon: Calculator },
+];
+
 const grupos = [
   { nome: "Início", icone: LayoutDashboard, itens: NAV_GERAL },
   { nome: "Comercial", icone: TrendingUp, itens: NAV_COMERCIAL },
   { nome: "Operacional", icone: FolderKanban, itens: NAV_OPERACIONAL },
   { nome: "Financeiro", icone: Landmark, itens: NAV_FINANCEIRO },
+  { nome: "Contabilidade e Tributação", icone: Scale, itens: NAV_TRIBUTACAO },
   { nome: "Sistema", icone: Settings, itens: NAV_SISTEMA },
 ];
 

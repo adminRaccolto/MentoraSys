@@ -29,7 +29,7 @@ export default async function FaturamentoPage({
   if (params.cliente_id) where.cliente_id = params.cliente_id;
   if (params.status) where.status = params.status;
 
-  const [notas, recebiveis, clientes, contratos, kpis, empresa] = await Promise.all([
+  const [notas, recebiveis, clientes, contratos, kpis, empresa, perfilPadrao] = await Promise.all([
     prisma.notaFiscal.findMany({
       where,
       include: {
@@ -72,6 +72,10 @@ export default async function FaturamentoPage({
     prisma.empresa.findUnique({
       where: { id: empresaId },
       select: { configuracoes: true },
+    }),
+    prisma.perfilTributario.findFirst({
+      where: { empresa_id: empresaId, padrao: true, ativo: true },
+      select: { codigo_trib_nacional: true, aliquota_iss: true },
     }),
   ]);
 
@@ -128,8 +132,12 @@ export default async function FaturamentoPage({
         status: params.status ?? "",
       }}
       configFiscal={{
-        codigo_servico_padrao: (config.codigo_servico_padrao as string) ?? "",
-        aliquota_iss_padrao: config.aliquota_iss_padrao != null ? Number(config.aliquota_iss_padrao) : null,
+        codigo_servico_padrao: perfilPadrao
+          ? `${perfilPadrao.codigo_trib_nacional.slice(0, 2)}.${perfilPadrao.codigo_trib_nacional.slice(2, 4)}`
+          : ((config.codigo_servico_padrao as string) ?? ""),
+        aliquota_iss_padrao: perfilPadrao?.aliquota_iss != null
+          ? Number(perfilPadrao.aliquota_iss)
+          : config.aliquota_iss_padrao != null ? Number(config.aliquota_iss_padrao) : null,
       }}
     />
   );

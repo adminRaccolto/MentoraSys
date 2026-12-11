@@ -52,6 +52,8 @@ model Empresa {
   propostas                 Proposta[]
   contratos                 Contrato[]
   contrato_aditivos         ContratoAditivo[]
+  config_fiscal             ConfigFiscal?
+  perfis_tributarios        PerfilTributario[]
   projetos                  Projeto[]
   documentos                Documento[]
   pastas_documento          PastaDocumento[]
@@ -1233,24 +1235,119 @@ model NotaFiscal {
   criado_em       DateTime   @default(now())
   atualizado_em   DateTime   @updatedAt
 
-  recebivel_id     String?   @unique
-  nfsio_id         String?
-  asaas_invoice_id String?
-  nfse_provider    String? // 'nfsio' | 'asaas'
-  numero_nfse      String?
-  codigo_servico   String?
-  aliquota_iss     Decimal?  @db.Decimal(5, 2)
-  pdf_url          String?
-  xml_url          String?
-  email_enviado    Boolean   @default(false)
-  email_enviado_em DateTime?
+  recebivel_id         String?   @unique
+  perfil_tributario_id String?
+  nfse_chave_acesso    String?
+  nfse_ambiente        String?
+  dps_serie            String?
+  dps_numero           Int?
+  nfse_xml             String?
+  nfse_rejeicao        String?
+  nfsio_id             String?
+  asaas_invoice_id     String?
+  nfse_provider        String? // 'nfsio' | 'asaas'
+  numero_nfse          String?
+  codigo_servico       String?
+  aliquota_iss         Decimal?  @db.Decimal(5, 2)
+  pdf_url              String?
+  xml_url              String?
+  email_enviado        Boolean   @default(false)
+  email_enviado_em     DateTime?
 
-  empresa   Empresa    @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
-  cliente   Cliente    @relation(fields: [cliente_id], references: [id])
-  contrato  Contrato?  @relation(fields: [contrato_id], references: [id])
-  recebivel Recebivel? @relation(fields: [recebivel_id], references: [id])
+  empresa           Empresa           @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
+  cliente           Cliente           @relation(fields: [cliente_id], references: [id])
+  contrato          Contrato?         @relation(fields: [contrato_id], references: [id])
+  recebivel         Recebivel?        @relation(fields: [recebivel_id], references: [id])
+  perfil_tributario PerfilTributario? @relation(fields: [perfil_tributario_id], references: [id])
 
   @@map("notas_fiscais")
+}
+
+// Dados da empresa usados na emissão de NFS-e pelo Emissor Nacional (Sefin Nacional)
+model ConfigFiscal {
+  id                         String    @id @default(cuid())
+  empresa_id                 String    @unique
+  inscricao_municipal        String?
+  municipio_ibge             String?
+  // SIMPLES_NACIONAL · MEI · LUCRO_PRESUMIDO · LUCRO_REAL
+  regime_tributario          String    @default("SIMPLES_NACIONAL")
+  // opSimpNac (derivado do regime): 1 não optante · 2 MEI · 3 ME/EPP
+  op_simples_nacional        String    @default("3")
+  // regApTribSN: 1 SN · 2 SN com ISS/ICMS fora do SN por sublimite · 3 fora do SN
+  regime_apuracao_sn         String?
+  // regEspTrib: 0 nenhum · 1 ato cooperado · 2 estimativa · 3 ME municipal · 4 notário · 5 profissional autônomo · 6 soc. profissionais · 9 outros
+  regime_especial            String    @default("0")
+  aliquota_simples           Decimal?  @db.Decimal(5, 2)
+  // Parâmetros de apuração do Lucro Presumido (percentuais)
+  lp_aliq_pis                Decimal   @default(0.65) @db.Decimal(5, 2)
+  lp_aliq_cofins             Decimal   @default(3.00) @db.Decimal(5, 2)
+  lp_presuncao_irpj          Decimal   @default(32.00) @db.Decimal(5, 2)
+  lp_presuncao_csll          Decimal   @default(32.00) @db.Decimal(5, 2)
+  lp_aliq_irpj               Decimal   @default(15.00) @db.Decimal(5, 2)
+  lp_aliq_irpj_adicional     Decimal   @default(10.00) @db.Decimal(5, 2)
+  lp_limite_adicional_mensal Decimal   @default(20000) @db.Decimal(12, 2)
+  lp_aliq_csll               Decimal   @default(9.00) @db.Decimal(5, 2)
+  ambiente                   String    @default("HOMOLOGACAO")
+  versao_leiaute             String    @default("1.01")
+  serie_dps                  String    @default("1")
+  proximo_dps_homologacao    Int       @default(1)
+  proximo_dps_producao       Int       @default(1)
+  certificado_path           String?
+  certificado_senha          String?
+  certificado_titular        String?
+  certificado_cnpj           String?
+  certificado_validade       DateTime?
+  criado_em                  DateTime  @default(now())
+  atualizado_em              DateTime  @updatedAt
+
+  empresa Empresa @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
+
+  @@map("config_fiscal")
+}
+
+// Tributação por tipo de serviço: códigos e alíquotas configuráveis pela empresa
+model PerfilTributario {
+  id                    String   @id @default(cuid())
+  empresa_id            String
+  nome                  String
+  padrao                Boolean  @default(false)
+  ativo                 Boolean  @default(true)
+  codigo_trib_nacional  String
+  codigo_trib_municipal String?
+  codigo_nbs            String?
+  descricao_servico     String?
+  // ISSQN
+  trib_issqn            String   @default("1")
+  aliquota_iss          Decimal? @db.Decimal(5, 2)
+  ret_issqn             String   @default("1")
+  // Tributos federais (não optantes do Simples)
+  cst_pis_cofins        String?
+  aliquota_pis          Decimal? @db.Decimal(5, 2)
+  aliquota_cofins       Decimal? @db.Decimal(5, 2)
+  ret_pis_cofins        String?
+  ret_irrf              Decimal? @db.Decimal(5, 2)
+  ret_csll              Decimal? @db.Decimal(5, 2)
+  ret_inss              Decimal? @db.Decimal(5, 2)
+  // IBS / CBS (Reforma Tributária)
+  ibscbs_cst            String?
+  ibscbs_class_trib     String?
+  ibscbs_ind_operacao   String?
+  ibscbs_ind_final      String   @default("0")
+  ibscbs_tp_oper        String?
+  aliq_ref_cbs          Decimal? @db.Decimal(5, 2)
+  aliq_ref_ibs_uf       Decimal? @db.Decimal(5, 2)
+  aliq_ref_ibs_mun      Decimal? @db.Decimal(5, 2)
+  // Carga tributária aproximada (Lei 12.741) para empresas fora do Simples
+  p_tot_trib_fed        Decimal? @db.Decimal(5, 2)
+  p_tot_trib_est        Decimal? @db.Decimal(5, 2)
+  p_tot_trib_mun        Decimal? @db.Decimal(5, 2)
+  criado_em             DateTime @default(now())
+  atualizado_em         DateTime @updatedAt
+
+  empresa       Empresa      @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
+  notas_fiscais NotaFiscal[]
+
+  @@map("perfis_tributarios")
 }
 
 model Boleto {

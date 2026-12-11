@@ -5,16 +5,28 @@ import { prisma } from "@/lib/prisma";
 import { verificarPermissao, obterEmpresaAtiva } from "@/lib/permissoes";
 import { obterOuCriarContaImposto } from "@/lib/plano-contas-impostos";
 import { registrar } from "@/lib/auditoria";
+import { PARAMETROS_LP_PADRAO, type ParametrosLucroPresumido } from "@/lib/regime-tributario";
 
-// Lucro presumido — prestação de serviços de consultoria, regime de caixa
-// (impostos calculados sobre a receita efetivamente recebida, não a faturada).
-const ALIQ_PIS = 0.0065;
-const ALIQ_COFINS = 0.03;
-const PRESUNCAO_IRPJ_CSLL = 0.32; // base de cálculo = 32% da receita (serviços)
-const ALIQ_IRPJ = 0.15;
-const ALIQ_IRPJ_ADICIONAL = 0.10;
-const LIMITE_ADICIONAL_TRIMESTRE = 60000; // R$20.000/mês × 3 meses
-const ALIQ_CSLL = 0.09;
+// Lucro presumido — regime de caixa (impostos calculados sobre a receita efetivamente recebida,
+// não a faturada). Percentuais vêm de Contabilidade e Tributação → Dados fiscais.
+export async function parametrosLucroPresumido(): Promise<ParametrosLucroPresumido & { regime: string }> {
+  const empresaId = await obterEmpresaAtiva();
+  const c = await prisma.configFiscal.findUnique({ where: { empresa_id: empresaId } });
+  const p = PARAMETROS_LP_PADRAO;
+  return {
+    regime: c?.regime_tributario ?? "LUCRO_PRESUMIDO",
+    aliqPis: Number(c?.lp_aliq_pis ?? p.aliqPis),
+    aliqCofins: Number(c?.lp_aliq_cofins ?? p.aliqCofins),
+    presuncaoIrpj: Number(c?.lp_presuncao_irpj ?? p.presuncaoIrpj),
+    presuncaoCsll: Number(c?.lp_presuncao_csll ?? p.presuncaoCsll),
+    aliqIrpj: Number(c?.lp_aliq_irpj ?? p.aliqIrpj),
+    aliqIrpjAdicional: Number(c?.lp_aliq_irpj_adicional ?? p.aliqIrpjAdicional),
+    limiteAdicionalMensal: Number(c?.lp_limite_adicional_mensal ?? p.limiteAdicionalMensal),
+    aliqCsll: Number(c?.lp_aliq_csll ?? p.aliqCsll),
+  };
+}
+
+const fmtPct = (v: number) => `${v.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%`;
 
 function arred(v: number): number {
   return Math.round(v * 100) / 100;
@@ -67,9 +79,9 @@ export async function calcularPisCofins(competencia: string): Promise<PrevisaoPi
   const inicio = new Date(ano, mes - 1, 1);
   const fim = new Date(ano, mes, 0, 23, 59, 59);
 
-  const receita = await receitaRecebida(empresaId, inicio, fim);
-  const pis = arred(receita * ALIQ_PIS);
-  const cofins = arred(receita * ALIQ_COFINS);
+  const [receita, p] = await Promise.all([receitaRecebida(empresaId, inicio, fim), parametrosLucroPresumido()]);
+  const pis = arred((receita * p.aliqPis) / 100);
+  const cofins = arred((receita * p.aliqCofins) / 100);
   const vencimento = new Date(ano, mes, 25); // dia 25 do mês seguinte
 
   const existente = await prisma.contaPagar.findFirst({
@@ -94,6 +106,7 @@ export async function gerarPrevisaoPisCofins(competencia: string): Promise<void>
   await verificarPermissao("financeiro", "criar");
   const empresaId = await obterEmpresaAtiva();
   const { receita, pis, cofins, vencimento } = await calcularPisCofins(competencia);
+  const p = await parametrosLucroPresumido();
 
   if (receita <= 0) throw new Error("Nenhuma receita recebida nesse período — nada a lançar.");
 
@@ -118,7 +131,7 @@ export async function gerarPrevisaoPisCofins(competencia: string): Promise<void>
       data: {
         empresa_id: empresaId,
         plano_contas_id: planoContasId,
-        descricao: `PIS — previsão ${labelMes} (lucro presumido, 0,65% sobre receita recebida)`,
+        descricao: `PIS — previsão ${labelMes} (lucro presumido, ${fmtPct(p.aliqPis)} sobre receita recebida)`,
         valor: pis,
         data_vencimento: new Date(vencimento),
         observacoes: marcadorPis,
@@ -130,7 +143,7 @@ export async function gerarPrevisaoPisCofins(competencia: string): Promise<void>
       data: {
         empresa_id: empresaId,
         plano_contas_id: planoContasId,
-        descricao: `COFINS — previsão ${labelMes} (lucro presumido, 3% sobre receita recebida)`,
+        descricao: `COFINS — previsão ${labelMes} (lucro presumido, ${fmtPct(p.aliqCofins)} sobre receita recebida)`,
         valor: cofins,
         data_vencimento: new Date(vencimento),
         observacoes: marcadorCofins,
@@ -165,11 +178,13 @@ export async function calcularIrpjCsll(competencia: string): Promise<PrevisaoIrp
   const inicio = new Date(ano, mesIni - 1, 1);
   const fim = new Date(ano, mesFim, 0, 23, 59, 59);
 
-  const receita = await receitaRecebida(empresaId, inicio, fim);
-  const base = arred(receita * PRESUNCAO_IRPJ_CSLL);
-  const adicionalIrpj = base > LIMITE_ADICIONAL_TRIMESTRE ? arred((base - LIMITE_ADICIONAL_TRIMESTRE) * ALIQ_IRPJ_ADICIONAL) : 0;
-  const irpj = arred(base * ALIQ_IRPJ) + adicionalIrpj;
-  const csll = arred(base * ALIQ_CSLL);
+  const [receita, p] = await Promise.all([receitaRecebida(empresaId, inicio, fim), parametrosLucroPresumido()]);
+  const base = arred((receita * p.presuncaoIrpj) / 100);
+  const baseCsll = arred((receita * p.presuncaoCsll) / 100);
+  const limiteTrimestre = p.limiteAdicionalMensal * 3;
+  const adicionalIrpj = base > limiteTrimestre ? arred(((base - limiteTrimestre) * p.aliqIrpjAdicional) / 100) : 0;
+  const irpj = arred((base * p.aliqIrpj) / 100) + adicionalIrpj;
+  const csll = arred((baseCsll * p.aliqCsll) / 100);
   const vencimento = ultimoDiaMesSeguinte(ano, mesFim);
 
   const existente = await prisma.contaPagar.findFirst({
@@ -196,6 +211,7 @@ export async function gerarPrevisaoIrpjCsll(competencia: string): Promise<void> 
   await verificarPermissao("financeiro", "criar");
   const empresaId = await obterEmpresaAtiva();
   const { receita, irpj, csll, vencimento } = await calcularIrpjCsll(competencia);
+  const p = await parametrosLucroPresumido();
 
   if (receita <= 0) throw new Error("Nenhuma receita recebida nesse trimestre — nada a lançar.");
 
@@ -219,7 +235,7 @@ export async function gerarPrevisaoIrpjCsll(competencia: string): Promise<void> 
       data: {
         empresa_id: empresaId,
         plano_contas_id: planoIrpjId,
-        descricao: `IRPJ — previsão ${labelTrimestre} (lucro presumido, 15% + adicional sobre base de 32% da receita)`,
+        descricao: `IRPJ — previsão ${labelTrimestre} (lucro presumido, ${fmtPct(p.aliqIrpj)} + adicional sobre base de ${fmtPct(p.presuncaoIrpj)} da receita)`,
         valor: irpj,
         data_vencimento: new Date(vencimento),
         observacoes: marcadorIrpj,
@@ -232,7 +248,7 @@ export async function gerarPrevisaoIrpjCsll(competencia: string): Promise<void> 
       data: {
         empresa_id: empresaId,
         plano_contas_id: planoCsllId,
-        descricao: `CSLL — previsão ${labelTrimestre} (lucro presumido, 9% sobre base de 32% da receita)`,
+        descricao: `CSLL — previsão ${labelTrimestre} (lucro presumido, ${fmtPct(p.aliqCsll)} sobre base de ${fmtPct(p.presuncaoCsll)} da receita)`,
         valor: csll,
         data_vencimento: new Date(vencimento),
         observacoes: marcadorCsll,

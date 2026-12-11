@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { toast } from "sonner";
 import { Percent, Calculator, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -43,7 +44,18 @@ const hoje = new Date();
 const mesAtual = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}`;
 const trimestreAtual = Math.floor(hoje.getMonth() / 3) + 1;
 
-export default function ImpostosClient({ previsoes }: { previsoes: Previsao[] }) {
+interface Parametros {
+  regime: string;
+  aliqPis: number;
+  aliqCofins: number;
+  presuncaoIrpj: number;
+  aliqIrpj: number;
+  aliqCsll: number;
+}
+
+const fmtPct = (v: number) => `${v.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%`;
+
+export default function ImpostosClient({ previsoes, parametros }: { previsoes: Previsao[]; parametros: Parametros }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
@@ -109,11 +121,23 @@ export default function ImpostosClient({ previsoes }: { previsoes: Previsao[] })
         <h1 className="text-xl font-semibold">Impostos — Lucro Presumido</h1>
       </div>
 
+      {parametros.regime !== "LUCRO_PRESUMIDO" && (
+        <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800">
+          <Info className="size-4 shrink-0 mt-0.5" />
+          <p>
+            Esta empresa não está cadastrada como Lucro Presumido em{" "}
+            <Link href="/tributacao" className="underline font-medium">Contabilidade e Tributação</Link>. As previsões abaixo não se aplicam ao regime dela.
+          </p>
+        </div>
+      )}
+
       <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
         <Info className="size-4 shrink-0 mt-0.5" />
         <p>
-          Previsões calculadas sobre a receita <strong>recebida</strong> (regime de caixa), com a presunção padrão
-          de 32% para serviços de consultoria. São estimativas lançadas em Contas a Pagar — confirme sempre com o
+          Previsões calculadas sobre a receita <strong>recebida</strong> (regime de caixa): PIS {fmtPct(parametros.aliqPis)},
+          COFINS {fmtPct(parametros.aliqCofins)}, IRPJ {fmtPct(parametros.aliqIrpj)} e CSLL {fmtPct(parametros.aliqCsll)} sobre
+          presunção de {fmtPct(parametros.presuncaoIrpj)} — ajuste em{" "}
+          <Link href="/tributacao" className="underline font-medium">Contabilidade e Tributação</Link>. São estimativas lançadas em Contas a Pagar — confirme sempre com o
           contador antes do pagamento, especialmente os vencimentos (ajustados automaticamente apenas para dia 25
           ou último dia do mês, sem considerar feriados/dias não úteis).
         </p>
@@ -136,8 +160,8 @@ export default function ImpostosClient({ previsoes }: { previsoes: Previsao[] })
           {previaMes && (
             <div className="rounded-md border bg-muted/20 p-3 space-y-1.5 text-sm">
               <div className="flex justify-between"><span className="text-muted-foreground">Receita recebida</span><span className="font-medium">{fmtBRL(previaMes.receita)}</span></div>
-              <div className="flex justify-between"><span className="text-muted-foreground">PIS (0,65%)</span><span className="font-medium">{fmtBRL(previaMes.pis)}</span></div>
-              <div className="flex justify-between"><span className="text-muted-foreground">COFINS (3%)</span><span className="font-medium">{fmtBRL(previaMes.cofins)}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">PIS ({fmtPct(parametros.aliqPis)})</span><span className="font-medium">{fmtBRL(previaMes.pis)}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">COFINS ({fmtPct(parametros.aliqCofins)})</span><span className="font-medium">{fmtBRL(previaMes.cofins)}</span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Vencimento</span><span className="font-medium">{fmtData(previaMes.vencimento)}</span></div>
               {previaMes.jaGerado ? (
                 <Badge variant="outline" className="text-amber-700 border-amber-400">Já lançado nesse período</Badge>
@@ -178,12 +202,12 @@ export default function ImpostosClient({ previsoes }: { previsoes: Previsao[] })
           {previaTrimestre && (
             <div className="rounded-md border bg-muted/20 p-3 space-y-1.5 text-sm">
               <div className="flex justify-between"><span className="text-muted-foreground">Receita recebida</span><span className="font-medium">{fmtBRL(previaTrimestre.receita)}</span></div>
-              <div className="flex justify-between"><span className="text-muted-foreground">Base presumida (32%)</span><span className="font-medium">{fmtBRL(previaTrimestre.base)}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Base presumida ({fmtPct(parametros.presuncaoIrpj)})</span><span className="font-medium">{fmtBRL(previaTrimestre.base)}</span></div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">IRPJ (15%{previaTrimestre.adicionalIrpj > 0 ? " + adicional" : ""})</span>
+                <span className="text-muted-foreground">IRPJ ({fmtPct(parametros.aliqIrpj)}{previaTrimestre.adicionalIrpj > 0 ? " + adicional" : ""})</span>
                 <span className="font-medium">{fmtBRL(previaTrimestre.irpj)}</span>
               </div>
-              <div className="flex justify-between"><span className="text-muted-foreground">CSLL (9%)</span><span className="font-medium">{fmtBRL(previaTrimestre.csll)}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">CSLL ({fmtPct(parametros.aliqCsll)})</span><span className="font-medium">{fmtBRL(previaTrimestre.csll)}</span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Vencimento</span><span className="font-medium">{fmtData(previaTrimestre.vencimento)}</span></div>
               {previaTrimestre.jaGerado ? (
                 <Badge variant="outline" className="text-amber-700 border-amber-400">Já lançado nesse período</Badge>
