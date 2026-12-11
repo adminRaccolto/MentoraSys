@@ -22,6 +22,7 @@ export default async function TributacaoPage() {
         municipio_ibge: config?.municipio_ibge ?? "",
         regime_tributario: (config?.regime_tributario ?? (cfg.regime_tributario as string | undefined) ?? "SIMPLES_NACIONAL") as DadosFiscais["regime_tributario"],
         regime_apuracao_sn: (config?.regime_apuracao_sn ?? "1") as "1" | "2" | "3",
+        convenio_ativo: config?.convenio_ativo ?? true,
         regime_especial: (config?.regime_especial ?? "0") as DadosFiscais["regime_especial"],
         aliquota_simples: config?.aliquota_simples != null ? String(config.aliquota_simples) : "",
         ambiente: (config?.ambiente ?? "HOMOLOGACAO") as "HOMOLOGACAO" | "PRODUCAO",

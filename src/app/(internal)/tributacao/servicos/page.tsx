@@ -42,6 +42,8 @@ export default async function ServicosTributacaoPage() {
       aliquota_pis: txt(p.aliquota_pis),
       aliquota_cofins: txt(p.aliquota_cofins),
       ret_pis_cofins: (p.ret_pis_cofins ?? "") as PerfilLinha["form"]["ret_pis_cofins"],
+      ret_pis: txt(p.ret_pis),
+      ret_cofins: txt(p.ret_cofins),
       ret_irrf: txt(p.ret_irrf),
       ret_csll: txt(p.ret_csll),
       ret_inss: txt(p.ret_inss),

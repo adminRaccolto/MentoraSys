@@ -23,6 +23,7 @@ const schema = z.object({
   regime_tributario: z.enum(REGIMES_TRIBUTARIOS),
   regime_apuracao_sn: z.enum(["1", "2", "3"]),
   regime_especial: z.enum(["0", "1", "2", "3", "4", "5", "6", "9"]),
+  convenio_ativo: z.boolean(),
   aliquota_simples: z.string().regex(/^(\d{1,3}([.,]\d{1,2})?)?$/, "Percentual inválido"),
   ambiente: z.enum(["HOMOLOGACAO", "PRODUCAO"]),
   versao_leiaute: z.enum(["1.01"]),
@@ -167,6 +168,16 @@ export default function DadosFiscaisClient({ empresa, dados, certificado: certIn
               {REGIMES_ESPECIAIS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </select>
           </Campo>
+
+          <label className="sm:col-span-2 flex items-start gap-2 text-sm">
+            <input type="checkbox" {...register("convenio_ativo")} className="size-4 mt-0.5 accent-primary" />
+            <span>
+              Município com convênio ativo no Sistema Nacional NFS-e
+              <span className="block text-xs text-muted-foreground">
+                Com convênio ativo, a Receita aplica a alíquota de ISS cadastrada pelo município e a nota não leva a alíquota (exceto Simples com ISS retido).
+              </span>
+            </span>
+          </label>
 
           {regime === "SIMPLES_NACIONAL" && (
             <Campo label="Regime de apuração no Simples">

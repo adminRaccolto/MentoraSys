@@ -23,7 +23,10 @@ import {
   FilePlus2,
   Clock,
   AlertCircle,
+  FileCheck2,
+  FileCode2,
 } from "lucide-react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -56,6 +59,8 @@ import {
   gerarNFdeRecebivel,
 } from "@/actions/faturamento";
 import { refaturarRecebivel } from "@/actions/recebiveis";
+import { xmlNfse } from "@/actions/nfse";
+import { EmitirNfseDialog, situacaoCertificado, type ConfigNfse } from "./emitir-nfse-dialog";
 
 interface Nota {
   id: string;
@@ -78,6 +83,9 @@ interface Nota {
   cliente_id: string;
   contrato_id: string | null;
   recebivel_id: string | null;
+  nfse_chave_acesso: string | null;
+  nfse_rejeicao: string | null;
+  tem_xml_nfse: boolean;
   cliente: { id: string; nome: string };
   contrato: { id: string; titulo: string } | null;
 }
@@ -111,6 +119,7 @@ interface Props {
   ano: number;
   filtros: { cliente_id: string; status: string };
   configFiscal: { codigo_servico_padrao: string; aliquota_iss_padrao: number | null };
+  nfse: ConfigNfse;
 }
 
 const schemaCreate = z.object({
@@ -179,6 +188,7 @@ export default function FaturamentoClient({
   ano,
   filtros,
   configFiscal,
+  nfse,
 }: Props) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -191,6 +201,21 @@ export default function FaturamentoClient({
     nota: Nota;
   } | null>(null);
   const [modalRefaturarFat, setModalRefaturarFat] = useState<Recebivel | null>(null);
+  const [modalNfse, setModalNfse] = useState<Nota | null>(null);
+  const cert = situacaoCertificado(nfse.certificadoValidade);
+
+  const baixarXml = (id: string) => {
+    startTransition(async () => {
+      const r = await xmlNfse(id);
+      if (!r.ok) return void toast.error(r.error);
+      const url = URL.createObjectURL(new Blob([r.xml], { type: "application/xml" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = r.nome;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  };
 
   const formCreate = useForm<FormCreate>({
     resolver: zodResolver(schemaCreate),
@@ -432,6 +457,18 @@ export default function FaturamentoClient({
         ))}
       </div>
 
+      {nfse.configurado && nfse.certificadoValidade && cert.alerta && (
+        <div className={`flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm ${cert.vencido ? "border-red-200 bg-red-50 text-red-800" : "border-amber-200 bg-amber-50 text-amber-800"}`}>
+          <AlertCircle className="size-4 shrink-0" />
+          <span>
+            {cert.vencido
+              ? "O certificado digital venceu — a emissão de NFS-e está bloqueada."
+              : `O certificado digital vence em ${cert.dias} dia${cert.dias === 1 ? "" : "s"}.`}{" "}
+            <Link href="/tributacao" className="underline font-medium">Enviar o certificado renovado</Link>
+          </span>
+        </div>
+      )}
+
       {/* Abas flutuantes */}
       <div className="flex gap-1 border-b border-border">
         <button
@@ -658,6 +695,9 @@ export default function FaturamentoClient({
                     {nota.numero && (
                       <p className="text-xs text-muted-foreground">NF {nota.numero}</p>
                     )}
+                    {nota.status === "PENDENTE" && nota.nfse_rejeicao && (
+                      <p className="text-xs text-red-600 line-clamp-1" title={nota.nfse_rejeicao}>NFS-e não emitida: {nota.nfse_rejeicao}</p>
+                    )}
                   </td>
                   <td className="px-4 py-2.5 text-muted-foreground">{nota.cliente.nome}</td>
                   <td className="px-4 py-2.5 text-muted-foreground">
@@ -685,6 +725,19 @@ export default function FaturamentoClient({
                     onClick={(e) => e.stopPropagation()}
                   >
                     <div className="flex items-center gap-1">
+                      {nota.status === "PENDENTE" && nfse.configurado && (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="h-7 px-2 text-xs text-primary hover:text-primary"
+                          disabled={isPending}
+                          title="Emitir NFS-e pelo Emissor Nacional"
+                          onClick={() => setModalNfse(nota)}
+                        >
+                          <FileCheck2 className="size-3.5 mr-1" />
+                          NFS-e
+                        </Button>
+                      )}
                       {nota.status === "PENDENTE" && (
                         <Button
                           size="sm"
@@ -728,6 +781,12 @@ export default function FaturamentoClient({
                             <ArrowDownCircle className="size-3.5 mr-1" />
                             Recebível
                           </Button>
+                          {nota.tem_xml_nfse && (
+                            <Button size="sm" variant="ghost" className="h-7 px-2 text-xs text-primary hover:text-primary"
+                              disabled={isPending} onClick={() => baixarXml(nota.id)} title="Baixar XML da NFS-e">
+                              <FileCode2 className="size-3.5 mr-1" /> XML
+                            </Button>
+                          )}
                           {nota.pdf_url && (
                             <a href={nota.pdf_url} target="_blank" rel="noopener noreferrer">
                               <Button size="sm" variant="ghost" className="h-7 px-2 text-xs text-primary hover:text-primary">
@@ -1052,7 +1111,9 @@ export default function FaturamentoClient({
             {confirmarAcao?.tipo === "excluir" &&
               "A nota será removida permanentemente."}
             {confirmarAcao?.tipo === "cancelar" &&
-              "A nota será marcada como cancelada. Esta ação não pode ser desfeita."}
+              (confirmarAcao.nota.nfse_chave_acesso
+                ? "Isto cancela a nota apenas no MentoraSys. A NFS-e continua válida na Receita até ser cancelada no Emissor Nacional."
+                : "A nota será marcada como cancelada. Esta ação não pode ser desfeita.")}
             {confirmarAcao?.tipo === "baixar" &&
               `Confirmar pagamento de ${confirmarAcao ? fmtMoney(confirmarAcao.nota.valor) : ""}?`}
           </p>
@@ -1070,6 +1131,8 @@ export default function FaturamentoClient({
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <EmitirNfseDialog nota={modalNfse} config={nfse} onClose={() => setModalNfse(null)} />
     </div>
   );
 }

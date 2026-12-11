@@ -29,7 +29,7 @@ export default async function FaturamentoPage({
   if (params.cliente_id) where.cliente_id = params.cliente_id;
   if (params.status) where.status = params.status;
 
-  const [notas, recebiveis, clientes, contratos, kpis, empresa, perfilPadrao] = await Promise.all([
+  const [notas, recebiveis, clientes, contratos, kpis, empresa, perfilPadrao, configFiscal, perfis] = await Promise.all([
     prisma.notaFiscal.findMany({
       where,
       include: {
@@ -77,6 +77,15 @@ export default async function FaturamentoPage({
       where: { empresa_id: empresaId, padrao: true, ativo: true },
       select: { codigo_trib_nacional: true, aliquota_iss: true },
     }),
+    prisma.configFiscal.findUnique({
+      where: { empresa_id: empresaId },
+      select: { municipio_ibge: true, ambiente: true, regime_tributario: true, certificado_path: true, certificado_validade: true },
+    }),
+    prisma.perfilTributario.findMany({
+      where: { empresa_id: empresaId, ativo: true },
+      select: { id: true, nome: true, padrao: true, descricao_servico: true, ret_issqn: true },
+      orderBy: [{ padrao: "desc" }, { nome: "asc" }],
+    }),
   ]);
 
   const kpiMap = Object.fromEntries(
@@ -87,8 +96,9 @@ export default async function FaturamentoPage({
 
   return (
     <FaturamentoClient
-      notas={notas.map((n) => ({
+      notas={notas.map(({ nfse_xml, ...n }) => ({
         ...n,
+        tem_xml_nfse: !!nfse_xml,
         valor: Number(n.valor),
         aliquota_iss: n.aliquota_iss ? Number(n.aliquota_iss) : null,
         competencia: n.competencia.toISOString(),
@@ -103,7 +113,16 @@ export default async function FaturamentoPage({
         pdf_url: n.pdf_url ?? null,
         email_enviado: n.email_enviado,
         recebivel_id: n.recebivel_id ?? null,
+        nfse_chave_acesso: n.nfse_chave_acesso ?? null,
+        nfse_rejeicao: n.nfse_rejeicao ?? null,
       }))}
+      nfse={{
+        configurado: !!configFiscal?.municipio_ibge && perfis.length > 0,
+        ambiente: (configFiscal?.ambiente ?? "HOMOLOGACAO") as "HOMOLOGACAO" | "PRODUCAO",
+        foraDoSimples: configFiscal?.regime_tributario === "LUCRO_PRESUMIDO" || configFiscal?.regime_tributario === "LUCRO_REAL",
+        certificadoValidade: configFiscal?.certificado_path ? (configFiscal.certificado_validade?.toISOString() ?? null) : null,
+        perfis: perfis.map((p) => ({ id: p.id, nome: p.nome, padrao: p.padrao, descricao: p.descricao_servico ?? "", issRetido: p.ret_issqn === "2" })),
+      }}
       recebiveis={recebiveis.map((r) => ({
         id: r.id,
         descricao: r.descricao,

@@ -21192,6 +21192,7 @@ export namespace Prisma {
     bairro: string | null
     cidade: string | null
     estado: string | null
+    municipio_ibge: string | null
     nome_fazenda: string | null
     distancia_km: Decimal | null
     preco_km: Decimal | null
@@ -21220,6 +21221,7 @@ export namespace Prisma {
     bairro: string | null
     cidade: string | null
     estado: string | null
+    municipio_ibge: string | null
     nome_fazenda: string | null
     distancia_km: Decimal | null
     preco_km: Decimal | null
@@ -21248,6 +21250,7 @@ export namespace Prisma {
     bairro: number
     cidade: number
     estado: number
+    municipio_ibge: number
     nome_fazenda: number
     distancia_km: number
     preco_km: number
@@ -21288,6 +21291,7 @@ export namespace Prisma {
     bairro?: true
     cidade?: true
     estado?: true
+    municipio_ibge?: true
     nome_fazenda?: true
     distancia_km?: true
     preco_km?: true
@@ -21316,6 +21320,7 @@ export namespace Prisma {
     bairro?: true
     cidade?: true
     estado?: true
+    municipio_ibge?: true
     nome_fazenda?: true
     distancia_km?: true
     preco_km?: true
@@ -21344,6 +21349,7 @@ export namespace Prisma {
     bairro?: true
     cidade?: true
     estado?: true
+    municipio_ibge?: true
     nome_fazenda?: true
     distancia_km?: true
     preco_km?: true
@@ -21459,6 +21465,7 @@ export namespace Prisma {
     bairro: string | null
     cidade: string | null
     estado: string | null
+    municipio_ibge: string | null
     nome_fazenda: string | null
     distancia_km: Decimal | null
     preco_km: Decimal | null
@@ -21506,6 +21513,7 @@ export namespace Prisma {
     bairro?: boolean
     cidade?: boolean
     estado?: boolean
+    municipio_ibge?: boolean
     nome_fazenda?: boolean
     distancia_km?: boolean
     preco_km?: boolean
@@ -21553,6 +21561,7 @@ export namespace Prisma {
     bairro?: boolean
     cidade?: boolean
     estado?: boolean
+    municipio_ibge?: boolean
     nome_fazenda?: boolean
     distancia_km?: boolean
     preco_km?: boolean
@@ -21582,6 +21591,7 @@ export namespace Prisma {
     bairro?: boolean
     cidade?: boolean
     estado?: boolean
+    municipio_ibge?: boolean
     nome_fazenda?: boolean
     distancia_km?: boolean
     preco_km?: boolean
@@ -21611,6 +21621,7 @@ export namespace Prisma {
     bairro?: boolean
     cidade?: boolean
     estado?: boolean
+    municipio_ibge?: boolean
     nome_fazenda?: boolean
     distancia_km?: boolean
     preco_km?: boolean
@@ -21620,7 +21631,7 @@ export namespace Prisma {
     atualizado_em?: boolean
   }
 
-  export type ClienteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "nome" | "tipo" | "nome_fantasia" | "cpf_cnpj" | "inscricao_estadual" | "contato_principal" | "email" | "telefone" | "whatsapp" | "cep" | "logradouro" | "numero" | "complemento" | "bairro" | "cidade" | "estado" | "nome_fazenda" | "distancia_km" | "preco_km" | "status" | "asaas_id" | "criado_em" | "atualizado_em", ExtArgs["result"]["cliente"]>
+  export type ClienteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "nome" | "tipo" | "nome_fantasia" | "cpf_cnpj" | "inscricao_estadual" | "contato_principal" | "email" | "telefone" | "whatsapp" | "cep" | "logradouro" | "numero" | "complemento" | "bairro" | "cidade" | "estado" | "municipio_ibge" | "nome_fazenda" | "distancia_km" | "preco_km" | "status" | "asaas_id" | "criado_em" | "atualizado_em", ExtArgs["result"]["cliente"]>
   export type ClienteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     contatos?: boolean | Cliente$contatosArgs<ExtArgs>
@@ -21690,6 +21701,7 @@ export namespace Prisma {
       bairro: string | null
       cidade: string | null
       estado: string | null
+      municipio_ibge: string | null
       nome_fazenda: string | null
       distancia_km: Prisma.Decimal | null
       preco_km: Prisma.Decimal | null
@@ -22156,6 +22168,7 @@ export namespace Prisma {
     readonly bairro: FieldRef<"Cliente", 'String'>
     readonly cidade: FieldRef<"Cliente", 'String'>
     readonly estado: FieldRef<"Cliente", 'String'>
+    readonly municipio_ibge: FieldRef<"Cliente", 'String'>
     readonly nome_fazenda: FieldRef<"Cliente", 'String'>
     readonly distancia_km: FieldRef<"Cliente", 'Decimal'>
     readonly preco_km: FieldRef<"Cliente", 'Decimal'>
@@ -68421,6 +68434,7 @@ export namespace Prisma {
     op_simples_nacional: string | null
     regime_apuracao_sn: string | null
     regime_especial: string | null
+    convenio_ativo: boolean | null
     aliquota_simples: Decimal | null
     lp_aliq_pis: Decimal | null
     lp_aliq_cofins: Decimal | null
@@ -68453,6 +68467,7 @@ export namespace Prisma {
     op_simples_nacional: string | null
     regime_apuracao_sn: string | null
     regime_especial: string | null
+    convenio_ativo: boolean | null
     aliquota_simples: Decimal | null
     lp_aliq_pis: Decimal | null
     lp_aliq_cofins: Decimal | null
@@ -68485,6 +68500,7 @@ export namespace Prisma {
     op_simples_nacional: number
     regime_apuracao_sn: number
     regime_especial: number
+    convenio_ativo: number
     aliquota_simples: number
     lp_aliq_pis: number
     lp_aliq_cofins: number
@@ -68547,6 +68563,7 @@ export namespace Prisma {
     op_simples_nacional?: true
     regime_apuracao_sn?: true
     regime_especial?: true
+    convenio_ativo?: true
     aliquota_simples?: true
     lp_aliq_pis?: true
     lp_aliq_cofins?: true
@@ -68579,6 +68596,7 @@ export namespace Prisma {
     op_simples_nacional?: true
     regime_apuracao_sn?: true
     regime_especial?: true
+    convenio_ativo?: true
     aliquota_simples?: true
     lp_aliq_pis?: true
     lp_aliq_cofins?: true
@@ -68611,6 +68629,7 @@ export namespace Prisma {
     op_simples_nacional?: true
     regime_apuracao_sn?: true
     regime_especial?: true
+    convenio_ativo?: true
     aliquota_simples?: true
     lp_aliq_pis?: true
     lp_aliq_cofins?: true
@@ -68730,6 +68749,7 @@ export namespace Prisma {
     op_simples_nacional: string
     regime_apuracao_sn: string | null
     regime_especial: string
+    convenio_ativo: boolean
     aliquota_simples: Decimal | null
     lp_aliq_pis: Decimal
     lp_aliq_cofins: Decimal
@@ -68781,6 +68801,7 @@ export namespace Prisma {
     op_simples_nacional?: boolean
     regime_apuracao_sn?: boolean
     regime_especial?: boolean
+    convenio_ativo?: boolean
     aliquota_simples?: boolean
     lp_aliq_pis?: boolean
     lp_aliq_cofins?: boolean
@@ -68814,6 +68835,7 @@ export namespace Prisma {
     op_simples_nacional?: boolean
     regime_apuracao_sn?: boolean
     regime_especial?: boolean
+    convenio_ativo?: boolean
     aliquota_simples?: boolean
     lp_aliq_pis?: boolean
     lp_aliq_cofins?: boolean
@@ -68847,6 +68869,7 @@ export namespace Prisma {
     op_simples_nacional?: boolean
     regime_apuracao_sn?: boolean
     regime_especial?: boolean
+    convenio_ativo?: boolean
     aliquota_simples?: boolean
     lp_aliq_pis?: boolean
     lp_aliq_cofins?: boolean
@@ -68880,6 +68903,7 @@ export namespace Prisma {
     op_simples_nacional?: boolean
     regime_apuracao_sn?: boolean
     regime_especial?: boolean
+    convenio_ativo?: boolean
     aliquota_simples?: boolean
     lp_aliq_pis?: boolean
     lp_aliq_cofins?: boolean
@@ -68903,7 +68927,7 @@ export namespace Prisma {
     atualizado_em?: boolean
   }
 
-  export type ConfigFiscalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "inscricao_municipal" | "municipio_ibge" | "regime_tributario" | "op_simples_nacional" | "regime_apuracao_sn" | "regime_especial" | "aliquota_simples" | "lp_aliq_pis" | "lp_aliq_cofins" | "lp_presuncao_irpj" | "lp_presuncao_csll" | "lp_aliq_irpj" | "lp_aliq_irpj_adicional" | "lp_limite_adicional_mensal" | "lp_aliq_csll" | "ambiente" | "versao_leiaute" | "serie_dps" | "proximo_dps_homologacao" | "proximo_dps_producao" | "certificado_path" | "certificado_senha" | "certificado_titular" | "certificado_cnpj" | "certificado_validade" | "criado_em" | "atualizado_em", ExtArgs["result"]["configFiscal"]>
+  export type ConfigFiscalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "inscricao_municipal" | "municipio_ibge" | "regime_tributario" | "op_simples_nacional" | "regime_apuracao_sn" | "regime_especial" | "convenio_ativo" | "aliquota_simples" | "lp_aliq_pis" | "lp_aliq_cofins" | "lp_presuncao_irpj" | "lp_presuncao_csll" | "lp_aliq_irpj" | "lp_aliq_irpj_adicional" | "lp_limite_adicional_mensal" | "lp_aliq_csll" | "ambiente" | "versao_leiaute" | "serie_dps" | "proximo_dps_homologacao" | "proximo_dps_producao" | "certificado_path" | "certificado_senha" | "certificado_titular" | "certificado_cnpj" | "certificado_validade" | "criado_em" | "atualizado_em", ExtArgs["result"]["configFiscal"]>
   export type ConfigFiscalInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
   }
@@ -68928,6 +68952,7 @@ export namespace Prisma {
       op_simples_nacional: string
       regime_apuracao_sn: string | null
       regime_especial: string
+      convenio_ativo: boolean
       aliquota_simples: Prisma.Decimal | null
       lp_aliq_pis: Prisma.Decimal
       lp_aliq_cofins: Prisma.Decimal
@@ -69381,6 +69406,7 @@ export namespace Prisma {
     readonly op_simples_nacional: FieldRef<"ConfigFiscal", 'String'>
     readonly regime_apuracao_sn: FieldRef<"ConfigFiscal", 'String'>
     readonly regime_especial: FieldRef<"ConfigFiscal", 'String'>
+    readonly convenio_ativo: FieldRef<"ConfigFiscal", 'Boolean'>
     readonly aliquota_simples: FieldRef<"ConfigFiscal", 'Decimal'>
     readonly lp_aliq_pis: FieldRef<"ConfigFiscal", 'Decimal'>
     readonly lp_aliq_cofins: FieldRef<"ConfigFiscal", 'Decimal'>
@@ -69837,6 +69863,8 @@ export namespace Prisma {
     aliquota_iss: Decimal | null
     aliquota_pis: Decimal | null
     aliquota_cofins: Decimal | null
+    ret_pis: Decimal | null
+    ret_cofins: Decimal | null
     ret_irrf: Decimal | null
     ret_csll: Decimal | null
     ret_inss: Decimal | null
@@ -69852,6 +69880,8 @@ export namespace Prisma {
     aliquota_iss: Decimal | null
     aliquota_pis: Decimal | null
     aliquota_cofins: Decimal | null
+    ret_pis: Decimal | null
+    ret_cofins: Decimal | null
     ret_irrf: Decimal | null
     ret_csll: Decimal | null
     ret_inss: Decimal | null
@@ -69880,6 +69910,8 @@ export namespace Prisma {
     aliquota_pis: Decimal | null
     aliquota_cofins: Decimal | null
     ret_pis_cofins: string | null
+    ret_pis: Decimal | null
+    ret_cofins: Decimal | null
     ret_irrf: Decimal | null
     ret_csll: Decimal | null
     ret_inss: Decimal | null
@@ -69915,6 +69947,8 @@ export namespace Prisma {
     aliquota_pis: Decimal | null
     aliquota_cofins: Decimal | null
     ret_pis_cofins: string | null
+    ret_pis: Decimal | null
+    ret_cofins: Decimal | null
     ret_irrf: Decimal | null
     ret_csll: Decimal | null
     ret_inss: Decimal | null
@@ -69950,6 +69984,8 @@ export namespace Prisma {
     aliquota_pis: number
     aliquota_cofins: number
     ret_pis_cofins: number
+    ret_pis: number
+    ret_cofins: number
     ret_irrf: number
     ret_csll: number
     ret_inss: number
@@ -69974,6 +70010,8 @@ export namespace Prisma {
     aliquota_iss?: true
     aliquota_pis?: true
     aliquota_cofins?: true
+    ret_pis?: true
+    ret_cofins?: true
     ret_irrf?: true
     ret_csll?: true
     ret_inss?: true
@@ -69989,6 +70027,8 @@ export namespace Prisma {
     aliquota_iss?: true
     aliquota_pis?: true
     aliquota_cofins?: true
+    ret_pis?: true
+    ret_cofins?: true
     ret_irrf?: true
     ret_csll?: true
     ret_inss?: true
@@ -70017,6 +70057,8 @@ export namespace Prisma {
     aliquota_pis?: true
     aliquota_cofins?: true
     ret_pis_cofins?: true
+    ret_pis?: true
+    ret_cofins?: true
     ret_irrf?: true
     ret_csll?: true
     ret_inss?: true
@@ -70052,6 +70094,8 @@ export namespace Prisma {
     aliquota_pis?: true
     aliquota_cofins?: true
     ret_pis_cofins?: true
+    ret_pis?: true
+    ret_cofins?: true
     ret_irrf?: true
     ret_csll?: true
     ret_inss?: true
@@ -70087,6 +70131,8 @@ export namespace Prisma {
     aliquota_pis?: true
     aliquota_cofins?: true
     ret_pis_cofins?: true
+    ret_pis?: true
+    ret_cofins?: true
     ret_irrf?: true
     ret_csll?: true
     ret_inss?: true
@@ -70209,6 +70255,8 @@ export namespace Prisma {
     aliquota_pis: Decimal | null
     aliquota_cofins: Decimal | null
     ret_pis_cofins: string | null
+    ret_pis: Decimal | null
+    ret_cofins: Decimal | null
     ret_irrf: Decimal | null
     ret_csll: Decimal | null
     ret_inss: Decimal | null
@@ -70263,6 +70311,8 @@ export namespace Prisma {
     aliquota_pis?: boolean
     aliquota_cofins?: boolean
     ret_pis_cofins?: boolean
+    ret_pis?: boolean
+    ret_cofins?: boolean
     ret_irrf?: boolean
     ret_csll?: boolean
     ret_inss?: boolean
@@ -70301,6 +70351,8 @@ export namespace Prisma {
     aliquota_pis?: boolean
     aliquota_cofins?: boolean
     ret_pis_cofins?: boolean
+    ret_pis?: boolean
+    ret_cofins?: boolean
     ret_irrf?: boolean
     ret_csll?: boolean
     ret_inss?: boolean
@@ -70337,6 +70389,8 @@ export namespace Prisma {
     aliquota_pis?: boolean
     aliquota_cofins?: boolean
     ret_pis_cofins?: boolean
+    ret_pis?: boolean
+    ret_cofins?: boolean
     ret_irrf?: boolean
     ret_csll?: boolean
     ret_inss?: boolean
@@ -70373,6 +70427,8 @@ export namespace Prisma {
     aliquota_pis?: boolean
     aliquota_cofins?: boolean
     ret_pis_cofins?: boolean
+    ret_pis?: boolean
+    ret_cofins?: boolean
     ret_irrf?: boolean
     ret_csll?: boolean
     ret_inss?: boolean
@@ -70391,7 +70447,7 @@ export namespace Prisma {
     atualizado_em?: boolean
   }
 
-  export type PerfilTributarioOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "nome" | "padrao" | "ativo" | "codigo_trib_nacional" | "codigo_trib_municipal" | "codigo_nbs" | "descricao_servico" | "trib_issqn" | "aliquota_iss" | "ret_issqn" | "cst_pis_cofins" | "aliquota_pis" | "aliquota_cofins" | "ret_pis_cofins" | "ret_irrf" | "ret_csll" | "ret_inss" | "ibscbs_cst" | "ibscbs_class_trib" | "ibscbs_ind_operacao" | "ibscbs_ind_final" | "ibscbs_tp_oper" | "aliq_ref_cbs" | "aliq_ref_ibs_uf" | "aliq_ref_ibs_mun" | "p_tot_trib_fed" | "p_tot_trib_est" | "p_tot_trib_mun" | "criado_em" | "atualizado_em", ExtArgs["result"]["perfilTributario"]>
+  export type PerfilTributarioOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "nome" | "padrao" | "ativo" | "codigo_trib_nacional" | "codigo_trib_municipal" | "codigo_nbs" | "descricao_servico" | "trib_issqn" | "aliquota_iss" | "ret_issqn" | "cst_pis_cofins" | "aliquota_pis" | "aliquota_cofins" | "ret_pis_cofins" | "ret_pis" | "ret_cofins" | "ret_irrf" | "ret_csll" | "ret_inss" | "ibscbs_cst" | "ibscbs_class_trib" | "ibscbs_ind_operacao" | "ibscbs_ind_final" | "ibscbs_tp_oper" | "aliq_ref_cbs" | "aliq_ref_ibs_uf" | "aliq_ref_ibs_mun" | "p_tot_trib_fed" | "p_tot_trib_est" | "p_tot_trib_mun" | "criado_em" | "atualizado_em", ExtArgs["result"]["perfilTributario"]>
   export type PerfilTributarioInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     notas_fiscais?: boolean | PerfilTributario$notas_fiscaisArgs<ExtArgs>
@@ -70427,6 +70483,8 @@ export namespace Prisma {
       aliquota_pis: Prisma.Decimal | null
       aliquota_cofins: Prisma.Decimal | null
       ret_pis_cofins: string | null
+      ret_pis: Prisma.Decimal | null
+      ret_cofins: Prisma.Decimal | null
       ret_irrf: Prisma.Decimal | null
       ret_csll: Prisma.Decimal | null
       ret_inss: Prisma.Decimal | null
@@ -70884,6 +70942,8 @@ export namespace Prisma {
     readonly aliquota_pis: FieldRef<"PerfilTributario", 'Decimal'>
     readonly aliquota_cofins: FieldRef<"PerfilTributario", 'Decimal'>
     readonly ret_pis_cofins: FieldRef<"PerfilTributario", 'String'>
+    readonly ret_pis: FieldRef<"PerfilTributario", 'Decimal'>
+    readonly ret_cofins: FieldRef<"PerfilTributario", 'Decimal'>
     readonly ret_irrf: FieldRef<"PerfilTributario", 'Decimal'>
     readonly ret_csll: FieldRef<"PerfilTributario", 'Decimal'>
     readonly ret_inss: FieldRef<"PerfilTributario", 'Decimal'>
@@ -111180,6 +111240,7 @@ export namespace Prisma {
     bairro: 'bairro',
     cidade: 'cidade',
     estado: 'estado',
+    municipio_ibge: 'municipio_ibge',
     nome_fazenda: 'nome_fazenda',
     distancia_km: 'distancia_km',
     preco_km: 'preco_km',
@@ -111878,6 +111939,7 @@ export namespace Prisma {
     op_simples_nacional: 'op_simples_nacional',
     regime_apuracao_sn: 'regime_apuracao_sn',
     regime_especial: 'regime_especial',
+    convenio_ativo: 'convenio_ativo',
     aliquota_simples: 'aliquota_simples',
     lp_aliq_pis: 'lp_aliq_pis',
     lp_aliq_cofins: 'lp_aliq_cofins',
@@ -111921,6 +111983,8 @@ export namespace Prisma {
     aliquota_pis: 'aliquota_pis',
     aliquota_cofins: 'aliquota_cofins',
     ret_pis_cofins: 'ret_pis_cofins',
+    ret_pis: 'ret_pis',
+    ret_cofins: 'ret_cofins',
     ret_irrf: 'ret_irrf',
     ret_csll: 'ret_csll',
     ret_inss: 'ret_inss',
@@ -113792,6 +113856,7 @@ export namespace Prisma {
     bairro?: StringNullableFilter<"Cliente"> | string | null
     cidade?: StringNullableFilter<"Cliente"> | string | null
     estado?: StringNullableFilter<"Cliente"> | string | null
+    municipio_ibge?: StringNullableFilter<"Cliente"> | string | null
     nome_fazenda?: StringNullableFilter<"Cliente"> | string | null
     distancia_km?: DecimalNullableFilter<"Cliente"> | Decimal | DecimalJsLike | number | string | null
     preco_km?: DecimalNullableFilter<"Cliente"> | Decimal | DecimalJsLike | number | string | null
@@ -113838,6 +113903,7 @@ export namespace Prisma {
     bairro?: SortOrderInput | SortOrder
     cidade?: SortOrderInput | SortOrder
     estado?: SortOrderInput | SortOrder
+    municipio_ibge?: SortOrderInput | SortOrder
     nome_fazenda?: SortOrderInput | SortOrder
     distancia_km?: SortOrderInput | SortOrder
     preco_km?: SortOrderInput | SortOrder
@@ -113887,6 +113953,7 @@ export namespace Prisma {
     bairro?: StringNullableFilter<"Cliente"> | string | null
     cidade?: StringNullableFilter<"Cliente"> | string | null
     estado?: StringNullableFilter<"Cliente"> | string | null
+    municipio_ibge?: StringNullableFilter<"Cliente"> | string | null
     nome_fazenda?: StringNullableFilter<"Cliente"> | string | null
     distancia_km?: DecimalNullableFilter<"Cliente"> | Decimal | DecimalJsLike | number | string | null
     preco_km?: DecimalNullableFilter<"Cliente"> | Decimal | DecimalJsLike | number | string | null
@@ -113933,6 +114000,7 @@ export namespace Prisma {
     bairro?: SortOrderInput | SortOrder
     cidade?: SortOrderInput | SortOrder
     estado?: SortOrderInput | SortOrder
+    municipio_ibge?: SortOrderInput | SortOrder
     nome_fazenda?: SortOrderInput | SortOrder
     distancia_km?: SortOrderInput | SortOrder
     preco_km?: SortOrderInput | SortOrder
@@ -113969,6 +114037,7 @@ export namespace Prisma {
     bairro?: StringNullableWithAggregatesFilter<"Cliente"> | string | null
     cidade?: StringNullableWithAggregatesFilter<"Cliente"> | string | null
     estado?: StringNullableWithAggregatesFilter<"Cliente"> | string | null
+    municipio_ibge?: StringNullableWithAggregatesFilter<"Cliente"> | string | null
     nome_fazenda?: StringNullableWithAggregatesFilter<"Cliente"> | string | null
     distancia_km?: DecimalNullableWithAggregatesFilter<"Cliente"> | Decimal | DecimalJsLike | number | string | null
     preco_km?: DecimalNullableWithAggregatesFilter<"Cliente"> | Decimal | DecimalJsLike | number | string | null
@@ -117735,6 +117804,7 @@ export namespace Prisma {
     op_simples_nacional?: StringFilter<"ConfigFiscal"> | string
     regime_apuracao_sn?: StringNullableFilter<"ConfigFiscal"> | string | null
     regime_especial?: StringFilter<"ConfigFiscal"> | string
+    convenio_ativo?: BoolFilter<"ConfigFiscal"> | boolean
     aliquota_simples?: DecimalNullableFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string | null
     lp_aliq_pis?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
     lp_aliq_cofins?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
@@ -117768,6 +117838,7 @@ export namespace Prisma {
     op_simples_nacional?: SortOrder
     regime_apuracao_sn?: SortOrderInput | SortOrder
     regime_especial?: SortOrder
+    convenio_ativo?: SortOrder
     aliquota_simples?: SortOrderInput | SortOrder
     lp_aliq_pis?: SortOrder
     lp_aliq_cofins?: SortOrder
@@ -117804,6 +117875,7 @@ export namespace Prisma {
     op_simples_nacional?: StringFilter<"ConfigFiscal"> | string
     regime_apuracao_sn?: StringNullableFilter<"ConfigFiscal"> | string | null
     regime_especial?: StringFilter<"ConfigFiscal"> | string
+    convenio_ativo?: BoolFilter<"ConfigFiscal"> | boolean
     aliquota_simples?: DecimalNullableFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string | null
     lp_aliq_pis?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
     lp_aliq_cofins?: DecimalFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
@@ -117837,6 +117909,7 @@ export namespace Prisma {
     op_simples_nacional?: SortOrder
     regime_apuracao_sn?: SortOrderInput | SortOrder
     regime_especial?: SortOrder
+    convenio_ativo?: SortOrder
     aliquota_simples?: SortOrderInput | SortOrder
     lp_aliq_pis?: SortOrder
     lp_aliq_cofins?: SortOrder
@@ -117877,6 +117950,7 @@ export namespace Prisma {
     op_simples_nacional?: StringWithAggregatesFilter<"ConfigFiscal"> | string
     regime_apuracao_sn?: StringNullableWithAggregatesFilter<"ConfigFiscal"> | string | null
     regime_especial?: StringWithAggregatesFilter<"ConfigFiscal"> | string
+    convenio_ativo?: BoolWithAggregatesFilter<"ConfigFiscal"> | boolean
     aliquota_simples?: DecimalNullableWithAggregatesFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string | null
     lp_aliq_pis?: DecimalWithAggregatesFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
     lp_aliq_cofins?: DecimalWithAggregatesFilter<"ConfigFiscal"> | Decimal | DecimalJsLike | number | string
@@ -117920,6 +117994,8 @@ export namespace Prisma {
     aliquota_pis?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: StringNullableFilter<"PerfilTributario"> | string | null
+    ret_pis?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_irrf?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_csll?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_inss?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
@@ -117957,6 +118033,8 @@ export namespace Prisma {
     aliquota_pis?: SortOrderInput | SortOrder
     aliquota_cofins?: SortOrderInput | SortOrder
     ret_pis_cofins?: SortOrderInput | SortOrder
+    ret_pis?: SortOrderInput | SortOrder
+    ret_cofins?: SortOrderInput | SortOrder
     ret_irrf?: SortOrderInput | SortOrder
     ret_csll?: SortOrderInput | SortOrder
     ret_inss?: SortOrderInput | SortOrder
@@ -117997,6 +118075,8 @@ export namespace Prisma {
     aliquota_pis?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: StringNullableFilter<"PerfilTributario"> | string | null
+    ret_pis?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_irrf?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_csll?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_inss?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
@@ -118034,6 +118114,8 @@ export namespace Prisma {
     aliquota_pis?: SortOrderInput | SortOrder
     aliquota_cofins?: SortOrderInput | SortOrder
     ret_pis_cofins?: SortOrderInput | SortOrder
+    ret_pis?: SortOrderInput | SortOrder
+    ret_cofins?: SortOrderInput | SortOrder
     ret_irrf?: SortOrderInput | SortOrder
     ret_csll?: SortOrderInput | SortOrder
     ret_inss?: SortOrderInput | SortOrder
@@ -118077,6 +118159,8 @@ export namespace Prisma {
     aliquota_pis?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: StringNullableWithAggregatesFilter<"PerfilTributario"> | string | null
+    ret_pis?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_irrf?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_csll?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_inss?: DecimalNullableWithAggregatesFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
@@ -121769,6 +121853,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -121815,6 +121900,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -121859,6 +121945,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -121905,6 +121992,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -121950,6 +122038,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -121977,6 +122066,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -122005,6 +122095,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -126110,6 +126201,7 @@ export namespace Prisma {
     op_simples_nacional?: string
     regime_apuracao_sn?: string | null
     regime_especial?: string
+    convenio_ativo?: boolean
     aliquota_simples?: Decimal | DecimalJsLike | number | string | null
     lp_aliq_pis?: Decimal | DecimalJsLike | number | string
     lp_aliq_cofins?: Decimal | DecimalJsLike | number | string
@@ -126143,6 +126235,7 @@ export namespace Prisma {
     op_simples_nacional?: string
     regime_apuracao_sn?: string | null
     regime_especial?: string
+    convenio_ativo?: boolean
     aliquota_simples?: Decimal | DecimalJsLike | number | string | null
     lp_aliq_pis?: Decimal | DecimalJsLike | number | string
     lp_aliq_cofins?: Decimal | DecimalJsLike | number | string
@@ -126174,6 +126267,7 @@ export namespace Prisma {
     op_simples_nacional?: StringFieldUpdateOperationsInput | string
     regime_apuracao_sn?: NullableStringFieldUpdateOperationsInput | string | null
     regime_especial?: StringFieldUpdateOperationsInput | string
+    convenio_ativo?: BoolFieldUpdateOperationsInput | boolean
     aliquota_simples?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     lp_aliq_pis?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     lp_aliq_cofins?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -126207,6 +126301,7 @@ export namespace Prisma {
     op_simples_nacional?: StringFieldUpdateOperationsInput | string
     regime_apuracao_sn?: NullableStringFieldUpdateOperationsInput | string | null
     regime_especial?: StringFieldUpdateOperationsInput | string
+    convenio_ativo?: BoolFieldUpdateOperationsInput | boolean
     aliquota_simples?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     lp_aliq_pis?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     lp_aliq_cofins?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -126239,6 +126334,7 @@ export namespace Prisma {
     op_simples_nacional?: string
     regime_apuracao_sn?: string | null
     regime_especial?: string
+    convenio_ativo?: boolean
     aliquota_simples?: Decimal | DecimalJsLike | number | string | null
     lp_aliq_pis?: Decimal | DecimalJsLike | number | string
     lp_aliq_cofins?: Decimal | DecimalJsLike | number | string
@@ -126270,6 +126366,7 @@ export namespace Prisma {
     op_simples_nacional?: StringFieldUpdateOperationsInput | string
     regime_apuracao_sn?: NullableStringFieldUpdateOperationsInput | string | null
     regime_especial?: StringFieldUpdateOperationsInput | string
+    convenio_ativo?: BoolFieldUpdateOperationsInput | boolean
     aliquota_simples?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     lp_aliq_pis?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     lp_aliq_cofins?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -126302,6 +126399,7 @@ export namespace Prisma {
     op_simples_nacional?: StringFieldUpdateOperationsInput | string
     regime_apuracao_sn?: NullableStringFieldUpdateOperationsInput | string | null
     regime_especial?: StringFieldUpdateOperationsInput | string
+    convenio_ativo?: BoolFieldUpdateOperationsInput | boolean
     aliquota_simples?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     lp_aliq_pis?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     lp_aliq_cofins?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -126341,6 +126439,8 @@ export namespace Prisma {
     aliquota_pis?: Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: string | null
+    ret_pis?: Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_irrf?: Decimal | DecimalJsLike | number | string | null
     ret_csll?: Decimal | DecimalJsLike | number | string | null
     ret_inss?: Decimal | DecimalJsLike | number | string | null
@@ -126378,6 +126478,8 @@ export namespace Prisma {
     aliquota_pis?: Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: string | null
+    ret_pis?: Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_irrf?: Decimal | DecimalJsLike | number | string | null
     ret_csll?: Decimal | DecimalJsLike | number | string | null
     ret_inss?: Decimal | DecimalJsLike | number | string | null
@@ -126413,6 +126515,8 @@ export namespace Prisma {
     aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -126450,6 +126554,8 @@ export namespace Prisma {
     aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -126486,6 +126592,8 @@ export namespace Prisma {
     aliquota_pis?: Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: string | null
+    ret_pis?: Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_irrf?: Decimal | DecimalJsLike | number | string | null
     ret_csll?: Decimal | DecimalJsLike | number | string | null
     ret_inss?: Decimal | DecimalJsLike | number | string | null
@@ -126520,6 +126628,8 @@ export namespace Prisma {
     aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -126555,6 +126665,8 @@ export namespace Prisma {
     aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -130773,6 +130885,7 @@ export namespace Prisma {
     bairro?: SortOrder
     cidade?: SortOrder
     estado?: SortOrder
+    municipio_ibge?: SortOrder
     nome_fazenda?: SortOrder
     distancia_km?: SortOrder
     preco_km?: SortOrder
@@ -130806,6 +130919,7 @@ export namespace Prisma {
     bairro?: SortOrder
     cidade?: SortOrder
     estado?: SortOrder
+    municipio_ibge?: SortOrder
     nome_fazenda?: SortOrder
     distancia_km?: SortOrder
     preco_km?: SortOrder
@@ -130834,6 +130948,7 @@ export namespace Prisma {
     bairro?: SortOrder
     cidade?: SortOrder
     estado?: SortOrder
+    municipio_ibge?: SortOrder
     nome_fazenda?: SortOrder
     distancia_km?: SortOrder
     preco_km?: SortOrder
@@ -133366,6 +133481,7 @@ export namespace Prisma {
     op_simples_nacional?: SortOrder
     regime_apuracao_sn?: SortOrder
     regime_especial?: SortOrder
+    convenio_ativo?: SortOrder
     aliquota_simples?: SortOrder
     lp_aliq_pis?: SortOrder
     lp_aliq_cofins?: SortOrder
@@ -133412,6 +133528,7 @@ export namespace Prisma {
     op_simples_nacional?: SortOrder
     regime_apuracao_sn?: SortOrder
     regime_especial?: SortOrder
+    convenio_ativo?: SortOrder
     aliquota_simples?: SortOrder
     lp_aliq_pis?: SortOrder
     lp_aliq_cofins?: SortOrder
@@ -133444,6 +133561,7 @@ export namespace Prisma {
     op_simples_nacional?: SortOrder
     regime_apuracao_sn?: SortOrder
     regime_especial?: SortOrder
+    convenio_ativo?: SortOrder
     aliquota_simples?: SortOrder
     lp_aliq_pis?: SortOrder
     lp_aliq_cofins?: SortOrder
@@ -133498,6 +133616,8 @@ export namespace Prisma {
     aliquota_pis?: SortOrder
     aliquota_cofins?: SortOrder
     ret_pis_cofins?: SortOrder
+    ret_pis?: SortOrder
+    ret_cofins?: SortOrder
     ret_irrf?: SortOrder
     ret_csll?: SortOrder
     ret_inss?: SortOrder
@@ -133520,6 +133640,8 @@ export namespace Prisma {
     aliquota_iss?: SortOrder
     aliquota_pis?: SortOrder
     aliquota_cofins?: SortOrder
+    ret_pis?: SortOrder
+    ret_cofins?: SortOrder
     ret_irrf?: SortOrder
     ret_csll?: SortOrder
     ret_inss?: SortOrder
@@ -133548,6 +133670,8 @@ export namespace Prisma {
     aliquota_pis?: SortOrder
     aliquota_cofins?: SortOrder
     ret_pis_cofins?: SortOrder
+    ret_pis?: SortOrder
+    ret_cofins?: SortOrder
     ret_irrf?: SortOrder
     ret_csll?: SortOrder
     ret_inss?: SortOrder
@@ -133583,6 +133707,8 @@ export namespace Prisma {
     aliquota_pis?: SortOrder
     aliquota_cofins?: SortOrder
     ret_pis_cofins?: SortOrder
+    ret_pis?: SortOrder
+    ret_cofins?: SortOrder
     ret_irrf?: SortOrder
     ret_csll?: SortOrder
     ret_inss?: SortOrder
@@ -133605,6 +133731,8 @@ export namespace Prisma {
     aliquota_iss?: SortOrder
     aliquota_pis?: SortOrder
     aliquota_cofins?: SortOrder
+    ret_pis?: SortOrder
+    ret_cofins?: SortOrder
     ret_irrf?: SortOrder
     ret_csll?: SortOrder
     ret_inss?: SortOrder
@@ -145458,6 +145586,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -145502,6 +145631,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -146196,6 +146326,7 @@ export namespace Prisma {
     op_simples_nacional?: string
     regime_apuracao_sn?: string | null
     regime_especial?: string
+    convenio_ativo?: boolean
     aliquota_simples?: Decimal | DecimalJsLike | number | string | null
     lp_aliq_pis?: Decimal | DecimalJsLike | number | string
     lp_aliq_cofins?: Decimal | DecimalJsLike | number | string
@@ -146227,6 +146358,7 @@ export namespace Prisma {
     op_simples_nacional?: string
     regime_apuracao_sn?: string | null
     regime_especial?: string
+    convenio_ativo?: boolean
     aliquota_simples?: Decimal | DecimalJsLike | number | string | null
     lp_aliq_pis?: Decimal | DecimalJsLike | number | string
     lp_aliq_cofins?: Decimal | DecimalJsLike | number | string
@@ -146271,6 +146403,8 @@ export namespace Prisma {
     aliquota_pis?: Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: string | null
+    ret_pis?: Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_irrf?: Decimal | DecimalJsLike | number | string | null
     ret_csll?: Decimal | DecimalJsLike | number | string | null
     ret_inss?: Decimal | DecimalJsLike | number | string | null
@@ -146306,6 +146440,8 @@ export namespace Prisma {
     aliquota_pis?: Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: string | null
+    ret_pis?: Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_irrf?: Decimal | DecimalJsLike | number | string | null
     ret_csll?: Decimal | DecimalJsLike | number | string | null
     ret_inss?: Decimal | DecimalJsLike | number | string | null
@@ -147627,6 +147763,7 @@ export namespace Prisma {
     bairro?: StringNullableFilter<"Cliente"> | string | null
     cidade?: StringNullableFilter<"Cliente"> | string | null
     estado?: StringNullableFilter<"Cliente"> | string | null
+    municipio_ibge?: StringNullableFilter<"Cliente"> | string | null
     nome_fazenda?: StringNullableFilter<"Cliente"> | string | null
     distancia_km?: DecimalNullableFilter<"Cliente"> | Decimal | DecimalJsLike | number | string | null
     preco_km?: DecimalNullableFilter<"Cliente"> | Decimal | DecimalJsLike | number | string | null
@@ -148124,6 +148261,7 @@ export namespace Prisma {
     op_simples_nacional?: StringFieldUpdateOperationsInput | string
     regime_apuracao_sn?: NullableStringFieldUpdateOperationsInput | string | null
     regime_especial?: StringFieldUpdateOperationsInput | string
+    convenio_ativo?: BoolFieldUpdateOperationsInput | boolean
     aliquota_simples?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     lp_aliq_pis?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     lp_aliq_cofins?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -148155,6 +148293,7 @@ export namespace Prisma {
     op_simples_nacional?: StringFieldUpdateOperationsInput | string
     regime_apuracao_sn?: NullableStringFieldUpdateOperationsInput | string | null
     regime_especial?: StringFieldUpdateOperationsInput | string
+    convenio_ativo?: BoolFieldUpdateOperationsInput | boolean
     aliquota_simples?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     lp_aliq_pis?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     lp_aliq_cofins?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -148214,6 +148353,8 @@ export namespace Prisma {
     aliquota_pis?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: StringNullableFilter<"PerfilTributario"> | string | null
+    ret_pis?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_irrf?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_csll?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
     ret_inss?: DecimalNullableFilter<"PerfilTributario"> | Decimal | DecimalJsLike | number | string | null
@@ -152146,6 +152287,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -152191,6 +152333,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -152446,6 +152589,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -152491,6 +152635,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -154003,6 +154148,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -154048,6 +154194,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -154107,6 +154254,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -154152,6 +154300,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -155508,6 +155657,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -155553,6 +155703,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -156009,6 +156160,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -156054,6 +156206,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -156442,6 +156595,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -156487,6 +156641,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -157039,6 +157194,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -157084,6 +157240,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -158084,6 +158241,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -158129,6 +158287,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -158861,6 +159020,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -158906,6 +159066,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -159956,6 +160117,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -160001,6 +160163,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -160660,6 +160823,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -160705,6 +160869,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -164196,6 +164361,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -164241,6 +164407,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -164695,6 +164862,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -164740,6 +164908,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -167297,6 +167466,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -167342,6 +167512,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -167937,6 +168108,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -167982,6 +168154,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -169974,6 +170147,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -170019,6 +170193,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -170444,6 +170619,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -170489,6 +170665,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -171331,6 +171508,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -171376,6 +171554,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -171612,6 +171791,8 @@ export namespace Prisma {
     aliquota_pis?: Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: string | null
+    ret_pis?: Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_irrf?: Decimal | DecimalJsLike | number | string | null
     ret_csll?: Decimal | DecimalJsLike | number | string | null
     ret_inss?: Decimal | DecimalJsLike | number | string | null
@@ -171648,6 +171829,8 @@ export namespace Prisma {
     aliquota_pis?: Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: string | null
+    ret_pis?: Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_irrf?: Decimal | DecimalJsLike | number | string | null
     ret_csll?: Decimal | DecimalJsLike | number | string | null
     ret_inss?: Decimal | DecimalJsLike | number | string | null
@@ -171827,6 +172010,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -171872,6 +172056,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -172126,6 +172311,8 @@ export namespace Prisma {
     aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -172162,6 +172349,8 @@ export namespace Prisma {
     aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -172982,6 +173171,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -173027,6 +173217,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -173290,6 +173481,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -173335,6 +173527,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -173499,6 +173692,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -173544,6 +173738,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -173781,6 +173976,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -173826,6 +174022,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -173926,6 +174123,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -173971,6 +174169,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -174067,6 +174266,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -174112,6 +174312,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -174370,6 +174571,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -174415,6 +174617,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -174658,6 +174861,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -174703,6 +174907,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -175981,6 +176186,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -176026,6 +176232,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -176255,6 +176462,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -176300,6 +176508,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -177446,6 +177655,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -177491,6 +177701,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -177695,6 +177906,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -177740,6 +177952,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -178838,6 +179051,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -178883,6 +179097,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -178964,6 +179179,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -179009,6 +179225,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -181653,6 +181870,7 @@ export namespace Prisma {
     bairro?: string | null
     cidade?: string | null
     estado?: string | null
+    municipio_ibge?: string | null
     nome_fazenda?: string | null
     distancia_km?: Decimal | DecimalJsLike | number | string | null
     preco_km?: Decimal | DecimalJsLike | number | string | null
@@ -181927,6 +182145,8 @@ export namespace Prisma {
     aliquota_pis?: Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: string | null
+    ret_pis?: Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: Decimal | DecimalJsLike | number | string | null
     ret_irrf?: Decimal | DecimalJsLike | number | string | null
     ret_csll?: Decimal | DecimalJsLike | number | string | null
     ret_inss?: Decimal | DecimalJsLike | number | string | null
@@ -182477,6 +182697,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -182521,6 +182742,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -182565,6 +182787,7 @@ export namespace Prisma {
     bairro?: NullableStringFieldUpdateOperationsInput | string | null
     cidade?: NullableStringFieldUpdateOperationsInput | string | null
     estado?: NullableStringFieldUpdateOperationsInput | string | null
+    municipio_ibge?: NullableStringFieldUpdateOperationsInput | string | null
     nome_fazenda?: NullableStringFieldUpdateOperationsInput | string | null
     distancia_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     preco_km?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -183379,6 +183602,8 @@ export namespace Prisma {
     aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -183414,6 +183639,8 @@ export namespace Prisma {
     aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -183449,6 +183676,8 @@ export namespace Prisma {
     aliquota_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     aliquota_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_pis_cofins?: NullableStringFieldUpdateOperationsInput | string | null
+    ret_pis?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ret_cofins?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_irrf?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_csll?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     ret_inss?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null

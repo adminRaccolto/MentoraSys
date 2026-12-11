@@ -39,6 +39,8 @@ const schema = z
     aliquota_pis: pct,
     aliquota_cofins: pct,
     ret_pis_cofins: z.enum(["", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]),
+    ret_pis: pct,
+    ret_cofins: pct,
     ret_irrf: pct,
     ret_csll: pct,
     ret_inss: pct,
@@ -81,6 +83,8 @@ const NOVO: Form = {
   aliquota_pis: "",
   aliquota_cofins: "",
   ret_pis_cofins: "",
+  ret_pis: "",
+  ret_cofins: "",
   ret_irrf: "",
   ret_csll: "",
   ret_inss: "",
@@ -98,19 +102,6 @@ const NOVO: Form = {
 };
 
 const TRIB_ISSQN: Record<string, string> = { "1": "Tributável", "2": "Imunidade", "3": "Exportação", "4": "Não incidência" };
-const RET_PIS_COFINS = [
-  ["", "Não informar"],
-  ["0", "PIS/COFINS/CSLL não retidos"],
-  ["1", "PIS/COFINS/CSLL retidos"],
-  ["2", "PIS/COFINS retidos, CSLL não retida"],
-  ["3", "Somente PIS retido"],
-  ["4", "Somente COFINS retida"],
-  ["5", "PIS não retido, COFINS/CSLL retidos"],
-  ["6", "PIS e COFINS não retidos, CSLL retida"],
-  ["7", "PIS retido, COFINS não retida, CSLL retida"],
-  ["8", "PIS não retido, COFINS retida, CSLL não retida"],
-  ["9", "Somente CSLL retida"],
-];
 
 const nomeServico = new Map(listaServicos.map((s) => [s.c, s.d]));
 const nomeNbs = new Map(tabelaNbs.map((s) => [s.c, s.d]));
@@ -163,7 +154,7 @@ export default function ServicosClient({ perfis, regime, sugestaoLP }: Props) {
     const opts = { shouldDirty: true, shouldValidate: true } as const;
     const set = (campo: keyof Form, valor: string) => setValue(campo, valor as never, opts);
     if (simples) {
-      for (const c of ["cst_pis_cofins", "aliquota_pis", "aliquota_cofins", "ret_pis_cofins", "ret_irrf", "ret_csll", "ret_inss",
+      for (const c of ["cst_pis_cofins", "aliquota_pis", "aliquota_cofins", "ret_pis_cofins", "ret_pis", "ret_cofins", "ret_irrf", "ret_csll", "ret_inss",
         "p_tot_trib_fed", "p_tot_trib_est", "p_tot_trib_mun"] as const) set(c, "");
       toast.success("Federais em branco: no Simples eles são recolhidos no DAS");
       return;
@@ -177,7 +168,9 @@ export default function ServicosClient({ perfis, regime, sugestaoLP }: Props) {
       set("aliquota_pis", "1,65");
       set("aliquota_cofins", "7,60");
     }
-    set("ret_pis_cofins", "1");
+    set("ret_pis_cofins", "");
+    set("ret_pis", "0,65");
+    set("ret_cofins", "3,00");
     set("ret_irrf", "1,50");
     set("ret_csll", "1,00");
     set("ret_inss", "");
@@ -200,6 +193,8 @@ export default function ServicosClient({ perfis, regime, sugestaoLP }: Props) {
         aliquota_iss: n(d.aliquota_iss),
         aliquota_pis: n(d.aliquota_pis),
         aliquota_cofins: n(d.aliquota_cofins),
+        ret_pis: n(d.ret_pis),
+        ret_cofins: n(d.ret_cofins),
         ret_irrf: n(d.ret_irrf),
         ret_csll: n(d.ret_csll),
         ret_inss: n(d.ret_inss),
@@ -342,7 +337,7 @@ export default function ServicosClient({ perfis, regime, sugestaoLP }: Props) {
                     {Object.entries(TRIB_ISSQN).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                   </select>
                 </Campo>
-                <Campo label="Alíquota do ISS (%)" erro={errors.aliquota_iss?.message} ajuda={simples ? "ISS recolhido pelo Simples: pode ficar em branco" : "Alíquota do município (2% a 5%)"}>
+                <Campo label="Alíquota do ISS (%)" erro={errors.aliquota_iss?.message} ajuda={simples ? "Vai na nota só quando o ISS for retido (mín. 1,8%)" : "Informativa: com convênio ativo, vale a alíquota cadastrada pelo município"}>
                   <Input {...register("aliquota_iss")} inputMode="decimal" placeholder="Ex.: 3,00" disabled={issqnTrib !== "1"} className="h-9" />
                 </Campo>
                 <Campo label="Retenção do ISS">
@@ -359,7 +354,7 @@ export default function ServicosClient({ perfis, regime, sugestaoLP }: Props) {
               titulo="Tributos federais"
               descricao={simples
                 ? "Optante do Simples: normalmente fica tudo em branco — os federais são recolhidos no DAS."
-                : "PIS/COFINS destacados na nota. As retenções só são aplicadas quando o tomador for pessoa jurídica obrigada a reter."}
+                : "PIS/COFINS destacados na nota. O tipo de retenção é definido automaticamente pelos percentuais preenchidos."}
             >
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <Campo label="CST PIS/COFINS" erro={errors.cst_pis_cofins?.message} ajuda="2 dígitos. Ex.: 01 tributável">
@@ -371,11 +366,16 @@ export default function ServicosClient({ perfis, regime, sugestaoLP }: Props) {
                 <Campo label="Alíquota COFINS (%)" erro={errors.aliquota_cofins?.message}>
                   <Input {...register("aliquota_cofins")} inputMode="decimal" placeholder="Ex.: 3,00" className="h-9" />
                 </Campo>
-                <Campo label="Retenção PIS/COFINS/CSLL (tomador PJ)" className="sm:col-span-3">
-                  <select {...register("ret_pis_cofins")} className={classeSelect}>
-                    {RET_PIS_COFINS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-                  </select>
+                <p className="sm:col-span-3 text-xs font-medium text-muted-foreground -mb-2">
+                  Retenções na fonte — aplicadas só quando o tomador é pessoa jurídica e o total passa de R$ 10,00
+                </p>
+                <Campo label="PIS retido (%)" erro={errors.ret_pis?.message}>
+                  <Input {...register("ret_pis")} inputMode="decimal" placeholder="Ex.: 0,65" className="h-9" />
                 </Campo>
+                <Campo label="COFINS retida (%)" erro={errors.ret_cofins?.message}>
+                  <Input {...register("ret_cofins")} inputMode="decimal" placeholder="Ex.: 3,00" className="h-9" />
+                </Campo>
+                <div className="hidden sm:block" />
                 <Campo label="IRRF retido (%)" erro={errors.ret_irrf?.message} ajuda={simples ? undefined : "Consultoria: 1,5%"}>
                   <Input {...register("ret_irrf")} inputMode="decimal" placeholder="Ex.: 1,50" className="h-9" />
                 </Campo>

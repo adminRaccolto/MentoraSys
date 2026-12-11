@@ -4,6 +4,8 @@ import forge from "node-forge";
 export interface CertificadoA1 {
   chavePem: string;
   certificadoPem: string;
+  // Titular + cadeia intermediária, para a conexão mTLS
+  cadeiaPem: string;
   // Corpo em base64 (sem cabeçalhos), usado no <X509Certificate> da assinatura XML
   certificadoBase64: string;
   titular: string;
@@ -48,9 +50,11 @@ export function lerCertificadoA1(pfx: Buffer, senha: string): CertificadoA1 {
   if (!cert) throw new Error("O arquivo não contém o certificado do titular");
 
   const certificadoPem = forge.pki.certificateToPem(cert);
+  const cadeiaPem = [cert, ...certs.filter((c) => c !== cert)].map((c) => forge.pki.certificateToPem(c)).join("");
   return {
     chavePem: forge.pki.privateKeyToPem(chave),
     certificadoPem,
+    cadeiaPem,
     certificadoBase64: certificadoPem.replace(/-----(BEGIN|END) CERTIFICATE-----|\s/g, ""),
     titular: String(cert.subject.getField("CN")?.value ?? ""),
     cnpj: extrairCnpj(cert),

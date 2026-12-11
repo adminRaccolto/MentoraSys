@@ -270,6 +270,7 @@ model Cliente {
   bairro             String?
   cidade             String?
   estado             String?
+  municipio_ibge     String?
   nome_fazenda       String?
   distancia_km       Decimal?      @db.Decimal(8, 2)
   preco_km           Decimal?      @db.Decimal(8, 2)
@@ -1277,6 +1278,8 @@ model ConfigFiscal {
   regime_apuracao_sn         String?
   // regEspTrib: 0 nenhum · 1 ato cooperado · 2 estimativa · 3 ME municipal · 4 notário · 5 profissional autônomo · 6 soc. profissionais · 9 outros
   regime_especial            String    @default("0")
+  // Convênio do município com o Sistema Nacional NFS-e (define se a alíquota do ISS vai na DPS)
+  convenio_ativo             Boolean   @default(true)
   aliquota_simples           Decimal?  @db.Decimal(5, 2)
   // Parâmetros de apuração do Lucro Presumido (percentuais)
   lp_aliq_pis                Decimal   @default(0.65) @db.Decimal(5, 2)
@@ -1325,6 +1328,8 @@ model PerfilTributario {
   aliquota_pis          Decimal? @db.Decimal(5, 2)
   aliquota_cofins       Decimal? @db.Decimal(5, 2)
   ret_pis_cofins        String?
+  ret_pis               Decimal? @db.Decimal(5, 2)
+  ret_cofins            Decimal? @db.Decimal(5, 2)
   ret_irrf              Decimal? @db.Decimal(5, 2)
   ret_csll              Decimal? @db.Decimal(5, 2)
   ret_inss              Decimal? @db.Decimal(5, 2)

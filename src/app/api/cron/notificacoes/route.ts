@@ -88,8 +88,35 @@ export async function GET(req: Request) {
     }
   }
 
+  // Certificado A1 da NFS-e vencendo (avisos aos 30, 15, 7 e 1 dia) ou vencido
+  const em30Dias = new Date(agora.getTime() + 30 * 24 * 60 * 60 * 1000);
+  const certificados = await prisma.configFiscal.findMany({
+    where: { certificado_path: { not: null }, certificado_validade: { lte: em30Dias } },
+    select: { empresa_id: true, certificado_validade: true },
+  });
+
+  for (const c of certificados) {
+    const validade = c.certificado_validade!;
+    const dias = Math.ceil((validade.getTime() - agora.getTime()) / 86_400_000);
+    const faixa = dias <= 0 ? "vencido" : [1, 7, 15, 30].find((f) => dias <= f)!;
+    const chave = `certificado_nfse:${validade.toISOString().slice(0, 10)}:${faixa}`;
+    const jaExiste = await prisma.notificacao.findFirst({ where: { empresa_id: c.empresa_id, tipo: chave } });
+    if (!jaExiste) {
+      await criarNotificacao({
+        empresa_id: c.empresa_id,
+        tipo: chave,
+        titulo: dias <= 0 ? "Certificado digital vencido" : "Certificado digital vencendo",
+        mensagem: dias <= 0
+          ? `O certificado A1 venceu em ${validade.toLocaleDateString("pt-BR")}. A emissão de NFS-e está bloqueada até enviar o novo.`
+          : `O certificado A1 vence em ${dias} dia${dias === 1 ? "" : "s"} (${validade.toLocaleDateString("pt-BR")}). Renove e envie o novo arquivo.`,
+        url: "/tributacao",
+      });
+    }
+  }
+
   return NextResponse.json({
     ok: true,
+    certificadosVencendo: certificados.length,
     recebiveisVencendo: recebiveisVencendo.length,
     contratosVencendo: contratosVencendo.length,
     eventosProximos: eventosProximos.length,
