@@ -9,7 +9,8 @@ import { createClient } from "@/lib/supabase/server";
 import { registrar } from "@/lib/auditoria";
 import { nfsioEmitirNota, nfsioConsultarNota, nfsioCancelarNota } from "@/lib/nfsio";
 import { asaasGetOrCreateCustomer, asaasEmitirNFSe, asaasConsultarNFSe, asaasCancelarNFSe, obterChaveAsaas } from "@/lib/asaas";
-import { enviarLembrete } from "@/lib/email";
+import { enviarLembrete, enviarNfse } from "@/lib/email";
+import { danfseDaNota, urlConsultaPublica } from "@/lib/nfse/danfse";
 
 const schemaCreate = z.object({
   cliente_id: z.string().min(1, "Cliente obrigatório"),
@@ -233,19 +234,38 @@ export async function enviarNotaPorEmail(id: string) {
   const empresaId = await obterEmpresaAtiva();
 
   const nota = await prisma.notaFiscal.findFirst({
-    where: { id, empresa_id: empresaId, status: "EMITIDA" },
-    include: { cliente: true },
+    where: { id, empresa_id: empresaId, status: { in: ["EMITIDA", "PAGA"] } },
+    include: { cliente: true, empresa: { select: { nome: true } } },
   });
-  if (!nota) throw new Error("Nota não encontrada ou não emitida");
+  const nacional = nota?.nfse_provider === "nacional" && !!nota.nfse_xml && !!nota.nfse_chave_acesso;
+  if (!nota || (!nacional && nota.status !== "EMITIDA")) throw new Error("Nota não encontrada ou não emitida");
 
   const email = nota.cliente.email;
   if (!email) throw new Error("Cliente não possui e-mail cadastrado");
 
-  await enviarLembrete(
-    email,
-    `NF ${nota.numero ?? nota.id.slice(0, 6)} — ${nota.descricao}`,
-    nota.data_vencimento ?? nota.data_emissao ?? new Date(),
-  );
+  if (nacional) {
+    const danfse = await danfseDaNota(id, empresaId);
+    if (!danfse) throw new Error("XML da NFS-e não disponível");
+    await enviarNfse({
+      para: email,
+      clienteNome: nota.cliente.nome,
+      empresaNome: nota.empresa.nome,
+      numero: danfse.nfse.numero,
+      competencia: danfse.nfse.competencia,
+      valor: Number(nota.valor),
+      descricao: nota.descricao,
+      chaveAcesso: nota.nfse_chave_acesso!,
+      linkConsulta: urlConsultaPublica(nota.nfse_chave_acesso!),
+      pdf: danfse.pdf,
+      xml: nota.nfse_xml!,
+    });
+  } else {
+    await enviarLembrete(
+      email,
+      `NF ${nota.numero ?? nota.id.slice(0, 6)} — ${nota.descricao}`,
+      nota.data_vencimento ?? nota.data_emissao ?? new Date(),
+    );
+  }
 
   await prisma.notaFiscal.update({
     where: { id },

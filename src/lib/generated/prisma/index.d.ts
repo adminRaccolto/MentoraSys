@@ -66875,6 +66875,8 @@ export namespace Prisma {
     dps_numero: number | null
     nfse_xml: string | null
     nfse_rejeicao: string | null
+    nfse_cancelamento_xml: string | null
+    nfse_cancelada_em: Date | null
     nfsio_id: string | null
     asaas_invoice_id: string | null
     nfse_provider: string | null
@@ -66911,6 +66913,8 @@ export namespace Prisma {
     dps_numero: number | null
     nfse_xml: string | null
     nfse_rejeicao: string | null
+    nfse_cancelamento_xml: string | null
+    nfse_cancelada_em: Date | null
     nfsio_id: string | null
     asaas_invoice_id: string | null
     nfse_provider: string | null
@@ -66947,6 +66951,8 @@ export namespace Prisma {
     dps_numero: number
     nfse_xml: number
     nfse_rejeicao: number
+    nfse_cancelamento_xml: number
+    nfse_cancelada_em: number
     nfsio_id: number
     asaas_invoice_id: number
     nfse_provider: number
@@ -66997,6 +67003,8 @@ export namespace Prisma {
     dps_numero?: true
     nfse_xml?: true
     nfse_rejeicao?: true
+    nfse_cancelamento_xml?: true
+    nfse_cancelada_em?: true
     nfsio_id?: true
     asaas_invoice_id?: true
     nfse_provider?: true
@@ -67033,6 +67041,8 @@ export namespace Prisma {
     dps_numero?: true
     nfse_xml?: true
     nfse_rejeicao?: true
+    nfse_cancelamento_xml?: true
+    nfse_cancelada_em?: true
     nfsio_id?: true
     asaas_invoice_id?: true
     nfse_provider?: true
@@ -67069,6 +67079,8 @@ export namespace Prisma {
     dps_numero?: true
     nfse_xml?: true
     nfse_rejeicao?: true
+    nfse_cancelamento_xml?: true
+    nfse_cancelada_em?: true
     nfsio_id?: true
     asaas_invoice_id?: true
     nfse_provider?: true
@@ -67192,6 +67204,8 @@ export namespace Prisma {
     dps_numero: number | null
     nfse_xml: string | null
     nfse_rejeicao: string | null
+    nfse_cancelamento_xml: string | null
+    nfse_cancelada_em: Date | null
     nfsio_id: string | null
     asaas_invoice_id: string | null
     nfse_provider: string | null
@@ -67247,6 +67261,8 @@ export namespace Prisma {
     dps_numero?: boolean
     nfse_xml?: boolean
     nfse_rejeicao?: boolean
+    nfse_cancelamento_xml?: boolean
+    nfse_cancelada_em?: boolean
     nfsio_id?: boolean
     asaas_invoice_id?: boolean
     nfse_provider?: boolean
@@ -67288,6 +67304,8 @@ export namespace Prisma {
     dps_numero?: boolean
     nfse_xml?: boolean
     nfse_rejeicao?: boolean
+    nfse_cancelamento_xml?: boolean
+    nfse_cancelada_em?: boolean
     nfsio_id?: boolean
     asaas_invoice_id?: boolean
     nfse_provider?: boolean
@@ -67329,6 +67347,8 @@ export namespace Prisma {
     dps_numero?: boolean
     nfse_xml?: boolean
     nfse_rejeicao?: boolean
+    nfse_cancelamento_xml?: boolean
+    nfse_cancelada_em?: boolean
     nfsio_id?: boolean
     asaas_invoice_id?: boolean
     nfse_provider?: boolean
@@ -67370,6 +67390,8 @@ export namespace Prisma {
     dps_numero?: boolean
     nfse_xml?: boolean
     nfse_rejeicao?: boolean
+    nfse_cancelamento_xml?: boolean
+    nfse_cancelada_em?: boolean
     nfsio_id?: boolean
     asaas_invoice_id?: boolean
     nfse_provider?: boolean
@@ -67382,7 +67404,7 @@ export namespace Prisma {
     email_enviado_em?: boolean
   }
 
-  export type NotaFiscalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "cliente_id" | "contrato_id" | "criado_por" | "numero" | "competencia" | "valor" | "descricao" | "status" | "data_emissao" | "data_vencimento" | "observacoes" | "criado_em" | "atualizado_em" | "recebivel_id" | "perfil_tributario_id" | "nfse_chave_acesso" | "nfse_ambiente" | "dps_serie" | "dps_numero" | "nfse_xml" | "nfse_rejeicao" | "nfsio_id" | "asaas_invoice_id" | "nfse_provider" | "numero_nfse" | "codigo_servico" | "aliquota_iss" | "pdf_url" | "xml_url" | "email_enviado" | "email_enviado_em", ExtArgs["result"]["notaFiscal"]>
+  export type NotaFiscalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "cliente_id" | "contrato_id" | "criado_por" | "numero" | "competencia" | "valor" | "descricao" | "status" | "data_emissao" | "data_vencimento" | "observacoes" | "criado_em" | "atualizado_em" | "recebivel_id" | "perfil_tributario_id" | "nfse_chave_acesso" | "nfse_ambiente" | "dps_serie" | "dps_numero" | "nfse_xml" | "nfse_rejeicao" | "nfse_cancelamento_xml" | "nfse_cancelada_em" | "nfsio_id" | "asaas_invoice_id" | "nfse_provider" | "numero_nfse" | "codigo_servico" | "aliquota_iss" | "pdf_url" | "xml_url" | "email_enviado" | "email_enviado_em", ExtArgs["result"]["notaFiscal"]>
   export type NotaFiscalInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
@@ -67438,6 +67460,8 @@ export namespace Prisma {
       dps_numero: number | null
       nfse_xml: string | null
       nfse_rejeicao: string | null
+      nfse_cancelamento_xml: string | null
+      nfse_cancelada_em: Date | null
       nfsio_id: string | null
       asaas_invoice_id: string | null
       nfse_provider: string | null
@@ -67899,6 +67923,8 @@ export namespace Prisma {
     readonly dps_numero: FieldRef<"NotaFiscal", 'Int'>
     readonly nfse_xml: FieldRef<"NotaFiscal", 'String'>
     readonly nfse_rejeicao: FieldRef<"NotaFiscal", 'String'>
+    readonly nfse_cancelamento_xml: FieldRef<"NotaFiscal", 'String'>
+    readonly nfse_cancelada_em: FieldRef<"NotaFiscal", 'DateTime'>
     readonly nfsio_id: FieldRef<"NotaFiscal", 'String'>
     readonly asaas_invoice_id: FieldRef<"NotaFiscal", 'String'>
     readonly nfse_provider: FieldRef<"NotaFiscal", 'String'>
@@ -111915,6 +111941,8 @@ export namespace Prisma {
     dps_numero: 'dps_numero',
     nfse_xml: 'nfse_xml',
     nfse_rejeicao: 'nfse_rejeicao',
+    nfse_cancelamento_xml: 'nfse_cancelamento_xml',
+    nfse_cancelada_em: 'nfse_cancelada_em',
     nfsio_id: 'nfsio_id',
     asaas_invoice_id: 'asaas_invoice_id',
     nfse_provider: 'nfse_provider',
@@ -117610,6 +117638,8 @@ export namespace Prisma {
     dps_numero?: IntNullableFilter<"NotaFiscal"> | number | null
     nfse_xml?: StringNullableFilter<"NotaFiscal"> | string | null
     nfse_rejeicao?: StringNullableFilter<"NotaFiscal"> | string | null
+    nfse_cancelamento_xml?: StringNullableFilter<"NotaFiscal"> | string | null
+    nfse_cancelada_em?: DateTimeNullableFilter<"NotaFiscal"> | Date | string | null
     nfsio_id?: StringNullableFilter<"NotaFiscal"> | string | null
     asaas_invoice_id?: StringNullableFilter<"NotaFiscal"> | string | null
     nfse_provider?: StringNullableFilter<"NotaFiscal"> | string | null
@@ -117651,6 +117681,8 @@ export namespace Prisma {
     dps_numero?: SortOrderInput | SortOrder
     nfse_xml?: SortOrderInput | SortOrder
     nfse_rejeicao?: SortOrderInput | SortOrder
+    nfse_cancelamento_xml?: SortOrderInput | SortOrder
+    nfse_cancelada_em?: SortOrderInput | SortOrder
     nfsio_id?: SortOrderInput | SortOrder
     asaas_invoice_id?: SortOrderInput | SortOrder
     nfse_provider?: SortOrderInput | SortOrder
@@ -117695,6 +117727,8 @@ export namespace Prisma {
     dps_numero?: IntNullableFilter<"NotaFiscal"> | number | null
     nfse_xml?: StringNullableFilter<"NotaFiscal"> | string | null
     nfse_rejeicao?: StringNullableFilter<"NotaFiscal"> | string | null
+    nfse_cancelamento_xml?: StringNullableFilter<"NotaFiscal"> | string | null
+    nfse_cancelada_em?: DateTimeNullableFilter<"NotaFiscal"> | Date | string | null
     nfsio_id?: StringNullableFilter<"NotaFiscal"> | string | null
     asaas_invoice_id?: StringNullableFilter<"NotaFiscal"> | string | null
     nfse_provider?: StringNullableFilter<"NotaFiscal"> | string | null
@@ -117736,6 +117770,8 @@ export namespace Prisma {
     dps_numero?: SortOrderInput | SortOrder
     nfse_xml?: SortOrderInput | SortOrder
     nfse_rejeicao?: SortOrderInput | SortOrder
+    nfse_cancelamento_xml?: SortOrderInput | SortOrder
+    nfse_cancelada_em?: SortOrderInput | SortOrder
     nfsio_id?: SortOrderInput | SortOrder
     asaas_invoice_id?: SortOrderInput | SortOrder
     nfse_provider?: SortOrderInput | SortOrder
@@ -117780,6 +117816,8 @@ export namespace Prisma {
     dps_numero?: IntNullableWithAggregatesFilter<"NotaFiscal"> | number | null
     nfse_xml?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
     nfse_rejeicao?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
+    nfse_cancelamento_xml?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
+    nfse_cancelada_em?: DateTimeNullableWithAggregatesFilter<"NotaFiscal"> | Date | string | null
     nfsio_id?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
     asaas_invoice_id?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
     nfse_provider?: StringNullableWithAggregatesFilter<"NotaFiscal"> | string | null
@@ -125965,6 +126003,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -126006,6 +126046,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -126037,6 +126079,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -126078,6 +126122,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -126114,6 +126160,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -126145,6 +126193,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -126181,6 +126231,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -133366,6 +133418,8 @@ export namespace Prisma {
     dps_numero?: SortOrder
     nfse_xml?: SortOrder
     nfse_rejeicao?: SortOrder
+    nfse_cancelamento_xml?: SortOrder
+    nfse_cancelada_em?: SortOrder
     nfsio_id?: SortOrder
     asaas_invoice_id?: SortOrder
     nfse_provider?: SortOrder
@@ -133408,6 +133462,8 @@ export namespace Prisma {
     dps_numero?: SortOrder
     nfse_xml?: SortOrder
     nfse_rejeicao?: SortOrder
+    nfse_cancelamento_xml?: SortOrder
+    nfse_cancelada_em?: SortOrder
     nfsio_id?: SortOrder
     asaas_invoice_id?: SortOrder
     nfse_provider?: SortOrder
@@ -133444,6 +133500,8 @@ export namespace Prisma {
     dps_numero?: SortOrder
     nfse_xml?: SortOrder
     nfse_rejeicao?: SortOrder
+    nfse_cancelamento_xml?: SortOrder
+    nfse_cancelada_em?: SortOrder
     nfsio_id?: SortOrder
     asaas_invoice_id?: SortOrder
     nfse_provider?: SortOrder
@@ -147128,6 +147186,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -147167,6 +147227,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -148925,6 +148987,8 @@ export namespace Prisma {
     dps_numero?: IntNullableFilter<"NotaFiscal"> | number | null
     nfse_xml?: StringNullableFilter<"NotaFiscal"> | string | null
     nfse_rejeicao?: StringNullableFilter<"NotaFiscal"> | string | null
+    nfse_cancelamento_xml?: StringNullableFilter<"NotaFiscal"> | string | null
+    nfse_cancelada_em?: DateTimeNullableFilter<"NotaFiscal"> | Date | string | null
     nfsio_id?: StringNullableFilter<"NotaFiscal"> | string | null
     asaas_invoice_id?: StringNullableFilter<"NotaFiscal"> | string | null
     nfse_provider?: StringNullableFilter<"NotaFiscal"> | string | null
@@ -153374,6 +153438,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -153413,6 +153479,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -158636,6 +158704,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -158675,6 +158745,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -167896,6 +167968,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -167935,6 +168009,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -168580,6 +168656,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -168619,6 +168697,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -172757,6 +172837,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -172796,6 +172878,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -182417,6 +182501,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -184442,6 +184528,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -184481,6 +184569,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -184516,6 +184606,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -186894,6 +186986,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -187671,6 +187765,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -187710,6 +187806,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -187745,6 +187843,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -188705,6 +188805,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -188922,6 +189024,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -188961,6 +189065,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -188996,6 +189102,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -190890,6 +190998,8 @@ export namespace Prisma {
     dps_numero?: number | null
     nfse_xml?: string | null
     nfse_rejeicao?: string | null
+    nfse_cancelamento_xml?: string | null
+    nfse_cancelada_em?: Date | string | null
     nfsio_id?: string | null
     asaas_invoice_id?: string | null
     nfse_provider?: string | null
@@ -190921,6 +191031,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -190960,6 +191072,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null
@@ -190995,6 +191109,8 @@ export namespace Prisma {
     dps_numero?: NullableIntFieldUpdateOperationsInput | number | null
     nfse_xml?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_rejeicao?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelamento_xml?: NullableStringFieldUpdateOperationsInput | string | null
+    nfse_cancelada_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nfsio_id?: NullableStringFieldUpdateOperationsInput | string | null
     asaas_invoice_id?: NullableStringFieldUpdateOperationsInput | string | null
     nfse_provider?: NullableStringFieldUpdateOperationsInput | string | null

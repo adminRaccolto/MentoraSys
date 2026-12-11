@@ -533,3 +533,70 @@ export async function enviarEmailMentoria({ email, nomeMentoria, url, primeiroAc
   });
   if (error) throw new Error("Falha ao entregar e-mail de matrícula");
 }
+
+interface EnviarNfseOpts {
+  para: string;
+  clienteNome: string;
+  empresaNome: string;
+  numero: string | null;
+  competencia: string | null;
+  valor: number;
+  descricao: string;
+  chaveAcesso: string;
+  linkConsulta: string;
+  pdf: Buffer;
+  xml: string;
+}
+
+export async function enviarNfse(opts: EnviarNfseOpts) {
+  const { para, clienteNome, empresaNome, numero, competencia, valor, descricao, chaveAcesso, linkConsulta, pdf, xml } = opts;
+  const fmtBRL = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const identificacao = numero ?? chaveAcesso;
+  const linha = (rotulo: string, valorHtml: string) => `
+    <tr>
+      <td style="padding:8px 16px;color:#64748b;font-size:13px;border-bottom:1px solid #f1f5f9;">${rotulo}</td>
+      <td style="padding:8px 16px;font-size:13px;color:#374151;border-bottom:1px solid #f1f5f9;">${valorHtml}</td>
+    </tr>`;
+
+  await getResend().emails.send({
+    from: FROM,
+    to: para,
+    subject: `Nota Fiscal de Serviço nº ${identificacao} — ${empresaNome}`,
+    attachments: [
+      { filename: `NFSe-${identificacao}.pdf`, content: pdf },
+      { filename: `NFSe-${identificacao}.xml`, content: Buffer.from(xml, "utf8") },
+    ],
+    html: emailWrapper(`
+      <p style="color:#1e293b;font-size:15px;margin:0 0 20px;">Prezado(a) <strong>${esc(clienteNome)}</strong>,</p>
+
+      <p style="color:#475569;font-size:14px;line-height:1.7;margin:0 0 24px;">
+        Segue em anexo a Nota Fiscal de Serviço eletrônica emitida por <strong>${esc(empresaNome)}</strong>,
+        em PDF (DANFSe) e no arquivo XML oficial.
+      </p>
+
+      <table width="100%" cellpadding="0" cellspacing="0"
+        style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin:0 0 24px;">
+        <thead>
+          <tr style="background:#1B4F72;">
+            <th colspan="2" style="padding:12px 16px;text-align:left;color:#ffffff;font-size:13px;font-weight:600;">NFS-e</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${numero ? linha("Número", `<strong>${esc(numero)}</strong>`) : ""}
+          ${competencia ? linha("Competência", competencia.slice(0, 10).split("-").reverse().join("/")) : ""}
+          ${linha("Serviço", esc(descricao))}
+          ${linha("Valor", `<strong style="color:#1B4F72;">${fmtBRL(valor)}</strong>`)}
+          ${linha("Chave de acesso", `<span style="font-family:monospace;font-size:11px;">${chaveAcesso}</span>`)}
+        </tbody>
+      </table>
+
+      <div style="text-align:center;margin:0 0 8px;">
+        <a href="${linkConsulta}"
+          style="display:inline-block;background:#1B4F72;color:#ffffff;text-decoration:none;padding:12px 28px;border-radius:8px;font-size:14px;font-weight:600;">
+          Consultar no Portal Nacional
+        </a>
+      </div>
+    `),
+  });
+}

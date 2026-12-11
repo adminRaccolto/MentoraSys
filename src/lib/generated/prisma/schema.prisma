@@ -1236,24 +1236,26 @@ model NotaFiscal {
   criado_em       DateTime   @default(now())
   atualizado_em   DateTime   @updatedAt
 
-  recebivel_id         String?   @unique
-  perfil_tributario_id String?
-  nfse_chave_acesso    String?
-  nfse_ambiente        String?
-  dps_serie            String?
-  dps_numero           Int?
-  nfse_xml             String?
-  nfse_rejeicao        String?
-  nfsio_id             String?
-  asaas_invoice_id     String?
-  nfse_provider        String? // 'nfsio' | 'asaas'
-  numero_nfse          String?
-  codigo_servico       String?
-  aliquota_iss         Decimal?  @db.Decimal(5, 2)
-  pdf_url              String?
-  xml_url              String?
-  email_enviado        Boolean   @default(false)
-  email_enviado_em     DateTime?
+  recebivel_id          String?   @unique
+  perfil_tributario_id  String?
+  nfse_chave_acesso     String?
+  nfse_ambiente         String?
+  dps_serie             String?
+  dps_numero            Int?
+  nfse_xml              String?
+  nfse_rejeicao         String?
+  nfse_cancelamento_xml String?
+  nfse_cancelada_em     DateTime?
+  nfsio_id              String?
+  asaas_invoice_id      String?
+  nfse_provider         String? // 'nfsio' | 'asaas'
+  numero_nfse           String?
+  codigo_servico        String?
+  aliquota_iss          Decimal?  @db.Decimal(5, 2)
+  pdf_url               String?
+  xml_url               String?
+  email_enviado         Boolean   @default(false)
+  email_enviado_em      DateTime?
 
   empresa           Empresa           @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
   cliente           Cliente           @relation(fields: [cliente_id], references: [id])

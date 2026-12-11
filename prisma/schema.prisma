@@ -1244,6 +1244,8 @@ model NotaFiscal {
   dps_numero        Int?
   nfse_xml          String?
   nfse_rejeicao     String?
+  nfse_cancelamento_xml String?
+  nfse_cancelada_em DateTime?
   nfsio_id         String?
   asaas_invoice_id String?
   nfse_provider    String?   // 'nfsio' | 'asaas'

@@ -59,8 +59,9 @@ import {
   gerarNFdeRecebivel,
 } from "@/actions/faturamento";
 import { refaturarRecebivel } from "@/actions/recebiveis";
-import { xmlNfse } from "@/actions/nfse";
+import { xmlNfse, sincronizarNfse } from "@/actions/nfse";
 import { EmitirNfseDialog, situacaoCertificado, type ConfigNfse } from "./emitir-nfse-dialog";
+import { CancelarNfseDialog } from "./cancelar-nfse-dialog";
 
 interface Nota {
   id: string;
@@ -202,6 +203,7 @@ export default function FaturamentoClient({
   } | null>(null);
   const [modalRefaturarFat, setModalRefaturarFat] = useState<Recebivel | null>(null);
   const [modalNfse, setModalNfse] = useState<Nota | null>(null);
+  const [cancelarNfse, setCancelarNfse] = useState<Nota | null>(null);
   const cert = situacaoCertificado(nfse.certificadoValidade);
 
   const baixarXml = (id: string) => {
@@ -319,6 +321,15 @@ export default function FaturamentoClient({
         toast.success("E-mail enviado com sucesso");
         router.refresh();
       } catch (e: unknown) { toast.error(e instanceof Error ? e.message : "Erro ao enviar e-mail"); }
+    });
+  };
+
+  const handleSincronizarNfse = (id: string) => {
+    startTransition(async () => {
+      const r = await sincronizarNfse(id);
+      if (!r.ok) return void toast.error(r.error);
+      toast.success(r.cancelada ? "A NFS-e consta como cancelada na Sefin Nacional" : "NFS-e atualizada: ativa na Sefin Nacional");
+      router.refresh();
     });
   };
 
@@ -781,12 +792,6 @@ export default function FaturamentoClient({
                             <ArrowDownCircle className="size-3.5 mr-1" />
                             Recebível
                           </Button>
-                          {nota.tem_xml_nfse && (
-                            <Button size="sm" variant="ghost" className="h-7 px-2 text-xs text-primary hover:text-primary"
-                              disabled={isPending} onClick={() => baixarXml(nota.id)} title="Baixar XML da NFS-e">
-                              <FileCode2 className="size-3.5 mr-1" /> XML
-                            </Button>
-                          )}
                           {nota.pdf_url && (
                             <a href={nota.pdf_url} target="_blank" rel="noopener noreferrer">
                               <Button size="sm" variant="ghost" className="h-7 px-2 text-xs text-primary hover:text-primary">
@@ -803,7 +808,7 @@ export default function FaturamentoClient({
                             onClick={() => handleEnviarEmail(nota.id)}
                           >
                             <Mail className="size-3.5 mr-1" />
-                            {nota.email_enviado ? "Reenviare-mail" : "E-mail"}
+                            {nota.email_enviado ? "Reenviar e-mail" : "E-mail"}
                           </Button>
                           {nota.nfsio_id && (
                             <Button
@@ -816,17 +821,54 @@ export default function FaturamentoClient({
                           )}
                         </>
                       )}
+                      {nota.status === "PAGA" && nota.nfse_provider === "nacional" && nota.tem_xml_nfse && (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className={`h-7 px-2 text-xs ${nota.email_enviado ? "text-green-600" : "text-muted-foreground hover:text-foreground"}`}
+                          disabled={isPending}
+                          title={nota.email_enviado ? "E-mail já enviado" : "Enviar NFS-e por e-mail"}
+                          onClick={() => handleEnviarEmail(nota.id)}
+                        >
+                          <Mail className="size-3.5 mr-1" />
+                          {nota.email_enviado ? "Reenviar e-mail" : "E-mail"}
+                        </Button>
+                      )}
+                      {nota.status !== "PENDENTE" && nota.tem_xml_nfse && (
+                        <>
+                          {nota.nfse_provider === "nacional" && (
+                            <a href={`/api/nfse/${nota.id}/danfse`} target="_blank" rel="noopener noreferrer" title="DANFSe em PDF">
+                              <Button size="sm" variant="ghost" className="h-7 px-2 text-xs text-primary hover:text-primary">
+                                <FileDown className="size-3.5 mr-1" /> DANFSe
+                              </Button>
+                            </a>
+                          )}
+                          <Button size="sm" variant="ghost" className="h-7 px-2 text-xs text-primary hover:text-primary"
+                            disabled={isPending} onClick={() => baixarXml(nota.id)} title="Baixar XML da NFS-e">
+                            <FileCode2 className="size-3.5 mr-1" /> XML
+                          </Button>
+                        </>
+                      )}
+                      {nota.status !== "PENDENTE" && nota.nfse_provider === "nacional" && nota.nfse_chave_acesso && (
+                        <Button
+                          size="icon" variant="ghost" className="h-7 w-7 text-muted-foreground hover:text-foreground"
+                          disabled={isPending} title="Consultar situação na Sefin Nacional"
+                          onClick={() => handleSincronizarNfse(nota.id)}
+                        >
+                          <RefreshCw className="size-3.5" />
+                        </Button>
+                      )}
                       {nota.status !== "PAGA" && nota.status !== "CANCELADA" && (
                         <Button
                           size="icon"
                           variant="ghost"
                           className="h-7 w-7 text-muted-foreground hover:text-destructive"
                           disabled={isPending}
+                          title={nota.status === "PENDENTE" ? "Excluir" : nota.nfse_provider === "nacional" ? "Cancelar NFS-e" : "Cancelar"}
                           onClick={() =>
-                            setConfirmarAcao({
-                              tipo: nota.status === "PENDENTE" ? "excluir" : "cancelar",
-                              nota,
-                            })
+                            nota.status === "EMITIDA" && nota.nfse_provider === "nacional" && nota.nfse_chave_acesso
+                              ? setCancelarNfse(nota)
+                              : setConfirmarAcao({ tipo: nota.status === "PENDENTE" ? "excluir" : "cancelar", nota })
                           }
                         >
                           {nota.status === "PENDENTE" ? (
@@ -1111,9 +1153,7 @@ export default function FaturamentoClient({
             {confirmarAcao?.tipo === "excluir" &&
               "A nota será removida permanentemente."}
             {confirmarAcao?.tipo === "cancelar" &&
-              (confirmarAcao.nota.nfse_chave_acesso
-                ? "Isto cancela a nota apenas no MentoraSys. A NFS-e continua válida na Receita até ser cancelada no Emissor Nacional."
-                : "A nota será marcada como cancelada. Esta ação não pode ser desfeita.")}
+              "A nota será marcada como cancelada. Esta ação não pode ser desfeita."}
             {confirmarAcao?.tipo === "baixar" &&
               `Confirmar pagamento de ${confirmarAcao ? fmtMoney(confirmarAcao.nota.valor) : ""}?`}
           </p>
@@ -1133,6 +1173,7 @@ export default function FaturamentoClient({
       </Dialog>
 
       <EmitirNfseDialog nota={modalNfse} config={nfse} onClose={() => setModalNfse(null)} />
+      <CancelarNfseDialog nota={cancelarNfse} onClose={() => setCancelarNfse(null)} />
     </div>
   );
 }

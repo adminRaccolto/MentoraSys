@@ -782,6 +782,8 @@ exports.Prisma.NotaFiscalScalarFieldEnum = {
   dps_numero: 'dps_numero',
   nfse_xml: 'nfse_xml',
   nfse_rejeicao: 'nfse_rejeicao',
+  nfse_cancelamento_xml: 'nfse_cancelamento_xml',
+  nfse_cancelada_em: 'nfse_cancelada_em',
   nfsio_id: 'nfsio_id',
   asaas_invoice_id: 'asaas_invoice_id',
   nfse_provider: 'nfse_provider',

@@ -141,3 +141,35 @@ export async function consultarNfse(ambiente: Ambiente, cred: CredencialMtls, ch
   if (r.status >= 500) throw new FalhaComunicacaoSefin(`Sefin Nacional indisponível (HTTP ${r.status})`);
   return null;
 }
+
+export type ResultadoEvento = { ok: true; eventoXml: string } | { ok: false; erros: ErroSefin[] };
+
+export async function registrarEvento(ambiente: Ambiente, cred: CredencialMtls, chaveAcesso: string, pedidoXml: string): Promise<ResultadoEvento> {
+  const pedidoRegistroEventoXmlGZipB64 = gzipSync(Buffer.from(pedidoXml, "utf8")).toString("base64");
+  const r = await chamar(ambiente, cred, "POST", `/nfse/${chaveAcesso}/eventos`, { pedidoRegistroEventoXmlGZipB64 });
+  const xml = campo(r.corpo, "eventoXmlGZipB64");
+  if (r.status >= 200 && r.status < 300 && typeof xml === "string") return { ok: true, eventoXml: descompactar(xml) };
+  if (r.status >= 500 && !lerErros(r.corpo, "", r.status).some((e) => e.codigo && !e.codigo.startsWith("HTTP"))) {
+    throw new FalhaComunicacaoSefin(`Sefin Nacional indisponível (HTTP ${r.status}). Tente novamente em instantes.`);
+  }
+  return { ok: false, erros: lerErros(r.corpo, r.texto, r.status) };
+}
+
+// XMLs dos eventos já vinculados à NFS-e (ex.: cancelamento feito pelo portal do Emissor Nacional)
+export async function consultarEventos(ambiente: Ambiente, cred: CredencialMtls, chaveAcesso: string): Promise<string[]> {
+  const r = await chamar(ambiente, cred, "GET", `/nfse/${chaveAcesso}/eventos`);
+  if (r.status === 404) return [];
+  if (r.status >= 500) throw new FalhaComunicacaoSefin(`Sefin Nacional indisponível (HTTP ${r.status})`);
+  const lista = Array.isArray(r.corpo) ? r.corpo : (campo(r.corpo, "eventos") ?? campo(r.corpo, "listaEventos"));
+  const itens = Array.isArray(lista) ? lista : lista ? [lista] : r.corpo ? [r.corpo] : [];
+  return itens
+    .map((e) => campo(e, "eventoXmlGZipB64") ?? campo(e, "arquivoXml"))
+    .filter((x): x is string => typeof x === "string")
+    .map((x) => {
+      try {
+        return descompactar(x);
+      } catch {
+        return Buffer.from(x, "base64").toString("utf8");
+      }
+    });
+}
