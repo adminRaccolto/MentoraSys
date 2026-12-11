@@ -32,9 +32,12 @@ export default function EditorProposta({ lead, catalogo, inicial, editando, paco
   const mensalidade = useWatch({ control, name: "mensalidade" });
   const selecionados = useWatch({ control, name: "adicionais" });
   const referencia = catalogo?.pacotes.find(pacote => pacote.id === pacoteId);
-  const vendaveis = catalogo?.add_ons.filter(item => !item.em_breve && !item.incluido_em.includes(pacoteId)) ?? [];
+  const vendaveis = catalogo?.add_ons.filter(item => !item.em_breve && !item.venda_suspensa && !item.incluido_em.includes(pacoteId)) ?? [];
   const indisponiveis = selecionados.filter(item => !vendaveis.some(adicional => adicional.id === item.id));
-  const total = totalMensalProposta(mensalidade || 0, selecionados.map(item => ({ mensalidade: item.mensalidade || 0 })));
+  const total = totalMensalProposta(mensalidade || 0, selecionados.map(item => {
+    const preco = vendaveis.find(adicional => adicional.id === item.id)?.preco_mensal;
+    return { mensalidade: preco === undefined ? item.mensalidade || 0 : preco * (item.quantidade || 1) };
+  }));
 
   function fechar() {
     setAberto(false);
@@ -103,16 +106,25 @@ export default function EditorProposta({ lead, catalogo, inicial, editando, paco
                     <label className="flex items-center gap-2">
                       <input type="checkbox" checked={indice >= 0}
                         onChange={evento => {
-                          if (evento.target.checked) append({ id: item.id, mensalidade: Number.NaN }, { shouldFocus: false });
+                          if (evento.target.checked) append({ id: item.id, mensalidade: item.preco_mensal ?? Number.NaN, quantidade: 1 }, { shouldFocus: false });
                           else remove(indice);
                         }}
                       />
                       {item.nome}
                     </label>
-                    {indice >= 0 && (
+                    {item.preco_mensal === undefined ? indice >= 0 && (
                       <input aria-label={`Mensalidade de ${item.nome} em reais`} placeholder="R$" type="number" inputMode="decimal"
                         step="0.01" min={0} max={1000000} className={campo}
                         {...register(`adicionais.${indice}.mensalidade`, { valueAsNumber: true })} />
+                    ) : (
+                      <div className="grid gap-1 text-sm">
+                        <span>{moedaArato.format(item.preco_mensal)}/{item.por_quantidade ? "usuário/mês" : "mês"}</span>
+                        {indice >= 0 && item.por_quantidade && (
+                          <input aria-label={`Quantidade de ${item.nome.toLowerCase()}`} type="number" inputMode="numeric"
+                            required min={1} max={10000} step={1} className={campo}
+                            {...register(`adicionais.${indice}.quantidade`, { valueAsNumber: true })} />
+                        )}
+                      </div>
                     )}
                   </div>
                 );

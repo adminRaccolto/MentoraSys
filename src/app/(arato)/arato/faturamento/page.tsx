@@ -7,6 +7,8 @@ import { formatarDataArato, moedaArato } from "@/lib/arato/apresentacao";
 import { formatarCompetenciaArato } from "@/lib/arato/faturamento";
 import { hojeCuiaba } from "@/lib/arato/financeiro";
 import { prisma } from "@/lib/prisma";
+import { stripeTesteArato } from "@/lib/arato/stripe-teste";
+import FaturaStripeTeste from "./fatura-stripe-teste";
 import EditorMensalidade from "./editor-mensalidade";
 
 export const metadata: Metadata = { title: "Faturamento" };
@@ -17,6 +19,7 @@ export default async function FaturamentoArato({ searchParams }: {
   searchParams: Promise<{ contrato?: string; competencia?: string }>;
 }) {
   const empresa = await exigirAcessoArato();
+  const stripeDisponivel = Boolean(stripeTesteArato());
   const params = await searchParams;
   const id = z.uuid().safeParse(params.contrato);
   const hoje = hojeCuiaba();
@@ -35,7 +38,7 @@ export default async function FaturamentoArato({ searchParams }: {
     prisma.aratoTituloFinanceiro.findMany({
       where: { empresa_id: empresa.id, contrato_id: { not: null }, competencia: mes },
       orderBy: [{ vencimento: "asc" }, { id: "asc" }],
-      select: { id: true, contrato_id: true, contraparte: true, vencimento: true, valor: true, baixado_em: true, asaas_link: true },
+      select: { id: true, contrato_id: true, contraparte: true, vencimento: true, valor: true, baixado_em: true, asaas_link: true, asaas_pagamento_id: true, stripe_teste: { select: { link: true, status: true } } },
     }),
   ]);
 
@@ -85,6 +88,8 @@ export default async function FaturamentoArato({ searchParams }: {
                     <td className="px-4 py-3">
                       {item.asaas_link?.startsWith("https://") ? (
                         <a href={item.asaas_link} target="_blank" rel="noreferrer" className="underline">Ver cobrança emitida</a>
+                      ) : item.asaas_pagamento_id ? "Cobrança legada" : item.stripe_teste || (stripeDisponivel && !item.baixado_em) ? (
+                        <FaturaStripeTeste tituloId={item.id} fatura={item.stripe_teste} emitir={stripeDisponivel && !item.baixado_em} />
                       ) : "—"}
                     </td>
                   </tr>

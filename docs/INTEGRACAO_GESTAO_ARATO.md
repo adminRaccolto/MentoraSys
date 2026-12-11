@@ -115,3 +115,19 @@ node --env-file=.env.local scripts/homologacao-arato.mjs \
 ```
 
 Use `--site` e `--mentora` para apontar a consulta aos domínios de homologação e `--env-site` para conferir o arquivo de ambiente do site, quando disponível. `ARATO_GESTAO_API_URL` aponta o catálogo, a carteira e a ativação para o Arato do mesmo ambiente. As consultas de estrutura são de leitura. O relatório mostra cada verificação por status e retorna código 1 quando há pendências.
+
+### Planos de contratação e piloto de faturamento
+
+| Plano | Mensalidade | Usuários | Recursos |
+| --- | ---: | --- | --- |
+| Essencial | R$ 1.190,00 | 3 | Módulos operacionais |
+| Gestão 360 | R$ 1.590,00 | 5 | Módulos operacionais e Arato Campo |
+| Performance | R$ 1.890,00 | Ilimitados | Módulos operacionais, Arato Campo e agente de IA no WhatsApp |
+
+Usuários adicionais custam R$ 50 por vaga no Essencial e no Gestão 360. Agentes de IA do catálogo custam R$ 75 por agente. Algodão e Pecuária custam R$ 340 cada por mês. A Pecuária ainda está em desenvolvimento e aparece como **Em breve**. O contrato registra os preços e as quantidades aceitos, que servem de base para cada mensalidade.
+
+O piloto usa **Stripe Invoicing**. Em **Gestão Arato → Faturamento**, emita uma fatura de teste a partir de uma mensalidade em aberto. A fatura em BRL detalha cada item do contrato. O link hospedado é exibido na linha do título. O webhook registra o pagamento ou a falha de teste na mesma linha. O registro de teste fica separado da baixa financeira.
+
+Aplique a seção 482 no banco do Arato antes de liberar os serviços do novo catálogo. O MentoraSys aplica a migração Prisma da fatura de teste antes de subir a nova versão. Configure `ARATO_STRIPE_TEST_KEY`, `ARATO_STRIPE_TEST_WEBHOOK_SECRET` e `ARATO_STRIPE_TEST_EMAIL` no ambiente de homologação. Inscreva o endpoint `/api/webhooks/arato/stripe` nos eventos `invoice.paid` e `invoice.payment_failed`. A conta Stripe de teste e o e-mail de homologação devem ser dedicados ao piloto.
+
+A etapa seguinte é homologar emissão, pagamento, falha e repetição de eventos no sandbox. Assinaturas automáticas do Stripe Billing, conciliação financeira em produção e NFS-e exigem validação própria.

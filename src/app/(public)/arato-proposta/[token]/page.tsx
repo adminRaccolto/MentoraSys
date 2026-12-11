@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { buscarPropostaPublica } from "@/lib/arato/publicacao";
-import { adicionaisPropostaArato } from "@/lib/arato/propostas";
+import { adicionaisPropostaArato, nomeAdicionalContratado } from "@/lib/arato/propostas";
 import { moedaArato } from "@/lib/arato/apresentacao";
 import Aceite from "./formulario";
 
@@ -20,7 +20,7 @@ export default async function PropostaPublica({ params }: { params: Promise<{ to
         <dl className="grid gap-2 rounded-lg bg-[#f4f7f3] p-4">
           <div className="flex justify-between gap-3"><dt>Plano {proposta.pacote_nome}</dt><dd>{moedaArato.format(Number(proposta.mensalidade))}</dd></div>
           {adicionais.data.map(item => (
-            <div key={item.id} className="flex justify-between gap-3"><dt>{item.nome}</dt><dd>{moedaArato.format(item.mensalidade)}</dd></div>
+            <div key={item.id} className="flex justify-between gap-3"><dt>{nomeAdicionalContratado(item)}</dt><dd>{moedaArato.format(item.mensalidade)}</dd></div>
           ))}
           <div className="flex justify-between gap-3 border-t pt-2 font-semibold"><dt>Mensalidade total</dt><dd>{moedaArato.format(Number(proposta.total_mensal))}</dd></div>
         </dl>

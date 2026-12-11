@@ -2043,6 +2043,8 @@ model AratoTituloFinanceiro {
 
   contrato AratoContrato? @relation(fields: [empresa_id, contrato_id], references: [empresa_id, id], onDelete: Restrict)
 
+  stripe_teste AratoFaturaStripeTeste?
+
   @@unique([empresa_id, contrato_id, competencia], map: "arato_mensalidades_empresa_contrato_competencia_key")
   @@index([empresa_id, tipo, vencimento])
   @@map("arato_titulos_financeiros")
@@ -2097,4 +2099,16 @@ model AratoContrato {
   @@index([empresa_id, atualizado_em])
   @@index([empresa_id, conta_arato_id])
   @@map("arato_contratos")
+}
+
+model AratoFaturaStripeTeste {
+  titulo_id     String   @id
+  fatura_id     String?  @unique
+  link          String?
+  status        String?
+  solicitado_em DateTime @default(now())
+
+  titulo AratoTituloFinanceiro @relation(fields: [titulo_id], references: [id], onDelete: Restrict)
+
+  @@map("arato_faturas_stripe_teste")
 }

@@ -418,6 +418,11 @@ export type AratoTituloFinanceiro = $Result.DefaultSelection<Prisma.$AratoTitulo
  * 
  */
 export type AratoContrato = $Result.DefaultSelection<Prisma.$AratoContratoPayload>
+/**
+ * Model AratoFaturaStripeTeste
+ *
+ */
+export type AratoFaturaStripeTeste = $Result.DefaultSelection<Prisma.$AratoFaturaStripeTestePayload>
 
 /**
  * Enums
@@ -1765,6 +1770,16 @@ export class PrismaClient<
     * ```
     */
   get aratoContrato(): Prisma.AratoContratoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.aratoFaturaStripeTeste`: Exposes CRUD operations for the **AratoFaturaStripeTeste** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AratoFaturaStripeTestes
+    * const aratoFaturaStripeTestes = await prisma.aratoFaturaStripeTeste.findMany()
+    * ```
+    */
+  get aratoFaturaStripeTeste(): Prisma.AratoFaturaStripeTesteDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -2279,7 +2294,8 @@ export namespace Prisma {
     AratoProposta: 'AratoProposta',
     AratoImplantacao: 'AratoImplantacao',
     AratoTituloFinanceiro: 'AratoTituloFinanceiro',
-    AratoContrato: 'AratoContrato'
+    AratoContrato: 'AratoContrato',
+    AratoFaturaStripeTeste: 'AratoFaturaStripeTeste'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -2295,7 +2311,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "empresa" | "usuario" | "membroEmpresa" | "perfil" | "permissao" | "perfilPermissao" | "conviteEmpresa" | "conviteCliente" | "cliente" | "contato" | "servico" | "etapaCrm" | "comentarioCrm" | "lead" | "proposta" | "aceiteOtp" | "itemProposta" | "contrato" | "contratoAditivo" | "projeto" | "etapa" | "tarefa" | "tarefaResponsavel" | "comentarioTarefa" | "anexoTarefa" | "atividadeTarefa" | "aprovacaoTarefa" | "itemChecklist" | "etiquetaTarefa" | "tarefaEtiqueta" | "pastaDocumento" | "documento" | "planoDeContas" | "banco" | "contaBancaria" | "transferenciaTesouraria" | "centroCusto" | "recebivel" | "contaPagar" | "fornecedor" | "modeloDocumento" | "evento" | "registroAuditoria" | "notificacao" | "notaFiscal" | "configFiscal" | "perfilTributario" | "boleto" | "diagnostico" | "tokenPortal" | "aplicacaoDiagnostico" | "campanhaDiagnostico" | "diagnosticoParticipante" | "diagnosticoTemplate" | "campanhaCupom" | "assinatura" | "reembolso" | "reembolsoItem" | "mentoria" | "mentoriaAluno" | "mentoriaEncontro" | "mentoriaPost" | "mentoriaPresenca" | "mentoriaTarefa" | "mentoriaArquivo" | "mentoriaPagina" | "mentoriaItem" | "mentoriaMaterial" | "integracaoZoomMentoria" | "portalAlunoAcesso" | "portalAlunoSessao" | "portalAlunoLimite" | "portalAlunoConvite" | "aratoOportunidade" | "aratoDemonstracao" | "aratoVideoAcesso" | "aratoVideoDemonstracao" | "aratoProposta" | "aratoImplantacao" | "aratoTituloFinanceiro" | "aratoContrato"
+      modelProps: "empresa" | "usuario" | "membroEmpresa" | "perfil" | "permissao" | "perfilPermissao" | "conviteEmpresa" | "conviteCliente" | "cliente" | "contato" | "servico" | "etapaCrm" | "comentarioCrm" | "lead" | "proposta" | "aceiteOtp" | "itemProposta" | "contrato" | "contratoAditivo" | "projeto" | "etapa" | "tarefa" | "tarefaResponsavel" | "comentarioTarefa" | "anexoTarefa" | "atividadeTarefa" | "aprovacaoTarefa" | "itemChecklist" | "etiquetaTarefa" | "tarefaEtiqueta" | "pastaDocumento" | "documento" | "planoDeContas" | "banco" | "contaBancaria" | "transferenciaTesouraria" | "centroCusto" | "recebivel" | "contaPagar" | "fornecedor" | "modeloDocumento" | "evento" | "registroAuditoria" | "notificacao" | "notaFiscal" | "configFiscal" | "perfilTributario" | "boleto" | "diagnostico" | "tokenPortal" | "aplicacaoDiagnostico" | "campanhaDiagnostico" | "diagnosticoParticipante" | "diagnosticoTemplate" | "campanhaCupom" | "assinatura" | "reembolso" | "reembolsoItem" | "mentoria" | "mentoriaAluno" | "mentoriaEncontro" | "mentoriaPost" | "mentoriaPresenca" | "mentoriaTarefa" | "mentoriaArquivo" | "mentoriaPagina" | "mentoriaItem" | "mentoriaMaterial" | "integracaoZoomMentoria" | "portalAlunoAcesso" | "portalAlunoSessao" | "portalAlunoLimite" | "portalAlunoConvite" | "aratoOportunidade" | "aratoDemonstracao" | "aratoVideoAcesso" | "aratoVideoDemonstracao" | "aratoProposta" | "aratoImplantacao" | "aratoTituloFinanceiro" | "aratoContrato" | "aratoFaturaStripeTeste"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -8293,6 +8309,80 @@ export namespace Prisma {
           }
         }
       }
+      AratoFaturaStripeTeste: {
+        payload: Prisma.$AratoFaturaStripeTestePayload<ExtArgs>
+        fields: Prisma.AratoFaturaStripeTesteFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AratoFaturaStripeTesteFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoFaturaStripeTestePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AratoFaturaStripeTesteFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoFaturaStripeTestePayload>
+          }
+          findFirst: {
+            args: Prisma.AratoFaturaStripeTesteFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoFaturaStripeTestePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AratoFaturaStripeTesteFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoFaturaStripeTestePayload>
+          }
+          findMany: {
+            args: Prisma.AratoFaturaStripeTesteFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoFaturaStripeTestePayload>[]
+          }
+          create: {
+            args: Prisma.AratoFaturaStripeTesteCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoFaturaStripeTestePayload>
+          }
+          createMany: {
+            args: Prisma.AratoFaturaStripeTesteCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AratoFaturaStripeTesteCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoFaturaStripeTestePayload>[]
+          }
+          delete: {
+            args: Prisma.AratoFaturaStripeTesteDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoFaturaStripeTestePayload>
+          }
+          update: {
+            args: Prisma.AratoFaturaStripeTesteUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoFaturaStripeTestePayload>
+          }
+          deleteMany: {
+            args: Prisma.AratoFaturaStripeTesteDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AratoFaturaStripeTesteUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AratoFaturaStripeTesteUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoFaturaStripeTestePayload>[]
+          }
+          upsert: {
+            args: Prisma.AratoFaturaStripeTesteUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AratoFaturaStripeTestePayload>
+          }
+          aggregate: {
+            args: Prisma.AratoFaturaStripeTesteAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAratoFaturaStripeTeste>
+          }
+          groupBy: {
+            args: Prisma.AratoFaturaStripeTesteGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AratoFaturaStripeTesteGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AratoFaturaStripeTesteCountArgs<ExtArgs>
+            result: $Utils.Optional<AratoFaturaStripeTesteCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -8482,6 +8572,7 @@ export namespace Prisma {
     aratoImplantacao?: AratoImplantacaoOmit
     aratoTituloFinanceiro?: AratoTituloFinanceiroOmit
     aratoContrato?: AratoContratoOmit
+    aratoFaturaStripeTeste?: AratoFaturaStripeTesteOmit
   }
 
   /* Types for Logging */
@@ -108584,6 +108675,7 @@ export namespace Prisma {
     atualizado_em?: boolean
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     contrato?: boolean | AratoTituloFinanceiro$contratoArgs<ExtArgs>
+    stripe_teste?: boolean | AratoTituloFinanceiro$stripe_testeArgs<ExtArgs>
   }, ExtArgs["result"]["aratoTituloFinanceiro"]>
 
   export type AratoTituloFinanceiroSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -108660,6 +108752,7 @@ export namespace Prisma {
   export type AratoTituloFinanceiroInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     contrato?: boolean | AratoTituloFinanceiro$contratoArgs<ExtArgs>
+    stripe_teste?: boolean | AratoTituloFinanceiro$stripe_testeArgs<ExtArgs>
   }
   export type AratoTituloFinanceiroIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
@@ -108675,6 +108768,7 @@ export namespace Prisma {
     objects: {
       empresa: Prisma.$EmpresaPayload<ExtArgs>
       contrato: Prisma.$AratoContratoPayload<ExtArgs> | null
+      stripe_teste: Prisma.$AratoFaturaStripeTestePayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -109092,6 +109186,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     empresa<T extends EmpresaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmpresaDefaultArgs<ExtArgs>>): Prisma__EmpresaClient<$Result.GetResult<Prisma.$EmpresaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     contrato<T extends AratoTituloFinanceiro$contratoArgs<ExtArgs> = {}>(args?: Subset<T, AratoTituloFinanceiro$contratoArgs<ExtArgs>>): Prisma__AratoContratoClient<$Result.GetResult<Prisma.$AratoContratoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    stripe_teste<T extends AratoTituloFinanceiro$stripe_testeArgs<ExtArgs> = {}>(args?: Subset<T, AratoTituloFinanceiro$stripe_testeArgs<ExtArgs>>): Prisma__AratoFaturaStripeTesteClient<$Result.GetResult<Prisma.$AratoFaturaStripeTestePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -109557,6 +109652,25 @@ export namespace Prisma {
      */
     include?: AratoContratoInclude<ExtArgs> | null
     where?: AratoContratoWhereInput
+  }
+
+  /**
+   * AratoTituloFinanceiro.stripe_teste
+   */
+  export type AratoTituloFinanceiro$stripe_testeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoFaturaStripeTeste
+     */
+    select?: AratoFaturaStripeTesteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoFaturaStripeTeste
+     */
+    omit?: AratoFaturaStripeTesteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoFaturaStripeTesteInclude<ExtArgs> | null
+    where?: AratoFaturaStripeTesteWhereInput
   }
 
   /**
@@ -110691,7 +110805,7 @@ export namespace Prisma {
     readonly criado_em: FieldRef<"AratoContrato", 'DateTime'>
     readonly atualizado_em: FieldRef<"AratoContrato", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -110760,31 +110874,31 @@ export namespace Prisma {
     where?: AratoContratoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AratoContratoes to fetch.
      */
     orderBy?: AratoContratoOrderByWithRelationInput | AratoContratoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AratoContratoes.
      */
     cursor?: AratoContratoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AratoContratoes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AratoContratoes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AratoContratoes.
      */
     distinct?: AratoContratoScalarFieldEnum | AratoContratoScalarFieldEnum[]
@@ -110812,31 +110926,31 @@ export namespace Prisma {
     where?: AratoContratoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AratoContratoes to fetch.
      */
     orderBy?: AratoContratoOrderByWithRelationInput | AratoContratoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AratoContratoes.
      */
     cursor?: AratoContratoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AratoContratoes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AratoContratoes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AratoContratoes.
      */
     distinct?: AratoContratoScalarFieldEnum | AratoContratoScalarFieldEnum[]
@@ -110864,31 +110978,31 @@ export namespace Prisma {
     where?: AratoContratoWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AratoContratoes to fetch.
      */
     orderBy?: AratoContratoOrderByWithRelationInput | AratoContratoOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing AratoContratoes.
      */
     cursor?: AratoContratoWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AratoContratoes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AratoContratoes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AratoContratoes.
      */
     distinct?: AratoContratoScalarFieldEnum | AratoContratoScalarFieldEnum[]
@@ -111130,6 +111244,1069 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: AratoContratoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AratoFaturaStripeTeste
+   */
+
+  export type AggregateAratoFaturaStripeTeste = {
+    _count: AratoFaturaStripeTesteCountAggregateOutputType | null
+    _min: AratoFaturaStripeTesteMinAggregateOutputType | null
+    _max: AratoFaturaStripeTesteMaxAggregateOutputType | null
+  }
+
+  export type AratoFaturaStripeTesteMinAggregateOutputType = {
+    titulo_id: string | null
+    fatura_id: string | null
+    link: string | null
+    status: string | null
+    solicitado_em: Date | null
+  }
+
+  export type AratoFaturaStripeTesteMaxAggregateOutputType = {
+    titulo_id: string | null
+    fatura_id: string | null
+    link: string | null
+    status: string | null
+    solicitado_em: Date | null
+  }
+
+  export type AratoFaturaStripeTesteCountAggregateOutputType = {
+    titulo_id: number
+    fatura_id: number
+    link: number
+    status: number
+    solicitado_em: number
+    _all: number
+  }
+
+
+  export type AratoFaturaStripeTesteMinAggregateInputType = {
+    titulo_id?: true
+    fatura_id?: true
+    link?: true
+    status?: true
+    solicitado_em?: true
+  }
+
+  export type AratoFaturaStripeTesteMaxAggregateInputType = {
+    titulo_id?: true
+    fatura_id?: true
+    link?: true
+    status?: true
+    solicitado_em?: true
+  }
+
+  export type AratoFaturaStripeTesteCountAggregateInputType = {
+    titulo_id?: true
+    fatura_id?: true
+    link?: true
+    status?: true
+    solicitado_em?: true
+    _all?: true
+  }
+
+  export type AratoFaturaStripeTesteAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AratoFaturaStripeTeste to aggregate.
+     */
+    where?: AratoFaturaStripeTesteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of AratoFaturaStripeTestes to fetch.
+     */
+    orderBy?: AratoFaturaStripeTesteOrderByWithRelationInput | AratoFaturaStripeTesteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: AratoFaturaStripeTesteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` AratoFaturaStripeTestes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` AratoFaturaStripeTestes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned AratoFaturaStripeTestes
+    **/
+    _count?: true | AratoFaturaStripeTesteCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: AratoFaturaStripeTesteMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: AratoFaturaStripeTesteMaxAggregateInputType
+  }
+
+  export type GetAratoFaturaStripeTesteAggregateType<T extends AratoFaturaStripeTesteAggregateArgs> = {
+        [P in keyof T & keyof AggregateAratoFaturaStripeTeste]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAratoFaturaStripeTeste[P]>
+      : GetScalarType<T[P], AggregateAratoFaturaStripeTeste[P]>
+  }
+
+
+
+
+  export type AratoFaturaStripeTesteGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AratoFaturaStripeTesteWhereInput
+    orderBy?: AratoFaturaStripeTesteOrderByWithAggregationInput | AratoFaturaStripeTesteOrderByWithAggregationInput[]
+    by: AratoFaturaStripeTesteScalarFieldEnum[] | AratoFaturaStripeTesteScalarFieldEnum
+    having?: AratoFaturaStripeTesteScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AratoFaturaStripeTesteCountAggregateInputType | true
+    _min?: AratoFaturaStripeTesteMinAggregateInputType
+    _max?: AratoFaturaStripeTesteMaxAggregateInputType
+  }
+
+  export type AratoFaturaStripeTesteGroupByOutputType = {
+    titulo_id: string
+    fatura_id: string | null
+    link: string | null
+    status: string | null
+    solicitado_em: Date
+    _count: AratoFaturaStripeTesteCountAggregateOutputType | null
+    _min: AratoFaturaStripeTesteMinAggregateOutputType | null
+    _max: AratoFaturaStripeTesteMaxAggregateOutputType | null
+  }
+
+  type GetAratoFaturaStripeTesteGroupByPayload<T extends AratoFaturaStripeTesteGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AratoFaturaStripeTesteGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AratoFaturaStripeTesteGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AratoFaturaStripeTesteGroupByOutputType[P]>
+            : GetScalarType<T[P], AratoFaturaStripeTesteGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AratoFaturaStripeTesteSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    titulo_id?: boolean
+    fatura_id?: boolean
+    link?: boolean
+    status?: boolean
+    solicitado_em?: boolean
+    titulo?: boolean | AratoTituloFinanceiroDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoFaturaStripeTeste"]>
+
+  export type AratoFaturaStripeTesteSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    titulo_id?: boolean
+    fatura_id?: boolean
+    link?: boolean
+    status?: boolean
+    solicitado_em?: boolean
+    titulo?: boolean | AratoTituloFinanceiroDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoFaturaStripeTeste"]>
+
+  export type AratoFaturaStripeTesteSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    titulo_id?: boolean
+    fatura_id?: boolean
+    link?: boolean
+    status?: boolean
+    solicitado_em?: boolean
+    titulo?: boolean | AratoTituloFinanceiroDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aratoFaturaStripeTeste"]>
+
+  export type AratoFaturaStripeTesteSelectScalar = {
+    titulo_id?: boolean
+    fatura_id?: boolean
+    link?: boolean
+    status?: boolean
+    solicitado_em?: boolean
+  }
+
+  export type AratoFaturaStripeTesteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"titulo_id" | "fatura_id" | "link" | "status" | "solicitado_em", ExtArgs["result"]["aratoFaturaStripeTeste"]>
+  export type AratoFaturaStripeTesteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    titulo?: boolean | AratoTituloFinanceiroDefaultArgs<ExtArgs>
+  }
+  export type AratoFaturaStripeTesteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    titulo?: boolean | AratoTituloFinanceiroDefaultArgs<ExtArgs>
+  }
+  export type AratoFaturaStripeTesteIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    titulo?: boolean | AratoTituloFinanceiroDefaultArgs<ExtArgs>
+  }
+
+  export type $AratoFaturaStripeTestePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AratoFaturaStripeTeste"
+    objects: {
+      titulo: Prisma.$AratoTituloFinanceiroPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      titulo_id: string
+      fatura_id: string | null
+      link: string | null
+      status: string | null
+      solicitado_em: Date
+    }, ExtArgs["result"]["aratoFaturaStripeTeste"]>
+    composites: {}
+  }
+
+  type AratoFaturaStripeTesteGetPayload<S extends boolean | null | undefined | AratoFaturaStripeTesteDefaultArgs> = $Result.GetResult<Prisma.$AratoFaturaStripeTestePayload, S>
+
+  type AratoFaturaStripeTesteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AratoFaturaStripeTesteFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AratoFaturaStripeTesteCountAggregateInputType | true
+    }
+
+  export interface AratoFaturaStripeTesteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AratoFaturaStripeTeste'], meta: { name: 'AratoFaturaStripeTeste' } }
+    /**
+     * Find zero or one AratoFaturaStripeTeste that matches the filter.
+     * @param {AratoFaturaStripeTesteFindUniqueArgs} args - Arguments to find a AratoFaturaStripeTeste
+     * @example
+     * // Get one AratoFaturaStripeTeste
+     * const aratoFaturaStripeTeste = await prisma.aratoFaturaStripeTeste.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AratoFaturaStripeTesteFindUniqueArgs>(args: SelectSubset<T, AratoFaturaStripeTesteFindUniqueArgs<ExtArgs>>): Prisma__AratoFaturaStripeTesteClient<$Result.GetResult<Prisma.$AratoFaturaStripeTestePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AratoFaturaStripeTeste that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AratoFaturaStripeTesteFindUniqueOrThrowArgs} args - Arguments to find a AratoFaturaStripeTeste
+     * @example
+     * // Get one AratoFaturaStripeTeste
+     * const aratoFaturaStripeTeste = await prisma.aratoFaturaStripeTeste.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AratoFaturaStripeTesteFindUniqueOrThrowArgs>(args: SelectSubset<T, AratoFaturaStripeTesteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AratoFaturaStripeTesteClient<$Result.GetResult<Prisma.$AratoFaturaStripeTestePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AratoFaturaStripeTeste that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoFaturaStripeTesteFindFirstArgs} args - Arguments to find a AratoFaturaStripeTeste
+     * @example
+     * // Get one AratoFaturaStripeTeste
+     * const aratoFaturaStripeTeste = await prisma.aratoFaturaStripeTeste.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AratoFaturaStripeTesteFindFirstArgs>(args?: SelectSubset<T, AratoFaturaStripeTesteFindFirstArgs<ExtArgs>>): Prisma__AratoFaturaStripeTesteClient<$Result.GetResult<Prisma.$AratoFaturaStripeTestePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AratoFaturaStripeTeste that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoFaturaStripeTesteFindFirstOrThrowArgs} args - Arguments to find a AratoFaturaStripeTeste
+     * @example
+     * // Get one AratoFaturaStripeTeste
+     * const aratoFaturaStripeTeste = await prisma.aratoFaturaStripeTeste.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AratoFaturaStripeTesteFindFirstOrThrowArgs>(args?: SelectSubset<T, AratoFaturaStripeTesteFindFirstOrThrowArgs<ExtArgs>>): Prisma__AratoFaturaStripeTesteClient<$Result.GetResult<Prisma.$AratoFaturaStripeTestePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AratoFaturaStripeTestes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoFaturaStripeTesteFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AratoFaturaStripeTestes
+     * const aratoFaturaStripeTestes = await prisma.aratoFaturaStripeTeste.findMany()
+     *
+     * // Get first 10 AratoFaturaStripeTestes
+     * const aratoFaturaStripeTestes = await prisma.aratoFaturaStripeTeste.findMany({ take: 10 })
+     *
+     * // Only select the `titulo_id`
+     * const aratoFaturaStripeTesteWithTitulo_idOnly = await prisma.aratoFaturaStripeTeste.findMany({ select: { titulo_id: true } })
+     *
+     */
+    findMany<T extends AratoFaturaStripeTesteFindManyArgs>(args?: SelectSubset<T, AratoFaturaStripeTesteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoFaturaStripeTestePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AratoFaturaStripeTeste.
+     * @param {AratoFaturaStripeTesteCreateArgs} args - Arguments to create a AratoFaturaStripeTeste.
+     * @example
+     * // Create one AratoFaturaStripeTeste
+     * const AratoFaturaStripeTeste = await prisma.aratoFaturaStripeTeste.create({
+     *   data: {
+     *     // ... data to create a AratoFaturaStripeTeste
+     *   }
+     * })
+     *
+     */
+    create<T extends AratoFaturaStripeTesteCreateArgs>(args: SelectSubset<T, AratoFaturaStripeTesteCreateArgs<ExtArgs>>): Prisma__AratoFaturaStripeTesteClient<$Result.GetResult<Prisma.$AratoFaturaStripeTestePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AratoFaturaStripeTestes.
+     * @param {AratoFaturaStripeTesteCreateManyArgs} args - Arguments to create many AratoFaturaStripeTestes.
+     * @example
+     * // Create many AratoFaturaStripeTestes
+     * const aratoFaturaStripeTeste = await prisma.aratoFaturaStripeTeste.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends AratoFaturaStripeTesteCreateManyArgs>(args?: SelectSubset<T, AratoFaturaStripeTesteCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AratoFaturaStripeTestes and returns the data saved in the database.
+     * @param {AratoFaturaStripeTesteCreateManyAndReturnArgs} args - Arguments to create many AratoFaturaStripeTestes.
+     * @example
+     * // Create many AratoFaturaStripeTestes
+     * const aratoFaturaStripeTeste = await prisma.aratoFaturaStripeTeste.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many AratoFaturaStripeTestes and only return the `titulo_id`
+     * const aratoFaturaStripeTesteWithTitulo_idOnly = await prisma.aratoFaturaStripeTeste.createManyAndReturn({
+     *   select: { titulo_id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends AratoFaturaStripeTesteCreateManyAndReturnArgs>(args?: SelectSubset<T, AratoFaturaStripeTesteCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoFaturaStripeTestePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AratoFaturaStripeTeste.
+     * @param {AratoFaturaStripeTesteDeleteArgs} args - Arguments to delete one AratoFaturaStripeTeste.
+     * @example
+     * // Delete one AratoFaturaStripeTeste
+     * const AratoFaturaStripeTeste = await prisma.aratoFaturaStripeTeste.delete({
+     *   where: {
+     *     // ... filter to delete one AratoFaturaStripeTeste
+     *   }
+     * })
+     *
+     */
+    delete<T extends AratoFaturaStripeTesteDeleteArgs>(args: SelectSubset<T, AratoFaturaStripeTesteDeleteArgs<ExtArgs>>): Prisma__AratoFaturaStripeTesteClient<$Result.GetResult<Prisma.$AratoFaturaStripeTestePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AratoFaturaStripeTeste.
+     * @param {AratoFaturaStripeTesteUpdateArgs} args - Arguments to update one AratoFaturaStripeTeste.
+     * @example
+     * // Update one AratoFaturaStripeTeste
+     * const aratoFaturaStripeTeste = await prisma.aratoFaturaStripeTeste.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends AratoFaturaStripeTesteUpdateArgs>(args: SelectSubset<T, AratoFaturaStripeTesteUpdateArgs<ExtArgs>>): Prisma__AratoFaturaStripeTesteClient<$Result.GetResult<Prisma.$AratoFaturaStripeTestePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AratoFaturaStripeTestes.
+     * @param {AratoFaturaStripeTesteDeleteManyArgs} args - Arguments to filter AratoFaturaStripeTestes to delete.
+     * @example
+     * // Delete a few AratoFaturaStripeTestes
+     * const { count } = await prisma.aratoFaturaStripeTeste.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends AratoFaturaStripeTesteDeleteManyArgs>(args?: SelectSubset<T, AratoFaturaStripeTesteDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AratoFaturaStripeTestes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoFaturaStripeTesteUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AratoFaturaStripeTestes
+     * const aratoFaturaStripeTeste = await prisma.aratoFaturaStripeTeste.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends AratoFaturaStripeTesteUpdateManyArgs>(args: SelectSubset<T, AratoFaturaStripeTesteUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AratoFaturaStripeTestes and returns the data updated in the database.
+     * @param {AratoFaturaStripeTesteUpdateManyAndReturnArgs} args - Arguments to update many AratoFaturaStripeTestes.
+     * @example
+     * // Update many AratoFaturaStripeTestes
+     * const aratoFaturaStripeTeste = await prisma.aratoFaturaStripeTeste.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more AratoFaturaStripeTestes and only return the `titulo_id`
+     * const aratoFaturaStripeTesteWithTitulo_idOnly = await prisma.aratoFaturaStripeTeste.updateManyAndReturn({
+     *   select: { titulo_id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends AratoFaturaStripeTesteUpdateManyAndReturnArgs>(args: SelectSubset<T, AratoFaturaStripeTesteUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoFaturaStripeTestePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AratoFaturaStripeTeste.
+     * @param {AratoFaturaStripeTesteUpsertArgs} args - Arguments to update or create a AratoFaturaStripeTeste.
+     * @example
+     * // Update or create a AratoFaturaStripeTeste
+     * const aratoFaturaStripeTeste = await prisma.aratoFaturaStripeTeste.upsert({
+     *   create: {
+     *     // ... data to create a AratoFaturaStripeTeste
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AratoFaturaStripeTeste we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AratoFaturaStripeTesteUpsertArgs>(args: SelectSubset<T, AratoFaturaStripeTesteUpsertArgs<ExtArgs>>): Prisma__AratoFaturaStripeTesteClient<$Result.GetResult<Prisma.$AratoFaturaStripeTestePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AratoFaturaStripeTestes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoFaturaStripeTesteCountArgs} args - Arguments to filter AratoFaturaStripeTestes to count.
+     * @example
+     * // Count the number of AratoFaturaStripeTestes
+     * const count = await prisma.aratoFaturaStripeTeste.count({
+     *   where: {
+     *     // ... the filter for the AratoFaturaStripeTestes we want to count
+     *   }
+     * })
+    **/
+    count<T extends AratoFaturaStripeTesteCountArgs>(
+      args?: Subset<T, AratoFaturaStripeTesteCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AratoFaturaStripeTesteCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AratoFaturaStripeTeste.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoFaturaStripeTesteAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AratoFaturaStripeTesteAggregateArgs>(args: Subset<T, AratoFaturaStripeTesteAggregateArgs>): Prisma.PrismaPromise<GetAratoFaturaStripeTesteAggregateType<T>>
+
+    /**
+     * Group by AratoFaturaStripeTeste.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AratoFaturaStripeTesteGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends AratoFaturaStripeTesteGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AratoFaturaStripeTesteGroupByArgs['orderBy'] }
+        : { orderBy?: AratoFaturaStripeTesteGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AratoFaturaStripeTesteGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAratoFaturaStripeTesteGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AratoFaturaStripeTeste model
+   */
+  readonly fields: AratoFaturaStripeTesteFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AratoFaturaStripeTeste.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AratoFaturaStripeTesteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    titulo<T extends AratoTituloFinanceiroDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AratoTituloFinanceiroDefaultArgs<ExtArgs>>): Prisma__AratoTituloFinanceiroClient<$Result.GetResult<Prisma.$AratoTituloFinanceiroPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AratoFaturaStripeTeste model
+   */
+  interface AratoFaturaStripeTesteFieldRefs {
+    readonly titulo_id: FieldRef<"AratoFaturaStripeTeste", 'String'>
+    readonly fatura_id: FieldRef<"AratoFaturaStripeTeste", 'String'>
+    readonly link: FieldRef<"AratoFaturaStripeTeste", 'String'>
+    readonly status: FieldRef<"AratoFaturaStripeTeste", 'String'>
+    readonly solicitado_em: FieldRef<"AratoFaturaStripeTeste", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AratoFaturaStripeTeste findUnique
+   */
+  export type AratoFaturaStripeTesteFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoFaturaStripeTeste
+     */
+    select?: AratoFaturaStripeTesteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoFaturaStripeTeste
+     */
+    omit?: AratoFaturaStripeTesteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoFaturaStripeTesteInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoFaturaStripeTeste to fetch.
+     */
+    where: AratoFaturaStripeTesteWhereUniqueInput
+  }
+
+  /**
+   * AratoFaturaStripeTeste findUniqueOrThrow
+   */
+  export type AratoFaturaStripeTesteFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoFaturaStripeTeste
+     */
+    select?: AratoFaturaStripeTesteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoFaturaStripeTeste
+     */
+    omit?: AratoFaturaStripeTesteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoFaturaStripeTesteInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoFaturaStripeTeste to fetch.
+     */
+    where: AratoFaturaStripeTesteWhereUniqueInput
+  }
+
+  /**
+   * AratoFaturaStripeTeste findFirst
+   */
+  export type AratoFaturaStripeTesteFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoFaturaStripeTeste
+     */
+    select?: AratoFaturaStripeTesteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoFaturaStripeTeste
+     */
+    omit?: AratoFaturaStripeTesteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoFaturaStripeTesteInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoFaturaStripeTeste to fetch.
+     */
+    where?: AratoFaturaStripeTesteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoFaturaStripeTestes to fetch.
+     */
+    orderBy?: AratoFaturaStripeTesteOrderByWithRelationInput | AratoFaturaStripeTesteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AratoFaturaStripeTestes.
+     */
+    cursor?: AratoFaturaStripeTesteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoFaturaStripeTestes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoFaturaStripeTestes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoFaturaStripeTestes.
+     */
+    distinct?: AratoFaturaStripeTesteScalarFieldEnum | AratoFaturaStripeTesteScalarFieldEnum[]
+  }
+
+  /**
+   * AratoFaturaStripeTeste findFirstOrThrow
+   */
+  export type AratoFaturaStripeTesteFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoFaturaStripeTeste
+     */
+    select?: AratoFaturaStripeTesteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoFaturaStripeTeste
+     */
+    omit?: AratoFaturaStripeTesteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoFaturaStripeTesteInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoFaturaStripeTeste to fetch.
+     */
+    where?: AratoFaturaStripeTesteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoFaturaStripeTestes to fetch.
+     */
+    orderBy?: AratoFaturaStripeTesteOrderByWithRelationInput | AratoFaturaStripeTesteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AratoFaturaStripeTestes.
+     */
+    cursor?: AratoFaturaStripeTesteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoFaturaStripeTestes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoFaturaStripeTestes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoFaturaStripeTestes.
+     */
+    distinct?: AratoFaturaStripeTesteScalarFieldEnum | AratoFaturaStripeTesteScalarFieldEnum[]
+  }
+
+  /**
+   * AratoFaturaStripeTeste findMany
+   */
+  export type AratoFaturaStripeTesteFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoFaturaStripeTeste
+     */
+    select?: AratoFaturaStripeTesteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoFaturaStripeTeste
+     */
+    omit?: AratoFaturaStripeTesteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoFaturaStripeTesteInclude<ExtArgs> | null
+    /**
+     * Filter, which AratoFaturaStripeTestes to fetch.
+     */
+    where?: AratoFaturaStripeTesteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AratoFaturaStripeTestes to fetch.
+     */
+    orderBy?: AratoFaturaStripeTesteOrderByWithRelationInput | AratoFaturaStripeTesteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AratoFaturaStripeTestes.
+     */
+    cursor?: AratoFaturaStripeTesteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AratoFaturaStripeTestes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AratoFaturaStripeTestes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AratoFaturaStripeTestes.
+     */
+    distinct?: AratoFaturaStripeTesteScalarFieldEnum | AratoFaturaStripeTesteScalarFieldEnum[]
+  }
+
+  /**
+   * AratoFaturaStripeTeste create
+   */
+  export type AratoFaturaStripeTesteCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoFaturaStripeTeste
+     */
+    select?: AratoFaturaStripeTesteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoFaturaStripeTeste
+     */
+    omit?: AratoFaturaStripeTesteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoFaturaStripeTesteInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AratoFaturaStripeTeste.
+     */
+    data: XOR<AratoFaturaStripeTesteCreateInput, AratoFaturaStripeTesteUncheckedCreateInput>
+  }
+
+  /**
+   * AratoFaturaStripeTeste createMany
+   */
+  export type AratoFaturaStripeTesteCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AratoFaturaStripeTestes.
+     */
+    data: AratoFaturaStripeTesteCreateManyInput | AratoFaturaStripeTesteCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AratoFaturaStripeTeste createManyAndReturn
+   */
+  export type AratoFaturaStripeTesteCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoFaturaStripeTeste
+     */
+    select?: AratoFaturaStripeTesteSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoFaturaStripeTeste
+     */
+    omit?: AratoFaturaStripeTesteOmit<ExtArgs> | null
+    /**
+     * The data used to create many AratoFaturaStripeTestes.
+     */
+    data: AratoFaturaStripeTesteCreateManyInput | AratoFaturaStripeTesteCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoFaturaStripeTesteIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AratoFaturaStripeTeste update
+   */
+  export type AratoFaturaStripeTesteUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoFaturaStripeTeste
+     */
+    select?: AratoFaturaStripeTesteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoFaturaStripeTeste
+     */
+    omit?: AratoFaturaStripeTesteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoFaturaStripeTesteInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AratoFaturaStripeTeste.
+     */
+    data: XOR<AratoFaturaStripeTesteUpdateInput, AratoFaturaStripeTesteUncheckedUpdateInput>
+    /**
+     * Choose, which AratoFaturaStripeTeste to update.
+     */
+    where: AratoFaturaStripeTesteWhereUniqueInput
+  }
+
+  /**
+   * AratoFaturaStripeTeste updateMany
+   */
+  export type AratoFaturaStripeTesteUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AratoFaturaStripeTestes.
+     */
+    data: XOR<AratoFaturaStripeTesteUpdateManyMutationInput, AratoFaturaStripeTesteUncheckedUpdateManyInput>
+    /**
+     * Filter which AratoFaturaStripeTestes to update
+     */
+    where?: AratoFaturaStripeTesteWhereInput
+    /**
+     * Limit how many AratoFaturaStripeTestes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AratoFaturaStripeTeste updateManyAndReturn
+   */
+  export type AratoFaturaStripeTesteUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoFaturaStripeTeste
+     */
+    select?: AratoFaturaStripeTesteSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoFaturaStripeTeste
+     */
+    omit?: AratoFaturaStripeTesteOmit<ExtArgs> | null
+    /**
+     * The data used to update AratoFaturaStripeTestes.
+     */
+    data: XOR<AratoFaturaStripeTesteUpdateManyMutationInput, AratoFaturaStripeTesteUncheckedUpdateManyInput>
+    /**
+     * Filter which AratoFaturaStripeTestes to update
+     */
+    where?: AratoFaturaStripeTesteWhereInput
+    /**
+     * Limit how many AratoFaturaStripeTestes to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoFaturaStripeTesteIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AratoFaturaStripeTeste upsert
+   */
+  export type AratoFaturaStripeTesteUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoFaturaStripeTeste
+     */
+    select?: AratoFaturaStripeTesteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoFaturaStripeTeste
+     */
+    omit?: AratoFaturaStripeTesteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoFaturaStripeTesteInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AratoFaturaStripeTeste to update in case it exists.
+     */
+    where: AratoFaturaStripeTesteWhereUniqueInput
+    /**
+     * In case the AratoFaturaStripeTeste found by the `where` argument doesn't exist, create a new AratoFaturaStripeTeste with this data.
+     */
+    create: XOR<AratoFaturaStripeTesteCreateInput, AratoFaturaStripeTesteUncheckedCreateInput>
+    /**
+     * In case the AratoFaturaStripeTeste was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AratoFaturaStripeTesteUpdateInput, AratoFaturaStripeTesteUncheckedUpdateInput>
+  }
+
+  /**
+   * AratoFaturaStripeTeste delete
+   */
+  export type AratoFaturaStripeTesteDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoFaturaStripeTeste
+     */
+    select?: AratoFaturaStripeTesteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoFaturaStripeTeste
+     */
+    omit?: AratoFaturaStripeTesteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoFaturaStripeTesteInclude<ExtArgs> | null
+    /**
+     * Filter which AratoFaturaStripeTeste to delete.
+     */
+    where: AratoFaturaStripeTesteWhereUniqueInput
+  }
+
+  /**
+   * AratoFaturaStripeTeste deleteMany
+   */
+  export type AratoFaturaStripeTesteDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AratoFaturaStripeTestes to delete
+     */
+    where?: AratoFaturaStripeTesteWhereInput
+    /**
+     * Limit how many AratoFaturaStripeTestes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AratoFaturaStripeTeste without action
+   */
+  export type AratoFaturaStripeTesteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoFaturaStripeTeste
+     */
+    select?: AratoFaturaStripeTesteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoFaturaStripeTeste
+     */
+    omit?: AratoFaturaStripeTesteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoFaturaStripeTesteInclude<ExtArgs> | null
   }
 
 
@@ -112573,6 +113750,17 @@ export namespace Prisma {
   };
 
   export type AratoContratoScalarFieldEnum = (typeof AratoContratoScalarFieldEnum)[keyof typeof AratoContratoScalarFieldEnum]
+
+
+  export const AratoFaturaStripeTesteScalarFieldEnum: {
+    titulo_id: 'titulo_id',
+    fatura_id: 'fatura_id',
+    link: 'link',
+    status: 'status',
+    solicitado_em: 'solicitado_em'
+  };
+
+  export type AratoFaturaStripeTesteScalarFieldEnum = (typeof AratoFaturaStripeTesteScalarFieldEnum)[keyof typeof AratoFaturaStripeTesteScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -120744,6 +121932,7 @@ export namespace Prisma {
     atualizado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
     contrato?: XOR<AratoContratoNullableScalarRelationFilter, AratoContratoWhereInput> | null
+    stripe_teste?: XOR<AratoFaturaStripeTesteNullableScalarRelationFilter, AratoFaturaStripeTesteWhereInput> | null
   }
 
   export type AratoTituloFinanceiroOrderByWithRelationInput = {
@@ -120768,6 +121957,7 @@ export namespace Prisma {
     atualizado_em?: SortOrder
     empresa?: EmpresaOrderByWithRelationInput
     contrato?: AratoContratoOrderByWithRelationInput
+    stripe_teste?: AratoFaturaStripeTesteOrderByWithRelationInput
   }
 
   export type AratoTituloFinanceiroWhereUniqueInput = Prisma.AtLeast<{
@@ -120796,6 +121986,7 @@ export namespace Prisma {
     atualizado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
     contrato?: XOR<AratoContratoNullableScalarRelationFilter, AratoContratoWhereInput> | null
+    stripe_teste?: XOR<AratoFaturaStripeTesteNullableScalarRelationFilter, AratoFaturaStripeTesteWhereInput> | null
   }, "id" | "asaas_pagamento_id" | "repasse_origem_id" | "empresa_id_contrato_id_competencia">
 
   export type AratoTituloFinanceiroOrderByWithAggregationInput = {
@@ -121073,6 +122264,61 @@ export namespace Prisma {
     acesso_bloqueio_cobranca?: BoolWithAggregatesFilter<"AratoContrato"> | boolean
     criado_em?: DateTimeWithAggregatesFilter<"AratoContrato"> | Date | string
     atualizado_em?: DateTimeWithAggregatesFilter<"AratoContrato"> | Date | string
+  }
+
+  export type AratoFaturaStripeTesteWhereInput = {
+    AND?: AratoFaturaStripeTesteWhereInput | AratoFaturaStripeTesteWhereInput[]
+    OR?: AratoFaturaStripeTesteWhereInput[]
+    NOT?: AratoFaturaStripeTesteWhereInput | AratoFaturaStripeTesteWhereInput[]
+    titulo_id?: StringFilter<"AratoFaturaStripeTeste"> | string
+    fatura_id?: StringNullableFilter<"AratoFaturaStripeTeste"> | string | null
+    link?: StringNullableFilter<"AratoFaturaStripeTeste"> | string | null
+    status?: StringNullableFilter<"AratoFaturaStripeTeste"> | string | null
+    solicitado_em?: DateTimeFilter<"AratoFaturaStripeTeste"> | Date | string
+    titulo?: XOR<AratoTituloFinanceiroScalarRelationFilter, AratoTituloFinanceiroWhereInput>
+  }
+
+  export type AratoFaturaStripeTesteOrderByWithRelationInput = {
+    titulo_id?: SortOrder
+    fatura_id?: SortOrderInput | SortOrder
+    link?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    solicitado_em?: SortOrder
+    titulo?: AratoTituloFinanceiroOrderByWithRelationInput
+  }
+
+  export type AratoFaturaStripeTesteWhereUniqueInput = Prisma.AtLeast<{
+    titulo_id?: string
+    fatura_id?: string
+    AND?: AratoFaturaStripeTesteWhereInput | AratoFaturaStripeTesteWhereInput[]
+    OR?: AratoFaturaStripeTesteWhereInput[]
+    NOT?: AratoFaturaStripeTesteWhereInput | AratoFaturaStripeTesteWhereInput[]
+    link?: StringNullableFilter<"AratoFaturaStripeTeste"> | string | null
+    status?: StringNullableFilter<"AratoFaturaStripeTeste"> | string | null
+    solicitado_em?: DateTimeFilter<"AratoFaturaStripeTeste"> | Date | string
+    titulo?: XOR<AratoTituloFinanceiroScalarRelationFilter, AratoTituloFinanceiroWhereInput>
+  }, "titulo_id" | "fatura_id">
+
+  export type AratoFaturaStripeTesteOrderByWithAggregationInput = {
+    titulo_id?: SortOrder
+    fatura_id?: SortOrderInput | SortOrder
+    link?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    solicitado_em?: SortOrder
+    _count?: AratoFaturaStripeTesteCountOrderByAggregateInput
+    _max?: AratoFaturaStripeTesteMaxOrderByAggregateInput
+    _min?: AratoFaturaStripeTesteMinOrderByAggregateInput
+  }
+
+  export type AratoFaturaStripeTesteScalarWhereWithAggregatesInput = {
+    AND?: AratoFaturaStripeTesteScalarWhereWithAggregatesInput | AratoFaturaStripeTesteScalarWhereWithAggregatesInput[]
+    OR?: AratoFaturaStripeTesteScalarWhereWithAggregatesInput[]
+    NOT?: AratoFaturaStripeTesteScalarWhereWithAggregatesInput | AratoFaturaStripeTesteScalarWhereWithAggregatesInput[]
+    titulo_id?: StringWithAggregatesFilter<"AratoFaturaStripeTeste"> | string
+    fatura_id?: StringNullableWithAggregatesFilter<"AratoFaturaStripeTeste"> | string | null
+    link?: StringNullableWithAggregatesFilter<"AratoFaturaStripeTeste"> | string | null
+    status?: StringNullableWithAggregatesFilter<"AratoFaturaStripeTeste"> | string | null
+    solicitado_em?: DateTimeWithAggregatesFilter<"AratoFaturaStripeTeste"> | Date | string
   }
 
   export type EmpresaCreateInput = {
@@ -129421,6 +130667,7 @@ export namespace Prisma {
     atualizado_em?: Date | string
     empresa: EmpresaCreateNestedOneWithoutArato_titulos_financeirosInput
     contrato?: AratoContratoCreateNestedOneWithoutMensalidadesInput
+    stripe_teste?: AratoFaturaStripeTesteCreateNestedOneWithoutTituloInput
   }
 
   export type AratoTituloFinanceiroUncheckedCreateInput = {
@@ -129443,6 +130690,7 @@ export namespace Prisma {
     repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    stripe_teste?: AratoFaturaStripeTesteUncheckedCreateNestedOneWithoutTituloInput
   }
 
   export type AratoTituloFinanceiroUpdateInput = {
@@ -129465,6 +130713,7 @@ export namespace Prisma {
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     empresa?: EmpresaUpdateOneRequiredWithoutArato_titulos_financeirosNestedInput
     contrato?: AratoContratoUpdateOneWithoutMensalidadesNestedInput
+    stripe_teste?: AratoFaturaStripeTesteUpdateOneWithoutTituloNestedInput
   }
 
   export type AratoTituloFinanceiroUncheckedUpdateInput = {
@@ -129487,6 +130736,7 @@ export namespace Prisma {
     repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    stripe_teste?: AratoFaturaStripeTesteUncheckedUpdateOneWithoutTituloNestedInput
   }
 
   export type AratoTituloFinanceiroCreateManyInput = {
@@ -129833,6 +131083,61 @@ export namespace Prisma {
     acesso_bloqueio_cobranca?: BoolFieldUpdateOperationsInput | boolean
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoFaturaStripeTesteCreateInput = {
+    fatura_id?: string | null
+    link?: string | null
+    status?: string | null
+    solicitado_em?: Date | string
+    titulo: AratoTituloFinanceiroCreateNestedOneWithoutStripe_testeInput
+  }
+
+  export type AratoFaturaStripeTesteUncheckedCreateInput = {
+    titulo_id: string
+    fatura_id?: string | null
+    link?: string | null
+    status?: string | null
+    solicitado_em?: Date | string
+  }
+
+  export type AratoFaturaStripeTesteUpdateInput = {
+    fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    solicitado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    titulo?: AratoTituloFinanceiroUpdateOneRequiredWithoutStripe_testeNestedInput
+  }
+
+  export type AratoFaturaStripeTesteUncheckedUpdateInput = {
+    titulo_id?: StringFieldUpdateOperationsInput | string
+    fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    solicitado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoFaturaStripeTesteCreateManyInput = {
+    titulo_id: string
+    fatura_id?: string | null
+    link?: string | null
+    status?: string | null
+    solicitado_em?: Date | string
+  }
+
+  export type AratoFaturaStripeTesteUpdateManyMutationInput = {
+    fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    solicitado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoFaturaStripeTesteUncheckedUpdateManyInput = {
+    titulo_id?: StringFieldUpdateOperationsInput | string
+    fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    solicitado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -135504,6 +136809,11 @@ export namespace Prisma {
     not?: NestedEnumAratoTipoTituloFilter<$PrismaModel> | $Enums.AratoTipoTitulo
   }
 
+  export type AratoFaturaStripeTesteNullableScalarRelationFilter = {
+    is?: AratoFaturaStripeTesteWhereInput | null
+    isNot?: AratoFaturaStripeTesteWhereInput | null
+  }
+
   export type AratoTituloFinanceiroEmpresa_idContrato_idCompetenciaCompoundUniqueInput = {
     empresa_id: string
     contrato_id: string
@@ -135737,6 +137047,35 @@ export namespace Prisma {
   export type AratoContratoSumOrderByAggregateInput = {
     dia_vencimento?: SortOrder
     bpo_percentual?: SortOrder
+  }
+
+  export type AratoTituloFinanceiroScalarRelationFilter = {
+    is?: AratoTituloFinanceiroWhereInput
+    isNot?: AratoTituloFinanceiroWhereInput
+  }
+
+  export type AratoFaturaStripeTesteCountOrderByAggregateInput = {
+    titulo_id?: SortOrder
+    fatura_id?: SortOrder
+    link?: SortOrder
+    status?: SortOrder
+    solicitado_em?: SortOrder
+  }
+
+  export type AratoFaturaStripeTesteMaxOrderByAggregateInput = {
+    titulo_id?: SortOrder
+    fatura_id?: SortOrder
+    link?: SortOrder
+    status?: SortOrder
+    solicitado_em?: SortOrder
+  }
+
+  export type AratoFaturaStripeTesteMinOrderByAggregateInput = {
+    titulo_id?: SortOrder
+    fatura_id?: SortOrder
+    link?: SortOrder
+    status?: SortOrder
+    solicitado_em?: SortOrder
   }
 
   export type MembroEmpresaCreateNestedManyWithoutEmpresaInput = {
@@ -144592,6 +145931,18 @@ export namespace Prisma {
     connect?: AratoContratoWhereUniqueInput
   }
 
+  export type AratoFaturaStripeTesteCreateNestedOneWithoutTituloInput = {
+    create?: XOR<AratoFaturaStripeTesteCreateWithoutTituloInput, AratoFaturaStripeTesteUncheckedCreateWithoutTituloInput>
+    connectOrCreate?: AratoFaturaStripeTesteCreateOrConnectWithoutTituloInput
+    connect?: AratoFaturaStripeTesteWhereUniqueInput
+  }
+
+  export type AratoFaturaStripeTesteUncheckedCreateNestedOneWithoutTituloInput = {
+    create?: XOR<AratoFaturaStripeTesteCreateWithoutTituloInput, AratoFaturaStripeTesteUncheckedCreateWithoutTituloInput>
+    connectOrCreate?: AratoFaturaStripeTesteCreateOrConnectWithoutTituloInput
+    connect?: AratoFaturaStripeTesteWhereUniqueInput
+  }
+
   export type EnumAratoTipoTituloFieldUpdateOperationsInput = {
     set?: $Enums.AratoTipoTitulo
   }
@@ -144612,6 +145963,26 @@ export namespace Prisma {
     delete?: AratoContratoWhereInput | boolean
     connect?: AratoContratoWhereUniqueInput
     update?: XOR<XOR<AratoContratoUpdateToOneWithWhereWithoutMensalidadesInput, AratoContratoUpdateWithoutMensalidadesInput>, AratoContratoUncheckedUpdateWithoutMensalidadesInput>
+  }
+
+  export type AratoFaturaStripeTesteUpdateOneWithoutTituloNestedInput = {
+    create?: XOR<AratoFaturaStripeTesteCreateWithoutTituloInput, AratoFaturaStripeTesteUncheckedCreateWithoutTituloInput>
+    connectOrCreate?: AratoFaturaStripeTesteCreateOrConnectWithoutTituloInput
+    upsert?: AratoFaturaStripeTesteUpsertWithoutTituloInput
+    disconnect?: AratoFaturaStripeTesteWhereInput | boolean
+    delete?: AratoFaturaStripeTesteWhereInput | boolean
+    connect?: AratoFaturaStripeTesteWhereUniqueInput
+    update?: XOR<XOR<AratoFaturaStripeTesteUpdateToOneWithWhereWithoutTituloInput, AratoFaturaStripeTesteUpdateWithoutTituloInput>, AratoFaturaStripeTesteUncheckedUpdateWithoutTituloInput>
+  }
+
+  export type AratoFaturaStripeTesteUncheckedUpdateOneWithoutTituloNestedInput = {
+    create?: XOR<AratoFaturaStripeTesteCreateWithoutTituloInput, AratoFaturaStripeTesteUncheckedCreateWithoutTituloInput>
+    connectOrCreate?: AratoFaturaStripeTesteCreateOrConnectWithoutTituloInput
+    upsert?: AratoFaturaStripeTesteUpsertWithoutTituloInput
+    disconnect?: AratoFaturaStripeTesteWhereInput | boolean
+    delete?: AratoFaturaStripeTesteWhereInput | boolean
+    connect?: AratoFaturaStripeTesteWhereUniqueInput
+    update?: XOR<XOR<AratoFaturaStripeTesteUpdateToOneWithWhereWithoutTituloInput, AratoFaturaStripeTesteUpdateWithoutTituloInput>, AratoFaturaStripeTesteUncheckedUpdateWithoutTituloInput>
   }
 
   export type EmpresaCreateNestedOneWithoutArato_contratosInput = {
@@ -144682,6 +146053,20 @@ export namespace Prisma {
     update?: AratoTituloFinanceiroUpdateWithWhereUniqueWithoutContratoInput | AratoTituloFinanceiroUpdateWithWhereUniqueWithoutContratoInput[]
     updateMany?: AratoTituloFinanceiroUpdateManyWithWhereWithoutContratoInput | AratoTituloFinanceiroUpdateManyWithWhereWithoutContratoInput[]
     deleteMany?: AratoTituloFinanceiroScalarWhereInput | AratoTituloFinanceiroScalarWhereInput[]
+  }
+
+  export type AratoTituloFinanceiroCreateNestedOneWithoutStripe_testeInput = {
+    create?: XOR<AratoTituloFinanceiroCreateWithoutStripe_testeInput, AratoTituloFinanceiroUncheckedCreateWithoutStripe_testeInput>
+    connectOrCreate?: AratoTituloFinanceiroCreateOrConnectWithoutStripe_testeInput
+    connect?: AratoTituloFinanceiroWhereUniqueInput
+  }
+
+  export type AratoTituloFinanceiroUpdateOneRequiredWithoutStripe_testeNestedInput = {
+    create?: XOR<AratoTituloFinanceiroCreateWithoutStripe_testeInput, AratoTituloFinanceiroUncheckedCreateWithoutStripe_testeInput>
+    connectOrCreate?: AratoTituloFinanceiroCreateOrConnectWithoutStripe_testeInput
+    upsert?: AratoTituloFinanceiroUpsertWithoutStripe_testeInput
+    connect?: AratoTituloFinanceiroWhereUniqueInput
+    update?: XOR<XOR<AratoTituloFinanceiroUpdateToOneWithWhereWithoutStripe_testeInput, AratoTituloFinanceiroUpdateWithoutStripe_testeInput>, AratoTituloFinanceiroUncheckedUpdateWithoutStripe_testeInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -146007,6 +147392,7 @@ export namespace Prisma {
     criado_em?: Date | string
     atualizado_em?: Date | string
     contrato?: AratoContratoCreateNestedOneWithoutMensalidadesInput
+    stripe_teste?: AratoFaturaStripeTesteCreateNestedOneWithoutTituloInput
   }
 
   export type AratoTituloFinanceiroUncheckedCreateWithoutEmpresaInput = {
@@ -146028,6 +147414,7 @@ export namespace Prisma {
     repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    stripe_teste?: AratoFaturaStripeTesteUncheckedCreateNestedOneWithoutTituloInput
   }
 
   export type AratoTituloFinanceiroCreateOrConnectWithoutEmpresaInput = {
@@ -181270,6 +182657,25 @@ export namespace Prisma {
     create: XOR<AratoContratoCreateWithoutMensalidadesInput, AratoContratoUncheckedCreateWithoutMensalidadesInput>
   }
 
+  export type AratoFaturaStripeTesteCreateWithoutTituloInput = {
+    fatura_id?: string | null
+    link?: string | null
+    status?: string | null
+    solicitado_em?: Date | string
+  }
+
+  export type AratoFaturaStripeTesteUncheckedCreateWithoutTituloInput = {
+    fatura_id?: string | null
+    link?: string | null
+    status?: string | null
+    solicitado_em?: Date | string
+  }
+
+  export type AratoFaturaStripeTesteCreateOrConnectWithoutTituloInput = {
+    where: AratoFaturaStripeTesteWhereUniqueInput
+    create: XOR<AratoFaturaStripeTesteCreateWithoutTituloInput, AratoFaturaStripeTesteUncheckedCreateWithoutTituloInput>
+  }
+
   export type EmpresaUpsertWithoutArato_titulos_financeirosInput = {
     update: XOR<EmpresaUpdateWithoutArato_titulos_financeirosInput, EmpresaUncheckedUpdateWithoutArato_titulos_financeirosInput>
     create: XOR<EmpresaCreateWithoutArato_titulos_financeirosInput, EmpresaUncheckedCreateWithoutArato_titulos_financeirosInput>
@@ -181488,6 +182894,31 @@ export namespace Prisma {
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AratoFaturaStripeTesteUpsertWithoutTituloInput = {
+    update: XOR<AratoFaturaStripeTesteUpdateWithoutTituloInput, AratoFaturaStripeTesteUncheckedUpdateWithoutTituloInput>
+    create: XOR<AratoFaturaStripeTesteCreateWithoutTituloInput, AratoFaturaStripeTesteUncheckedCreateWithoutTituloInput>
+    where?: AratoFaturaStripeTesteWhereInput
+  }
+
+  export type AratoFaturaStripeTesteUpdateToOneWithWhereWithoutTituloInput = {
+    where?: AratoFaturaStripeTesteWhereInput
+    data: XOR<AratoFaturaStripeTesteUpdateWithoutTituloInput, AratoFaturaStripeTesteUncheckedUpdateWithoutTituloInput>
+  }
+
+  export type AratoFaturaStripeTesteUpdateWithoutTituloInput = {
+    fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    solicitado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AratoFaturaStripeTesteUncheckedUpdateWithoutTituloInput = {
+    fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    solicitado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type EmpresaCreateWithoutArato_contratosInput = {
     id?: string
     nome: string
@@ -181673,6 +183104,7 @@ export namespace Prisma {
     criado_em?: Date | string
     atualizado_em?: Date | string
     empresa: EmpresaCreateNestedOneWithoutArato_titulos_financeirosInput
+    stripe_teste?: AratoFaturaStripeTesteCreateNestedOneWithoutTituloInput
   }
 
   export type AratoTituloFinanceiroUncheckedCreateWithoutContratoInput = {
@@ -181693,6 +183125,7 @@ export namespace Prisma {
     repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    stripe_teste?: AratoFaturaStripeTesteUncheckedCreateNestedOneWithoutTituloInput
   }
 
   export type AratoTituloFinanceiroCreateOrConnectWithoutContratoInput = {
@@ -181897,6 +183330,110 @@ export namespace Prisma {
   export type AratoTituloFinanceiroUpdateManyWithWhereWithoutContratoInput = {
     where: AratoTituloFinanceiroScalarWhereInput
     data: XOR<AratoTituloFinanceiroUpdateManyMutationInput, AratoTituloFinanceiroUncheckedUpdateManyWithoutContratoInput>
+  }
+
+  export type AratoTituloFinanceiroCreateWithoutStripe_testeInput = {
+    id: string
+    tipo: $Enums.AratoTipoTitulo
+    competencia?: string | null
+    descricao: string
+    contraparte: string
+    valor: Decimal | DecimalJsLike | number | string
+    vencimento: Date | string
+    baixado_em?: Date | string | null
+    observacoes?: string | null
+    asaas_pagamento_id?: string | null
+    asaas_link?: string | null
+    asaas_solicitado_em?: Date | string | null
+    aviso_cobranca_em?: Date | string | null
+    asaas_recebimento_confirmado?: boolean
+    repasse_origem_id?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    empresa: EmpresaCreateNestedOneWithoutArato_titulos_financeirosInput
+    contrato?: AratoContratoCreateNestedOneWithoutMensalidadesInput
+  }
+
+  export type AratoTituloFinanceiroUncheckedCreateWithoutStripe_testeInput = {
+    id: string
+    empresa_id: string
+    tipo: $Enums.AratoTipoTitulo
+    contrato_id?: string | null
+    competencia?: string | null
+    descricao: string
+    contraparte: string
+    valor: Decimal | DecimalJsLike | number | string
+    vencimento: Date | string
+    baixado_em?: Date | string | null
+    observacoes?: string | null
+    asaas_pagamento_id?: string | null
+    asaas_link?: string | null
+    asaas_solicitado_em?: Date | string | null
+    aviso_cobranca_em?: Date | string | null
+    asaas_recebimento_confirmado?: boolean
+    repasse_origem_id?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+  }
+
+  export type AratoTituloFinanceiroCreateOrConnectWithoutStripe_testeInput = {
+    where: AratoTituloFinanceiroWhereUniqueInput
+    create: XOR<AratoTituloFinanceiroCreateWithoutStripe_testeInput, AratoTituloFinanceiroUncheckedCreateWithoutStripe_testeInput>
+  }
+
+  export type AratoTituloFinanceiroUpsertWithoutStripe_testeInput = {
+    update: XOR<AratoTituloFinanceiroUpdateWithoutStripe_testeInput, AratoTituloFinanceiroUncheckedUpdateWithoutStripe_testeInput>
+    create: XOR<AratoTituloFinanceiroCreateWithoutStripe_testeInput, AratoTituloFinanceiroUncheckedCreateWithoutStripe_testeInput>
+    where?: AratoTituloFinanceiroWhereInput
+  }
+
+  export type AratoTituloFinanceiroUpdateToOneWithWhereWithoutStripe_testeInput = {
+    where?: AratoTituloFinanceiroWhereInput
+    data: XOR<AratoTituloFinanceiroUpdateWithoutStripe_testeInput, AratoTituloFinanceiroUncheckedUpdateWithoutStripe_testeInput>
+  }
+
+  export type AratoTituloFinanceiroUpdateWithoutStripe_testeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: StringFieldUpdateOperationsInput | string
+    contraparte?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_pagamento_id?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_link?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    aviso_cobranca_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    asaas_recebimento_confirmado?: BoolFieldUpdateOperationsInput | boolean
+    repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    empresa?: EmpresaUpdateOneRequiredWithoutArato_titulos_financeirosNestedInput
+    contrato?: AratoContratoUpdateOneWithoutMensalidadesNestedInput
+  }
+
+  export type AratoTituloFinanceiroUncheckedUpdateWithoutStripe_testeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumAratoTipoTituloFieldUpdateOperationsInput | $Enums.AratoTipoTitulo
+    contrato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    competencia?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: StringFieldUpdateOperationsInput | string
+    contraparte?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vencimento?: DateTimeFieldUpdateOperationsInput | Date | string
+    baixado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_pagamento_id?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_link?: NullableStringFieldUpdateOperationsInput | string | null
+    asaas_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    aviso_cobranca_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    asaas_recebimento_confirmado?: BoolFieldUpdateOperationsInput | boolean
+    repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type MembroEmpresaCreateManyEmpresaInput = {
@@ -183194,6 +184731,7 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     contrato?: AratoContratoUpdateOneWithoutMensalidadesNestedInput
+    stripe_teste?: AratoFaturaStripeTesteUpdateOneWithoutTituloNestedInput
   }
 
   export type AratoTituloFinanceiroUncheckedUpdateWithoutEmpresaInput = {
@@ -183215,6 +184753,7 @@ export namespace Prisma {
     repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    stripe_teste?: AratoFaturaStripeTesteUncheckedUpdateOneWithoutTituloNestedInput
   }
 
   export type AratoTituloFinanceiroUncheckedUpdateManyWithoutEmpresaInput = {
@@ -191835,6 +193374,7 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     empresa?: EmpresaUpdateOneRequiredWithoutArato_titulos_financeirosNestedInput
+    stripe_teste?: AratoFaturaStripeTesteUpdateOneWithoutTituloNestedInput
   }
 
   export type AratoTituloFinanceiroUncheckedUpdateWithoutContratoInput = {
@@ -191855,6 +193395,7 @@ export namespace Prisma {
     repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    stripe_teste?: AratoFaturaStripeTesteUncheckedUpdateOneWithoutTituloNestedInput
   }
 
   export type AratoTituloFinanceiroUncheckedUpdateManyWithoutContratoInput = {

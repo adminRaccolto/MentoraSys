@@ -35,18 +35,28 @@ async function salvarProposta(request: Request, editar: boolean) {
   if (!pacote) return Response.json({ erro: "Escolha um pacote do catálogo." }, { status: 422 });
 
   const vendaveis = new Map(catalogo.dados.add_ons
-    .filter(item => !item.em_breve && !item.incluido_em.includes(pacote.id))
-    .map(item => [item.id, item.nome]));
-  if (proposta.adicionais.some(item => !vendaveis.has(item.id))) {
-    return Response.json({ erro: "Confira os adicionais disponíveis para o pacote." }, { status: 422 });
+    .filter(item => !item.em_breve && !item.venda_suspensa && !item.incluido_em.includes(pacote.id))
+    .map(item => [item.id, item]));
+  const adicionais = [];
+  for (const item of proposta.adicionais) {
+    const referencia = vendaveis.get(item.id);
+    const quantidade = item.quantidade ?? 1;
+    if (!referencia || (!referencia.por_quantidade && quantidade !== 1)) {
+      return Response.json({ erro: "Confira os adicionais disponíveis e suas quantidades." }, { status: 422 });
+    }
+    const valorUnitario = referencia.preco_mensal ?? item.mensalidade;
+    adicionais.push({
+      id: item.id, nome: referencia.nome, quantidade, valor_unitario: valorUnitario,
+      mensalidade: Math.round(valorUnitario * 100) * quantidade / 100,
+    });
   }
 
   const dados = {
     pacote_id: pacote.id,
     pacote_nome: pacote.nome,
     mensalidade: proposta.mensalidade,
-    adicionais: proposta.adicionais.map(item => ({ ...item, nome: vendaveis.get(item.id)! })),
-    total_mensal: totalMensalProposta(proposta.mensalidade, proposta.adicionais),
+    adicionais,
+    total_mensal: totalMensalProposta(proposta.mensalidade, adicionais),
     observacoes: proposta.observacoes || null,
   };
 

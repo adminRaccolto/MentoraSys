@@ -23,6 +23,9 @@ const schemaCatalogo = z.object({
   add_ons: z.array(modulo.extend({
     em_breve: z.boolean(),
     incluido_em: z.array(z.string()),
+    preco_mensal: z.number().nonnegative().optional(),
+    por_quantidade: z.boolean().optional(),
+    venda_suspensa: z.boolean().optional(),
   })),
 });
 
@@ -90,9 +93,9 @@ export type ContaComercialArato = z.output<typeof schemaClientes>["contas"][numb
 
 const schemaAplicacaoPacote = z.object({ ok: z.literal(true), alterado: z.boolean() });
 
-export function aplicarPacoteContratadoArato(contaId: string, pacote: string, adicionais: string[]) {
+export function aplicarPacoteContratadoArato(contaId: string, pacote: string, adicionais: { add_ons: string[]; usuarios_adicionais: number }) {
   return consultarArato(`contas/${encodeURIComponent(contaId)}/pacote-contratado`, schemaAplicacaoPacote, {
-    pacote, add_ons: adicionais,
+    pacote, ...adicionais,
   });
 }
 
@@ -112,7 +115,7 @@ export function provisionarContaArato(dados: {
 
 export function alterarAcessoContratoArato(conta: string, dados: {
   contrato_id: string; acao: "ATIVAR" | "BLOQUEAR" | "REATIVAR";
-  pacote?: string; add_ons?: string[]; pro_bono?: boolean;
+  pacote?: string; add_ons?: string[]; usuarios_adicionais?: number; pro_bono?: boolean;
 }) {
   return consultarArato(`contas/${encodeURIComponent(conta)}/acesso-contrato`, schemaAcesso, dados);
 }

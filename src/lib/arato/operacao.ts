@@ -2,7 +2,7 @@ import "server-only";
 import { buscarDocumentoAuthentique, criarDocumentoAuthentique } from "@/lib/authentique";
 import { alterarAcessoContratoArato, provisionarContaArato } from "@/lib/arato/catalogo";
 import { moedaArato } from "@/lib/arato/apresentacao";
-import { adicionaisPropostaArato } from "@/lib/arato/propostas";
+import { adicionaisPropostaArato, beneficiosContratados, nomeAdicionalContratado } from "@/lib/arato/propostas";
 import { cadastroContratante, emailCliente } from "@/lib/arato/fluxo-cliente";
 import { prisma } from "@/lib/prisma";
 import { avancarFaseCrm } from "@/lib/arato/avancar-crm";
@@ -50,7 +50,7 @@ export async function solicitarAssinaturaArato(empresaId: string, id: string) {
   const pdfHtml = `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><body>
     <h1>Contrato Arato</h1><p>Contratante: ${escape(data.cliente_nome)} — ${escape(data.fazenda_nome)} — ${escape(data.cliente_documento)}</p>
     <p>Pacote: ${escape(contrato.proposta.pacote_nome)} · mensalidade total: ${moedaArato.format(Number(contrato.proposta.total_mensal))}</p>
-    ${adicionais.data.map(item => `<p>${escape(item.nome)} · ${moedaArato.format(item.mensalidade)}</p>`).join("")}
+    ${adicionais.data.map(item => `<p>${escape(nomeAdicionalContratado(item))} · ${moedaArato.format(item.mensalidade)}</p>`).join("")}
     <div style="white-space:pre-wrap">${escape(contrato.minuta)}</div></body></html>`;
 
   const documento = await criarDocumentoAuthentique({
@@ -126,7 +126,7 @@ export async function ativarContratoArato(empresaId: string, id: string, usuario
     if (!travado.count) throw new FalhaOperacaoArato("O vínculo mudou. Reabra o contrato.", 409);
     const alterada = await alterarAcessoContratoArato(contaId, {
       contrato_id: id, acao: "ATIVAR", pacote: contrato.proposta.pacote_id,
-      add_ons: adicionais.data.map(item => item.id), pro_bono: contrato.proposta.total_mensal.eq(0),
+      ...beneficiosContratados(adicionais.data), pro_bono: contrato.proposta.total_mensal.eq(0),
     });
     if (alterada.estado !== "ok") throw new FalhaOperacaoArato("O Arato não confirmou a ativação. Tente novamente.", 503);
     const agora = new Date();

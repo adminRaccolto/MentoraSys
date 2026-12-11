@@ -1305,6 +1305,14 @@ exports.Prisma.AratoContratoScalarFieldEnum = {
   atualizado_em: 'atualizado_em'
 };
 
+exports.Prisma.AratoFaturaStripeTesteScalarFieldEnum = {
+  titulo_id: 'titulo_id',
+  fatura_id: 'fatura_id',
+  link: 'link',
+  status: 'status',
+  solicitado_em: 'solicitado_em'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1616,7 +1624,8 @@ exports.Prisma.ModelName = {
   AratoProposta: 'AratoProposta',
   AratoImplantacao: 'AratoImplantacao',
   AratoTituloFinanceiro: 'AratoTituloFinanceiro',
-  AratoContrato: 'AratoContrato'
+  AratoContrato: 'AratoContrato',
+  AratoFaturaStripeTeste: 'AratoFaturaStripeTeste'
 };
 
 /**

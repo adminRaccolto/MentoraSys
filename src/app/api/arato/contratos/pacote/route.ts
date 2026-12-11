@@ -2,7 +2,7 @@ import { revalidatePath } from "next/cache";
 import { aplicarPacoteContratadoArato } from "@/lib/arato/catalogo";
 import { esquemaAplicarPacoteArato } from "@/lib/arato/contratos";
 import { exigirAcessoArato } from "@/lib/arato/empresa";
-import { adicionaisPropostaArato } from "@/lib/arato/propostas";
+import { adicionaisPropostaArato, beneficiosContratados } from "@/lib/arato/propostas";
 import { lerDadosArato } from "@/lib/arato/requisicao";
 import { prisma } from "@/lib/prisma";
 
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
       if (travado.count !== 1) throw new FalhaAplicacao("O vínculo mudou. Reabra e confira a conta atual.", 409);
 
       const aplicado = await aplicarPacoteContratadoArato(
-        conta_arato_id, contrato.proposta.pacote_id, adicionais.data.map(item => item.id),
+        conta_arato_id, contrato.proposta.pacote_id, beneficiosContratados(adicionais.data),
       );
       if (aplicado.estado === "recusado") throw new FalhaAplicacao("O pacote ou os adicionais do contrato precisam ser revistos no catálogo atual.", 422);
       if (aplicado.estado === "nao_encontrado") throw new FalhaAplicacao("A conta vinculada não está disponível no Arato.", 404);

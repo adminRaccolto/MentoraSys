@@ -102,6 +102,9 @@ export default async function PacotesArato() {
               <li key={item.id} className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 py-3 text-sm">
                 <span className="font-medium">{item.nome}</span>
                 <span className="text-[#435b52]">
+                  {item.preco_mensal !== undefined && (
+                    <span>{moedaArato.format(item.preco_mensal)}/{item.por_quantidade ? "usuário/mês" : "mês"} · </span>
+                  )}
                   {item.em_breve ? "Em breve" : item.incluido_em.length
                     ? `Incluído em ${item.incluido_em.map(id => nomesPacotes.get(id) ?? id).join(", ")}`
                     : "Contratado à parte"}
