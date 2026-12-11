@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { moedaArato } from "@/lib/arato/apresentacao";
 import type { CatalogoArato } from "@/lib/arato/catalogo";
-import { esquemaPropostaArato, totalMensalProposta, type PropostaArato } from "@/lib/arato/propostas";
+import { adicionalVendavelArato, esquemaPropostaArato, totalMensalProposta, type PropostaArato } from "@/lib/arato/propostas";
 
 const campo = "w-full rounded-md border border-[#cedbd1] bg-white px-3 py-2";
 
@@ -32,7 +32,7 @@ export default function EditorProposta({ lead, catalogo, inicial, editando, paco
   const mensalidade = useWatch({ control, name: "mensalidade" });
   const selecionados = useWatch({ control, name: "adicionais" });
   const referencia = catalogo?.pacotes.find(pacote => pacote.id === pacoteId);
-  const vendaveis = catalogo?.add_ons.filter(item => !item.em_breve && !item.venda_suspensa && !item.incluido_em.includes(pacoteId)) ?? [];
+  const vendaveis = catalogo?.add_ons.filter(item => adicionalVendavelArato(item, pacoteId)) ?? [];
   const indisponiveis = selecionados.filter(item => !vendaveis.some(adicional => adicional.id === item.id));
   const total = totalMensalProposta(mensalidade || 0, selecionados.map(item => {
     const preco = vendaveis.find(adicional => adicional.id === item.id)?.preco_mensal;

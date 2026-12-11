@@ -109821,6 +109821,10 @@ export namespace Prisma {
     acesso_confirmado_em: Date | null
     acesso_substituido_em: Date | null
     stripe_cliente_id: string | null
+    stripe_checkout_teste_id: string | null
+    stripe_checkout_teste_em: Date | null
+    stripe_assinatura_teste_id: string | null
+    stripe_assinatura_teste_status: string | null
     cobranca_recorrente: boolean | null
     primeira_competencia: string | null
     dia_vencimento: number | null
@@ -109862,6 +109866,10 @@ export namespace Prisma {
     acesso_confirmado_em: Date | null
     acesso_substituido_em: Date | null
     stripe_cliente_id: string | null
+    stripe_checkout_teste_id: string | null
+    stripe_checkout_teste_em: Date | null
+    stripe_assinatura_teste_id: string | null
+    stripe_assinatura_teste_status: string | null
     cobranca_recorrente: boolean | null
     primeira_competencia: string | null
     dia_vencimento: number | null
@@ -109903,6 +109911,10 @@ export namespace Prisma {
     acesso_confirmado_em: number
     acesso_substituido_em: number
     stripe_cliente_id: number
+    stripe_checkout_teste_id: number
+    stripe_checkout_teste_em: number
+    stripe_assinatura_teste_id: number
+    stripe_assinatura_teste_status: number
     cobranca_recorrente: number
     primeira_competencia: number
     dia_vencimento: number
@@ -109956,6 +109968,10 @@ export namespace Prisma {
     acesso_confirmado_em?: true
     acesso_substituido_em?: true
     stripe_cliente_id?: true
+    stripe_checkout_teste_id?: true
+    stripe_checkout_teste_em?: true
+    stripe_assinatura_teste_id?: true
+    stripe_assinatura_teste_status?: true
     cobranca_recorrente?: true
     primeira_competencia?: true
     dia_vencimento?: true
@@ -109997,6 +110013,10 @@ export namespace Prisma {
     acesso_confirmado_em?: true
     acesso_substituido_em?: true
     stripe_cliente_id?: true
+    stripe_checkout_teste_id?: true
+    stripe_checkout_teste_em?: true
+    stripe_assinatura_teste_id?: true
+    stripe_assinatura_teste_status?: true
     cobranca_recorrente?: true
     primeira_competencia?: true
     dia_vencimento?: true
@@ -110038,6 +110058,10 @@ export namespace Prisma {
     acesso_confirmado_em?: true
     acesso_substituido_em?: true
     stripe_cliente_id?: true
+    stripe_checkout_teste_id?: true
+    stripe_checkout_teste_em?: true
+    stripe_assinatura_teste_id?: true
+    stripe_assinatura_teste_status?: true
     cobranca_recorrente?: true
     primeira_competencia?: true
     dia_vencimento?: true
@@ -110166,6 +110190,10 @@ export namespace Prisma {
     acesso_confirmado_em: Date | null
     acesso_substituido_em: Date | null
     stripe_cliente_id: string | null
+    stripe_checkout_teste_id: string | null
+    stripe_checkout_teste_em: Date | null
+    stripe_assinatura_teste_id: string | null
+    stripe_assinatura_teste_status: string | null
     cobranca_recorrente: boolean
     primeira_competencia: string | null
     dia_vencimento: number | null
@@ -110226,6 +110254,10 @@ export namespace Prisma {
     acesso_confirmado_em?: boolean
     acesso_substituido_em?: boolean
     stripe_cliente_id?: boolean
+    stripe_checkout_teste_id?: boolean
+    stripe_checkout_teste_em?: boolean
+    stripe_assinatura_teste_id?: boolean
+    stripe_assinatura_teste_status?: boolean
     cobranca_recorrente?: boolean
     primeira_competencia?: boolean
     dia_vencimento?: boolean
@@ -110271,6 +110303,10 @@ export namespace Prisma {
     acesso_confirmado_em?: boolean
     acesso_substituido_em?: boolean
     stripe_cliente_id?: boolean
+    stripe_checkout_teste_id?: boolean
+    stripe_checkout_teste_em?: boolean
+    stripe_assinatura_teste_id?: boolean
+    stripe_assinatura_teste_status?: boolean
     cobranca_recorrente?: boolean
     primeira_competencia?: boolean
     dia_vencimento?: boolean
@@ -110314,6 +110350,10 @@ export namespace Prisma {
     acesso_confirmado_em?: boolean
     acesso_substituido_em?: boolean
     stripe_cliente_id?: boolean
+    stripe_checkout_teste_id?: boolean
+    stripe_checkout_teste_em?: boolean
+    stripe_assinatura_teste_id?: boolean
+    stripe_assinatura_teste_status?: boolean
     cobranca_recorrente?: boolean
     primeira_competencia?: boolean
     dia_vencimento?: boolean
@@ -110357,6 +110397,10 @@ export namespace Prisma {
     acesso_confirmado_em?: boolean
     acesso_substituido_em?: boolean
     stripe_cliente_id?: boolean
+    stripe_checkout_teste_id?: boolean
+    stripe_checkout_teste_em?: boolean
+    stripe_assinatura_teste_id?: boolean
+    stripe_assinatura_teste_status?: boolean
     cobranca_recorrente?: boolean
     primeira_competencia?: boolean
     dia_vencimento?: boolean
@@ -110369,7 +110413,7 @@ export namespace Prisma {
     atualizado_em?: boolean
   }
 
-  export type AratoContratoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "proposta_id" | "conta_arato_id" | "conta_vinculada_em" | "conta_vinculada_por" | "pacote_aplicado_em" | "pacote_aplicado_por" | "data_aceite" | "referencia_aceite" | "registrado_por" | "assinado_em" | "referencia_assinatura" | "assinatura_registrada_por" | "minuta" | "cliente_nome" | "cliente_email" | "cliente_documento" | "fazenda_nome" | "assinatura_externa_id" | "assinatura_solicitada_em" | "assinatura_sandbox" | "assinatura_teste_concluida_em" | "arquivo_assinado_url" | "provisionamento_solicitado_em" | "acesso_confirmado_em" | "acesso_substituido_em" | "stripe_cliente_id" | "cobranca_recorrente" | "primeira_competencia" | "dia_vencimento" | "bpo_nome" | "bpo_percentual" | "acesso_automatico" | "acesso_bloqueado_em" | "acesso_bloqueio_cobranca" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoContrato"]>
+  export type AratoContratoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "proposta_id" | "conta_arato_id" | "conta_vinculada_em" | "conta_vinculada_por" | "pacote_aplicado_em" | "pacote_aplicado_por" | "data_aceite" | "referencia_aceite" | "registrado_por" | "assinado_em" | "referencia_assinatura" | "assinatura_registrada_por" | "minuta" | "cliente_nome" | "cliente_email" | "cliente_documento" | "fazenda_nome" | "assinatura_externa_id" | "assinatura_solicitada_em" | "assinatura_sandbox" | "assinatura_teste_concluida_em" | "arquivo_assinado_url" | "provisionamento_solicitado_em" | "acesso_confirmado_em" | "acesso_substituido_em" | "stripe_cliente_id" | "stripe_checkout_teste_id" | "stripe_checkout_teste_em" | "stripe_assinatura_teste_id" | "stripe_assinatura_teste_status" | "cobranca_recorrente" | "primeira_competencia" | "dia_vencimento" | "bpo_nome" | "bpo_percentual" | "acesso_automatico" | "acesso_bloqueado_em" | "acesso_bloqueio_cobranca" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoContrato"]>
   export type AratoContratoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     proposta?: boolean | AratoPropostaDefaultArgs<ExtArgs>
@@ -110421,6 +110465,10 @@ export namespace Prisma {
       acesso_confirmado_em: Date | null
       acesso_substituido_em: Date | null
       stripe_cliente_id: string | null
+      stripe_checkout_teste_id: string | null
+      stripe_checkout_teste_em: Date | null
+      stripe_assinatura_teste_id: string | null
+      stripe_assinatura_teste_status: string | null
       cobranca_recorrente: boolean
       primeira_competencia: string | null
       dia_vencimento: number | null
@@ -110885,6 +110933,10 @@ export namespace Prisma {
     readonly acesso_confirmado_em: FieldRef<"AratoContrato", 'DateTime'>
     readonly acesso_substituido_em: FieldRef<"AratoContrato", 'DateTime'>
     readonly stripe_cliente_id: FieldRef<"AratoContrato", 'String'>
+    readonly stripe_checkout_teste_id: FieldRef<"AratoContrato", 'String'>
+    readonly stripe_checkout_teste_em: FieldRef<"AratoContrato", 'DateTime'>
+    readonly stripe_assinatura_teste_id: FieldRef<"AratoContrato", 'String'>
+    readonly stripe_assinatura_teste_status: FieldRef<"AratoContrato", 'String'>
     readonly cobranca_recorrente: FieldRef<"AratoContrato", 'Boolean'>
     readonly primeira_competencia: FieldRef<"AratoContrato", 'String'>
     readonly dia_vencimento: FieldRef<"AratoContrato", 'Int'>
@@ -113835,6 +113887,10 @@ export namespace Prisma {
     acesso_confirmado_em: 'acesso_confirmado_em',
     acesso_substituido_em: 'acesso_substituido_em',
     stripe_cliente_id: 'stripe_cliente_id',
+    stripe_checkout_teste_id: 'stripe_checkout_teste_id',
+    stripe_checkout_teste_em: 'stripe_checkout_teste_em',
+    stripe_assinatura_teste_id: 'stripe_assinatura_teste_id',
+    stripe_assinatura_teste_status: 'stripe_assinatura_teste_status',
     cobranca_recorrente: 'cobranca_recorrente',
     primeira_competencia: 'primeira_competencia',
     dia_vencimento: 'dia_vencimento',
@@ -122201,6 +122257,10 @@ export namespace Prisma {
     acesso_confirmado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
     acesso_substituido_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
     stripe_cliente_id?: StringNullableFilter<"AratoContrato"> | string | null
+    stripe_checkout_teste_id?: StringNullableFilter<"AratoContrato"> | string | null
+    stripe_checkout_teste_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    stripe_assinatura_teste_id?: StringNullableFilter<"AratoContrato"> | string | null
+    stripe_assinatura_teste_status?: StringNullableFilter<"AratoContrato"> | string | null
     cobranca_recorrente?: BoolFilter<"AratoContrato"> | boolean
     primeira_competencia?: StringNullableFilter<"AratoContrato"> | string | null
     dia_vencimento?: IntNullableFilter<"AratoContrato"> | number | null
@@ -122245,6 +122305,10 @@ export namespace Prisma {
     acesso_confirmado_em?: SortOrderInput | SortOrder
     acesso_substituido_em?: SortOrderInput | SortOrder
     stripe_cliente_id?: SortOrderInput | SortOrder
+    stripe_checkout_teste_id?: SortOrderInput | SortOrder
+    stripe_checkout_teste_em?: SortOrderInput | SortOrder
+    stripe_assinatura_teste_id?: SortOrderInput | SortOrder
+    stripe_assinatura_teste_status?: SortOrderInput | SortOrder
     cobranca_recorrente?: SortOrder
     primeira_competencia?: SortOrderInput | SortOrder
     dia_vencimento?: SortOrderInput | SortOrder
@@ -122263,6 +122327,8 @@ export namespace Prisma {
   export type AratoContratoWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     assinatura_externa_id?: string
+    stripe_checkout_teste_id?: string
+    stripe_assinatura_teste_id?: string
     empresa_id_id?: AratoContratoEmpresa_idIdCompoundUniqueInput
     empresa_id_proposta_id?: AratoContratoEmpresa_idProposta_idCompoundUniqueInput
     AND?: AratoContratoWhereInput | AratoContratoWhereInput[]
@@ -122294,6 +122360,8 @@ export namespace Prisma {
     acesso_confirmado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
     acesso_substituido_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
     stripe_cliente_id?: StringNullableFilter<"AratoContrato"> | string | null
+    stripe_checkout_teste_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    stripe_assinatura_teste_status?: StringNullableFilter<"AratoContrato"> | string | null
     cobranca_recorrente?: BoolFilter<"AratoContrato"> | boolean
     primeira_competencia?: StringNullableFilter<"AratoContrato"> | string | null
     dia_vencimento?: IntNullableFilter<"AratoContrato"> | number | null
@@ -122307,7 +122375,7 @@ export namespace Prisma {
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
     proposta?: XOR<AratoPropostaScalarRelationFilter, AratoPropostaWhereInput>
     mensalidades?: AratoTituloFinanceiroListRelationFilter
-  }, "id" | "assinatura_externa_id" | "empresa_id_id" | "empresa_id_proposta_id">
+  }, "id" | "assinatura_externa_id" | "stripe_checkout_teste_id" | "stripe_assinatura_teste_id" | "empresa_id_id" | "empresa_id_proposta_id">
 
   export type AratoContratoOrderByWithAggregationInput = {
     id?: SortOrder
@@ -122338,6 +122406,10 @@ export namespace Prisma {
     acesso_confirmado_em?: SortOrderInput | SortOrder
     acesso_substituido_em?: SortOrderInput | SortOrder
     stripe_cliente_id?: SortOrderInput | SortOrder
+    stripe_checkout_teste_id?: SortOrderInput | SortOrder
+    stripe_checkout_teste_em?: SortOrderInput | SortOrder
+    stripe_assinatura_teste_id?: SortOrderInput | SortOrder
+    stripe_assinatura_teste_status?: SortOrderInput | SortOrder
     cobranca_recorrente?: SortOrder
     primeira_competencia?: SortOrderInput | SortOrder
     dia_vencimento?: SortOrderInput | SortOrder
@@ -122387,6 +122459,10 @@ export namespace Prisma {
     acesso_confirmado_em?: DateTimeNullableWithAggregatesFilter<"AratoContrato"> | Date | string | null
     acesso_substituido_em?: DateTimeNullableWithAggregatesFilter<"AratoContrato"> | Date | string | null
     stripe_cliente_id?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
+    stripe_checkout_teste_id?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
+    stripe_checkout_teste_em?: DateTimeNullableWithAggregatesFilter<"AratoContrato"> | Date | string | null
+    stripe_assinatura_teste_id?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
+    stripe_assinatura_teste_status?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
     cobranca_recorrente?: BoolWithAggregatesFilter<"AratoContrato"> | boolean
     primeira_competencia?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
     dia_vencimento?: IntNullableWithAggregatesFilter<"AratoContrato"> | number | null
@@ -131005,6 +131081,10 @@ export namespace Prisma {
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
     stripe_cliente_id?: string | null
+    stripe_checkout_teste_id?: string | null
+    stripe_checkout_teste_em?: Date | string | null
+    stripe_assinatura_teste_id?: string | null
+    stripe_assinatura_teste_status?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -131049,6 +131129,10 @@ export namespace Prisma {
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
     stripe_cliente_id?: string | null
+    stripe_checkout_teste_id?: string | null
+    stripe_checkout_teste_em?: Date | string | null
+    stripe_assinatura_teste_id?: string | null
+    stripe_assinatura_teste_status?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -131089,6 +131173,10 @@ export namespace Prisma {
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_assinatura_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_assinatura_teste_status?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -131133,6 +131221,10 @@ export namespace Prisma {
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_assinatura_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_assinatura_teste_status?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -131175,6 +131267,10 @@ export namespace Prisma {
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
     stripe_cliente_id?: string | null
+    stripe_checkout_teste_id?: string | null
+    stripe_checkout_teste_em?: Date | string | null
+    stripe_assinatura_teste_id?: string | null
+    stripe_assinatura_teste_status?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -131214,6 +131310,10 @@ export namespace Prisma {
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_assinatura_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_assinatura_teste_status?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -131255,6 +131355,10 @@ export namespace Prisma {
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_assinatura_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_assinatura_teste_status?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -137148,6 +137252,10 @@ export namespace Prisma {
     acesso_confirmado_em?: SortOrder
     acesso_substituido_em?: SortOrder
     stripe_cliente_id?: SortOrder
+    stripe_checkout_teste_id?: SortOrder
+    stripe_checkout_teste_em?: SortOrder
+    stripe_assinatura_teste_id?: SortOrder
+    stripe_assinatura_teste_status?: SortOrder
     cobranca_recorrente?: SortOrder
     primeira_competencia?: SortOrder
     dia_vencimento?: SortOrder
@@ -137194,6 +137302,10 @@ export namespace Prisma {
     acesso_confirmado_em?: SortOrder
     acesso_substituido_em?: SortOrder
     stripe_cliente_id?: SortOrder
+    stripe_checkout_teste_id?: SortOrder
+    stripe_checkout_teste_em?: SortOrder
+    stripe_assinatura_teste_id?: SortOrder
+    stripe_assinatura_teste_status?: SortOrder
     cobranca_recorrente?: SortOrder
     primeira_competencia?: SortOrder
     dia_vencimento?: SortOrder
@@ -137235,6 +137347,10 @@ export namespace Prisma {
     acesso_confirmado_em?: SortOrder
     acesso_substituido_em?: SortOrder
     stripe_cliente_id?: SortOrder
+    stripe_checkout_teste_id?: SortOrder
+    stripe_checkout_teste_em?: SortOrder
+    stripe_assinatura_teste_id?: SortOrder
+    stripe_assinatura_teste_status?: SortOrder
     cobranca_recorrente?: SortOrder
     primeira_competencia?: SortOrder
     dia_vencimento?: SortOrder
@@ -147669,6 +147785,10 @@ export namespace Prisma {
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
     stripe_cliente_id?: string | null
+    stripe_checkout_teste_id?: string | null
+    stripe_checkout_teste_em?: Date | string | null
+    stripe_assinatura_teste_id?: string | null
+    stripe_assinatura_teste_status?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -147711,6 +147831,10 @@ export namespace Prisma {
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
     stripe_cliente_id?: string | null
+    stripe_checkout_teste_id?: string | null
+    stripe_checkout_teste_em?: Date | string | null
+    stripe_assinatura_teste_id?: string | null
+    stripe_assinatura_teste_status?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -149744,6 +149868,10 @@ export namespace Prisma {
     acesso_confirmado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
     acesso_substituido_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
     stripe_cliente_id?: StringNullableFilter<"AratoContrato"> | string | null
+    stripe_checkout_teste_id?: StringNullableFilter<"AratoContrato"> | string | null
+    stripe_checkout_teste_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    stripe_assinatura_teste_id?: StringNullableFilter<"AratoContrato"> | string | null
+    stripe_assinatura_teste_status?: StringNullableFilter<"AratoContrato"> | string | null
     cobranca_recorrente?: BoolFilter<"AratoContrato"> | boolean
     primeira_competencia?: StringNullableFilter<"AratoContrato"> | string | null
     dia_vencimento?: IntNullableFilter<"AratoContrato"> | number | null
@@ -182108,6 +182236,10 @@ export namespace Prisma {
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
     stripe_cliente_id?: string | null
+    stripe_checkout_teste_id?: string | null
+    stripe_checkout_teste_em?: Date | string | null
+    stripe_assinatura_teste_id?: string | null
+    stripe_assinatura_teste_status?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -182149,6 +182281,10 @@ export namespace Prisma {
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
     stripe_cliente_id?: string | null
+    stripe_checkout_teste_id?: string | null
+    stripe_checkout_teste_em?: Date | string | null
+    stripe_assinatura_teste_id?: string | null
+    stripe_assinatura_teste_status?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -182377,6 +182513,10 @@ export namespace Prisma {
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_assinatura_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_assinatura_teste_status?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -182418,6 +182558,10 @@ export namespace Prisma {
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_assinatura_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_assinatura_teste_status?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -182827,6 +182971,10 @@ export namespace Prisma {
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
     stripe_cliente_id?: string | null
+    stripe_checkout_teste_id?: string | null
+    stripe_checkout_teste_em?: Date | string | null
+    stripe_assinatura_teste_id?: string | null
+    stripe_assinatura_teste_status?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -182870,6 +183018,10 @@ export namespace Prisma {
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
     stripe_cliente_id?: string | null
+    stripe_checkout_teste_id?: string | null
+    stripe_checkout_teste_em?: Date | string | null
+    stripe_assinatura_teste_id?: string | null
+    stripe_assinatura_teste_status?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -183071,6 +183223,10 @@ export namespace Prisma {
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_assinatura_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_assinatura_teste_status?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -183114,6 +183270,10 @@ export namespace Prisma {
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_assinatura_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_assinatura_teste_status?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -183914,6 +184074,10 @@ export namespace Prisma {
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
     stripe_cliente_id?: string | null
+    stripe_checkout_teste_id?: string | null
+    stripe_checkout_teste_em?: Date | string | null
+    stripe_assinatura_teste_id?: string | null
+    stripe_assinatura_teste_status?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -185097,6 +185261,10 @@ export namespace Prisma {
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_assinatura_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_assinatura_teste_status?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -185139,6 +185307,10 @@ export namespace Prisma {
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_assinatura_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_assinatura_teste_status?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -185180,6 +185352,10 @@ export namespace Prisma {
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_checkout_teste_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_assinatura_teste_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_assinatura_teste_status?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null

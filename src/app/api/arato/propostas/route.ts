@@ -2,7 +2,7 @@ import { revalidatePath } from "next/cache";
 import { avancarFaseCrm } from "@/lib/arato/avancar-crm";
 import { exigirAcessoArato } from "@/lib/arato/empresa";
 import { consultarCatalogoArato } from "@/lib/arato/catalogo";
-import { esquemaPropostaArato, totalMensalProposta } from "@/lib/arato/propostas";
+import { adicionalVendavelArato, esquemaPropostaArato, totalMensalProposta } from "@/lib/arato/propostas";
 import { lerDadosArato } from "@/lib/arato/requisicao";
 import { prisma } from "@/lib/prisma";
 
@@ -35,7 +35,7 @@ async function salvarProposta(request: Request, editar: boolean) {
   if (!pacote) return Response.json({ erro: "Escolha um pacote do catálogo." }, { status: 422 });
 
   const vendaveis = new Map(catalogo.dados.add_ons
-    .filter(item => !item.em_breve && !item.venda_suspensa && !item.incluido_em.includes(pacote.id))
+    .filter(item => adicionalVendavelArato(item, pacote.id))
     .map(item => [item.id, item]));
   const adicionais = [];
   for (const item of proposta.adicionais) {

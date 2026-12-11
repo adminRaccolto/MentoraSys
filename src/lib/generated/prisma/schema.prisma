@@ -2058,44 +2058,48 @@ model AratoTituloFinanceiro {
 }
 
 model AratoContrato {
-  id                            String    @id @default(uuid())
-  empresa_id                    String
-  proposta_id                   String
-  conta_arato_id                String?
-  conta_vinculada_em            DateTime?
-  conta_vinculada_por           String?
-  pacote_aplicado_em            DateTime?
-  pacote_aplicado_por           String?
-  data_aceite                   DateTime  @db.Date
-  referencia_aceite             String
-  registrado_por                String
-  assinado_em                   DateTime? @db.Date
-  referencia_assinatura         String?
-  assinatura_registrada_por     String?
-  minuta                        String?
-  cliente_nome                  String?
-  cliente_email                 String?
-  cliente_documento             String?
-  fazenda_nome                  String?
-  assinatura_externa_id         String?   @unique
-  assinatura_solicitada_em      DateTime?
-  assinatura_sandbox            Boolean   @default(true)
-  assinatura_teste_concluida_em DateTime?
-  arquivo_assinado_url          String?
-  provisionamento_solicitado_em DateTime?
-  acesso_confirmado_em          DateTime?
-  acesso_substituido_em         DateTime?
-  stripe_cliente_id             String?
-  cobranca_recorrente           Boolean   @default(false)
-  primeira_competencia          String?
-  dia_vencimento                Int?
-  bpo_nome                      String?
-  bpo_percentual                Decimal?  @db.Decimal(5, 2)
-  acesso_automatico             Boolean   @default(false)
-  acesso_bloqueado_em           DateTime?
-  acesso_bloqueio_cobranca      Boolean   @default(false)
-  criado_em                     DateTime  @default(now())
-  atualizado_em                 DateTime  @updatedAt
+  id                             String    @id @default(uuid())
+  empresa_id                     String
+  proposta_id                    String
+  conta_arato_id                 String?
+  conta_vinculada_em             DateTime?
+  conta_vinculada_por            String?
+  pacote_aplicado_em             DateTime?
+  pacote_aplicado_por            String?
+  data_aceite                    DateTime  @db.Date
+  referencia_aceite              String
+  registrado_por                 String
+  assinado_em                    DateTime? @db.Date
+  referencia_assinatura          String?
+  assinatura_registrada_por      String?
+  minuta                         String?
+  cliente_nome                   String?
+  cliente_email                  String?
+  cliente_documento              String?
+  fazenda_nome                   String?
+  assinatura_externa_id          String?   @unique
+  assinatura_solicitada_em       DateTime?
+  assinatura_sandbox             Boolean   @default(true)
+  assinatura_teste_concluida_em  DateTime?
+  arquivo_assinado_url           String?
+  provisionamento_solicitado_em  DateTime?
+  acesso_confirmado_em           DateTime?
+  acesso_substituido_em          DateTime?
+  stripe_cliente_id              String?
+  stripe_checkout_teste_id       String?   @unique
+  stripe_checkout_teste_em       DateTime?
+  stripe_assinatura_teste_id     String?   @unique
+  stripe_assinatura_teste_status String?
+  cobranca_recorrente            Boolean   @default(false)
+  primeira_competencia           String?
+  dia_vencimento                 Int?
+  bpo_nome                       String?
+  bpo_percentual                 Decimal?  @db.Decimal(5, 2)
+  acesso_automatico              Boolean   @default(false)
+  acesso_bloqueado_em            DateTime?
+  acesso_bloqueio_cobranca       Boolean   @default(false)
+  criado_em                      DateTime  @default(now())
+  atualizado_em                  DateTime  @updatedAt
 
   empresa  Empresa       @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
   proposta AratoProposta @relation(fields: [empresa_id, proposta_id], references: [empresa_id, id], onDelete: Restrict)

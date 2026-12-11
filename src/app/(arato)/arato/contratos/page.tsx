@@ -148,6 +148,7 @@ export default async function ContratosArato({ searchParams }: {
             primeira_competencia: rascunho.primeira_competencia ?? hoje.slice(0, 7), dia_vencimento: rascunho.dia_vencimento ?? 10,
             bpo_nome: rascunho.bpo_nome ?? "", bpo_percentual: Number(rascunho.bpo_percentual ?? 0),
           }}
+          stripeTesteStatus={rascunho.stripe_assinatura_teste_status}
           assinado={Boolean(rascunho.assinado_em)} assinatura={Boolean(rascunho.assinatura_externa_id)}
           testeConcluido={Boolean(rascunho.assinatura_teste_concluida_em)} ativa={Boolean(rascunho.acesso_confirmado_em)}
           bloqueada={Boolean(rascunho.acesso_bloqueado_em)}

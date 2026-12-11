@@ -64,6 +64,9 @@ export default async function PacotesArato() {
                   {item.em_breve ? "Em breve" : item.incluido_em.length
                     ? `Incluído em ${item.incluido_em.map(id => nomesPacotes.get(id) ?? id).join(", ")}`
                     : "Contratado à parte"}
+                  {!!item.vendido_em?.length && !item.em_breve && (
+                    <span> · Adicional em {item.vendido_em.map(id => nomesPacotes.get(id) ?? id).join(", ")}</span>
+                  )}
                 </span>
               </li>
             ))}

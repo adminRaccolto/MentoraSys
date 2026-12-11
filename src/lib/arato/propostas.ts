@@ -37,3 +37,10 @@ export function beneficiosContratados(adicionais: z.infer<typeof adicionaisPropo
 export function nomeAdicionalContratado(item: { nome: string; quantidade?: number }) {
   return item.quantidade !== undefined && item.quantidade > 1 ? `${item.quantidade} × ${item.nome}` : item.nome;
 }
+
+export function adicionalVendavelArato(item: {
+  em_breve: boolean; venda_suspensa?: boolean; incluido_em: string[]; vendido_em?: string[];
+}, pacote: string) {
+  return !item.em_breve && !item.venda_suspensa && !item.incluido_em.includes(pacote)
+    && (!item.vendido_em || item.vendido_em.includes(pacote));
+}

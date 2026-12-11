@@ -12,13 +12,14 @@ type Ajustes = z.input<typeof ajustesContratoArato>;
 type Acao = z.input<typeof acaoOperacionalArato>["acao"];
 const campo = "w-full rounded-md border border-[#cedbd1] bg-white px-3 py-2";
 
-export default function PainelOperacao({ inicial, assinado, assinatura, testeConcluido, ativa, bloqueada, documento, enviadoSemId, atualizarSandbox, substituida }: {
+export default function PainelOperacao({ inicial, assinado, assinatura, testeConcluido, ativa, bloqueada, documento, enviadoSemId, atualizarSandbox, substituida, stripeTesteStatus }: {
   inicial: Ajustes; assinado: boolean; assinatura: boolean; testeConcluido: boolean; ativa: boolean; bloqueada: boolean;
-  documento: string | null; enviadoSemId: boolean; atualizarSandbox: boolean; substituida: boolean;
+  documento: string | null; enviadoSemId: boolean; atualizarSandbox: boolean; substituida: boolean; stripeTesteStatus: string | null;
 }) {
   const router = useRouter();
   const [executando, setExecutando] = useState(false);
   const [mensagem, setMensagem] = useState("");
+  const [checkoutStripe, setCheckoutStripe] = useState<string | null>(null);
   const { register, handleSubmit, setError, clearErrors, reset, formState } = useForm<Ajustes>({ defaultValues: inicial });
   async function enviar(metodo: "PUT" | "POST", dados: object) {
     setExecutando(true); clearErrors("root"); setMensagem("");
@@ -38,6 +39,25 @@ export default function PainelOperacao({ inicial, assinado, assinatura, testeCon
     } finally { setExecutando(false); }
   }
   const acao = (valor: Acao) => void enviar("POST", { id: inicial.id, acao: valor });
+
+  async function testarStripe(checkout: boolean) {
+    setExecutando(true); clearErrors("root"); setMensagem(""); setCheckoutStripe(null);
+    try {
+      const resposta = await fetch("/api/arato/contratos/stripe/catalogo", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contrato_id: inicial.id, checkout }),
+      });
+      const retorno = await resposta.json();
+      if (!resposta.ok || !retorno.ok) {
+        setError("root", { message: retorno.erro ?? "A Stripe não confirmou a consulta." }); return;
+      }
+      if (retorno.url?.startsWith("https://checkout.stripe.com/")) setCheckoutStripe(retorno.url);
+      else if (retorno.concluido) setMensagem("O Checkout deste contrato já foi concluído no sandbox.");
+      else setMensagem("Os preços do sandbox conferem com o contrato assinado.");
+    } catch {
+      setError("root", { message: "Não foi possível consultar o sandbox Stripe." });
+    } finally { setExecutando(false); }
+  }
 
   return (
     <Dialog open onOpenChange={aberto => { if (!aberto && !executando) router.replace("/arato/contratos"); }}>
@@ -80,6 +100,17 @@ export default function PainelOperacao({ inicial, assinado, assinatura, testeCon
           {!substituida && assinado && (!ativa || bloqueada) && <Button type="button" disabled={executando || formState.isDirty} onClick={() => acao("ATIVAR")}>{bloqueada ? "Restabelecer acesso" : "Ativar acesso"}</Button>}
           {!substituida && assinado && ativa && !bloqueada && <Button type="button" variant="outline" disabled={executando || formState.isDirty} onClick={() => acao("BLOQUEAR")}>Bloquear acesso</Button>}
         </div>
+        {assinado && !substituida && (
+          <section className="grid gap-2 border-t pt-3" aria-label="Stripe sandbox">
+            <p className="text-sm font-medium">Stripe em ambiente de teste</p>
+            {stripeTesteStatus && <p className="text-sm">Assinatura de teste · {stripeTesteStatus === "paga" ? "pagamento confirmado" : stripeTesteStatus.replaceAll("_", " ")}</p>}
+            <div className="flex flex-wrap gap-2">
+              <Button type="button" variant="outline" disabled={executando || formState.isDirty} onClick={() => void testarStripe(false)}>Conferir preços</Button>
+              <Button type="button" variant="outline" disabled={executando || formState.isDirty} onClick={() => void testarStripe(true)}>Criar Checkout de teste</Button>
+              {checkoutStripe && <a href={checkoutStripe} target="_blank" rel="noreferrer" className="self-center text-sm underline">Abrir Checkout de teste</a>}
+            </div>
+          </section>
+        )}
         {mensagem && <p role="status">{mensagem}</p>}
         {formState.errors.root?.message && <p className="text-red-700" role="alert">{formState.errors.root.message}</p>}
         <DialogFooter><Button type="button" variant="outline" disabled={executando} onClick={() => router.replace("/arato/contratos")}>Fechar</Button></DialogFooter>

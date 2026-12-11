@@ -124,7 +124,7 @@ Use `--site` e `--mentora` para apontar a consulta aos domínios de homologaçã
 | Gestão 360 | R$ 1.590,00 | 5 | Módulos operacionais e Arato Campo |
 | Performance | R$ 1.890,00 | Ilimitados | Módulos operacionais, Arato Campo e agente de IA no WhatsApp |
 
-Usuários adicionais custam R$ 50 por vaga no Essencial e no Gestão 360. Agentes de IA do catálogo custam R$ 75 por agente. Algodão e Pecuária custam R$ 340 cada por mês. A Pecuária ainda está em desenvolvimento e aparece como **Em breve**. O contrato registra os preços e as quantidades aceitos, que servem de base para cada mensalidade.
+Usuários adicionais custam R$ 50 por vaga no Essencial e no Gestão 360. Agentes de IA adicionais do catálogo custam R$ 50 por agente. O Arato Campo pode ser contratado no Essencial por R$ 360 por mês. Algodão e Pecuária custam R$ 340 cada por mês. A Pecuária ainda está em desenvolvimento e aparece como **Em breve**. O contrato registra os preços e as quantidades aceitos, que servem de base para cada mensalidade.
 
 O piloto usa **Stripe Invoicing**. Em **Gestão Arato → Faturamento**, emita uma fatura de teste a partir de uma mensalidade em aberto. A fatura em BRL detalha cada item do contrato. O link hospedado é exibido na linha do título. O webhook registra o pagamento ou a falha de teste na mesma linha. O registro de teste fica separado da baixa financeira.
 
@@ -152,3 +152,16 @@ Antes da publicação, aplique a migração Prisma da cobrança Stripe e prepare
 2. Configure `ARATO_STRIPE_LIVE_KEY` com uma chave restrita para clientes, faturas, itens de fatura e pagamentos de fatura. Configure `ARATO_STRIPE_LIVE_WEBHOOK_SECRET` com o segredo do endpoint de produção, como variáveis sensíveis.
 3. Configure `/api/webhooks/arato/stripe-cobrancas` para `invoice.sent`, `invoice.payment_succeeded`, `invoice.payment_failed`, `invoice.voided`, `charge.refunded` e `charge.dispute.created`.
 4. Homologue os meios de pagamento e a baixa. Para automatizar o envio, configure `ARATO_STRIPE_PRIMEIRA_COMPETENCIA` em `AAAA-MM`, após conferir cobranças em aberto emitidas por outros meios. Sem esse valor, a emissão fica disponível sob demanda.
+
+### Assinaturas Stripe Billing no sandbox
+
+Em **Gestão Arato → Contratos → Configurar**, abra um contrato assinado e use **Conferir preços** antes de criar o **Checkout de teste**. A conferência compara os itens do contrato com os preços mensais em BRL do sandbox e bloqueia divergências. A assinatura de teste usa o e-mail de homologação e o resultado fica separado do financeiro, do acesso ao Arato e da emissão fiscal.
+
+Configure no ambiente de homologação:
+
+- `ARATO_STRIPE_TEST_KEY` com chave restrita de teste e `ARATO_STRIPE_TEST_EMAIL` com o e-mail da equipe.
+- `ARATO_STRIPE_BILLING_SANDBOX_ACCOUNT` com a conta de sandbox e `ARATO_STRIPE_BILLING_SANDBOX_PRICES` com um objeto JSON que mapeia IDs internos a preços Stripe. Use `essencial`, `gestao`, `performance`, `usuarios_adicionais`, `app_campo` e os IDs dos agentes. Mapeie outros adicionais quando os preços existirem no mesmo sandbox.
+- `ARATO_STRIPE_BILLING_SANDBOX_CARD_CONFIGURATION` com a configuração de métodos de pagamento do cartão no sandbox.
+- `ARATO_STRIPE_BILLING_SANDBOX_WEBHOOK_SECRET` com o segredo específico de `/api/webhooks/arato/stripe-billing-sandbox`. Inscreva o endpoint em `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid` e `invoice.payment_failed`.
+
+Credenciais devem ficar em variáveis sensíveis. A migração Prisma adiciona campos exclusivos de homologação. A virada para Stripe Billing em produção exige uma escolha explícita de cobrança por contrato, de modo que o faturamento anterior pare de enviar faturas para esses contratos. Boleto recorrente, vínculo com o acesso, aditivos, portal do cliente e NFS-e serão tratados no fluxo de produção.

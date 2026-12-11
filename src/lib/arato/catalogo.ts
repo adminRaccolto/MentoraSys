@@ -29,6 +29,7 @@ const schemaCatalogo = z.object({
     preco_mensal: z.number().nonnegative().optional(),
     por_quantidade: z.boolean().optional(),
     venda_suspensa: z.boolean().optional(),
+    vendido_em: z.array(z.string()).optional(),
   })),
 });
 
