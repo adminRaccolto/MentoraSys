@@ -131,3 +131,11 @@ O piloto usa **Stripe Invoicing**. Em **Gestão Arato → Faturamento**, emita u
 Aplique a seção 482 no banco do Arato antes de liberar os serviços do novo catálogo. O MentoraSys aplica a migração Prisma da fatura de teste antes de subir a nova versão. Configure `ARATO_STRIPE_TEST_KEY`, `ARATO_STRIPE_TEST_WEBHOOK_SECRET` e `ARATO_STRIPE_TEST_EMAIL` no ambiente de homologação. Inscreva o endpoint `/api/webhooks/arato/stripe` nos eventos `invoice.paid` e `invoice.payment_failed`. A conta Stripe de teste e o e-mail de homologação devem ser dedicados ao piloto.
 
 A etapa seguinte é homologar emissão, pagamento, falha e repetição de eventos no sandbox. Assinaturas automáticas do Stripe Billing, conciliação financeira em produção e NFS-e exigem validação própria.
+
+### Edição dos pacotes e dos agentes de IA
+
+Em **Gestão Arato → Pacotes**, marque os módulos e os agentes de IA de cada plano e confirme a edição. O Arato aplica as regras às contas atuais e futuras daquele pacote. Os adicionais adquiridos em contrato e os ajustes específicos por conta têm prioridade. O preço da proposta e do contrato continua sendo tratado pelo fluxo comercial.
+
+Em **Gestão Arato → Clientes → Agentes de IA**, consulte o estado e altere o acesso de um cliente. O horário da última mudança individual é exibido na própria linha. A alteração de acesso é independente dos valores da proposta, do contrato e da cobrança.
+
+Aplique a seção 483 no banco do Arato antes de publicar os serviços e as interfaces que usam a composição editável. O Gestão Arato envia as alterações pela API autenticada, e o Arato persiste a nova composição e seu histórico na mesma transação.

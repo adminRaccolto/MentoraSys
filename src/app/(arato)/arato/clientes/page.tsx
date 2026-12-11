@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { consultarCatalogoArato, consultarClientesArato } from "@/lib/arato/catalogo";
 import { formatarDataArato, formatarSituacaoContaArato, moedaArato, situacoesContaArato } from "@/lib/arato/apresentacao";
 
+import AgentesConta from "./agentes-conta";
+
 export const metadata: Metadata = { title: "Clientes" };
 
 export default async function ClientesArato({ searchParams }: {
@@ -29,6 +31,7 @@ export default async function ClientesArato({ searchParams }: {
 
   const pacotes = new Map(catalogo.estado === "ok" ? catalogo.dados.pacotes.map(item => [item.id, item.nome]) : []);
   const adicionais = new Map(catalogo.estado === "ok" ? catalogo.dados.add_ons.map(item => [item.id, item.nome]) : []);
+  const nomesAgentes = { ...Object.fromEntries(adicionais), whatsapp_agente: "Agente WhatsApp" };
   const filtro = situacao && Object.hasOwn(situacoesContaArato, situacao) ? situacao : "";
   const contas = resposta.dados.contas
     .filter(conta => !filtro || conta.status === filtro)
@@ -63,7 +66,7 @@ export default async function ClientesArato({ searchParams }: {
           <table className="w-full min-w-[48rem] text-left text-sm">
             <thead className="bg-[#eaf1eb] text-[#435b52]">
               <tr>
-                {["Conta", "Situação", "Pacote", "Adicionais", "Vencimento", "Mensalidade", "Contratos", "Implantação"].map(titulo => (
+                {["Conta", "Situação", "Pacote", "Adicionais", "IA", "Vencimento", "Mensalidade", "Contratos", "Implantação"].map(titulo => (
                   <th key={titulo} scope="col" className="px-4 py-3 font-semibold">{titulo}</th>
                 ))}
               </tr>
@@ -78,6 +81,7 @@ export default async function ClientesArato({ searchParams }: {
                   </td>
                   <td className="px-4 py-3">{conta.pacote ? pacotes.get(conta.pacote) ?? conta.pacote : "—"}</td>
                   <td className="px-4 py-3">{conta.add_ons.map(id => adicionais.get(id) ?? id).join(", ") || "—"}</td>
+                  <td className="px-4 py-3"><AgentesConta contaId={conta.id} nomes={nomesAgentes} /></td>
                   <td className="whitespace-nowrap px-4 py-3">{formatarDataArato(conta.data_vencimento)}</td>
                   <td className="whitespace-nowrap px-4 py-3">{conta.valor_mensalidade == null ? "—" : moedaArato.format(conta.valor_mensalidade)}</td>
                   <td className="px-4 py-3">

@@ -11,6 +11,9 @@ const modulo = z.object({
 
 const schemaCatalogo = z.object({
   ok: z.literal(true),
+  versao: z.uuid().optional(),
+  atualizado_em: z.string().nullable().optional(),
+  recursos_editaveis: z.array(modulo).optional(),
   pacotes: z.array(z.object({
     id: z.string().min(1),
     nome: z.string().min(1),
@@ -82,6 +85,26 @@ async function consultarArato<S extends z.ZodType>(caminho: string, schema: S, c
 
 export function consultarCatalogoArato() {
   return consultarArato("catalogo", schemaCatalogo);
+}
+
+export const esquemaEdicaoPacotesArato = z.object({
+  versao: z.uuid(),
+  mudancas: z.array(z.object({ pacote: z.string().max(32), modulo: z.string().max(96), habilitado: z.boolean() })).min(1).max(250),
+});
+
+export function editarPacotesArato(dados: z.infer<typeof esquemaEdicaoPacotesArato>, operador: string) {
+  return consultarArato("catalogo", z.object({ ok: z.literal(true), versao: z.uuid() }), { ...dados, operador });
+}
+
+const esquemaAgente = z.object({ modulo: z.string(), habilitado: z.boolean(), ajuste_individual: z.boolean(), alterado_em: z.string().nullable() });
+export const esquemaAjusteAgente = z.object({ modulo: z.string().min(1).max(96), habilitado: z.boolean() });
+
+export function consultarAgentesContaArato(id: string) {
+  return consultarArato(`contas/${id}/agentes-ia`, z.object({ ok: z.literal(true), agentes: z.array(esquemaAgente) }));
+}
+
+export function alterarAgenteContaArato(id: string, dados: z.infer<typeof esquemaAjusteAgente>, operador: string) {
+  return consultarArato(`contas/${id}/agentes-ia`, esquemaAgente.extend({ ok: z.literal(true) }), { ...dados, operador });
 }
 
 export function consultarClientesArato() {
