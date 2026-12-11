@@ -8,6 +8,8 @@ import { formatarCompetenciaArato } from "@/lib/arato/faturamento";
 import { hojeCuiaba } from "@/lib/arato/financeiro";
 import { prisma } from "@/lib/prisma";
 import { stripeTesteArato } from "@/lib/arato/stripe-teste";
+import { stripeCobrancasArato } from "@/lib/arato/stripe-cobrancas";
+import CobrancaStripe from "./cobranca-stripe";
 import FaturaStripeTeste from "./fatura-stripe-teste";
 import EditorMensalidade from "./editor-mensalidade";
 
@@ -19,6 +21,7 @@ export default async function FaturamentoArato({ searchParams }: {
   searchParams: Promise<{ contrato?: string; competencia?: string }>;
 }) {
   const empresa = await exigirAcessoArato();
+  const stripeProducao = Boolean(stripeCobrancasArato());
   const stripeDisponivel = Boolean(stripeTesteArato());
   const params = await searchParams;
   const id = z.uuid().safeParse(params.contrato);
@@ -38,7 +41,7 @@ export default async function FaturamentoArato({ searchParams }: {
     prisma.aratoTituloFinanceiro.findMany({
       where: { empresa_id: empresa.id, contrato_id: { not: null }, competencia: mes },
       orderBy: [{ vencimento: "asc" }, { id: "asc" }],
-      select: { id: true, contrato_id: true, contraparte: true, vencimento: true, valor: true, baixado_em: true, asaas_link: true, asaas_pagamento_id: true, stripe_teste: { select: { link: true, status: true } } },
+      select: { id: true, contrato_id: true, contraparte: true, vencimento: true, valor: true, baixado_em: true, asaas_link: true, asaas_pagamento_id: true, asaas_solicitado_em: true, stripe_solicitado_em: true, stripe_enviado_em: true, stripe_link: true, stripe_status: true, stripe_teste: { select: { link: true, status: true } } },
     }),
   ]);
 
@@ -88,7 +91,10 @@ export default async function FaturamentoArato({ searchParams }: {
                     <td className="px-4 py-3">
                       {item.asaas_link?.startsWith("https://") ? (
                         <a href={item.asaas_link} target="_blank" rel="noreferrer" className="underline">Ver cobrança emitida</a>
-                      ) : item.asaas_pagamento_id ? "Cobrança legada" : item.stripe_teste || (stripeDisponivel && !item.baixado_em) ? (
+                      ) : item.asaas_pagamento_id || item.asaas_solicitado_em ? "Cobrança legada" : item.stripe_solicitado_em || (stripeProducao && !item.baixado_em) ? (
+                        <CobrancaStripe titulo={item.id} link={item.stripe_link} status={item.stripe_status}
+                          enviado={Boolean(item.stripe_enviado_em)} emitir={stripeProducao && !item.baixado_em} />
+                      ) : item.stripe_teste || (stripeDisponivel && !item.baixado_em) ? (
                         <FaturaStripeTeste tituloId={item.id} fatura={item.stripe_teste} emitir={stripeDisponivel && !item.baixado_em} />
                       ) : "—"}
                     </td>

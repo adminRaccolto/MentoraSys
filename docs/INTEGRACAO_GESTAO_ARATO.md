@@ -130,7 +130,7 @@ O piloto usa **Stripe Invoicing**. Em **Gestão Arato → Faturamento**, emita u
 
 Aplique a seção 482 no banco do Arato antes de liberar os serviços do novo catálogo. O MentoraSys aplica a migração Prisma da fatura de teste antes de subir a nova versão. Configure `ARATO_STRIPE_TEST_KEY`, `ARATO_STRIPE_TEST_WEBHOOK_SECRET` e `ARATO_STRIPE_TEST_EMAIL` no ambiente de homologação. Inscreva o endpoint `/api/webhooks/arato/stripe` nos eventos `invoice.paid` e `invoice.payment_failed`. A conta Stripe de teste e o e-mail de homologação devem ser dedicados ao piloto.
 
-A etapa seguinte é homologar emissão, pagamento, falha e repetição de eventos no sandbox. Assinaturas automáticas do Stripe Billing, conciliação financeira em produção e NFS-e exigem validação própria.
+A etapa seguinte do piloto é homologar boleto, cartão, falha e repetição de eventos no sandbox. O fluxo de produção usa a configuração própria descrita abaixo.
 
 ### Edição dos pacotes e dos agentes de IA
 
@@ -139,3 +139,16 @@ Em **Gestão Arato → Pacotes**, marque os módulos e os agentes de IA de cada 
 Em **Gestão Arato → Clientes → Agentes de IA**, consulte o estado e altere o acesso de um cliente. O horário da última mudança individual é exibido na própria linha. A alteração de acesso é independente dos valores da proposta, do contrato e da cobrança.
 
 Aplique a seção 483 no banco do Arato antes de publicar os serviços e as interfaces que usam a composição editável. O Gestão Arato envia as alterações pela API autenticada, e o Arato persiste a nova composição e seu histórico na mesma transação.
+
+### Cobrança por boleto ou cartão
+
+Em **Gestão Arato → Faturamento**, a opção **Emitir e enviar cobrança Stripe** cria uma fatura em BRL com os valores do contrato e envia por e-mail o link de pagamento. O cliente escolhe boleto ou cartão na página hospedada pela Stripe. A fatura tem o vencimento da mensalidade. A validade do boleto segue as condições exibidas pela Stripe ao cliente. O cartão é usado para pagar a fatura enviada em cada competência.
+
+O envio automático usa a rotina diária existente. Ela considera somente contratos assinados e ativos com cobrança recorrente habilitada e respeita a primeira competência configurada. A confirmação assinada da Stripe dá baixa no título correspondente. Em caso de estorno ou contestação de cartão, o título fica sinalizado para revisão financeira. Faturas de homologação e cobranças legadas seguem seus fluxos próprios.
+
+Antes da publicação, aplique a migração Prisma da cobrança Stripe e prepare a conta brasileira do Arato:
+
+1. Habilite boleto e cartão nas opções da [fatura Stripe](https://dashboard.stripe.com/settings/billing/invoice). Habilite o envio de e-mails de cobrança.
+2. Configure `ARATO_STRIPE_LIVE_KEY` com uma chave restrita para clientes, faturas, itens de fatura e pagamentos de fatura. Configure `ARATO_STRIPE_LIVE_WEBHOOK_SECRET` com o segredo do endpoint de produção, como variáveis sensíveis.
+3. Configure `/api/webhooks/arato/stripe-cobrancas` para `invoice.sent`, `invoice.payment_succeeded`, `invoice.payment_failed`, `invoice.voided`, `charge.refunded` e `charge.dispute.created`.
+4. Homologue os meios de pagamento e a baixa. Para automatizar o envio, configure `ARATO_STRIPE_PRIMEIRA_COMPETENCIA` em `AAAA-MM`, após conferir cobranças em aberto emitidas por outros meios. Sem esse valor, a emissão fica disponível sob demanda.

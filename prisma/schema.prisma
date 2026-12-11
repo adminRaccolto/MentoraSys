@@ -2044,6 +2044,13 @@ model AratoTituloFinanceiro {
 
   contrato AratoContrato? @relation(fields: [empresa_id, contrato_id], references: [empresa_id, id], onDelete: Restrict)
 
+  stripe_fatura_id             String?         @unique
+  stripe_solicitado_em         DateTime?
+  stripe_envio_solicitado_em   DateTime?
+  stripe_enviado_em            DateTime?
+  stripe_link                  String?
+  stripe_status                String?
+
   stripe_teste AratoFaturaStripeTeste?
 
   @@unique([empresa_id, contrato_id, competencia], map: "arato_mensalidades_empresa_contrato_competencia_key")
@@ -2079,6 +2086,7 @@ model AratoContrato {
   provisionamento_solicitado_em DateTime?
   acesso_confirmado_em DateTime?
   acesso_substituido_em DateTime?
+  stripe_cliente_id             String?
   cobranca_recorrente Boolean @default(false)
   primeira_competencia String?
   dia_vencimento Int?

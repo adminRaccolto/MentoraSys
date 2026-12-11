@@ -3,6 +3,7 @@ import { asaasAratoConfigurado } from "@/lib/arato/asaas";
 import { ativarContratoArato, sincronizarAssinaturaArato } from "@/lib/arato/operacao";
 import { enviarPropostasDeTesteArato } from "@/lib/arato/propostas-automaticas";
 import { atualizarBloqueiosArato, conciliarMensalidadeArato, gerarMensalidadesArato, gerarRepassesArato } from "@/lib/arato/recorrencia";
+import { emitirMensalidadesStripeArato, stripeCobrancasArato } from "@/lib/arato/stripe-cobrancas";
 import { prisma } from "@/lib/prisma";
 
 export const maxDuration = 300;
@@ -33,6 +34,11 @@ export async function GET(request: Request) {
   for (const item of ativacoes) await rodar(() => ativarContratoArato(empresaId, item.id, "rotina-gestao-arato"));
 
   await rodar(() => gerarMensalidadesArato(empresaId));
+  const stripe = stripeCobrancasArato();
+  const inicioStripe = process.env.ARATO_STRIPE_PRIMEIRA_COMPETENCIA;
+  if (stripe && inicioStripe && /^\d{4}-(0[1-9]|1[0-2])$/.test(inicioStripe)) {
+    await rodar(() => emitirMensalidadesStripeArato(stripe.stripe, empresaId, inicioStripe));
+  }
   if (asaasAratoConfigurado()) {
     const titulos = await prisma.aratoTituloFinanceiro.findMany({
       where: { empresa_id: empresaId, baixado_em: null, asaas_pagamento_id: { not: null }, contrato: { cobranca_recorrente: true, acesso_confirmado_em: { not: null }, acesso_substituido_em: null } },

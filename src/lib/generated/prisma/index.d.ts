@@ -108403,6 +108403,12 @@ export namespace Prisma {
     repasse_origem_id: string | null
     criado_em: Date | null
     atualizado_em: Date | null
+    stripe_fatura_id: string | null
+    stripe_solicitado_em: Date | null
+    stripe_envio_solicitado_em: Date | null
+    stripe_enviado_em: Date | null
+    stripe_link: string | null
+    stripe_status: string | null
   }
 
   export type AratoTituloFinanceiroMaxAggregateOutputType = {
@@ -108425,6 +108431,12 @@ export namespace Prisma {
     repasse_origem_id: string | null
     criado_em: Date | null
     atualizado_em: Date | null
+    stripe_fatura_id: string | null
+    stripe_solicitado_em: Date | null
+    stripe_envio_solicitado_em: Date | null
+    stripe_enviado_em: Date | null
+    stripe_link: string | null
+    stripe_status: string | null
   }
 
   export type AratoTituloFinanceiroCountAggregateOutputType = {
@@ -108447,6 +108459,12 @@ export namespace Prisma {
     repasse_origem_id: number
     criado_em: number
     atualizado_em: number
+    stripe_fatura_id: number
+    stripe_solicitado_em: number
+    stripe_envio_solicitado_em: number
+    stripe_enviado_em: number
+    stripe_link: number
+    stripe_status: number
     _all: number
   }
 
@@ -108479,6 +108497,12 @@ export namespace Prisma {
     repasse_origem_id?: true
     criado_em?: true
     atualizado_em?: true
+    stripe_fatura_id?: true
+    stripe_solicitado_em?: true
+    stripe_envio_solicitado_em?: true
+    stripe_enviado_em?: true
+    stripe_link?: true
+    stripe_status?: true
   }
 
   export type AratoTituloFinanceiroMaxAggregateInputType = {
@@ -108501,6 +108525,12 @@ export namespace Prisma {
     repasse_origem_id?: true
     criado_em?: true
     atualizado_em?: true
+    stripe_fatura_id?: true
+    stripe_solicitado_em?: true
+    stripe_envio_solicitado_em?: true
+    stripe_enviado_em?: true
+    stripe_link?: true
+    stripe_status?: true
   }
 
   export type AratoTituloFinanceiroCountAggregateInputType = {
@@ -108523,6 +108553,12 @@ export namespace Prisma {
     repasse_origem_id?: true
     criado_em?: true
     atualizado_em?: true
+    stripe_fatura_id?: true
+    stripe_solicitado_em?: true
+    stripe_envio_solicitado_em?: true
+    stripe_enviado_em?: true
+    stripe_link?: true
+    stripe_status?: true
     _all?: true
   }
 
@@ -108632,6 +108668,12 @@ export namespace Prisma {
     repasse_origem_id: string | null
     criado_em: Date
     atualizado_em: Date
+    stripe_fatura_id: string | null
+    stripe_solicitado_em: Date | null
+    stripe_envio_solicitado_em: Date | null
+    stripe_enviado_em: Date | null
+    stripe_link: string | null
+    stripe_status: string | null
     _count: AratoTituloFinanceiroCountAggregateOutputType | null
     _avg: AratoTituloFinanceiroAvgAggregateOutputType | null
     _sum: AratoTituloFinanceiroSumAggregateOutputType | null
@@ -108673,6 +108715,12 @@ export namespace Prisma {
     repasse_origem_id?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
+    stripe_fatura_id?: boolean
+    stripe_solicitado_em?: boolean
+    stripe_envio_solicitado_em?: boolean
+    stripe_enviado_em?: boolean
+    stripe_link?: boolean
+    stripe_status?: boolean
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     contrato?: boolean | AratoTituloFinanceiro$contratoArgs<ExtArgs>
     stripe_teste?: boolean | AratoTituloFinanceiro$stripe_testeArgs<ExtArgs>
@@ -108698,6 +108746,12 @@ export namespace Prisma {
     repasse_origem_id?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
+    stripe_fatura_id?: boolean
+    stripe_solicitado_em?: boolean
+    stripe_envio_solicitado_em?: boolean
+    stripe_enviado_em?: boolean
+    stripe_link?: boolean
+    stripe_status?: boolean
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     contrato?: boolean | AratoTituloFinanceiro$contratoArgs<ExtArgs>
   }, ExtArgs["result"]["aratoTituloFinanceiro"]>
@@ -108722,6 +108776,12 @@ export namespace Prisma {
     repasse_origem_id?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
+    stripe_fatura_id?: boolean
+    stripe_solicitado_em?: boolean
+    stripe_envio_solicitado_em?: boolean
+    stripe_enviado_em?: boolean
+    stripe_link?: boolean
+    stripe_status?: boolean
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     contrato?: boolean | AratoTituloFinanceiro$contratoArgs<ExtArgs>
   }, ExtArgs["result"]["aratoTituloFinanceiro"]>
@@ -108746,9 +108806,15 @@ export namespace Prisma {
     repasse_origem_id?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
+    stripe_fatura_id?: boolean
+    stripe_solicitado_em?: boolean
+    stripe_envio_solicitado_em?: boolean
+    stripe_enviado_em?: boolean
+    stripe_link?: boolean
+    stripe_status?: boolean
   }
 
-  export type AratoTituloFinanceiroOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "tipo" | "contrato_id" | "competencia" | "descricao" | "contraparte" | "valor" | "vencimento" | "baixado_em" | "observacoes" | "asaas_pagamento_id" | "asaas_link" | "asaas_solicitado_em" | "aviso_cobranca_em" | "asaas_recebimento_confirmado" | "repasse_origem_id" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoTituloFinanceiro"]>
+  export type AratoTituloFinanceiroOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "tipo" | "contrato_id" | "competencia" | "descricao" | "contraparte" | "valor" | "vencimento" | "baixado_em" | "observacoes" | "asaas_pagamento_id" | "asaas_link" | "asaas_solicitado_em" | "aviso_cobranca_em" | "asaas_recebimento_confirmado" | "repasse_origem_id" | "criado_em" | "atualizado_em" | "stripe_fatura_id" | "stripe_solicitado_em" | "stripe_envio_solicitado_em" | "stripe_enviado_em" | "stripe_link" | "stripe_status", ExtArgs["result"]["aratoTituloFinanceiro"]>
   export type AratoTituloFinanceiroInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     contrato?: boolean | AratoTituloFinanceiro$contratoArgs<ExtArgs>
@@ -108790,6 +108856,12 @@ export namespace Prisma {
       repasse_origem_id: string | null
       criado_em: Date
       atualizado_em: Date
+      stripe_fatura_id: string | null
+      stripe_solicitado_em: Date | null
+      stripe_envio_solicitado_em: Date | null
+      stripe_enviado_em: Date | null
+      stripe_link: string | null
+      stripe_status: string | null
     }, ExtArgs["result"]["aratoTituloFinanceiro"]>
     composites: {}
   }
@@ -109235,6 +109307,12 @@ export namespace Prisma {
     readonly repasse_origem_id: FieldRef<"AratoTituloFinanceiro", 'String'>
     readonly criado_em: FieldRef<"AratoTituloFinanceiro", 'DateTime'>
     readonly atualizado_em: FieldRef<"AratoTituloFinanceiro", 'DateTime'>
+    readonly stripe_fatura_id: FieldRef<"AratoTituloFinanceiro", 'String'>
+    readonly stripe_solicitado_em: FieldRef<"AratoTituloFinanceiro", 'DateTime'>
+    readonly stripe_envio_solicitado_em: FieldRef<"AratoTituloFinanceiro", 'DateTime'>
+    readonly stripe_enviado_em: FieldRef<"AratoTituloFinanceiro", 'DateTime'>
+    readonly stripe_link: FieldRef<"AratoTituloFinanceiro", 'String'>
+    readonly stripe_status: FieldRef<"AratoTituloFinanceiro", 'String'>
   }
     
 
@@ -109742,6 +109820,7 @@ export namespace Prisma {
     provisionamento_solicitado_em: Date | null
     acesso_confirmado_em: Date | null
     acesso_substituido_em: Date | null
+    stripe_cliente_id: string | null
     cobranca_recorrente: boolean | null
     primeira_competencia: string | null
     dia_vencimento: number | null
@@ -109782,6 +109861,7 @@ export namespace Prisma {
     provisionamento_solicitado_em: Date | null
     acesso_confirmado_em: Date | null
     acesso_substituido_em: Date | null
+    stripe_cliente_id: string | null
     cobranca_recorrente: boolean | null
     primeira_competencia: string | null
     dia_vencimento: number | null
@@ -109822,6 +109902,7 @@ export namespace Prisma {
     provisionamento_solicitado_em: number
     acesso_confirmado_em: number
     acesso_substituido_em: number
+    stripe_cliente_id: number
     cobranca_recorrente: number
     primeira_competencia: number
     dia_vencimento: number
@@ -109874,6 +109955,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: true
     acesso_confirmado_em?: true
     acesso_substituido_em?: true
+    stripe_cliente_id?: true
     cobranca_recorrente?: true
     primeira_competencia?: true
     dia_vencimento?: true
@@ -109914,6 +109996,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: true
     acesso_confirmado_em?: true
     acesso_substituido_em?: true
+    stripe_cliente_id?: true
     cobranca_recorrente?: true
     primeira_competencia?: true
     dia_vencimento?: true
@@ -109954,6 +110037,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: true
     acesso_confirmado_em?: true
     acesso_substituido_em?: true
+    stripe_cliente_id?: true
     cobranca_recorrente?: true
     primeira_competencia?: true
     dia_vencimento?: true
@@ -110081,6 +110165,7 @@ export namespace Prisma {
     provisionamento_solicitado_em: Date | null
     acesso_confirmado_em: Date | null
     acesso_substituido_em: Date | null
+    stripe_cliente_id: string | null
     cobranca_recorrente: boolean
     primeira_competencia: string | null
     dia_vencimento: number | null
@@ -110140,6 +110225,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: boolean
     acesso_confirmado_em?: boolean
     acesso_substituido_em?: boolean
+    stripe_cliente_id?: boolean
     cobranca_recorrente?: boolean
     primeira_competencia?: boolean
     dia_vencimento?: boolean
@@ -110184,6 +110270,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: boolean
     acesso_confirmado_em?: boolean
     acesso_substituido_em?: boolean
+    stripe_cliente_id?: boolean
     cobranca_recorrente?: boolean
     primeira_competencia?: boolean
     dia_vencimento?: boolean
@@ -110226,6 +110313,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: boolean
     acesso_confirmado_em?: boolean
     acesso_substituido_em?: boolean
+    stripe_cliente_id?: boolean
     cobranca_recorrente?: boolean
     primeira_competencia?: boolean
     dia_vencimento?: boolean
@@ -110268,6 +110356,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: boolean
     acesso_confirmado_em?: boolean
     acesso_substituido_em?: boolean
+    stripe_cliente_id?: boolean
     cobranca_recorrente?: boolean
     primeira_competencia?: boolean
     dia_vencimento?: boolean
@@ -110280,7 +110369,7 @@ export namespace Prisma {
     atualizado_em?: boolean
   }
 
-  export type AratoContratoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "proposta_id" | "conta_arato_id" | "conta_vinculada_em" | "conta_vinculada_por" | "pacote_aplicado_em" | "pacote_aplicado_por" | "data_aceite" | "referencia_aceite" | "registrado_por" | "assinado_em" | "referencia_assinatura" | "assinatura_registrada_por" | "minuta" | "cliente_nome" | "cliente_email" | "cliente_documento" | "fazenda_nome" | "assinatura_externa_id" | "assinatura_solicitada_em" | "assinatura_sandbox" | "assinatura_teste_concluida_em" | "arquivo_assinado_url" | "provisionamento_solicitado_em" | "acesso_confirmado_em" | "acesso_substituido_em" | "cobranca_recorrente" | "primeira_competencia" | "dia_vencimento" | "bpo_nome" | "bpo_percentual" | "acesso_automatico" | "acesso_bloqueado_em" | "acesso_bloqueio_cobranca" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoContrato"]>
+  export type AratoContratoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "proposta_id" | "conta_arato_id" | "conta_vinculada_em" | "conta_vinculada_por" | "pacote_aplicado_em" | "pacote_aplicado_por" | "data_aceite" | "referencia_aceite" | "registrado_por" | "assinado_em" | "referencia_assinatura" | "assinatura_registrada_por" | "minuta" | "cliente_nome" | "cliente_email" | "cliente_documento" | "fazenda_nome" | "assinatura_externa_id" | "assinatura_solicitada_em" | "assinatura_sandbox" | "assinatura_teste_concluida_em" | "arquivo_assinado_url" | "provisionamento_solicitado_em" | "acesso_confirmado_em" | "acesso_substituido_em" | "stripe_cliente_id" | "cobranca_recorrente" | "primeira_competencia" | "dia_vencimento" | "bpo_nome" | "bpo_percentual" | "acesso_automatico" | "acesso_bloqueado_em" | "acesso_bloqueio_cobranca" | "criado_em" | "atualizado_em", ExtArgs["result"]["aratoContrato"]>
   export type AratoContratoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     proposta?: boolean | AratoPropostaDefaultArgs<ExtArgs>
@@ -110331,6 +110420,7 @@ export namespace Prisma {
       provisionamento_solicitado_em: Date | null
       acesso_confirmado_em: Date | null
       acesso_substituido_em: Date | null
+      stripe_cliente_id: string | null
       cobranca_recorrente: boolean
       primeira_competencia: string | null
       dia_vencimento: number | null
@@ -110794,6 +110884,7 @@ export namespace Prisma {
     readonly provisionamento_solicitado_em: FieldRef<"AratoContrato", 'DateTime'>
     readonly acesso_confirmado_em: FieldRef<"AratoContrato", 'DateTime'>
     readonly acesso_substituido_em: FieldRef<"AratoContrato", 'DateTime'>
+    readonly stripe_cliente_id: FieldRef<"AratoContrato", 'String'>
     readonly cobranca_recorrente: FieldRef<"AratoContrato", 'Boolean'>
     readonly primeira_competencia: FieldRef<"AratoContrato", 'String'>
     readonly dia_vencimento: FieldRef<"AratoContrato", 'Int'>
@@ -113703,7 +113794,13 @@ export namespace Prisma {
     asaas_recebimento_confirmado: 'asaas_recebimento_confirmado',
     repasse_origem_id: 'repasse_origem_id',
     criado_em: 'criado_em',
-    atualizado_em: 'atualizado_em'
+    atualizado_em: 'atualizado_em',
+    stripe_fatura_id: 'stripe_fatura_id',
+    stripe_solicitado_em: 'stripe_solicitado_em',
+    stripe_envio_solicitado_em: 'stripe_envio_solicitado_em',
+    stripe_enviado_em: 'stripe_enviado_em',
+    stripe_link: 'stripe_link',
+    stripe_status: 'stripe_status'
   };
 
   export type AratoTituloFinanceiroScalarFieldEnum = (typeof AratoTituloFinanceiroScalarFieldEnum)[keyof typeof AratoTituloFinanceiroScalarFieldEnum]
@@ -113737,6 +113834,7 @@ export namespace Prisma {
     provisionamento_solicitado_em: 'provisionamento_solicitado_em',
     acesso_confirmado_em: 'acesso_confirmado_em',
     acesso_substituido_em: 'acesso_substituido_em',
+    stripe_cliente_id: 'stripe_cliente_id',
     cobranca_recorrente: 'cobranca_recorrente',
     primeira_competencia: 'primeira_competencia',
     dia_vencimento: 'dia_vencimento',
@@ -121930,6 +122028,12 @@ export namespace Prisma {
     repasse_origem_id?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
     criado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
+    stripe_fatura_id?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    stripe_solicitado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    stripe_envio_solicitado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    stripe_enviado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    stripe_link?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    stripe_status?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
     contrato?: XOR<AratoContratoNullableScalarRelationFilter, AratoContratoWhereInput> | null
     stripe_teste?: XOR<AratoFaturaStripeTesteNullableScalarRelationFilter, AratoFaturaStripeTesteWhereInput> | null
@@ -121955,6 +122059,12 @@ export namespace Prisma {
     repasse_origem_id?: SortOrderInput | SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
+    stripe_fatura_id?: SortOrderInput | SortOrder
+    stripe_solicitado_em?: SortOrderInput | SortOrder
+    stripe_envio_solicitado_em?: SortOrderInput | SortOrder
+    stripe_enviado_em?: SortOrderInput | SortOrder
+    stripe_link?: SortOrderInput | SortOrder
+    stripe_status?: SortOrderInput | SortOrder
     empresa?: EmpresaOrderByWithRelationInput
     contrato?: AratoContratoOrderByWithRelationInput
     stripe_teste?: AratoFaturaStripeTesteOrderByWithRelationInput
@@ -121964,6 +122074,7 @@ export namespace Prisma {
     id?: string
     asaas_pagamento_id?: string
     repasse_origem_id?: string
+    stripe_fatura_id?: string
     empresa_id_contrato_id_competencia?: AratoTituloFinanceiroEmpresa_idContrato_idCompetenciaCompoundUniqueInput
     AND?: AratoTituloFinanceiroWhereInput | AratoTituloFinanceiroWhereInput[]
     OR?: AratoTituloFinanceiroWhereInput[]
@@ -121984,10 +122095,15 @@ export namespace Prisma {
     asaas_recebimento_confirmado?: BoolFilter<"AratoTituloFinanceiro"> | boolean
     criado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
+    stripe_solicitado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    stripe_envio_solicitado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    stripe_enviado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    stripe_link?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    stripe_status?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
     contrato?: XOR<AratoContratoNullableScalarRelationFilter, AratoContratoWhereInput> | null
     stripe_teste?: XOR<AratoFaturaStripeTesteNullableScalarRelationFilter, AratoFaturaStripeTesteWhereInput> | null
-  }, "id" | "asaas_pagamento_id" | "repasse_origem_id" | "empresa_id_contrato_id_competencia">
+  }, "id" | "asaas_pagamento_id" | "repasse_origem_id" | "stripe_fatura_id" | "empresa_id_contrato_id_competencia">
 
   export type AratoTituloFinanceiroOrderByWithAggregationInput = {
     id?: SortOrder
@@ -122009,6 +122125,12 @@ export namespace Prisma {
     repasse_origem_id?: SortOrderInput | SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
+    stripe_fatura_id?: SortOrderInput | SortOrder
+    stripe_solicitado_em?: SortOrderInput | SortOrder
+    stripe_envio_solicitado_em?: SortOrderInput | SortOrder
+    stripe_enviado_em?: SortOrderInput | SortOrder
+    stripe_link?: SortOrderInput | SortOrder
+    stripe_status?: SortOrderInput | SortOrder
     _count?: AratoTituloFinanceiroCountOrderByAggregateInput
     _avg?: AratoTituloFinanceiroAvgOrderByAggregateInput
     _max?: AratoTituloFinanceiroMaxOrderByAggregateInput
@@ -122039,6 +122161,12 @@ export namespace Prisma {
     repasse_origem_id?: StringNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | string | null
     criado_em?: DateTimeWithAggregatesFilter<"AratoTituloFinanceiro"> | Date | string
     atualizado_em?: DateTimeWithAggregatesFilter<"AratoTituloFinanceiro"> | Date | string
+    stripe_fatura_id?: StringNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | string | null
+    stripe_solicitado_em?: DateTimeNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | Date | string | null
+    stripe_envio_solicitado_em?: DateTimeNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | Date | string | null
+    stripe_enviado_em?: DateTimeNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | Date | string | null
+    stripe_link?: StringNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | string | null
+    stripe_status?: StringNullableWithAggregatesFilter<"AratoTituloFinanceiro"> | string | null
   }
 
   export type AratoContratoWhereInput = {
@@ -122072,6 +122200,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
     acesso_confirmado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
     acesso_substituido_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    stripe_cliente_id?: StringNullableFilter<"AratoContrato"> | string | null
     cobranca_recorrente?: BoolFilter<"AratoContrato"> | boolean
     primeira_competencia?: StringNullableFilter<"AratoContrato"> | string | null
     dia_vencimento?: IntNullableFilter<"AratoContrato"> | number | null
@@ -122115,6 +122244,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: SortOrderInput | SortOrder
     acesso_confirmado_em?: SortOrderInput | SortOrder
     acesso_substituido_em?: SortOrderInput | SortOrder
+    stripe_cliente_id?: SortOrderInput | SortOrder
     cobranca_recorrente?: SortOrder
     primeira_competencia?: SortOrderInput | SortOrder
     dia_vencimento?: SortOrderInput | SortOrder
@@ -122163,6 +122293,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
     acesso_confirmado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
     acesso_substituido_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    stripe_cliente_id?: StringNullableFilter<"AratoContrato"> | string | null
     cobranca_recorrente?: BoolFilter<"AratoContrato"> | boolean
     primeira_competencia?: StringNullableFilter<"AratoContrato"> | string | null
     dia_vencimento?: IntNullableFilter<"AratoContrato"> | number | null
@@ -122206,6 +122337,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: SortOrderInput | SortOrder
     acesso_confirmado_em?: SortOrderInput | SortOrder
     acesso_substituido_em?: SortOrderInput | SortOrder
+    stripe_cliente_id?: SortOrderInput | SortOrder
     cobranca_recorrente?: SortOrder
     primeira_competencia?: SortOrderInput | SortOrder
     dia_vencimento?: SortOrderInput | SortOrder
@@ -122254,6 +122386,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: DateTimeNullableWithAggregatesFilter<"AratoContrato"> | Date | string | null
     acesso_confirmado_em?: DateTimeNullableWithAggregatesFilter<"AratoContrato"> | Date | string | null
     acesso_substituido_em?: DateTimeNullableWithAggregatesFilter<"AratoContrato"> | Date | string | null
+    stripe_cliente_id?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
     cobranca_recorrente?: BoolWithAggregatesFilter<"AratoContrato"> | boolean
     primeira_competencia?: StringNullableWithAggregatesFilter<"AratoContrato"> | string | null
     dia_vencimento?: IntNullableWithAggregatesFilter<"AratoContrato"> | number | null
@@ -130665,6 +130798,12 @@ export namespace Prisma {
     repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    stripe_fatura_id?: string | null
+    stripe_solicitado_em?: Date | string | null
+    stripe_envio_solicitado_em?: Date | string | null
+    stripe_enviado_em?: Date | string | null
+    stripe_link?: string | null
+    stripe_status?: string | null
     empresa: EmpresaCreateNestedOneWithoutArato_titulos_financeirosInput
     contrato?: AratoContratoCreateNestedOneWithoutMensalidadesInput
     stripe_teste?: AratoFaturaStripeTesteCreateNestedOneWithoutTituloInput
@@ -130690,6 +130829,12 @@ export namespace Prisma {
     repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    stripe_fatura_id?: string | null
+    stripe_solicitado_em?: Date | string | null
+    stripe_envio_solicitado_em?: Date | string | null
+    stripe_enviado_em?: Date | string | null
+    stripe_link?: string | null
+    stripe_status?: string | null
     stripe_teste?: AratoFaturaStripeTesteUncheckedCreateNestedOneWithoutTituloInput
   }
 
@@ -130711,6 +130856,12 @@ export namespace Prisma {
     repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    stripe_fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_envio_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_link?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_status?: NullableStringFieldUpdateOperationsInput | string | null
     empresa?: EmpresaUpdateOneRequiredWithoutArato_titulos_financeirosNestedInput
     contrato?: AratoContratoUpdateOneWithoutMensalidadesNestedInput
     stripe_teste?: AratoFaturaStripeTesteUpdateOneWithoutTituloNestedInput
@@ -130736,6 +130887,12 @@ export namespace Prisma {
     repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    stripe_fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_envio_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_link?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_status?: NullableStringFieldUpdateOperationsInput | string | null
     stripe_teste?: AratoFaturaStripeTesteUncheckedUpdateOneWithoutTituloNestedInput
   }
 
@@ -130759,6 +130916,12 @@ export namespace Prisma {
     repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    stripe_fatura_id?: string | null
+    stripe_solicitado_em?: Date | string | null
+    stripe_envio_solicitado_em?: Date | string | null
+    stripe_enviado_em?: Date | string | null
+    stripe_link?: string | null
+    stripe_status?: string | null
   }
 
   export type AratoTituloFinanceiroUpdateManyMutationInput = {
@@ -130779,6 +130942,12 @@ export namespace Prisma {
     repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    stripe_fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_envio_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_link?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_status?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type AratoTituloFinanceiroUncheckedUpdateManyInput = {
@@ -130801,6 +130970,12 @@ export namespace Prisma {
     repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    stripe_fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_envio_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_link?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_status?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type AratoContratoCreateInput = {
@@ -130829,6 +131004,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: Date | string | null
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
+    stripe_cliente_id?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -130872,6 +131048,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: Date | string | null
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
+    stripe_cliente_id?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -130911,6 +131088,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -130954,6 +131132,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -130995,6 +131174,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: Date | string | null
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
+    stripe_cliente_id?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -131033,6 +131213,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -131073,6 +131254,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -136840,6 +137022,12 @@ export namespace Prisma {
     repasse_origem_id?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
+    stripe_fatura_id?: SortOrder
+    stripe_solicitado_em?: SortOrder
+    stripe_envio_solicitado_em?: SortOrder
+    stripe_enviado_em?: SortOrder
+    stripe_link?: SortOrder
+    stripe_status?: SortOrder
   }
 
   export type AratoTituloFinanceiroAvgOrderByAggregateInput = {
@@ -136866,6 +137054,12 @@ export namespace Prisma {
     repasse_origem_id?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
+    stripe_fatura_id?: SortOrder
+    stripe_solicitado_em?: SortOrder
+    stripe_envio_solicitado_em?: SortOrder
+    stripe_enviado_em?: SortOrder
+    stripe_link?: SortOrder
+    stripe_status?: SortOrder
   }
 
   export type AratoTituloFinanceiroMinOrderByAggregateInput = {
@@ -136888,6 +137082,12 @@ export namespace Prisma {
     repasse_origem_id?: SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
+    stripe_fatura_id?: SortOrder
+    stripe_solicitado_em?: SortOrder
+    stripe_envio_solicitado_em?: SortOrder
+    stripe_enviado_em?: SortOrder
+    stripe_link?: SortOrder
+    stripe_status?: SortOrder
   }
 
   export type AratoTituloFinanceiroSumOrderByAggregateInput = {
@@ -136947,6 +137147,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: SortOrder
     acesso_confirmado_em?: SortOrder
     acesso_substituido_em?: SortOrder
+    stripe_cliente_id?: SortOrder
     cobranca_recorrente?: SortOrder
     primeira_competencia?: SortOrder
     dia_vencimento?: SortOrder
@@ -136992,6 +137193,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: SortOrder
     acesso_confirmado_em?: SortOrder
     acesso_substituido_em?: SortOrder
+    stripe_cliente_id?: SortOrder
     cobranca_recorrente?: SortOrder
     primeira_competencia?: SortOrder
     dia_vencimento?: SortOrder
@@ -137032,6 +137234,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: SortOrder
     acesso_confirmado_em?: SortOrder
     acesso_substituido_em?: SortOrder
+    stripe_cliente_id?: SortOrder
     cobranca_recorrente?: SortOrder
     primeira_competencia?: SortOrder
     dia_vencimento?: SortOrder
@@ -147391,6 +147594,12 @@ export namespace Prisma {
     repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    stripe_fatura_id?: string | null
+    stripe_solicitado_em?: Date | string | null
+    stripe_envio_solicitado_em?: Date | string | null
+    stripe_enviado_em?: Date | string | null
+    stripe_link?: string | null
+    stripe_status?: string | null
     contrato?: AratoContratoCreateNestedOneWithoutMensalidadesInput
     stripe_teste?: AratoFaturaStripeTesteCreateNestedOneWithoutTituloInput
   }
@@ -147414,6 +147623,12 @@ export namespace Prisma {
     repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    stripe_fatura_id?: string | null
+    stripe_solicitado_em?: Date | string | null
+    stripe_envio_solicitado_em?: Date | string | null
+    stripe_enviado_em?: Date | string | null
+    stripe_link?: string | null
+    stripe_status?: string | null
     stripe_teste?: AratoFaturaStripeTesteUncheckedCreateNestedOneWithoutTituloInput
   }
 
@@ -147453,6 +147668,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: Date | string | null
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
+    stripe_cliente_id?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -147494,6 +147710,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: Date | string | null
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
+    stripe_cliente_id?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -149471,6 +149688,12 @@ export namespace Prisma {
     repasse_origem_id?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
     criado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
     atualizado_em?: DateTimeFilter<"AratoTituloFinanceiro"> | Date | string
+    stripe_fatura_id?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    stripe_solicitado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    stripe_envio_solicitado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    stripe_enviado_em?: DateTimeNullableFilter<"AratoTituloFinanceiro"> | Date | string | null
+    stripe_link?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
+    stripe_status?: StringNullableFilter<"AratoTituloFinanceiro"> | string | null
   }
 
   export type AratoContratoUpsertWithWhereUniqueWithoutEmpresaInput = {
@@ -149520,6 +149743,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
     acesso_confirmado_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
     acesso_substituido_em?: DateTimeNullableFilter<"AratoContrato"> | Date | string | null
+    stripe_cliente_id?: StringNullableFilter<"AratoContrato"> | string | null
     cobranca_recorrente?: BoolFilter<"AratoContrato"> | boolean
     primeira_competencia?: StringNullableFilter<"AratoContrato"> | string | null
     dia_vencimento?: IntNullableFilter<"AratoContrato"> | number | null
@@ -181883,6 +182107,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: Date | string | null
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
+    stripe_cliente_id?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -181923,6 +182148,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: Date | string | null
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
+    stripe_cliente_id?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -182150,6 +182376,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -182190,6 +182417,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -182598,6 +182826,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: Date | string | null
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
+    stripe_cliente_id?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -182640,6 +182869,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: Date | string | null
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
+    stripe_cliente_id?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -182840,6 +183070,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -182882,6 +183113,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -183103,6 +183335,12 @@ export namespace Prisma {
     repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    stripe_fatura_id?: string | null
+    stripe_solicitado_em?: Date | string | null
+    stripe_envio_solicitado_em?: Date | string | null
+    stripe_enviado_em?: Date | string | null
+    stripe_link?: string | null
+    stripe_status?: string | null
     empresa: EmpresaCreateNestedOneWithoutArato_titulos_financeirosInput
     stripe_teste?: AratoFaturaStripeTesteCreateNestedOneWithoutTituloInput
   }
@@ -183125,6 +183363,12 @@ export namespace Prisma {
     repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    stripe_fatura_id?: string | null
+    stripe_solicitado_em?: Date | string | null
+    stripe_envio_solicitado_em?: Date | string | null
+    stripe_enviado_em?: Date | string | null
+    stripe_link?: string | null
+    stripe_status?: string | null
     stripe_teste?: AratoFaturaStripeTesteUncheckedCreateNestedOneWithoutTituloInput
   }
 
@@ -183350,6 +183594,12 @@ export namespace Prisma {
     repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    stripe_fatura_id?: string | null
+    stripe_solicitado_em?: Date | string | null
+    stripe_envio_solicitado_em?: Date | string | null
+    stripe_enviado_em?: Date | string | null
+    stripe_link?: string | null
+    stripe_status?: string | null
     empresa: EmpresaCreateNestedOneWithoutArato_titulos_financeirosInput
     contrato?: AratoContratoCreateNestedOneWithoutMensalidadesInput
   }
@@ -183374,6 +183624,12 @@ export namespace Prisma {
     repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    stripe_fatura_id?: string | null
+    stripe_solicitado_em?: Date | string | null
+    stripe_envio_solicitado_em?: Date | string | null
+    stripe_enviado_em?: Date | string | null
+    stripe_link?: string | null
+    stripe_status?: string | null
   }
 
   export type AratoTituloFinanceiroCreateOrConnectWithoutStripe_testeInput = {
@@ -183410,6 +183666,12 @@ export namespace Prisma {
     repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    stripe_fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_envio_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_link?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_status?: NullableStringFieldUpdateOperationsInput | string | null
     empresa?: EmpresaUpdateOneRequiredWithoutArato_titulos_financeirosNestedInput
     contrato?: AratoContratoUpdateOneWithoutMensalidadesNestedInput
   }
@@ -183434,6 +183696,12 @@ export namespace Prisma {
     repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    stripe_fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_envio_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_link?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_status?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type MembroEmpresaCreateManyEmpresaInput = {
@@ -183610,6 +183878,12 @@ export namespace Prisma {
     repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    stripe_fatura_id?: string | null
+    stripe_solicitado_em?: Date | string | null
+    stripe_envio_solicitado_em?: Date | string | null
+    stripe_enviado_em?: Date | string | null
+    stripe_link?: string | null
+    stripe_status?: string | null
   }
 
   export type AratoContratoCreateManyEmpresaInput = {
@@ -183639,6 +183913,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: Date | string | null
     acesso_confirmado_em?: Date | string | null
     acesso_substituido_em?: Date | string | null
+    stripe_cliente_id?: string | null
     cobranca_recorrente?: boolean
     primeira_competencia?: string | null
     dia_vencimento?: number | null
@@ -184730,6 +185005,12 @@ export namespace Prisma {
     repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    stripe_fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_envio_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_link?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_status?: NullableStringFieldUpdateOperationsInput | string | null
     contrato?: AratoContratoUpdateOneWithoutMensalidadesNestedInput
     stripe_teste?: AratoFaturaStripeTesteUpdateOneWithoutTituloNestedInput
   }
@@ -184753,6 +185034,12 @@ export namespace Prisma {
     repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    stripe_fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_envio_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_link?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_status?: NullableStringFieldUpdateOperationsInput | string | null
     stripe_teste?: AratoFaturaStripeTesteUncheckedUpdateOneWithoutTituloNestedInput
   }
 
@@ -184775,6 +185062,12 @@ export namespace Prisma {
     repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    stripe_fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_envio_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_link?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_status?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type AratoContratoUpdateWithoutEmpresaInput = {
@@ -184803,6 +185096,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -184844,6 +185138,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -184884,6 +185179,7 @@ export namespace Prisma {
     provisionamento_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_confirmado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     acesso_substituido_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_cliente_id?: NullableStringFieldUpdateOperationsInput | string | null
     cobranca_recorrente?: BoolFieldUpdateOperationsInput | boolean
     primeira_competencia?: NullableStringFieldUpdateOperationsInput | string | null
     dia_vencimento?: NullableIntFieldUpdateOperationsInput | number | null
@@ -193353,6 +193649,12 @@ export namespace Prisma {
     repasse_origem_id?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    stripe_fatura_id?: string | null
+    stripe_solicitado_em?: Date | string | null
+    stripe_envio_solicitado_em?: Date | string | null
+    stripe_enviado_em?: Date | string | null
+    stripe_link?: string | null
+    stripe_status?: string | null
   }
 
   export type AratoTituloFinanceiroUpdateWithoutContratoInput = {
@@ -193373,6 +193675,12 @@ export namespace Prisma {
     repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    stripe_fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_envio_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_link?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_status?: NullableStringFieldUpdateOperationsInput | string | null
     empresa?: EmpresaUpdateOneRequiredWithoutArato_titulos_financeirosNestedInput
     stripe_teste?: AratoFaturaStripeTesteUpdateOneWithoutTituloNestedInput
   }
@@ -193395,6 +193703,12 @@ export namespace Prisma {
     repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    stripe_fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_envio_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_link?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_status?: NullableStringFieldUpdateOperationsInput | string | null
     stripe_teste?: AratoFaturaStripeTesteUncheckedUpdateOneWithoutTituloNestedInput
   }
 
@@ -193416,6 +193730,12 @@ export namespace Prisma {
     repasse_origem_id?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    stripe_fatura_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_envio_solicitado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_enviado_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripe_link?: NullableStringFieldUpdateOperationsInput | string | null
+    stripe_status?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
 

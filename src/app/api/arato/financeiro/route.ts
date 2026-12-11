@@ -31,10 +31,13 @@ export async function PUT(request: Request) {
   if (titulo.versao) {
     const atual = await prisma.aratoTituloFinanceiro.findFirst({
       where: escopo,
-      select: { contrato_id: true, baixado_em: true, asaas_pagamento_id: true, asaas_solicitado_em: true, repasse_origem_id: true },
+      select: { contrato_id: true, baixado_em: true, asaas_pagamento_id: true, asaas_solicitado_em: true, stripe_solicitado_em: true, repasse_origem_id: true },
     });
     if (atual?.asaas_solicitado_em && !atual.asaas_pagamento_id && Date.now() - atual.asaas_solicitado_em.getTime() < 5 * 60000) {
       return Response.json({ erro: "Aguarde a confirmação da emissão antes de editar a mensalidade." }, { status: 409 });
+    }
+    if (atual?.stripe_solicitado_em && atual.baixado_em?.getTime() !== dados.baixado_em?.getTime()) {
+      return Response.json({ erro: "A baixa desta mensalidade vem da confirmação de pagamento da Stripe." }, { status: 409 });
     }
     if (atual?.repasse_origem_id && titulo.baixado_em) {
       const origem = await prisma.aratoTituloFinanceiro.findFirst({
@@ -46,8 +49,9 @@ export async function PUT(request: Request) {
       where: { ...escopo, atualizado_em: new Date(titulo.versao) },
       data: atual?.contrato_id
         ? {
-            vencimento: atual.asaas_pagamento_id ? undefined : dados.vencimento,
-            baixado_em: dados.baixado_em, observacoes: dados.observacoes,
+            vencimento: atual.asaas_pagamento_id || atual.stripe_solicitado_em ? undefined : dados.vencimento,
+            baixado_em: atual.stripe_solicitado_em ? undefined : dados.baixado_em,
+            observacoes: dados.observacoes,
             asaas_recebimento_confirmado: atual.baixado_em?.getTime() !== dados.baixado_em?.getTime() ? false : undefined,
           }
         : dados,

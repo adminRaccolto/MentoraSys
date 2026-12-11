@@ -1262,7 +1262,13 @@ exports.Prisma.AratoTituloFinanceiroScalarFieldEnum = {
   asaas_recebimento_confirmado: 'asaas_recebimento_confirmado',
   repasse_origem_id: 'repasse_origem_id',
   criado_em: 'criado_em',
-  atualizado_em: 'atualizado_em'
+  atualizado_em: 'atualizado_em',
+  stripe_fatura_id: 'stripe_fatura_id',
+  stripe_solicitado_em: 'stripe_solicitado_em',
+  stripe_envio_solicitado_em: 'stripe_envio_solicitado_em',
+  stripe_enviado_em: 'stripe_enviado_em',
+  stripe_link: 'stripe_link',
+  stripe_status: 'stripe_status'
 };
 
 exports.Prisma.AratoContratoScalarFieldEnum = {
@@ -1293,6 +1299,7 @@ exports.Prisma.AratoContratoScalarFieldEnum = {
   provisionamento_solicitado_em: 'provisionamento_solicitado_em',
   acesso_confirmado_em: 'acesso_confirmado_em',
   acesso_substituido_em: 'acesso_substituido_em',
+  stripe_cliente_id: 'stripe_cliente_id',
   cobranca_recorrente: 'cobranca_recorrente',
   primeira_competencia: 'primeira_competencia',
   dia_vencimento: 'dia_vencimento',
