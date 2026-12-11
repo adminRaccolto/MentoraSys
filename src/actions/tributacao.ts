@@ -86,6 +86,15 @@ export async function salvarDadosFiscais(input: z.input<typeof schemaDadosFiscai
 // ─── Certificado digital A1 ───────────────────────────────────────────────────
 
 export async function enviarCertificado(formData: FormData) {
+  try {
+    return await gravarCertificado(formData);
+  } catch (e) {
+    console.error("[certificado]", e);
+    return { ok: false as const, error: `Erro ao enviar o certificado: ${e instanceof Error ? e.message : String(e)}` };
+  }
+}
+
+async function gravarCertificado(formData: FormData) {
   await verificarPermissao("configuracoes", "editar");
   const empresaId = await obterEmpresaAtiva();
 

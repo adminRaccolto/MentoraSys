@@ -118,8 +118,13 @@ export default function DadosFiscaisClient({ empresa, dados, certificado: certIn
       setSenhaCert("");
       if (arquivoRef.current) arquivoRef.current.value = "";
       toast.success("Certificado validado e guardado");
-    } catch {
-      toast.error("Erro ao enviar o certificado");
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : "";
+      toast.error(
+        /server action|failed to fetch|network/i.test(msg)
+          ? "O sistema foi atualizado enquanto a página estava aberta. Recarregue a página (F5) e envie de novo."
+          : `Erro ao enviar o certificado${msg ? `: ${msg}` : ""}`,
+      );
     } finally {
       setEnviandoCert(false);
     }
