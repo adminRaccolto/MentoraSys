@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { BarChart2, ChevronDown, ChevronRight, Pencil, X, Settings2, FileSpreadsheet, FileDown } from "lucide-react";
@@ -49,6 +49,22 @@ export default function FluxoCaixaClient({ lancamentos, de, ate, saldoAnterior, 
 
   // Simulações
   const [simulacoes, setSimulacoes] = useState<Simulacao[]>([]);
+  // Simulações ficam no navegador (por empresa) para não se perderem ao recarregar a página
+  const chaveSimulacoes = `mentorasys:simulacoes-fc:${empresaNome}`;
+  const [simCarregadas, setSimCarregadas] = useState(false);
+  useEffect(() => {
+    try {
+      const salvas = localStorage.getItem(chaveSimulacoes);
+      // Lido só após montar: no servidor não há localStorage e o HTML precisa bater na hidratação
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (salvas) setSimulacoes(JSON.parse(salvas));
+    } catch { /* storage indisponível */ }
+    setSimCarregadas(true);
+  }, [chaveSimulacoes]);
+  useEffect(() => {
+    if (!simCarregadas) return;
+    try { localStorage.setItem(chaveSimulacoes, JSON.stringify(simulacoes)); } catch { /* storage indisponível */ }
+  }, [simulacoes, simCarregadas, chaveSimulacoes]);
   const [simVisiveis, setSimVisiveis] = useState(true);
   const [modalGerenciar, setModalGerenciar] = useState(false);
   const [form, setForm] = useState(FORM_VAZIO);
@@ -117,8 +133,15 @@ export default function FluxoCaixaClient({ lancamentos, de, ate, saldoAnterior, 
       const e = cats.get(chave)!;
       e.mes[l.data.slice(0, 7)] = (e.mes[l.data.slice(0, 7)] ?? 0) + l.valor;
     }
+    for (const sim of simsAtivas) {
+      const nome = `Simulação: ${sim.descricao}${sim.referencia ? ` (${sim.referencia})` : ""}`;
+      const chave = `SIM:${sim.tipo}:${nome}`;
+      if (!cats.has(chave)) cats.set(chave, { tipo: sim.tipo, nome, mes: {} });
+      const e = cats.get(chave)!;
+      e.mes[sim.data.slice(0, 7)] = (e.mes[sim.data.slice(0, 7)] ?? 0) + sim.valor;
+    }
     return Array.from(cats.values());
-  }, [lancFiltrados]);
+  }, [lancFiltrados, simsAtivas]);
 
   const totalEntradas = somasMes.reduce((s, m) => s + m.entradas, 0);
   const totalSaidas   = somasMes.reduce((s, m) => s + m.saidas, 0);
@@ -139,6 +162,7 @@ export default function FluxoCaixaClient({ lancamentos, de, ate, saldoAnterior, 
     } else {
       setSimulacoes(p => [...p, { id: crypto.randomUUID(), ...form, valor, ativa: true }]);
     }
+    setSimVisiveis(true);
     setForm(FORM_VAZIO);
   };
 
@@ -208,8 +232,12 @@ export default function FluxoCaixaClient({ lancamentos, de, ate, saldoAnterior, 
       linhas.push(["Saldo Realizado", ...somasMes.map(m => m.entReal - m.saiReal)]);
     } else {
       linhas.push(["Data", "Tipo", "Descrição", "Referência", "Valor", "Projetado"]);
-      for (const l of lancFiltrados) {
-        linhas.push([fmtData(l.data), l.tipo === "ENTRADA" ? "Entrada" : "Saída", l.descricao, l.referencia, l.valor, l.projetado ? "Sim" : "Não"]);
+      const linhasDia = [
+        ...lancFiltrados.map(l => ({ ...l, situacao: l.projetado ? "Sim" : "Não" })),
+        ...simsAtivas.map(sim => ({ ...sim, situacao: "Simulação" })),
+      ].sort((a, b) => a.data.localeCompare(b.data));
+      for (const l of linhasDia) {
+        linhas.push([fmtData(l.data), l.tipo === "ENTRADA" ? "Entrada" : "Saída", l.descricao, l.referencia, l.valor, l.situacao]);
       }
     }
 
@@ -268,11 +296,12 @@ export default function FluxoCaixaClient({ lancamentos, de, ate, saldoAnterior, 
         <button
           onClick={() => setSimVisiveis(!simVisiveis)}
           className={`px-3 py-1 text-xs rounded-full border transition-colors
-            ${simVisiveis && simulacoes.length > 0
+            ${simVisiveis
               ? "bg-amber-50 border-amber-400 text-amber-700"
-              : "bg-background border-border text-muted-foreground hover:text-foreground"}`}
+              : "bg-background border-border text-muted-foreground hover:text-foreground line-through"}`}
+          title={simVisiveis ? "Clique para ocultar as simulações do fluxo" : "Simulações ocultas — clique para exibir"}
         >
-          {simVisiveis && qtdAtivas > 0 ? "✓ " : ""}Simulações
+          {simVisiveis ? "✓ Simulações" : "Simulações ocultas"}
         </button>
         <Button
           size="sm" variant="outline"
@@ -489,7 +518,7 @@ export default function FluxoCaixaClient({ lancamentos, de, ate, saldoAnterior, 
                 {dfcRows.filter(r => r.tipo === "ENTRADA").map(row => {
                   const total = Object.values(row.mes).reduce((s, v) => s + v, 0);
                   return (
-                    <tr key={row.nome} className="border-b hover:bg-muted/20">
+                    <tr key={row.nome} className={`border-b hover:bg-muted/20 ${row.nome.startsWith("Simulação: ") ? "bg-amber-50/60 italic" : ""}`}>
                       <td className="px-4 py-1.5 text-xs pl-8 sticky left-0 bg-card z-10 truncate max-w-[200px]" title={row.nome}>{row.nome}</td>
                       {meses.map(m => {
                         const v = row.mes[m.key] ?? 0;
@@ -509,7 +538,7 @@ export default function FluxoCaixaClient({ lancamentos, de, ate, saldoAnterior, 
                 {dfcRows.filter(r => r.tipo === "SAIDA").map(row => {
                   const total = Object.values(row.mes).reduce((s, v) => s + v, 0);
                   return (
-                    <tr key={row.nome} className="border-b hover:bg-muted/20">
+                    <tr key={row.nome} className={`border-b hover:bg-muted/20 ${row.nome.startsWith("Simulação: ") ? "bg-amber-50/60 italic" : ""}`}>
                       <td className="px-4 py-1.5 text-xs pl-8 sticky left-0 bg-card z-10 truncate max-w-[200px]" title={row.nome}>{row.nome}</td>
                       {meses.map(m => {
                         const v = row.mes[m.key] ?? 0;
