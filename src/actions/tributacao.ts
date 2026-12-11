@@ -4,10 +4,8 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { verificarPermissao, obterEmpresaAtiva } from "@/lib/permissoes";
-import { supabaseAdmin } from "@/lib/supabase/admin";
 import { registrar } from "@/lib/auditoria";
-import { criptografar } from "@/lib/cripto";
-import { lerCertificadoA1 } from "@/lib/certificado-a1";
+import { excluirCertificadoFiscal } from "@/lib/certificado-fiscal";
 import { REGIMES_TRIBUTARIOS, OP_SIMPLES_POR_REGIME, optanteSimples } from "@/lib/regime-tributario";
 
 const so = (re: RegExp, msg: string) => z.string().trim().regex(re, msg);
@@ -85,83 +83,10 @@ export async function salvarDadosFiscais(input: z.input<typeof schemaDadosFiscai
 
 // ─── Certificado digital A1 ───────────────────────────────────────────────────
 
-export async function enviarCertificado(formData: FormData) {
-  try {
-    return await gravarCertificado(formData);
-  } catch (e) {
-    console.error("[certificado]", e);
-    return { ok: false as const, error: `Erro ao enviar o certificado: ${e instanceof Error ? e.message : String(e)}` };
-  }
-}
-
-async function gravarCertificado(formData: FormData) {
-  await verificarPermissao("configuracoes", "editar");
-  const empresaId = await obterEmpresaAtiva();
-
-  const file = formData.get("file");
-  const senha = String(formData.get("senha") ?? "");
-  if (!(file instanceof File)) return { ok: false as const, error: "Selecione o arquivo do certificado" };
-  if (!/\.(pfx|p12)$/i.test(file.name)) return { ok: false as const, error: "Formato inválido. Use o arquivo .pfx ou .p12 do certificado A1" };
-  if (file.size > 1024 * 1024) return { ok: false as const, error: "Arquivo muito grande para um certificado A1" };
-  if (!senha) return { ok: false as const, error: "Informe a senha do certificado" };
-
-  const buffer = Buffer.from(await file.arrayBuffer());
-  let cert;
-  try {
-    cert = lerCertificadoA1(buffer, senha);
-  } catch (e) {
-    return { ok: false as const, error: e instanceof Error ? e.message : "Certificado inválido" };
-  }
-  if (cert.validade < new Date()) {
-    return { ok: false as const, error: `Certificado vencido em ${cert.validade.toLocaleDateString("pt-BR")}` };
-  }
-
-  const empresa = await prisma.empresa.findUnique({ where: { id: empresaId }, select: { cnpj: true } });
-  const cnpjEmpresa = (empresa?.cnpj ?? "").replace(/\D/g, "");
-  if (cert.cnpj && cnpjEmpresa && cert.cnpj !== cnpjEmpresa) {
-    return { ok: false as const, error: "O CNPJ do certificado é diferente do CNPJ da empresa ativa" };
-  }
-
-  const path = `${empresaId}/certificado.pfx`;
-  const { error } = await supabaseAdmin.storage
-    .from("certificados")
-    .upload(path, buffer, { upsert: true, contentType: "application/x-pkcs12" });
-  if (error) return { ok: false as const, error: `Erro ao guardar o certificado: ${error.message}` };
-
-  const dados = {
-    certificado_path: path,
-    certificado_senha: criptografar(senha),
-    certificado_titular: cert.titular,
-    certificado_cnpj: cert.cnpj,
-    certificado_validade: cert.validade,
-  };
-  await prisma.configFiscal.upsert({
-    where: { empresa_id: empresaId },
-    update: dados,
-    create: { empresa_id: empresaId, ...dados },
-  });
-
-  await registrar({ recurso: "tributacao", acao: "enviar_certificado", registroId: empresaId, detalhes: { validade: cert.validade } });
-  revalidatePath("/tributacao");
-  return {
-    ok: true as const,
-    certificado: { titular: cert.titular, cnpj: cert.cnpj, validade: cert.validade.toISOString() },
-  };
-}
-
 export async function removerCertificadoFiscal() {
   await verificarPermissao("configuracoes", "editar");
   const empresaId = await obterEmpresaAtiva();
-
-  await supabaseAdmin.storage.from("certificados").remove([`${empresaId}/certificado.pfx`]);
-  await prisma.configFiscal.updateMany({
-    where: { empresa_id: empresaId },
-    data: { certificado_path: null, certificado_senha: null, certificado_titular: null, certificado_cnpj: null, certificado_validade: null },
-  });
-
-  await registrar({ recurso: "tributacao", acao: "remover_certificado", registroId: empresaId });
-  revalidatePath("/tributacao");
-  return { ok: true as const };
+  return excluirCertificadoFiscal(empresaId);
 }
 
 // ─── Perfis tributários (serviços) ────────────────────────────────────────────

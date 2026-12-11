@@ -9,8 +9,9 @@ import { FileKey2, ShieldCheck, ShieldAlert, Trash2, Upload } from "lucide-react
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { salvarDadosFiscais, enviarCertificado, removerCertificadoFiscal } from "@/actions/tributacao";
+import { salvarDadosFiscais, removerCertificadoFiscal } from "@/actions/tributacao";
 import { REGIMES_TRIBUTARIOS, ROTULO_REGIME, optanteSimples, cargaFederalLP } from "@/lib/regime-tributario";
+import { EXTENSAO_CERTIFICADO_A1, LIMITE_CERTIFICADO_A1 } from "@/lib/certificado-a1-limite";
 import { CabecalhoTributacao, classeSelect } from "./navegacao";
 
 const pct = z.string().trim().regex(/^\d{1,3}([.,]\d{1,2})?$/, "Percentual inválido");
@@ -105,26 +106,31 @@ export default function DadosFiscaisClient({ empresa, dados, certificado: certIn
 
   const enviarCert = async () => {
     const arquivo = arquivoRef.current?.files?.[0];
-    if (!arquivo) return void toast.error("Selecione o arquivo .pfx do certificado");
-    if (!senhaCert) return void toast.error("Informe a senha do certificado");
+    if (!arquivo?.size || !EXTENSAO_CERTIFICADO_A1.test(arquivo.name)) return void toast.error("Selecione um certificado A1 no formato .pfx ou .p12.");
+    if (arquivo.size > LIMITE_CERTIFICADO_A1) return void toast.error("O certificado deve ter até 1 MB.");
+    if (!senhaCert) return void toast.error("Informe a senha do certificado.");
     setEnviandoCert(true);
     try {
+      let conteudo;
+      try {
+        conteudo = await arquivo.arrayBuffer();
+      } catch {
+        return void toast.error("O navegador não conseguiu ler o arquivo. Salve uma cópia local e selecione-a novamente.");
+      }
       const fd = new FormData();
-      fd.append("file", arquivo);
+      fd.append("file", new Blob([conteudo], { type: "application/x-pkcs12" }), "certificado.pfx");
       fd.append("senha", senhaCert);
-      const r = await enviarCertificado(fd);
-      if (!r.ok) return void toast.error(r.error);
+      const resposta = await fetch("/api/tributacao/certificado", { method: "POST", redirect: "manual", body: fd });
+      if (resposta.type === "opaqueredirect" || resposta.status === 401 || resposta.status === 307) return void toast.error("Sua sessão expirou. Entre novamente.");
+      if (resposta.status === 413) return void toast.error("O certificado deve ter até 1 MB.");
+      const r = await resposta.json().catch(() => null);
+      if (!resposta.ok || !r?.ok) return void toast.error(r?.error ?? "O servidor não confirmou o envio. Recarregue a página para conferir.");
       setCert({ titular: r.certificado.titular, cnpj: r.certificado.cnpj ?? "", validade: r.certificado.validade });
       setSenhaCert("");
       if (arquivoRef.current) arquivoRef.current.value = "";
       toast.success("Certificado validado e guardado");
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : "";
-      toast.error(
-        /server action|failed to fetch|network/i.test(msg)
-          ? "O sistema foi atualizado enquanto a página estava aberta. Recarregue a página (F5) e envie de novo."
-          : `Erro ao enviar o certificado${msg ? `: ${msg}` : ""}`,
-      );
+    } catch {
+      toast.error("A conexão foi interrompida durante o envio. Recarregue a página para conferir o certificado.");
     } finally {
       setEnviandoCert(false);
     }
