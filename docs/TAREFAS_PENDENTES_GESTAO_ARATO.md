@@ -1,5 +1,16 @@
 # Tarefas pendentes da Gestão Arato
 
+## Prioridades da auditoria de 11/12/2026
+
+O [diagnóstico do Gestão Arato](AUDITORIA_GESTAO_ARATO.md) detalha os processos, os campos e os critérios de aceitação por área.
+
+- [ ] **Cobrança, contratos e acesso.** Fechar o ciclo pagamento → acesso, com recuperação de falhas, controle de inadimplência, cancelamento e um único emissor por competência.
+- [ ] **Financeiro e BPO.** Reter repasses com recebimentos contestados ou estornados e tratar ajustes de repasses pagos.
+- [ ] **Acessos e auditoria.** Aplicar papéis e permissões nas ações críticas e registrar alterações por usuário.
+- [ ] **Clientes e operação.** Criar ficha única com contatos, contrato, cobrança, acessos, implantação, suporte e histórico.
+- [ ] **Fiscal.** Vincular a NFS-e ao título Arato e homologar a emissão com os dados fiscais.
+- [ ] **Comercial, implantação e indicadores.** Adotar responsáveis, prazos, histórico e indicadores reconciliados com os registros de origem.
+
 ## Entregas para revisão
 
 - [x] Ambiente próprio da Gestão Arato em `/arato`, com login do MentoraSys e acesso limitado à AGB (CNPJ 49.578.526/0001-42).
@@ -58,7 +69,8 @@
 
 - [x] Retirar a emissão de novas cobranças Asaas da Gestão Arato e do fluxo legado do Arato. Preservar a conciliação das cobranças previamente emitidas e a integração independente do MentoraSys.
 - [ ] Configurar a credencial restrita da Stripe e o segredo do webhook no ambiente de homologação.
-- [ ] Implementar cobrança recorrente por contrato, cobrança avulsa e conciliação com o Financeiro da Gestão Arato.
+- [x] Implementar emissão avulsa e mensal de faturas Stripe e baixa por evento de pagamento no código.
+- [ ] Homologar a emissão mensal com fila de exceções. Integrar assinatura nativa Stripe Billing, baixa, inadimplência e acesso antes da migração de contratos. O Checkout de cartão já existe como piloto isolado.
 - [ ] Homologar cartão, Pix conforme a elegibilidade da conta e regularização de acesso. Validar estorno, repasse BPO e contratos sem mensalidade.
 - [ ] Confirmar com o responsável fiscal o fluxo de NFS-e no Brasil e a aplicabilidade do Stripe Tax antes de habilitar cálculo automático.
 
