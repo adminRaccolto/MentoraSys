@@ -20,6 +20,9 @@ type Cartao = {
   data: string;
   origem: OrigemCrm;
   conta: string | null;
+  responsavel: string | null;
+  acao: string | null;
+  prazo: string | null;
 };
 
 export type ColunaCrm = {
@@ -123,6 +126,10 @@ export function QuadroCrm({ colunas }: { colunas: ColunaCrm[] }) {
                         {card.telefone && <a href={`tel:${card.telefone}`} className="block hover:underline">{card.telefone}</a>}
                       </div>
                     )}
+                    <div className="text-xs text-[#496278]">
+                      <Link href={`/arato/crm/acompanhamento/${card.id}`} className="block font-medium underline">{card.acao ?? "Definir próxima ação"}</Link>
+                      <span>{[card.responsavel ?? "Sem responsável", card.prazo].filter(Boolean).join(" · ")}</span>
+                    </div>
                     {coluna.fase !== "IMPLANTACAO" && <EditarFase id={card.id} fase={coluna.fase} nome={card.nome} />}
                     <div className="flex flex-wrap gap-2 text-xs font-medium text-[#174f7d]">
                       <Link href={acao.href} className="underline underline-offset-2">{acao.nome}</Link>

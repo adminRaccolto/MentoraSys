@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { Prisma } from "@/lib/generated/prisma";
+import { formatarDataArato } from "@/lib/arato/apresentacao";
 import { prisma } from "@/lib/prisma";
 import { exigirAcessoArato } from "@/lib/arato/empresa";
 import { fasesCrmArato, nomesFasesCrmArato, type FaseCrmArato } from "@/lib/arato/fases-crm";
@@ -55,7 +57,25 @@ export default async function CrmArato({ searchParams }: {
   const visao = params.visao === "lista" ? "lista" : "quadro";
   const criado_em = periodo ? { gte: inicioDoPeriodo(Number(periodo)) } : undefined;
   const porPagina = 30;
-  const escopo = { empresa_id: empresa.id, interesse, criado_em } as const;
+  const termo = typeof params.busca === "string" ? params.busca.trim().slice(0, 100) : "";
+  const agenda = params.agenda === "minhas" || params.agenda === "atrasadas" || params.agenda === "hoje" || params.agenda === "sem-acao"
+    ? params.agenda : "";
+  const hoje = hojeCuiaba();
+  const inicioHoje = new Date(`${hoje}T00:00:00Z`);
+  const escopo: Prisma.AratoOportunidadeWhereInput = {
+    empresa_id: empresa.id, interesse, criado_em,
+    responsavel_id: agenda === "minhas" ? empresa.usuarioId : undefined,
+    proxima_acao_em: agenda === "atrasadas" ? { lt: inicioHoje } : agenda === "hoje" ? inicioHoje : agenda === "sem-acao" ? null : undefined,
+    OR: termo ? [
+      { nome: { contains: termo, mode: "insensitive" } }, { fazenda: { contains: termo, mode: "insensitive" } },
+      { email: { contains: termo, mode: "insensitive" } }, { telefone: { contains: termo } },
+    ] : undefined,
+  };
+
+  function prazoDaAcao(data: Date | null) {
+    return data ? formatarDataArato(data.toISOString().slice(0, 10)) : null;
+  }
+
   const contagem = await prisma.aratoOportunidade.groupBy({
     by: ["fase", "origem"], where: escopo, _count: { _all: true },
   });
@@ -76,10 +96,10 @@ export default async function CrmArato({ searchParams }: {
   function buscarOportunidades(faseAtual: FaseCrmArato | undefined, take: number, skip = 0) {
     return prisma.aratoOportunidade.findMany({
       where: { ...escopo, fase: faseAtual, origem },
-      orderBy: [{ criado_em: "desc" }, { id: "desc" }],
+      orderBy: [...(agenda ? [{ proxima_acao_em: { sort: "asc", nulls: "last" } } as const] : []), { criado_em: "desc" }, { id: "desc" }],
       skip,
       take,
-      include: { propostas: {
+      include: { responsavel: { select: { nome: true } }, propostas: {
         where: { contrato: { is: { conta_arato_id: { not: null } } } },
         orderBy: { atualizado_em: "desc" }, take: 1,
         select: { contrato: { select: { conta_arato_id: true } } },
@@ -96,6 +116,8 @@ export default async function CrmArato({ searchParams }: {
     origem: origemAtual = origem ?? "", periodo: periodoAtual = periodo, pagina: destino = 1, visao: visaoAtual = visao,
   }: { interesse?: string; fase?: FaseCrmArato | ""; origem?: OrigemCrm | ""; periodo?: string; pagina?: number; visao?: "quadro" | "lista" } = {}) {
     const busca = new URLSearchParams();
+    if (termo) busca.set("busca", termo);
+    if (agenda) busca.set("agenda", agenda);
     if (interesseAtual) busca.set("interesse", interesseAtual);
     if (faseAtual) busca.set("fase", faseAtual);
     if (origemAtual) busca.set("origem", origemAtual);
@@ -118,6 +140,7 @@ export default async function CrmArato({ searchParams }: {
           id: item.id, nome: item.nome, fazenda: item.fazenda, email: item.email, telefone: item.telefone,
           interesse: descricaoInteresse(item),
           data: dataLocal.format(item.criado_em), origem: item.origem, conta: contaVinculada(item),
+          responsavel: item.responsavel?.nome ?? null, acao: item.proxima_acao, prazo: prazoDaAcao(item.proxima_acao_em),
         })),
       };
     }),
@@ -125,6 +148,26 @@ export default async function CrmArato({ searchParams }: {
 
   const filtrosOportunidades = (
     <div className="min-w-0">
+      <form action="/arato/crm" className="mb-3 flex flex-wrap items-end gap-2">
+        {visao === "lista" && <input type="hidden" name="visao" value={visao} />}
+        {filtro && <input type="hidden" name="interesse" value={filtro} />}
+        {fase && <input type="hidden" name="fase" value={fase} />}
+        {origem && <input type="hidden" name="origem" value={origem} />}
+        {periodo && <input type="hidden" name="periodo" value={periodo} />}
+        <label className="grid gap-1 text-sm">Buscar lead
+          <input name="busca" defaultValue={termo} maxLength={100} placeholder="Nome, fazenda, e-mail ou telefone" className={estiloFiltro} />
+        </label>
+        <label className="grid gap-1 text-sm">Acompanhamento
+          <select name="agenda" defaultValue={agenda} className={estiloFiltro}>
+            <option value="">Todos os leads</option>
+            <option value="minhas">Meus leads</option>
+            <option value="hoje">Ações de hoje</option>
+            <option value="atrasadas">Ações atrasadas</option>
+            <option value="sem-acao">Sem próxima ação</option>
+          </select>
+        </label>
+        <button type="submit" className={estiloFiltro}>Aplicar</button>
+      </form>
       <FiltroFases
         hrefAtual={linkCrm()}
         opcoes={(["", ...fasesCrmArato] as const).map(item => ({
@@ -197,6 +240,7 @@ export default async function CrmArato({ searchParams }: {
                       <th scope="col" className="px-4 py-3 font-semibold">Interesse</th>
                       <th scope="col" className="px-4 py-3 font-semibold">Entrada</th>
                       <th scope="col" className="px-4 py-3 font-semibold">Fase</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Acompanhamento</th>
                       <th scope="col" className="px-4 py-3 font-semibold">Ações</th>
                     </tr>
                   </thead>
@@ -218,6 +262,11 @@ export default async function CrmArato({ searchParams }: {
                           <td className="px-4 py-3">{descricaoInteresse(item)}</td>
                           <td className="whitespace-nowrap px-4 py-3">{dataLocal.format(item.criado_em)}</td>
                           <td className="px-4 py-3"><EditarFase key={item.fase} id={item.id} fase={item.fase} nome={item.nome} /></td>
+                          <td className="px-4 py-3">
+                            <Link href={`/arato/crm/acompanhamento/${item.id}`} className="font-medium underline">{item.proxima_acao ?? "Definir próxima ação"}</Link>
+                            {item.proxima_acao_em && <span className="block">{prazoDaAcao(item.proxima_acao_em)}</span>}
+                            <span className="block text-[#496278]">{item.responsavel?.nome ?? "Sem responsável"}</span>
+                          </td>
                           <td className="whitespace-nowrap px-4 py-3">
                             <Link href={acao.href} className="block underline">{acao.nome}</Link>
                             <Link href={`/arato/crm/demonstracao/${item.id}`} className="mt-1 block underline">Demonstração</Link>

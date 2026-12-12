@@ -11,7 +11,7 @@ import { esquemaTituloArato, type TituloArato } from "@/lib/arato/financeiro";
 const campo = "w-full rounded-md border border-[#cedbd1] bg-white px-3 py-2";
 const rotulo = "grid gap-1 font-medium";
 
-export default function EditorTitulo({ inicial, hoje, mensalidade = false }: { inicial: TituloArato; hoje: string; mensalidade?: boolean }) {
+export default function EditorTitulo({ inicial, hoje, mensalidade = false, voltar }: { inicial: TituloArato; hoje: string; mensalidade?: boolean; voltar: string }) {
   const router = useRouter();
   const [aberto, setAberto] = useState(true);
   const { register, control, handleSubmit, formState, setError } = useForm({
@@ -22,7 +22,7 @@ export default function EditorTitulo({ inicial, hoje, mensalidade = false }: { i
 
   function fechar() {
     setAberto(false);
-    router.replace(`/arato/financeiro?tipo=${tipo}`, { scroll: false });
+    router.replace(voltar, { scroll: false });
   }
 
   async function salvar(valores: TituloArato) {

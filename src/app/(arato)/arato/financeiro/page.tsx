@@ -7,6 +7,7 @@ import { z } from "zod";
 import { exigirAcessoArato } from "@/lib/arato/empresa";
 import { hojeCuiaba } from "@/lib/arato/financeiro";
 import { formatarDataArato, moedaArato } from "@/lib/arato/apresentacao";
+import type { Prisma } from "@/lib/generated/prisma";
 import { prisma } from "@/lib/prisma";
 import EditorTitulo from "./editor-titulo";
 
@@ -17,24 +18,63 @@ const opcoes = [
   { valor: "PAGAR", nome: "Contas a pagar" },
 ] as const;
 
+const situacoes = [
+  { id: "vencidos", nome: "Vencidos" },
+  { id: "a-vencer", nome: "A vencer" },
+  { id: "liquidados", nome: "Liquidados" },
+  { id: "revisao", nome: "Em revisão" },
+] as const;
+const campo = "min-h-10 rounded-md border border-[#cedbd1] bg-white px-3";
+
 const dia = (data: Date) => data.toISOString().slice(0, 10);
 
 export default async function FinanceiroArato({ searchParams }: {
-  searchParams: Promise<{ tipo?: string; novo?: string; editar?: string; pagina?: string }>;
+  searchParams: Promise<{ tipo?: string; novo?: string; editar?: string; pagina?: string; situacao?: string; busca?: string; de?: string; ate?: string; data?: string }>;
 }) {
   const empresa = await exigirAcessoArato();
   const params = await searchParams;
   const tipo = opcoes.find(item => item.valor === params.tipo)?.valor ?? "RECEBER";
   const idEdicao = z.uuid().safeParse(params.editar);
   const porPagina = 30;
-  const where = { empresa_id: empresa.id, tipo };
   const hoje = hojeCuiaba();
-  const [totais, total, registro] = await Promise.all([
+  const dataHoje = new Date(`${hoje}T00:00:00Z`);
+  const situacao = situacoes.find(item => item.id === params.situacao)?.id ?? "";
+  const busca = typeof params.busca === "string" ? params.busca.trim().slice(0, 100) : "";
+  const dataValida = (valor: unknown) => z.iso.date().safeParse(valor).data;
+  const dataFiltro = params.data === "liquidacao" ? "liquidacao" : "vencimento";
+  const de = dataValida(params.de);
+  const ate = dataValida(params.ate);
+  const intervaloInvalido = Boolean(de && ate && de > ate);
+  const revisao: Prisma.AratoTituloFinanceiroWhereInput = { stripe_status: "revisar_pagamento" };
+  const normal: Prisma.AratoTituloFinanceiroWhereInput = { OR: [{ stripe_status: null }, { stripe_status: { notIn: ["revisar_pagamento", "cancelada"] } }] };
+  const grupo: Record<(typeof situacoes)[number]["id"], Prisma.AratoTituloFinanceiroWhereInput> = {
+    vencidos: { AND: [normal, { baixado_em: null, vencimento: { lt: dataHoje } }] },
+    "a-vencer": { AND: [normal, { baixado_em: null, vencimento: { gte: dataHoje } }] },
+    liquidados: { AND: [normal, { baixado_em: { not: null } }] },
+    revisao,
+  };
+  const intervalo = de || ate ? {
+    gte: de ? new Date(`${de}T00:00:00Z`) : undefined,
+    lte: ate ? new Date(`${ate}T00:00:00Z`) : undefined,
+  } : undefined;
+  const escopo: Prisma.AratoTituloFinanceiroWhereInput = {
+    empresa_id: empresa.id, tipo,
+    vencimento: dataFiltro === "vencimento" ? intervalo : undefined,
+    baixado_em: dataFiltro === "liquidacao" ? { ...intervalo, not: null } : undefined,
+    OR: busca ? [
+      { descricao: { contains: busca, mode: "insensitive" } },
+      { contraparte: { contains: busca, mode: "insensitive" } },
+    ] : undefined,
+  };
+  const where: Prisma.AratoTituloFinanceiroWhereInput = { AND: [escopo, situacao ? grupo[situacao] : {}] };
+  const [totais, resumo, total, registro] = await Promise.all([
     prisma.aratoTituloFinanceiro.groupBy({
-      where: { empresa_id: empresa.id, baixado_em: null },
-      by: ["tipo"],
-      _sum: { valor: true },
+      where: { empresa_id: empresa.id, AND: [normal, { baixado_em: null }] },
+      by: ["tipo"], _sum: { valor: true },
     }),
+    Promise.all(situacoes.map(item => prisma.aratoTituloFinanceiro.aggregate({
+      where: { AND: [escopo, grupo[item.id]] }, _sum: { valor: true }, _count: { _all: true },
+    }))),
     prisma.aratoTituloFinanceiro.count({ where }),
     idEdicao.success ? prisma.aratoTituloFinanceiro.findFirst({ where: { id: idEdicao.data, empresa_id: empresa.id } }) : null,
   ]);
@@ -49,11 +89,19 @@ export default async function FinanceiroArato({ searchParams }: {
     take: porPagina,
   });
   const origens = await prisma.aratoTituloFinanceiro.findMany({
-    where: { empresa_id: empresa.id, id: { in: titulos.flatMap(titulo => titulo.repasse_origem_id ?? []) }, baixado_em: { not: null } },
+    where: { empresa_id: empresa.id, id: { in: titulos.flatMap(titulo => titulo.repasse_origem_id ?? []) }, baixado_em: { not: null }, AND: [normal] },
     select: { id: true },
   });
   const repassesConfirmados = new Set(origens.map(item => item.id));
-  const link = (destino: number) => `/arato/financeiro?tipo=${tipo}&pagina=${destino}`;
+  function link(destino: number, status = situacao, tipoDestino = tipo) {
+    const filtro = new URLSearchParams({ tipo: tipoDestino, pagina: String(destino) });
+    if (status) filtro.set("situacao", status);
+    if (busca) filtro.set("busca", busca);
+    if (dataFiltro === "liquidacao") filtro.set("data", dataFiltro);
+    if (de) filtro.set("de", de);
+    if (ate) filtro.set("ate", ate);
+    return `/arato/financeiro?${filtro}`;
+  }
 
   return (
     <>
@@ -67,7 +115,7 @@ export default async function FinanceiroArato({ searchParams }: {
 
       <nav aria-label="Contas do Arato" className="mt-6 grid gap-4 sm:grid-cols-2">
         {opcoes.map(item => (
-          <Link key={item.valor} href={`/arato/financeiro?tipo=${item.valor}`} aria-current={item.valor === tipo ? "page" : undefined}
+          <Link key={item.valor} href={link(1, situacao, item.valor)} aria-current={item.valor === tipo ? "page" : undefined}
             className="rounded-xl border border-[#dbe5de] bg-white p-5 hover:border-[#527460] aria-[current=page]:border-[#234d43]">
             <span className="font-medium">{item.nome}</span>
             <strong className="mt-2 block text-2xl font-semibold tabular-nums">
@@ -78,8 +126,45 @@ export default async function FinanceiroArato({ searchParams }: {
         ))}
       </nav>
 
+      <form action="/arato/financeiro" className="mt-5 flex flex-wrap items-end gap-3 rounded-xl border border-[#dbe5de] bg-white p-4">
+        <input type="hidden" name="tipo" value={tipo} />
+        <label className="grid gap-1 text-sm">Buscar título
+          <input name="busca" defaultValue={busca} maxLength={100} placeholder="Descrição ou contraparte" className={campo} />
+        </label>
+        <label className="grid gap-1 text-sm">Situação
+          <select name="situacao" defaultValue={situacao} className={campo}>
+            <option value="">Todas</option>
+            {situacoes.map(item => <option key={item.id} value={item.id}>{item.nome}</option>)}
+          </select>
+        </label>
+        <label className="grid gap-1 text-sm">Filtrar data por
+          <select name="data" defaultValue={dataFiltro} className={campo}>
+            <option value="vencimento">Vencimento</option>
+            <option value="liquidacao">{tipo === "RECEBER" ? "Recebimento" : "Pagamento"}</option>
+          </select>
+        </label>
+        <label className="grid gap-1 text-sm">De
+          <input name="de" type="date" defaultValue={de} className={campo} />
+        </label>
+        <label className="grid gap-1 text-sm">Até
+          <input name="ate" type="date" defaultValue={ate} className={campo} />
+        </label>
+        <button type="submit" className="min-h-10 rounded-md bg-[#234d43] px-4 text-sm text-white">Filtrar</button>
+        {(busca || situacao || de || ate || dataFiltro === "liquidacao") && <Link href={`/arato/financeiro?tipo=${tipo}`} className="px-2 py-2 text-sm underline">Limpar</Link>}
+      </form>
+      {intervaloInvalido && <p role="alert" className="mt-3 text-sm text-red-700">A data inicial deve ser anterior ou igual à data final.</p>}
+      <nav aria-label="Resumo dos títulos" className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {situacoes.map((item, i) => (
+          <Link key={item.id} href={link(1, situacao === item.id ? "" : item.id)} aria-current={situacao === item.id ? "page" : undefined}
+            className="rounded-lg border border-[#dbe5de] bg-white p-3 text-sm hover:border-[#527460] aria-[current=page]:border-[#234d43]">
+            <span>{item.nome} · {resumo[i]._count._all}</span>
+            <strong className="mt-1 block text-lg tabular-nums">{moedaArato.format(Number(resumo[i]._sum.valor ?? 0))}</strong>
+          </Link>
+        ))}
+      </nav>
+
       {titulos.length === 0 ? (
-        <p className="mt-5 rounded-xl border border-[#dbe5de] bg-white p-6 text-[#435b52]">Nenhum lançamento cadastrado.</p>
+        <p className="mt-5 rounded-xl border border-[#dbe5de] bg-white p-6 text-[#435b52]">Nenhum lançamento para os filtros selecionados.</p>
       ) : (
         <div className="mt-5 overflow-x-auto rounded-xl border border-[#dbe5de] bg-white" role="region" aria-label="Lançamentos financeiros" tabIndex={0}>
           <table className="w-full min-w-[40rem] text-left text-sm">
@@ -98,9 +183,11 @@ export default async function FinanceiroArato({ searchParams }: {
                   </th>
                   <td className="whitespace-nowrap px-4 py-3">{formatarDataArato(dia(titulo.vencimento))}</td>
                   <td className="whitespace-nowrap px-4 py-3">{moedaArato.format(Number(titulo.valor))}</td>
-                  <td className="px-4 py-3">{titulo.baixado_em
-                    ? (titulo.tipo === "RECEBER" ? "Recebido" : "Pago")
+                  <td className="px-4 py-3">{titulo.stripe_status === "revisar_pagamento" ? "Revisar pagamento"
+                    : titulo.stripe_status === "cancelada" ? "Cobrança cancelada"
                     : titulo.repasse_origem_id && !repassesConfirmados.has(titulo.repasse_origem_id) ? "Revisar repasse"
+                    : titulo.baixado_em
+                    ? (titulo.tipo === "RECEBER" ? "Recebido" : "Pago")
                     : dia(titulo.vencimento) < hoje ? "Vencido" : "Em aberto"}</td>
                   <td className="whitespace-nowrap px-4 py-3">{formatarDataArato(titulo.baixado_em ? dia(titulo.baixado_em) : null)}</td>
                 </tr>
@@ -117,7 +204,7 @@ export default async function FinanceiroArato({ searchParams }: {
         </nav>
       )}
       {registro && (
-        <EditorTitulo key={registro.id} hoje={hoje} mensalidade={Boolean(registro.contrato_id)} inicial={{
+        <EditorTitulo key={registro.id} hoje={hoje} voltar={link(pagina)} mensalidade={Boolean(registro.contrato_id)} inicial={{
           id: registro.id, versao: registro.atualizado_em.toISOString(), tipo: registro.tipo,
           descricao: registro.descricao, contraparte: registro.contraparte, valor: Number(registro.valor),
           vencimento: dia(registro.vencimento), baixado_em: registro.baixado_em ? dia(registro.baixado_em) : "",
@@ -125,7 +212,7 @@ export default async function FinanceiroArato({ searchParams }: {
         }} />
       )}
       {!registro && params.novo === "1" && (
-        <EditorTitulo hoje={hoje} inicial={{
+        <EditorTitulo hoje={hoje} voltar={link(pagina)} inicial={{
           id: randomUUID(), versao: null, tipo, descricao: "", contraparte: "", valor: 0,
           vencimento: hoje, baixado_em: "", observacoes: "",
         }} />

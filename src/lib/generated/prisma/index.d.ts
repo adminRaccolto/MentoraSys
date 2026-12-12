@@ -9062,6 +9062,7 @@ export namespace Prisma {
    */
 
   export type UsuarioCountOutputType = {
+    arato_oportunidades_responsavel: number
     membros: number
     convites: number
     leads: number
@@ -9086,6 +9087,7 @@ export namespace Prisma {
   }
 
   export type UsuarioCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    arato_oportunidades_responsavel?: boolean | UsuarioCountOutputTypeCountArato_oportunidades_responsavelArgs
     membros?: boolean | UsuarioCountOutputTypeCountMembrosArgs
     convites?: boolean | UsuarioCountOutputTypeCountConvitesArgs
     leads?: boolean | UsuarioCountOutputTypeCountLeadsArgs
@@ -9118,6 +9120,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the UsuarioCountOutputType
      */
     select?: UsuarioCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountArato_oportunidades_responsavelArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AratoOportunidadeWhereInput
   }
 
   /**
@@ -13129,6 +13138,7 @@ export namespace Prisma {
     avatar_url?: boolean
     criado_em?: boolean
     atualizado_em?: boolean
+    arato_oportunidades_responsavel?: boolean | Usuario$arato_oportunidades_responsavelArgs<ExtArgs>
     membros?: boolean | Usuario$membrosArgs<ExtArgs>
     convites?: boolean | Usuario$convitesArgs<ExtArgs>
     leads?: boolean | Usuario$leadsArgs<ExtArgs>
@@ -13182,6 +13192,7 @@ export namespace Prisma {
 
   export type UsuarioOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nome" | "email" | "avatar_url" | "criado_em" | "atualizado_em", ExtArgs["result"]["usuario"]>
   export type UsuarioInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    arato_oportunidades_responsavel?: boolean | Usuario$arato_oportunidades_responsavelArgs<ExtArgs>
     membros?: boolean | Usuario$membrosArgs<ExtArgs>
     convites?: boolean | Usuario$convitesArgs<ExtArgs>
     leads?: boolean | Usuario$leadsArgs<ExtArgs>
@@ -13211,6 +13222,7 @@ export namespace Prisma {
   export type $UsuarioPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Usuario"
     objects: {
+      arato_oportunidades_responsavel: Prisma.$AratoOportunidadePayload<ExtArgs>[]
       membros: Prisma.$MembroEmpresaPayload<ExtArgs>[]
       convites: Prisma.$ConviteEmpresaPayload<ExtArgs>[]
       leads: Prisma.$LeadPayload<ExtArgs>[]
@@ -13634,6 +13646,7 @@ export namespace Prisma {
    */
   export interface Prisma__UsuarioClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    arato_oportunidades_responsavel<T extends Usuario$arato_oportunidades_responsavelArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$arato_oportunidades_responsavelArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoOportunidadePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     membros<T extends Usuario$membrosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$membrosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MembroEmpresaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     convites<T extends Usuario$convitesArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$convitesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConviteEmpresaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     leads<T extends Usuario$leadsArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$leadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -14080,6 +14093,30 @@ export namespace Prisma {
      * Limit how many Usuarios to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Usuario.arato_oportunidades_responsavel
+   */
+  export type Usuario$arato_oportunidades_responsavelArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AratoOportunidade
+     */
+    select?: AratoOportunidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AratoOportunidade
+     */
+    omit?: AratoOportunidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AratoOportunidadeInclude<ExtArgs> | null
+    where?: AratoOportunidadeWhereInput
+    orderBy?: AratoOportunidadeOrderByWithRelationInput | AratoOportunidadeOrderByWithRelationInput[]
+    cursor?: AratoOportunidadeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AratoOportunidadeScalarFieldEnum | AratoOportunidadeScalarFieldEnum[]
   }
 
   /**
@@ -101451,6 +101488,11 @@ export namespace Prisma {
     email: string | null
     telefone: string | null
     criado_em: Date | null
+    responsavel_id: string | null
+    proxima_acao: string | null
+    proxima_acao_em: Date | null
+    notas_comerciais: string | null
+    acompanhamento_em: Date | null
   }
 
   export type AratoOportunidadeMaxAggregateOutputType = {
@@ -101466,6 +101508,11 @@ export namespace Prisma {
     email: string | null
     telefone: string | null
     criado_em: Date | null
+    responsavel_id: string | null
+    proxima_acao: string | null
+    proxima_acao_em: Date | null
+    notas_comerciais: string | null
+    acompanhamento_em: Date | null
   }
 
   export type AratoOportunidadeCountAggregateOutputType = {
@@ -101481,6 +101528,11 @@ export namespace Prisma {
     email: number
     telefone: number
     criado_em: number
+    responsavel_id: number
+    proxima_acao: number
+    proxima_acao_em: number
+    notas_comerciais: number
+    acompanhamento_em: number
     _all: number
   }
 
@@ -101498,6 +101550,11 @@ export namespace Prisma {
     email?: true
     telefone?: true
     criado_em?: true
+    responsavel_id?: true
+    proxima_acao?: true
+    proxima_acao_em?: true
+    notas_comerciais?: true
+    acompanhamento_em?: true
   }
 
   export type AratoOportunidadeMaxAggregateInputType = {
@@ -101513,6 +101570,11 @@ export namespace Prisma {
     email?: true
     telefone?: true
     criado_em?: true
+    responsavel_id?: true
+    proxima_acao?: true
+    proxima_acao_em?: true
+    notas_comerciais?: true
+    acompanhamento_em?: true
   }
 
   export type AratoOportunidadeCountAggregateInputType = {
@@ -101528,6 +101590,11 @@ export namespace Prisma {
     email?: true
     telefone?: true
     criado_em?: true
+    responsavel_id?: true
+    proxima_acao?: true
+    proxima_acao_em?: true
+    notas_comerciais?: true
+    acompanhamento_em?: true
     _all?: true
   }
 
@@ -101616,6 +101683,11 @@ export namespace Prisma {
     email: string | null
     telefone: string | null
     criado_em: Date
+    responsavel_id: string | null
+    proxima_acao: string | null
+    proxima_acao_em: Date | null
+    notas_comerciais: string | null
+    acompanhamento_em: Date | null
     _count: AratoOportunidadeCountAggregateOutputType | null
     _min: AratoOportunidadeMinAggregateOutputType | null
     _max: AratoOportunidadeMaxAggregateOutputType | null
@@ -101648,6 +101720,12 @@ export namespace Prisma {
     email?: boolean
     telefone?: boolean
     criado_em?: boolean
+    responsavel_id?: boolean
+    proxima_acao?: boolean
+    proxima_acao_em?: boolean
+    notas_comerciais?: boolean
+    acompanhamento_em?: boolean
+    responsavel?: boolean | AratoOportunidade$responsavelArgs<ExtArgs>
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     propostas?: boolean | AratoOportunidade$propostasArgs<ExtArgs>
     demonstracao?: boolean | AratoOportunidade$demonstracaoArgs<ExtArgs>
@@ -101668,6 +101746,12 @@ export namespace Prisma {
     email?: boolean
     telefone?: boolean
     criado_em?: boolean
+    responsavel_id?: boolean
+    proxima_acao?: boolean
+    proxima_acao_em?: boolean
+    notas_comerciais?: boolean
+    acompanhamento_em?: boolean
+    responsavel?: boolean | AratoOportunidade$responsavelArgs<ExtArgs>
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["aratoOportunidade"]>
 
@@ -101684,6 +101768,12 @@ export namespace Prisma {
     email?: boolean
     telefone?: boolean
     criado_em?: boolean
+    responsavel_id?: boolean
+    proxima_acao?: boolean
+    proxima_acao_em?: boolean
+    notas_comerciais?: boolean
+    acompanhamento_em?: boolean
+    responsavel?: boolean | AratoOportunidade$responsavelArgs<ExtArgs>
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["aratoOportunidade"]>
 
@@ -101700,10 +101790,16 @@ export namespace Prisma {
     email?: boolean
     telefone?: boolean
     criado_em?: boolean
+    responsavel_id?: boolean
+    proxima_acao?: boolean
+    proxima_acao_em?: boolean
+    notas_comerciais?: boolean
+    acompanhamento_em?: boolean
   }
 
-  export type AratoOportunidadeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "interesse" | "fase" | "origem" | "preferencia_demonstracao" | "conta_arato_id" | "nome" | "fazenda" | "email" | "telefone" | "criado_em", ExtArgs["result"]["aratoOportunidade"]>
+  export type AratoOportunidadeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empresa_id" | "interesse" | "fase" | "origem" | "preferencia_demonstracao" | "conta_arato_id" | "nome" | "fazenda" | "email" | "telefone" | "criado_em" | "responsavel_id" | "proxima_acao" | "proxima_acao_em" | "notas_comerciais" | "acompanhamento_em", ExtArgs["result"]["aratoOportunidade"]>
   export type AratoOportunidadeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    responsavel?: boolean | AratoOportunidade$responsavelArgs<ExtArgs>
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
     propostas?: boolean | AratoOportunidade$propostasArgs<ExtArgs>
     demonstracao?: boolean | AratoOportunidade$demonstracaoArgs<ExtArgs>
@@ -101711,15 +101807,18 @@ export namespace Prisma {
     _count?: boolean | AratoOportunidadeCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AratoOportunidadeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    responsavel?: boolean | AratoOportunidade$responsavelArgs<ExtArgs>
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
   }
   export type AratoOportunidadeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    responsavel?: boolean | AratoOportunidade$responsavelArgs<ExtArgs>
     empresa?: boolean | EmpresaDefaultArgs<ExtArgs>
   }
 
   export type $AratoOportunidadePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "AratoOportunidade"
     objects: {
+      responsavel: Prisma.$UsuarioPayload<ExtArgs> | null
       empresa: Prisma.$EmpresaPayload<ExtArgs>
       propostas: Prisma.$AratoPropostaPayload<ExtArgs>[]
       demonstracao: Prisma.$AratoDemonstracaoPayload<ExtArgs> | null
@@ -101738,6 +101837,11 @@ export namespace Prisma {
       email: string | null
       telefone: string | null
       criado_em: Date
+      responsavel_id: string | null
+      proxima_acao: string | null
+      proxima_acao_em: Date | null
+      notas_comerciais: string | null
+      acompanhamento_em: Date | null
     }, ExtArgs["result"]["aratoOportunidade"]>
     composites: {}
   }
@@ -102132,6 +102236,7 @@ export namespace Prisma {
    */
   export interface Prisma__AratoOportunidadeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    responsavel<T extends AratoOportunidade$responsavelArgs<ExtArgs> = {}>(args?: Subset<T, AratoOportunidade$responsavelArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     empresa<T extends EmpresaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmpresaDefaultArgs<ExtArgs>>): Prisma__EmpresaClient<$Result.GetResult<Prisma.$EmpresaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     propostas<T extends AratoOportunidade$propostasArgs<ExtArgs> = {}>(args?: Subset<T, AratoOportunidade$propostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AratoPropostaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     demonstracao<T extends AratoOportunidade$demonstracaoArgs<ExtArgs> = {}>(args?: Subset<T, AratoOportunidade$demonstracaoArgs<ExtArgs>>): Prisma__AratoDemonstracaoClient<$Result.GetResult<Prisma.$AratoDemonstracaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -102177,6 +102282,11 @@ export namespace Prisma {
     readonly email: FieldRef<"AratoOportunidade", 'String'>
     readonly telefone: FieldRef<"AratoOportunidade", 'String'>
     readonly criado_em: FieldRef<"AratoOportunidade", 'DateTime'>
+    readonly responsavel_id: FieldRef<"AratoOportunidade", 'String'>
+    readonly proxima_acao: FieldRef<"AratoOportunidade", 'String'>
+    readonly proxima_acao_em: FieldRef<"AratoOportunidade", 'DateTime'>
+    readonly notas_comerciais: FieldRef<"AratoOportunidade", 'String'>
+    readonly acompanhamento_em: FieldRef<"AratoOportunidade", 'DateTime'>
   }
     
 
@@ -102575,6 +102685,25 @@ export namespace Prisma {
      * Limit how many AratoOportunidades to delete.
      */
     limit?: number
+  }
+
+  /**
+   * AratoOportunidade.responsavel
+   */
+  export type AratoOportunidade$responsavelArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    where?: UsuarioWhereInput
   }
 
   /**
@@ -113746,7 +113875,12 @@ export namespace Prisma {
     fazenda: 'fazenda',
     email: 'email',
     telefone: 'telefone',
-    criado_em: 'criado_em'
+    criado_em: 'criado_em',
+    responsavel_id: 'responsavel_id',
+    proxima_acao: 'proxima_acao',
+    proxima_acao_em: 'proxima_acao_em',
+    notas_comerciais: 'notas_comerciais',
+    acompanhamento_em: 'acompanhamento_em'
   };
 
   export type AratoOportunidadeScalarFieldEnum = (typeof AratoOportunidadeScalarFieldEnum)[keyof typeof AratoOportunidadeScalarFieldEnum]
@@ -114711,6 +114845,7 @@ export namespace Prisma {
     avatar_url?: StringNullableFilter<"Usuario"> | string | null
     criado_em?: DateTimeFilter<"Usuario"> | Date | string
     atualizado_em?: DateTimeFilter<"Usuario"> | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeListRelationFilter
     membros?: MembroEmpresaListRelationFilter
     convites?: ConviteEmpresaListRelationFilter
     leads?: LeadListRelationFilter
@@ -114741,6 +114876,7 @@ export namespace Prisma {
     avatar_url?: SortOrderInput | SortOrder
     criado_em?: SortOrder
     atualizado_em?: SortOrder
+    arato_oportunidades_responsavel?: AratoOportunidadeOrderByRelationAggregateInput
     membros?: MembroEmpresaOrderByRelationAggregateInput
     convites?: ConviteEmpresaOrderByRelationAggregateInput
     leads?: LeadOrderByRelationAggregateInput
@@ -114774,6 +114910,7 @@ export namespace Prisma {
     avatar_url?: StringNullableFilter<"Usuario"> | string | null
     criado_em?: DateTimeFilter<"Usuario"> | Date | string
     atualizado_em?: DateTimeFilter<"Usuario"> | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeListRelationFilter
     membros?: MembroEmpresaListRelationFilter
     convites?: ConviteEmpresaListRelationFilter
     leads?: LeadListRelationFilter
@@ -121585,6 +121722,12 @@ export namespace Prisma {
     email?: StringNullableFilter<"AratoOportunidade"> | string | null
     telefone?: StringNullableFilter<"AratoOportunidade"> | string | null
     criado_em?: DateTimeFilter<"AratoOportunidade"> | Date | string
+    responsavel_id?: StringNullableFilter<"AratoOportunidade"> | string | null
+    proxima_acao?: StringNullableFilter<"AratoOportunidade"> | string | null
+    proxima_acao_em?: DateTimeNullableFilter<"AratoOportunidade"> | Date | string | null
+    notas_comerciais?: StringNullableFilter<"AratoOportunidade"> | string | null
+    acompanhamento_em?: DateTimeNullableFilter<"AratoOportunidade"> | Date | string | null
+    responsavel?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
     propostas?: AratoPropostaListRelationFilter
     demonstracao?: XOR<AratoDemonstracaoNullableScalarRelationFilter, AratoDemonstracaoWhereInput> | null
@@ -121604,6 +121747,12 @@ export namespace Prisma {
     email?: SortOrderInput | SortOrder
     telefone?: SortOrderInput | SortOrder
     criado_em?: SortOrder
+    responsavel_id?: SortOrderInput | SortOrder
+    proxima_acao?: SortOrderInput | SortOrder
+    proxima_acao_em?: SortOrderInput | SortOrder
+    notas_comerciais?: SortOrderInput | SortOrder
+    acompanhamento_em?: SortOrderInput | SortOrder
+    responsavel?: UsuarioOrderByWithRelationInput
     empresa?: EmpresaOrderByWithRelationInput
     propostas?: AratoPropostaOrderByRelationAggregateInput
     demonstracao?: AratoDemonstracaoOrderByWithRelationInput
@@ -121627,6 +121776,12 @@ export namespace Prisma {
     email?: StringNullableFilter<"AratoOportunidade"> | string | null
     telefone?: StringNullableFilter<"AratoOportunidade"> | string | null
     criado_em?: DateTimeFilter<"AratoOportunidade"> | Date | string
+    responsavel_id?: StringNullableFilter<"AratoOportunidade"> | string | null
+    proxima_acao?: StringNullableFilter<"AratoOportunidade"> | string | null
+    proxima_acao_em?: DateTimeNullableFilter<"AratoOportunidade"> | Date | string | null
+    notas_comerciais?: StringNullableFilter<"AratoOportunidade"> | string | null
+    acompanhamento_em?: DateTimeNullableFilter<"AratoOportunidade"> | Date | string | null
+    responsavel?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
     empresa?: XOR<EmpresaScalarRelationFilter, EmpresaWhereInput>
     propostas?: AratoPropostaListRelationFilter
     demonstracao?: XOR<AratoDemonstracaoNullableScalarRelationFilter, AratoDemonstracaoWhereInput> | null
@@ -121646,6 +121801,11 @@ export namespace Prisma {
     email?: SortOrderInput | SortOrder
     telefone?: SortOrderInput | SortOrder
     criado_em?: SortOrder
+    responsavel_id?: SortOrderInput | SortOrder
+    proxima_acao?: SortOrderInput | SortOrder
+    proxima_acao_em?: SortOrderInput | SortOrder
+    notas_comerciais?: SortOrderInput | SortOrder
+    acompanhamento_em?: SortOrderInput | SortOrder
     _count?: AratoOportunidadeCountOrderByAggregateInput
     _max?: AratoOportunidadeMaxOrderByAggregateInput
     _min?: AratoOportunidadeMinOrderByAggregateInput
@@ -121667,6 +121827,11 @@ export namespace Prisma {
     email?: StringNullableWithAggregatesFilter<"AratoOportunidade"> | string | null
     telefone?: StringNullableWithAggregatesFilter<"AratoOportunidade"> | string | null
     criado_em?: DateTimeWithAggregatesFilter<"AratoOportunidade"> | Date | string
+    responsavel_id?: StringNullableWithAggregatesFilter<"AratoOportunidade"> | string | null
+    proxima_acao?: StringNullableWithAggregatesFilter<"AratoOportunidade"> | string | null
+    proxima_acao_em?: DateTimeNullableWithAggregatesFilter<"AratoOportunidade"> | Date | string | null
+    notas_comerciais?: StringNullableWithAggregatesFilter<"AratoOportunidade"> | string | null
+    acompanhamento_em?: DateTimeNullableWithAggregatesFilter<"AratoOportunidade"> | Date | string | null
   }
 
   export type AratoDemonstracaoWhereInput = {
@@ -122815,6 +122980,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -122845,6 +123011,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -122875,6 +123042,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -122905,6 +123073,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -130340,6 +130509,11 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+    proxima_acao?: string | null
+    proxima_acao_em?: Date | string | null
+    notas_comerciais?: string | null
+    acompanhamento_em?: Date | string | null
+    responsavel?: UsuarioCreateNestedOneWithoutArato_oportunidades_responsavelInput
     empresa: EmpresaCreateNestedOneWithoutArato_oportunidadesInput
     propostas?: AratoPropostaCreateNestedManyWithoutOportunidadeInput
     demonstracao?: AratoDemonstracaoCreateNestedOneWithoutOportunidadeInput
@@ -130359,6 +130533,11 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+    responsavel_id?: string | null
+    proxima_acao?: string | null
+    proxima_acao_em?: Date | string | null
+    notas_comerciais?: string | null
+    acompanhamento_em?: Date | string | null
     propostas?: AratoPropostaUncheckedCreateNestedManyWithoutOportunidadeInput
     demonstracao?: AratoDemonstracaoUncheckedCreateNestedOneWithoutOportunidadeInput
     acessos_video?: AratoVideoAcessoUncheckedCreateNestedManyWithoutOportunidadeInput
@@ -130376,6 +130555,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    responsavel?: UsuarioUpdateOneWithoutArato_oportunidades_responsavelNestedInput
     empresa?: EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput
     propostas?: AratoPropostaUpdateManyWithoutOportunidadeNestedInput
     demonstracao?: AratoDemonstracaoUpdateOneWithoutOportunidadeNestedInput
@@ -130395,6 +130579,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsavel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     propostas?: AratoPropostaUncheckedUpdateManyWithoutOportunidadeNestedInput
     demonstracao?: AratoDemonstracaoUncheckedUpdateOneWithoutOportunidadeNestedInput
     acessos_video?: AratoVideoAcessoUncheckedUpdateManyWithoutOportunidadeNestedInput
@@ -130413,6 +130602,11 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+    responsavel_id?: string | null
+    proxima_acao?: string | null
+    proxima_acao_em?: Date | string | null
+    notas_comerciais?: string | null
+    acompanhamento_em?: Date | string | null
   }
 
   export type AratoOportunidadeUpdateManyMutationInput = {
@@ -130427,6 +130621,10 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type AratoOportunidadeUncheckedUpdateManyInput = {
@@ -130442,6 +130640,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsavel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type AratoDemonstracaoCreateInput = {
@@ -136772,6 +136975,11 @@ export namespace Prisma {
     email?: SortOrder
     telefone?: SortOrder
     criado_em?: SortOrder
+    responsavel_id?: SortOrder
+    proxima_acao?: SortOrder
+    proxima_acao_em?: SortOrder
+    notas_comerciais?: SortOrder
+    acompanhamento_em?: SortOrder
   }
 
   export type AratoOportunidadeMaxOrderByAggregateInput = {
@@ -136787,6 +136995,11 @@ export namespace Prisma {
     email?: SortOrder
     telefone?: SortOrder
     criado_em?: SortOrder
+    responsavel_id?: SortOrder
+    proxima_acao?: SortOrder
+    proxima_acao_em?: SortOrder
+    notas_comerciais?: SortOrder
+    acompanhamento_em?: SortOrder
   }
 
   export type AratoOportunidadeMinOrderByAggregateInput = {
@@ -136802,6 +137015,11 @@ export namespace Prisma {
     email?: SortOrder
     telefone?: SortOrder
     criado_em?: SortOrder
+    responsavel_id?: SortOrder
+    proxima_acao?: SortOrder
+    proxima_acao_em?: SortOrder
+    notas_comerciais?: SortOrder
+    acompanhamento_em?: SortOrder
   }
 
   export type EnumAratoInteresseWithAggregatesFilter<$PrismaModel = never> = {
@@ -139287,6 +139505,13 @@ export namespace Prisma {
     deleteMany?: MentoriaScalarWhereInput | MentoriaScalarWhereInput[]
   }
 
+  export type AratoOportunidadeCreateNestedManyWithoutResponsavelInput = {
+    create?: XOR<AratoOportunidadeCreateWithoutResponsavelInput, AratoOportunidadeUncheckedCreateWithoutResponsavelInput> | AratoOportunidadeCreateWithoutResponsavelInput[] | AratoOportunidadeUncheckedCreateWithoutResponsavelInput[]
+    connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutResponsavelInput | AratoOportunidadeCreateOrConnectWithoutResponsavelInput[]
+    createMany?: AratoOportunidadeCreateManyResponsavelInputEnvelope
+    connect?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+  }
+
   export type MembroEmpresaCreateNestedManyWithoutUsuarioInput = {
     create?: XOR<MembroEmpresaCreateWithoutUsuarioInput, MembroEmpresaUncheckedCreateWithoutUsuarioInput> | MembroEmpresaCreateWithoutUsuarioInput[] | MembroEmpresaUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: MembroEmpresaCreateOrConnectWithoutUsuarioInput | MembroEmpresaCreateOrConnectWithoutUsuarioInput[]
@@ -139434,6 +139659,13 @@ export namespace Prisma {
     connect?: TarefaResponsavelWhereUniqueInput | TarefaResponsavelWhereUniqueInput[]
   }
 
+  export type AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput = {
+    create?: XOR<AratoOportunidadeCreateWithoutResponsavelInput, AratoOportunidadeUncheckedCreateWithoutResponsavelInput> | AratoOportunidadeCreateWithoutResponsavelInput[] | AratoOportunidadeUncheckedCreateWithoutResponsavelInput[]
+    connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutResponsavelInput | AratoOportunidadeCreateOrConnectWithoutResponsavelInput[]
+    createMany?: AratoOportunidadeCreateManyResponsavelInputEnvelope
+    connect?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+  }
+
   export type MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput = {
     create?: XOR<MembroEmpresaCreateWithoutUsuarioInput, MembroEmpresaUncheckedCreateWithoutUsuarioInput> | MembroEmpresaCreateWithoutUsuarioInput[] | MembroEmpresaUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: MembroEmpresaCreateOrConnectWithoutUsuarioInput | MembroEmpresaCreateOrConnectWithoutUsuarioInput[]
@@ -139579,6 +139811,20 @@ export namespace Prisma {
     connectOrCreate?: TarefaResponsavelCreateOrConnectWithoutUsuarioInput | TarefaResponsavelCreateOrConnectWithoutUsuarioInput[]
     createMany?: TarefaResponsavelCreateManyUsuarioInputEnvelope
     connect?: TarefaResponsavelWhereUniqueInput | TarefaResponsavelWhereUniqueInput[]
+  }
+
+  export type AratoOportunidadeUpdateManyWithoutResponsavelNestedInput = {
+    create?: XOR<AratoOportunidadeCreateWithoutResponsavelInput, AratoOportunidadeUncheckedCreateWithoutResponsavelInput> | AratoOportunidadeCreateWithoutResponsavelInput[] | AratoOportunidadeUncheckedCreateWithoutResponsavelInput[]
+    connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutResponsavelInput | AratoOportunidadeCreateOrConnectWithoutResponsavelInput[]
+    upsert?: AratoOportunidadeUpsertWithWhereUniqueWithoutResponsavelInput | AratoOportunidadeUpsertWithWhereUniqueWithoutResponsavelInput[]
+    createMany?: AratoOportunidadeCreateManyResponsavelInputEnvelope
+    set?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    disconnect?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    delete?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    connect?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    update?: AratoOportunidadeUpdateWithWhereUniqueWithoutResponsavelInput | AratoOportunidadeUpdateWithWhereUniqueWithoutResponsavelInput[]
+    updateMany?: AratoOportunidadeUpdateManyWithWhereWithoutResponsavelInput | AratoOportunidadeUpdateManyWithWhereWithoutResponsavelInput[]
+    deleteMany?: AratoOportunidadeScalarWhereInput | AratoOportunidadeScalarWhereInput[]
   }
 
   export type MembroEmpresaUpdateManyWithoutUsuarioNestedInput = {
@@ -139873,6 +140119,20 @@ export namespace Prisma {
     update?: TarefaResponsavelUpdateWithWhereUniqueWithoutUsuarioInput | TarefaResponsavelUpdateWithWhereUniqueWithoutUsuarioInput[]
     updateMany?: TarefaResponsavelUpdateManyWithWhereWithoutUsuarioInput | TarefaResponsavelUpdateManyWithWhereWithoutUsuarioInput[]
     deleteMany?: TarefaResponsavelScalarWhereInput | TarefaResponsavelScalarWhereInput[]
+  }
+
+  export type AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput = {
+    create?: XOR<AratoOportunidadeCreateWithoutResponsavelInput, AratoOportunidadeUncheckedCreateWithoutResponsavelInput> | AratoOportunidadeCreateWithoutResponsavelInput[] | AratoOportunidadeUncheckedCreateWithoutResponsavelInput[]
+    connectOrCreate?: AratoOportunidadeCreateOrConnectWithoutResponsavelInput | AratoOportunidadeCreateOrConnectWithoutResponsavelInput[]
+    upsert?: AratoOportunidadeUpsertWithWhereUniqueWithoutResponsavelInput | AratoOportunidadeUpsertWithWhereUniqueWithoutResponsavelInput[]
+    createMany?: AratoOportunidadeCreateManyResponsavelInputEnvelope
+    set?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    disconnect?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    delete?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    connect?: AratoOportunidadeWhereUniqueInput | AratoOportunidadeWhereUniqueInput[]
+    update?: AratoOportunidadeUpdateWithWhereUniqueWithoutResponsavelInput | AratoOportunidadeUpdateWithWhereUniqueWithoutResponsavelInput[]
+    updateMany?: AratoOportunidadeUpdateManyWithWhereWithoutResponsavelInput | AratoOportunidadeUpdateManyWithWhereWithoutResponsavelInput[]
+    deleteMany?: AratoOportunidadeScalarWhereInput | AratoOportunidadeScalarWhereInput[]
   }
 
   export type MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput = {
@@ -145967,6 +146227,12 @@ export namespace Prisma {
     update?: XOR<XOR<MentoriaAlunoUpdateToOneWithWhereWithoutConvitesInput, MentoriaAlunoUpdateWithoutConvitesInput>, MentoriaAlunoUncheckedUpdateWithoutConvitesInput>
   }
 
+  export type UsuarioCreateNestedOneWithoutArato_oportunidades_responsavelInput = {
+    create?: XOR<UsuarioCreateWithoutArato_oportunidades_responsavelInput, UsuarioUncheckedCreateWithoutArato_oportunidades_responsavelInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutArato_oportunidades_responsavelInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
   export type EmpresaCreateNestedOneWithoutArato_oportunidadesInput = {
     create?: XOR<EmpresaCreateWithoutArato_oportunidadesInput, EmpresaUncheckedCreateWithoutArato_oportunidadesInput>
     connectOrCreate?: EmpresaCreateOrConnectWithoutArato_oportunidadesInput
@@ -146027,6 +146293,16 @@ export namespace Prisma {
 
   export type NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput = {
     set?: $Enums.AratoModalidadeDemonstracao | null
+  }
+
+  export type UsuarioUpdateOneWithoutArato_oportunidades_responsavelNestedInput = {
+    create?: XOR<UsuarioCreateWithoutArato_oportunidades_responsavelInput, UsuarioUncheckedCreateWithoutArato_oportunidades_responsavelInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutArato_oportunidades_responsavelInput
+    upsert?: UsuarioUpsertWithoutArato_oportunidades_responsavelInput
+    disconnect?: UsuarioWhereInput | boolean
+    delete?: UsuarioWhereInput | boolean
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutArato_oportunidades_responsavelInput, UsuarioUpdateWithoutArato_oportunidades_responsavelInput>, UsuarioUncheckedUpdateWithoutArato_oportunidades_responsavelInput>
   }
 
   export type EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput = {
@@ -147558,6 +147834,11 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+    proxima_acao?: string | null
+    proxima_acao_em?: Date | string | null
+    notas_comerciais?: string | null
+    acompanhamento_em?: Date | string | null
+    responsavel?: UsuarioCreateNestedOneWithoutArato_oportunidades_responsavelInput
     propostas?: AratoPropostaCreateNestedManyWithoutOportunidadeInput
     demonstracao?: AratoDemonstracaoCreateNestedOneWithoutOportunidadeInput
     acessos_video?: AratoVideoAcessoCreateNestedManyWithoutOportunidadeInput
@@ -147575,6 +147856,11 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+    responsavel_id?: string | null
+    proxima_acao?: string | null
+    proxima_acao_em?: Date | string | null
+    notas_comerciais?: string | null
+    acompanhamento_em?: Date | string | null
     propostas?: AratoPropostaUncheckedCreateNestedManyWithoutOportunidadeInput
     demonstracao?: AratoDemonstracaoUncheckedCreateNestedOneWithoutOportunidadeInput
     acessos_video?: AratoVideoAcessoUncheckedCreateNestedManyWithoutOportunidadeInput
@@ -149676,6 +149962,11 @@ export namespace Prisma {
     email?: StringNullableFilter<"AratoOportunidade"> | string | null
     telefone?: StringNullableFilter<"AratoOportunidade"> | string | null
     criado_em?: DateTimeFilter<"AratoOportunidade"> | Date | string
+    responsavel_id?: StringNullableFilter<"AratoOportunidade"> | string | null
+    proxima_acao?: StringNullableFilter<"AratoOportunidade"> | string | null
+    proxima_acao_em?: DateTimeNullableFilter<"AratoOportunidade"> | Date | string | null
+    notas_comerciais?: StringNullableFilter<"AratoOportunidade"> | string | null
+    acompanhamento_em?: DateTimeNullableFilter<"AratoOportunidade"> | Date | string | null
   }
 
   export type AratoVideoDemonstracaoUpsertWithWhereUniqueWithoutEmpresaInput = {
@@ -151114,6 +151405,60 @@ export namespace Prisma {
     criado_em?: DateTimeFilter<"Mentoria"> | Date | string
   }
 
+  export type AratoOportunidadeCreateWithoutResponsavelInput = {
+    id: string
+    interesse: $Enums.AratoInteresse
+    fase?: $Enums.AratoFaseCrm
+    origem?: $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: $Enums.AratoModalidadeDemonstracao | null
+    conta_arato_id?: string | null
+    nome: string
+    fazenda?: string | null
+    email?: string | null
+    telefone?: string | null
+    criado_em?: Date | string
+    proxima_acao?: string | null
+    proxima_acao_em?: Date | string | null
+    notas_comerciais?: string | null
+    acompanhamento_em?: Date | string | null
+    empresa: EmpresaCreateNestedOneWithoutArato_oportunidadesInput
+    propostas?: AratoPropostaCreateNestedManyWithoutOportunidadeInput
+    demonstracao?: AratoDemonstracaoCreateNestedOneWithoutOportunidadeInput
+    acessos_video?: AratoVideoAcessoCreateNestedManyWithoutOportunidadeInput
+  }
+
+  export type AratoOportunidadeUncheckedCreateWithoutResponsavelInput = {
+    id: string
+    empresa_id: string
+    interesse: $Enums.AratoInteresse
+    fase?: $Enums.AratoFaseCrm
+    origem?: $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: $Enums.AratoModalidadeDemonstracao | null
+    conta_arato_id?: string | null
+    nome: string
+    fazenda?: string | null
+    email?: string | null
+    telefone?: string | null
+    criado_em?: Date | string
+    proxima_acao?: string | null
+    proxima_acao_em?: Date | string | null
+    notas_comerciais?: string | null
+    acompanhamento_em?: Date | string | null
+    propostas?: AratoPropostaUncheckedCreateNestedManyWithoutOportunidadeInput
+    demonstracao?: AratoDemonstracaoUncheckedCreateNestedOneWithoutOportunidadeInput
+    acessos_video?: AratoVideoAcessoUncheckedCreateNestedManyWithoutOportunidadeInput
+  }
+
+  export type AratoOportunidadeCreateOrConnectWithoutResponsavelInput = {
+    where: AratoOportunidadeWhereUniqueInput
+    create: XOR<AratoOportunidadeCreateWithoutResponsavelInput, AratoOportunidadeUncheckedCreateWithoutResponsavelInput>
+  }
+
+  export type AratoOportunidadeCreateManyResponsavelInputEnvelope = {
+    data: AratoOportunidadeCreateManyResponsavelInput | AratoOportunidadeCreateManyResponsavelInput[]
+    skipDuplicates?: boolean
+  }
+
   export type MembroEmpresaCreateWithoutUsuarioInput = {
     id?: string
     ativo?: boolean
@@ -152180,6 +152525,22 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type AratoOportunidadeUpsertWithWhereUniqueWithoutResponsavelInput = {
+    where: AratoOportunidadeWhereUniqueInput
+    update: XOR<AratoOportunidadeUpdateWithoutResponsavelInput, AratoOportunidadeUncheckedUpdateWithoutResponsavelInput>
+    create: XOR<AratoOportunidadeCreateWithoutResponsavelInput, AratoOportunidadeUncheckedCreateWithoutResponsavelInput>
+  }
+
+  export type AratoOportunidadeUpdateWithWhereUniqueWithoutResponsavelInput = {
+    where: AratoOportunidadeWhereUniqueInput
+    data: XOR<AratoOportunidadeUpdateWithoutResponsavelInput, AratoOportunidadeUncheckedUpdateWithoutResponsavelInput>
+  }
+
+  export type AratoOportunidadeUpdateManyWithWhereWithoutResponsavelInput = {
+    where: AratoOportunidadeScalarWhereInput
+    data: XOR<AratoOportunidadeUpdateManyMutationInput, AratoOportunidadeUncheckedUpdateManyWithoutResponsavelInput>
+  }
+
   export type MembroEmpresaUpsertWithWhereUniqueWithoutUsuarioInput = {
     where: MembroEmpresaWhereUniqueInput
     update: XOR<MembroEmpresaUpdateWithoutUsuarioInput, MembroEmpresaUncheckedUpdateWithoutUsuarioInput>
@@ -152613,6 +152974,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
     comentarios_crm?: ComentarioCrmCreateNestedManyWithoutUsuarioInput
@@ -152642,6 +153004,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
     comentarios_crm?: ComentarioCrmUncheckedCreateNestedManyWithoutUsuarioInput
@@ -152833,6 +153196,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
     comentarios_crm?: ComentarioCrmUpdateManyWithoutUsuarioNestedInput
@@ -152862,6 +153226,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
     comentarios_crm?: ComentarioCrmUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -153636,6 +154001,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
     comentarios_crm?: ComentarioCrmCreateNestedManyWithoutUsuarioInput
@@ -153665,6 +154031,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
     comentarios_crm?: ComentarioCrmUncheckedCreateNestedManyWithoutUsuarioInput
@@ -153837,6 +154204,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
     comentarios_crm?: ComentarioCrmUpdateManyWithoutUsuarioNestedInput
@@ -153866,6 +154234,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
     comentarios_crm?: ComentarioCrmUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -154016,6 +154385,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -154045,6 +154415,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -154312,6 +154683,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -154341,6 +154713,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -157131,6 +157504,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -157160,6 +157534,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -157274,6 +157649,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -157303,6 +157679,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -157548,6 +157925,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     comentarios_crm?: ComentarioCrmCreateNestedManyWithoutUsuarioInput
@@ -157577,6 +157955,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     comentarios_crm?: ComentarioCrmUncheckedCreateNestedManyWithoutUsuarioInput
@@ -158057,6 +158436,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     comentarios_crm?: ComentarioCrmUpdateManyWithoutUsuarioNestedInput
@@ -158086,6 +158466,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     comentarios_crm?: ComentarioCrmUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -158549,6 +158930,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -158578,6 +158960,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -158612,6 +158995,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -158641,6 +159025,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -159160,6 +159545,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -159189,6 +159575,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -159229,6 +159616,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -159258,6 +159646,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -160132,6 +160521,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -160161,6 +160551,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -160195,6 +160586,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -160224,6 +160616,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -160921,6 +161314,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -160950,6 +161344,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -160990,6 +161385,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -161019,6 +161415,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -162012,6 +162409,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -162041,6 +162439,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -162724,6 +163123,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -162753,6 +163153,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -163191,6 +163592,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -163220,6 +163622,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -163531,6 +163934,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -163560,6 +163964,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -163770,6 +164175,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -163799,6 +164205,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -163899,6 +164306,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -163928,6 +164336,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -164006,6 +164415,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -164035,6 +164445,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -164135,6 +164546,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -164164,6 +164576,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -164242,6 +164655,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -164271,6 +164685,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -164371,6 +164786,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -164400,6 +164816,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -164478,6 +164895,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -164507,6 +164925,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -164607,6 +165026,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -164636,6 +165056,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -164714,6 +165135,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -164743,6 +165165,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -164777,6 +165200,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -164806,6 +165230,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -164906,6 +165331,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -164935,6 +165361,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -164975,6 +165402,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -165004,6 +165432,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -166404,6 +166833,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -166433,6 +166863,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -166923,6 +167354,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -166952,6 +167384,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -169560,6 +169993,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -169589,6 +170023,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -170230,6 +170665,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -170259,6 +170695,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -170658,6 +171095,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -170687,6 +171125,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -171045,6 +171484,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -171074,6 +171514,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -171892,6 +172333,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
     leads?: LeadCreateNestedManyWithoutResponsavelInput
@@ -171921,6 +172363,7 @@ export namespace Prisma {
     avatar_url?: string | null
     criado_em?: Date | string
     atualizado_em?: Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedCreateNestedManyWithoutResponsavelInput
     membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
     convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
     leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
@@ -172358,6 +172801,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUpdateManyWithoutResponsavelNestedInput
@@ -172387,6 +172831,7 @@ export namespace Prisma {
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    arato_oportunidades_responsavel?: AratoOportunidadeUncheckedUpdateManyWithoutResponsavelNestedInput
     membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
     convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
     leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
@@ -181208,6 +181653,71 @@ export namespace Prisma {
     arquivos?: MentoriaArquivoUncheckedUpdateManyWithoutAlunoNestedInput
   }
 
+  export type UsuarioCreateWithoutArato_oportunidades_responsavelInput = {
+    id: string
+    nome: string
+    email: string
+    avatar_url?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    membros?: MembroEmpresaCreateNestedManyWithoutUsuarioInput
+    convites?: ConviteEmpresaCreateNestedManyWithoutConvidadoInput
+    leads?: LeadCreateNestedManyWithoutResponsavelInput
+    comentarios_crm?: ComentarioCrmCreateNestedManyWithoutUsuarioInput
+    propostas_criadas?: PropostaCreateNestedManyWithoutCriadorInput
+    contratos_criados?: ContratoCreateNestedManyWithoutCriadorInput
+    projetos_criados?: ProjetoCreateNestedManyWithoutCriadorInput
+    tarefas?: TarefaCreateNestedManyWithoutResponsavelInput
+    documentos_criados?: DocumentoCreateNestedManyWithoutCriadorInput
+    recebiveis_criados?: RecebivelCreateNestedManyWithoutCriadorInput
+    contas_pagar_criadas?: ContaPagarCreateNestedManyWithoutCriadorInput
+    eventos_responsavel?: EventoCreateNestedManyWithoutResponsavelInput
+    propostas_responsavel?: PropostaCreateNestedManyWithoutResponsavelInput
+    contratos_responsavel?: ContratoCreateNestedManyWithoutResponsavelInput
+    convites_cliente?: ConviteClienteCreateNestedManyWithoutCriadorInput
+    comentarios_tarefa?: ComentarioTarefaCreateNestedManyWithoutAutorInput
+    anexos_tarefa?: AnexoTarefaCreateNestedManyWithoutCriadorInput
+    atividades_tarefa?: AtividadeTarefaCreateNestedManyWithoutAutorInput
+    aprovacoes_solicitadas?: AprovacaoTarefaCreateNestedManyWithoutSolicitanteInput
+    aprovacoes_recebidas?: AprovacaoTarefaCreateNestedManyWithoutAprovadorInput
+    tarefas_responsavel?: TarefaResponsavelCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutArato_oportunidades_responsavelInput = {
+    id: string
+    nome: string
+    email: string
+    avatar_url?: string | null
+    criado_em?: Date | string
+    atualizado_em?: Date | string
+    membros?: MembroEmpresaUncheckedCreateNestedManyWithoutUsuarioInput
+    convites?: ConviteEmpresaUncheckedCreateNestedManyWithoutConvidadoInput
+    leads?: LeadUncheckedCreateNestedManyWithoutResponsavelInput
+    comentarios_crm?: ComentarioCrmUncheckedCreateNestedManyWithoutUsuarioInput
+    propostas_criadas?: PropostaUncheckedCreateNestedManyWithoutCriadorInput
+    contratos_criados?: ContratoUncheckedCreateNestedManyWithoutCriadorInput
+    projetos_criados?: ProjetoUncheckedCreateNestedManyWithoutCriadorInput
+    tarefas?: TarefaUncheckedCreateNestedManyWithoutResponsavelInput
+    documentos_criados?: DocumentoUncheckedCreateNestedManyWithoutCriadorInput
+    recebiveis_criados?: RecebivelUncheckedCreateNestedManyWithoutCriadorInput
+    contas_pagar_criadas?: ContaPagarUncheckedCreateNestedManyWithoutCriadorInput
+    eventos_responsavel?: EventoUncheckedCreateNestedManyWithoutResponsavelInput
+    propostas_responsavel?: PropostaUncheckedCreateNestedManyWithoutResponsavelInput
+    contratos_responsavel?: ContratoUncheckedCreateNestedManyWithoutResponsavelInput
+    convites_cliente?: ConviteClienteUncheckedCreateNestedManyWithoutCriadorInput
+    comentarios_tarefa?: ComentarioTarefaUncheckedCreateNestedManyWithoutAutorInput
+    anexos_tarefa?: AnexoTarefaUncheckedCreateNestedManyWithoutCriadorInput
+    atividades_tarefa?: AtividadeTarefaUncheckedCreateNestedManyWithoutAutorInput
+    aprovacoes_solicitadas?: AprovacaoTarefaUncheckedCreateNestedManyWithoutSolicitanteInput
+    aprovacoes_recebidas?: AprovacaoTarefaUncheckedCreateNestedManyWithoutAprovadorInput
+    tarefas_responsavel?: TarefaResponsavelUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutArato_oportunidades_responsavelInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutArato_oportunidades_responsavelInput, UsuarioUncheckedCreateWithoutArato_oportunidades_responsavelInput>
+  }
+
   export type EmpresaCreateWithoutArato_oportunidadesInput = {
     id?: string
     nome: string
@@ -181429,6 +181939,77 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type UsuarioUpsertWithoutArato_oportunidades_responsavelInput = {
+    update: XOR<UsuarioUpdateWithoutArato_oportunidades_responsavelInput, UsuarioUncheckedUpdateWithoutArato_oportunidades_responsavelInput>
+    create: XOR<UsuarioCreateWithoutArato_oportunidades_responsavelInput, UsuarioUncheckedCreateWithoutArato_oportunidades_responsavelInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutArato_oportunidades_responsavelInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutArato_oportunidades_responsavelInput, UsuarioUncheckedUpdateWithoutArato_oportunidades_responsavelInput>
+  }
+
+  export type UsuarioUpdateWithoutArato_oportunidades_responsavelInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    membros?: MembroEmpresaUpdateManyWithoutUsuarioNestedInput
+    convites?: ConviteEmpresaUpdateManyWithoutConvidadoNestedInput
+    leads?: LeadUpdateManyWithoutResponsavelNestedInput
+    comentarios_crm?: ComentarioCrmUpdateManyWithoutUsuarioNestedInput
+    propostas_criadas?: PropostaUpdateManyWithoutCriadorNestedInput
+    contratos_criados?: ContratoUpdateManyWithoutCriadorNestedInput
+    projetos_criados?: ProjetoUpdateManyWithoutCriadorNestedInput
+    tarefas?: TarefaUpdateManyWithoutResponsavelNestedInput
+    documentos_criados?: DocumentoUpdateManyWithoutCriadorNestedInput
+    recebiveis_criados?: RecebivelUpdateManyWithoutCriadorNestedInput
+    contas_pagar_criadas?: ContaPagarUpdateManyWithoutCriadorNestedInput
+    eventos_responsavel?: EventoUpdateManyWithoutResponsavelNestedInput
+    propostas_responsavel?: PropostaUpdateManyWithoutResponsavelNestedInput
+    contratos_responsavel?: ContratoUpdateManyWithoutResponsavelNestedInput
+    convites_cliente?: ConviteClienteUpdateManyWithoutCriadorNestedInput
+    comentarios_tarefa?: ComentarioTarefaUpdateManyWithoutAutorNestedInput
+    anexos_tarefa?: AnexoTarefaUpdateManyWithoutCriadorNestedInput
+    atividades_tarefa?: AtividadeTarefaUpdateManyWithoutAutorNestedInput
+    aprovacoes_solicitadas?: AprovacaoTarefaUpdateManyWithoutSolicitanteNestedInput
+    aprovacoes_recebidas?: AprovacaoTarefaUpdateManyWithoutAprovadorNestedInput
+    tarefas_responsavel?: TarefaResponsavelUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutArato_oportunidades_responsavelInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    membros?: MembroEmpresaUncheckedUpdateManyWithoutUsuarioNestedInput
+    convites?: ConviteEmpresaUncheckedUpdateManyWithoutConvidadoNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutResponsavelNestedInput
+    comentarios_crm?: ComentarioCrmUncheckedUpdateManyWithoutUsuarioNestedInput
+    propostas_criadas?: PropostaUncheckedUpdateManyWithoutCriadorNestedInput
+    contratos_criados?: ContratoUncheckedUpdateManyWithoutCriadorNestedInput
+    projetos_criados?: ProjetoUncheckedUpdateManyWithoutCriadorNestedInput
+    tarefas?: TarefaUncheckedUpdateManyWithoutResponsavelNestedInput
+    documentos_criados?: DocumentoUncheckedUpdateManyWithoutCriadorNestedInput
+    recebiveis_criados?: RecebivelUncheckedUpdateManyWithoutCriadorNestedInput
+    contas_pagar_criadas?: ContaPagarUncheckedUpdateManyWithoutCriadorNestedInput
+    eventos_responsavel?: EventoUncheckedUpdateManyWithoutResponsavelNestedInput
+    propostas_responsavel?: PropostaUncheckedUpdateManyWithoutResponsavelNestedInput
+    contratos_responsavel?: ContratoUncheckedUpdateManyWithoutResponsavelNestedInput
+    convites_cliente?: ConviteClienteUncheckedUpdateManyWithoutCriadorNestedInput
+    comentarios_tarefa?: ComentarioTarefaUncheckedUpdateManyWithoutAutorNestedInput
+    anexos_tarefa?: AnexoTarefaUncheckedUpdateManyWithoutCriadorNestedInput
+    atividades_tarefa?: AtividadeTarefaUncheckedUpdateManyWithoutAutorNestedInput
+    aprovacoes_solicitadas?: AprovacaoTarefaUncheckedUpdateManyWithoutSolicitanteNestedInput
+    aprovacoes_recebidas?: AprovacaoTarefaUncheckedUpdateManyWithoutAprovadorNestedInput
+    tarefas_responsavel?: TarefaResponsavelUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
   export type EmpresaUpsertWithoutArato_oportunidadesInput = {
     update: XOR<EmpresaUpdateWithoutArato_oportunidadesInput, EmpresaUncheckedUpdateWithoutArato_oportunidadesInput>
     create: XOR<EmpresaCreateWithoutArato_oportunidadesInput, EmpresaUncheckedCreateWithoutArato_oportunidadesInput>
@@ -181645,6 +182226,11 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+    proxima_acao?: string | null
+    proxima_acao_em?: Date | string | null
+    notas_comerciais?: string | null
+    acompanhamento_em?: Date | string | null
+    responsavel?: UsuarioCreateNestedOneWithoutArato_oportunidades_responsavelInput
     empresa: EmpresaCreateNestedOneWithoutArato_oportunidadesInput
     propostas?: AratoPropostaCreateNestedManyWithoutOportunidadeInput
     acessos_video?: AratoVideoAcessoCreateNestedManyWithoutOportunidadeInput
@@ -181663,6 +182249,11 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+    responsavel_id?: string | null
+    proxima_acao?: string | null
+    proxima_acao_em?: Date | string | null
+    notas_comerciais?: string | null
+    acompanhamento_em?: Date | string | null
     propostas?: AratoPropostaUncheckedCreateNestedManyWithoutOportunidadeInput
     acessos_video?: AratoVideoAcessoUncheckedCreateNestedManyWithoutOportunidadeInput
   }
@@ -181695,6 +182286,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    responsavel?: UsuarioUpdateOneWithoutArato_oportunidades_responsavelNestedInput
     empresa?: EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput
     propostas?: AratoPropostaUpdateManyWithoutOportunidadeNestedInput
     acessos_video?: AratoVideoAcessoUpdateManyWithoutOportunidadeNestedInput
@@ -181713,6 +182309,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsavel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     propostas?: AratoPropostaUncheckedUpdateManyWithoutOportunidadeNestedInput
     acessos_video?: AratoVideoAcessoUncheckedUpdateManyWithoutOportunidadeNestedInput
   }
@@ -181729,6 +182330,11 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+    proxima_acao?: string | null
+    proxima_acao_em?: Date | string | null
+    notas_comerciais?: string | null
+    acompanhamento_em?: Date | string | null
+    responsavel?: UsuarioCreateNestedOneWithoutArato_oportunidades_responsavelInput
     empresa: EmpresaCreateNestedOneWithoutArato_oportunidadesInput
     propostas?: AratoPropostaCreateNestedManyWithoutOportunidadeInput
     demonstracao?: AratoDemonstracaoCreateNestedOneWithoutOportunidadeInput
@@ -181747,6 +182353,11 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+    responsavel_id?: string | null
+    proxima_acao?: string | null
+    proxima_acao_em?: Date | string | null
+    notas_comerciais?: string | null
+    acompanhamento_em?: Date | string | null
     propostas?: AratoPropostaUncheckedCreateNestedManyWithoutOportunidadeInput
     demonstracao?: AratoDemonstracaoUncheckedCreateNestedOneWithoutOportunidadeInput
   }
@@ -181779,6 +182390,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    responsavel?: UsuarioUpdateOneWithoutArato_oportunidades_responsavelNestedInput
     empresa?: EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput
     propostas?: AratoPropostaUpdateManyWithoutOportunidadeNestedInput
     demonstracao?: AratoDemonstracaoUpdateOneWithoutOportunidadeNestedInput
@@ -181797,6 +182413,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsavel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     propostas?: AratoPropostaUncheckedUpdateManyWithoutOportunidadeNestedInput
     demonstracao?: AratoDemonstracaoUncheckedUpdateOneWithoutOportunidadeNestedInput
   }
@@ -182182,6 +182803,11 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+    proxima_acao?: string | null
+    proxima_acao_em?: Date | string | null
+    notas_comerciais?: string | null
+    acompanhamento_em?: Date | string | null
+    responsavel?: UsuarioCreateNestedOneWithoutArato_oportunidades_responsavelInput
     empresa: EmpresaCreateNestedOneWithoutArato_oportunidadesInput
     demonstracao?: AratoDemonstracaoCreateNestedOneWithoutOportunidadeInput
     acessos_video?: AratoVideoAcessoCreateNestedManyWithoutOportunidadeInput
@@ -182200,6 +182826,11 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+    responsavel_id?: string | null
+    proxima_acao?: string | null
+    proxima_acao_em?: Date | string | null
+    notas_comerciais?: string | null
+    acompanhamento_em?: Date | string | null
     demonstracao?: AratoDemonstracaoUncheckedCreateNestedOneWithoutOportunidadeInput
     acessos_video?: AratoVideoAcessoUncheckedCreateNestedManyWithoutOportunidadeInput
   }
@@ -182453,6 +183084,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    responsavel?: UsuarioUpdateOneWithoutArato_oportunidades_responsavelNestedInput
     empresa?: EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput
     demonstracao?: AratoDemonstracaoUpdateOneWithoutOportunidadeNestedInput
     acessos_video?: AratoVideoAcessoUpdateManyWithoutOportunidadeNestedInput
@@ -182471,6 +183107,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsavel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     demonstracao?: AratoDemonstracaoUncheckedUpdateOneWithoutOportunidadeNestedInput
     acessos_video?: AratoVideoAcessoUncheckedUpdateManyWithoutOportunidadeNestedInput
   }
@@ -183982,6 +184623,11 @@ export namespace Prisma {
     email?: string | null
     telefone?: string | null
     criado_em?: Date | string
+    responsavel_id?: string | null
+    proxima_acao?: string | null
+    proxima_acao_em?: Date | string | null
+    notas_comerciais?: string | null
+    acompanhamento_em?: Date | string | null
   }
 
   export type AratoVideoDemonstracaoCreateManyEmpresaInput = {
@@ -185008,6 +185654,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    responsavel?: UsuarioUpdateOneWithoutArato_oportunidades_responsavelNestedInput
     propostas?: AratoPropostaUpdateManyWithoutOportunidadeNestedInput
     demonstracao?: AratoDemonstracaoUpdateOneWithoutOportunidadeNestedInput
     acessos_video?: AratoVideoAcessoUpdateManyWithoutOportunidadeNestedInput
@@ -185025,6 +185676,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsavel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     propostas?: AratoPropostaUncheckedUpdateManyWithoutOportunidadeNestedInput
     demonstracao?: AratoDemonstracaoUncheckedUpdateOneWithoutOportunidadeNestedInput
     acessos_video?: AratoVideoAcessoUncheckedUpdateManyWithoutOportunidadeNestedInput
@@ -185042,6 +185698,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsavel_id?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type AratoVideoDemonstracaoUpdateWithoutEmpresaInput = {
@@ -187062,6 +187723,25 @@ export namespace Prisma {
     criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AratoOportunidadeCreateManyResponsavelInput = {
+    id: string
+    empresa_id: string
+    interesse: $Enums.AratoInteresse
+    fase?: $Enums.AratoFaseCrm
+    origem?: $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: $Enums.AratoModalidadeDemonstracao | null
+    conta_arato_id?: string | null
+    nome: string
+    fazenda?: string | null
+    email?: string | null
+    telefone?: string | null
+    criado_em?: Date | string
+    proxima_acao?: string | null
+    proxima_acao_em?: Date | string | null
+    notas_comerciais?: string | null
+    acompanhamento_em?: Date | string | null
+  }
+
   export type MembroEmpresaCreateManyUsuarioInput = {
     id?: string
     empresa_id: string
@@ -187451,6 +188131,69 @@ export namespace Prisma {
 
   export type TarefaResponsavelCreateManyUsuarioInput = {
     tarefa_id: string
+  }
+
+  export type AratoOportunidadeUpdateWithoutResponsavelInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    fazenda?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    empresa?: EmpresaUpdateOneRequiredWithoutArato_oportunidadesNestedInput
+    propostas?: AratoPropostaUpdateManyWithoutOportunidadeNestedInput
+    demonstracao?: AratoDemonstracaoUpdateOneWithoutOportunidadeNestedInput
+    acessos_video?: AratoVideoAcessoUpdateManyWithoutOportunidadeNestedInput
+  }
+
+  export type AratoOportunidadeUncheckedUpdateWithoutResponsavelInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    fazenda?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    propostas?: AratoPropostaUncheckedUpdateManyWithoutOportunidadeNestedInput
+    demonstracao?: AratoDemonstracaoUncheckedUpdateOneWithoutOportunidadeNestedInput
+    acessos_video?: AratoVideoAcessoUncheckedUpdateManyWithoutOportunidadeNestedInput
+  }
+
+  export type AratoOportunidadeUncheckedUpdateManyWithoutResponsavelInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    empresa_id?: StringFieldUpdateOperationsInput | string
+    interesse?: EnumAratoInteresseFieldUpdateOperationsInput | $Enums.AratoInteresse
+    fase?: EnumAratoFaseCrmFieldUpdateOperationsInput | $Enums.AratoFaseCrm
+    origem?: EnumAratoOrigemCrmFieldUpdateOperationsInput | $Enums.AratoOrigemCrm
+    preferencia_demonstracao?: NullableEnumAratoModalidadeDemonstracaoFieldUpdateOperationsInput | $Enums.AratoModalidadeDemonstracao | null
+    conta_arato_id?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    fazenda?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    criado_em?: DateTimeFieldUpdateOperationsInput | Date | string
+    proxima_acao?: NullableStringFieldUpdateOperationsInput | string | null
+    proxima_acao_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notas_comerciais?: NullableStringFieldUpdateOperationsInput | string | null
+    acompanhamento_em?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type MembroEmpresaUpdateWithoutUsuarioInput = {

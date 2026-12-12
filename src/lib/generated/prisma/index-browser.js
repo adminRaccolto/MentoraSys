@@ -1180,7 +1180,12 @@ exports.Prisma.AratoOportunidadeScalarFieldEnum = {
   fazenda: 'fazenda',
   email: 'email',
   telefone: 'telefone',
-  criado_em: 'criado_em'
+  criado_em: 'criado_em',
+  responsavel_id: 'responsavel_id',
+  proxima_acao: 'proxima_acao',
+  proxima_acao_em: 'proxima_acao_em',
+  notas_comerciais: 'notas_comerciais',
+  acompanhamento_em: 'acompanhamento_em'
 };
 
 exports.Prisma.AratoDemonstracaoScalarFieldEnum = {

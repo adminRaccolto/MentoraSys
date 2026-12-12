@@ -11,6 +11,14 @@ O [diagnóstico do Gestão Arato](AUDITORIA_GESTAO_ARATO.md) detalha os processo
 - [ ] **Fiscal.** Vincular a NFS-e ao título Arato e homologar a emissão com os dados fiscais.
 - [ ] **Comercial, implantação e indicadores.** Adotar responsáveis, prazos, histórico e indicadores reconciliados com os registros de origem.
 
+## Evolução inicial de CRM e Financeiro
+
+- [x] Acompanhamento do lead com responsável da empresa, próxima ação, data e notas comerciais. Busca no quadro e na lista e filtros de acompanhamento.
+- [x] Busca de títulos por descrição e contraparte, filtros por situação e intervalo de vencimento ou liquidação, com totais e contagens por situação.
+- [x] Impedir a geração e a baixa de novos repasses ligados a recebimentos já sinalizados para revisão pela Stripe.
+- [ ] Evoluir o CRM com histórico de atividades, qualificação, ganho/perda e carteira de clientes com dados consolidados.
+- [ ] Evoluir o Financeiro com liquidação parcial, taxas e líquido, conciliação, ajuste de repasses já pagos e integração fiscal.
+
 ## Entregas para revisão
 
 - [x] Ambiente próprio da Gestão Arato em `/arato`, com login do MentoraSys e acesso limitado à AGB (CNPJ 49.578.526/0001-42).

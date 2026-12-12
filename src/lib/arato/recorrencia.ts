@@ -93,6 +93,7 @@ export async function gerarRepassesArato(empresaId: string) {
   const origens = await prisma.aratoTituloFinanceiro.findMany({
     where: {
       empresa_id: empresaId, tipo: "RECEBER", baixado_em: { not: null },
+      OR: [{ stripe_status: null }, { stripe_status: { notIn: ["revisar_pagamento", "cancelada"] } }],
       contrato: { bpo_nome: { not: "" }, bpo_percentual: { gt: 0 } },
     },
     select: { id: true, valor: true, descricao: true, contrato: { select: { bpo_nome: true, bpo_percentual: true } } },

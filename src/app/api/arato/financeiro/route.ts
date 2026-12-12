@@ -41,9 +41,9 @@ export async function PUT(request: Request) {
     }
     if (atual?.repasse_origem_id && titulo.baixado_em) {
       const origem = await prisma.aratoTituloFinanceiro.findFirst({
-        where: { id: atual.repasse_origem_id, empresa_id: empresa.id }, select: { baixado_em: true },
+        where: { id: atual.repasse_origem_id, empresa_id: empresa.id }, select: { baixado_em: true, stripe_status: true },
       });
-      if (!origem?.baixado_em) return Response.json({ erro: "Confira o recebimento da mensalidade de origem antes de baixar este repasse." }, { status: 409 });
+      if (!origem?.baixado_em || origem.stripe_status === "revisar_pagamento" || origem.stripe_status === "cancelada") return Response.json({ erro: "Confira o recebimento da mensalidade de origem e resolva a revisão de pagamento antes de baixar este repasse." }, { status: 409 });
     }
     const alterados = await prisma.aratoTituloFinanceiro.updateMany({
       where: { ...escopo, atualizado_em: new Date(titulo.versao) },

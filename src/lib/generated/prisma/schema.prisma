@@ -96,27 +96,28 @@ model Usuario {
   criado_em     DateTime @default(now())
   atualizado_em DateTime @updatedAt
 
-  membros                MembroEmpresa[]
-  convites               ConviteEmpresa[]
-  leads                  Lead[]
-  comentarios_crm        ComentarioCrm[]
-  propostas_criadas      Proposta[]
-  contratos_criados      Contrato[]
-  projetos_criados       Projeto[]
-  tarefas                Tarefa[]
-  documentos_criados     Documento[]
-  recebiveis_criados     Recebivel[]         @relation("RecebiveisCriados")
-  contas_pagar_criadas   ContaPagar[]        @relation("ContasPagarCriadas")
-  eventos_responsavel    Evento[]            @relation("EventosResponsavel")
-  propostas_responsavel  Proposta[]          @relation("PropostasResponsavel")
-  contratos_responsavel  Contrato[]          @relation("ContratosResponsavel")
-  convites_cliente       ConviteCliente[]
-  comentarios_tarefa     ComentarioTarefa[]
-  anexos_tarefa          AnexoTarefa[]
-  atividades_tarefa      AtividadeTarefa[]
-  aprovacoes_solicitadas AprovacaoTarefa[]   @relation("AprovacaoSolicitante")
-  aprovacoes_recebidas   AprovacaoTarefa[]   @relation("AprovacaoAprovador")
-  tarefas_responsavel    TarefaResponsavel[]
+  arato_oportunidades_responsavel AratoOportunidade[] @relation("AratoResponsavel")
+  membros                         MembroEmpresa[]
+  convites                        ConviteEmpresa[]
+  leads                           Lead[]
+  comentarios_crm                 ComentarioCrm[]
+  propostas_criadas               Proposta[]
+  contratos_criados               Contrato[]
+  projetos_criados                Projeto[]
+  tarefas                         Tarefa[]
+  documentos_criados              Documento[]
+  recebiveis_criados              Recebivel[]         @relation("RecebiveisCriados")
+  contas_pagar_criadas            ContaPagar[]        @relation("ContasPagarCriadas")
+  eventos_responsavel             Evento[]            @relation("EventosResponsavel")
+  propostas_responsavel           Proposta[]          @relation("PropostasResponsavel")
+  contratos_responsavel           Contrato[]          @relation("ContratosResponsavel")
+  convites_cliente                ConviteCliente[]
+  comentarios_tarefa              ComentarioTarefa[]
+  anexos_tarefa                   AnexoTarefa[]
+  atividades_tarefa               AtividadeTarefa[]
+  aprovacoes_solicitadas          AprovacaoTarefa[]   @relation("AprovacaoSolicitante")
+  aprovacoes_recebidas            AprovacaoTarefa[]   @relation("AprovacaoAprovador")
+  tarefas_responsavel             TarefaResponsavel[]
 
   @@map("usuarios")
 }
@@ -1905,6 +1906,13 @@ model AratoOportunidade {
   telefone                 String?
   criado_em                DateTime                     @default(now())
 
+  responsavel_id    String?
+  proxima_acao      String?
+  proxima_acao_em   DateTime? @db.Date
+  notas_comerciais  String?
+  acompanhamento_em DateTime?
+  responsavel       Usuario?  @relation("AratoResponsavel", fields: [responsavel_id], references: [id], onDelete: SetNull)
+
   empresa Empresa @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
 
   propostas     AratoProposta[]
@@ -1914,6 +1922,8 @@ model AratoOportunidade {
   @@unique([empresa_id, id])
   @@index([empresa_id, interesse, criado_em])
   @@index([empresa_id, fase, criado_em])
+  @@index([empresa_id, responsavel_id])
+  @@index([empresa_id, proxima_acao_em])
   @@map("arato_oportunidades")
 }
 
