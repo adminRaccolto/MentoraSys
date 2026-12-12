@@ -19,6 +19,15 @@ O [diagnóstico do Gestão Arato](AUDITORIA_GESTAO_ARATO.md) detalha os processo
 - [ ] Evoluir o CRM com histórico de atividades, qualificação, ganho/perda e carteira de clientes com dados consolidados.
 - [ ] Evoluir o Financeiro com liquidação parcial, taxas e líquido, conciliação, ajuste de repasses já pagos e integração fiscal.
 
+## Financeiro operacional com referência no AgroField
+
+- [x] Cadastros próprios de fornecedores, contas financeiras e cartões. Contas mostram o saldo inicial somado aos movimentos baixados registrados no Gestão Arato.
+- [x] Lançamento de contas a pagar em parcelas mensais, com valor total preservado e vencimento ajustado ao último dia de meses mais curtos.
+- [x] Ações separadas para pagar, receber e estornar uma baixa manual. Conta, forma de pagamento e data da baixa aparecem no grid.
+- [x] Livro de compras por fatura de cartão, com fechamento e geração de um único título a pagar. As compras do cartão ficam fora dos títulos que movimentam o banco.
+- [ ] Homologar o ciclo compra → fechamento → pagamento → estorno no ambiente próprio do Gestão Arato.
+- [ ] Acrescentar baixa parcial, conciliação de extrato e cartão, estorno de compra com crédito em fatura futura e vinculação fiscal.
+
 ## Entregas para revisão
 
 - [x] Ambiente próprio da Gestão Arato em `/arato`, com login do MentoraSys e acesso limitado à AGB (CNPJ 49.578.526/0001-42).

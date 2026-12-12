@@ -47,6 +47,9 @@ model Empresa {
   arato_videos_demonstracao AratoVideoDemonstracao[]
   arato_propostas           AratoProposta[]
   arato_implantacoes        AratoImplantacao[]
+  arato_fornecedores        AratoFornecedor[]
+  arato_contas_financeiras  AratoContaFinanceira[]
+  arato_cartoes             AratoCartao[]
   arato_titulos_financeiros AratoTituloFinanceiro[]
   arato_contratos           AratoContrato[]
   propostas                 Proposta[]
@@ -2029,25 +2032,39 @@ enum AratoTipoTitulo {
 }
 
 model AratoTituloFinanceiro {
-  id                           String          @id
+  id                           String                @id
   empresa_id                   String
   tipo                         AratoTipoTitulo
   contrato_id                  String?
   competencia                  String?
   descricao                    String
   contraparte                  String
-  valor                        Decimal         @db.Decimal(12, 2)
-  vencimento                   DateTime        @db.Date
-  baixado_em                   DateTime?       @db.Date
+  valor                        Decimal               @db.Decimal(12, 2)
+  vencimento                   DateTime              @db.Date
+  baixado_em                   DateTime?             @db.Date
   observacoes                  String?
-  asaas_pagamento_id           String?         @unique
+  fornecedor_id                String?
+  conta_financeira_id          String?
+  forma_pagamento              String?
+  forma_baixa                  String?
+  baixa_usuario_id             String?
+  data_compra                  DateTime?             @db.Date
+  parcelamento_id              String?
+  parcela_numero               Int?
+  parcelas_total               Int?
+  fatura_cartao_id             String?
+  fornecedor                   AratoFornecedor?      @relation(fields: [empresa_id, fornecedor_id], references: [empresa_id, id])
+  conta_financeira             AratoContaFinanceira? @relation(fields: [empresa_id, conta_financeira_id], references: [empresa_id, id])
+  fatura_cartao                AratoFaturaCartao?    @relation("ComprasNaFatura", fields: [empresa_id, fatura_cartao_id], references: [empresa_id, id])
+  fatura_originada             AratoFaturaCartao?    @relation("TituloDaFatura")
+  asaas_pagamento_id           String?               @unique
   asaas_link                   String?
   asaas_solicitado_em          DateTime?
   aviso_cobranca_em            DateTime?
-  asaas_recebimento_confirmado Boolean         @default(false)
-  repasse_origem_id            String?         @unique
-  criado_em                    DateTime        @default(now())
-  atualizado_em                DateTime        @updatedAt
+  asaas_recebimento_confirmado Boolean               @default(false)
+  repasse_origem_id            String?               @unique
+  criado_em                    DateTime              @default(now())
+  atualizado_em                DateTime              @updatedAt
 
   empresa Empresa @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
 
@@ -2063,7 +2080,10 @@ model AratoTituloFinanceiro {
   stripe_teste AratoFaturaStripeTeste?
 
   @@unique([empresa_id, contrato_id, competencia], map: "arato_mensalidades_empresa_contrato_competencia_key")
+  @@unique([empresa_id, id])
+  @@unique([empresa_id, parcelamento_id, parcela_numero], map: "arato_parcelas_chave")
   @@index([empresa_id, tipo, vencimento])
+  @@index([empresa_id, fatura_cartao_id], map: "arato_compras_fatura_idx")
   @@map("arato_titulos_financeiros")
 }
 
@@ -2133,4 +2153,72 @@ model AratoFaturaStripeTeste {
   titulo AratoTituloFinanceiro @relation(fields: [titulo_id], references: [id], onDelete: Restrict)
 
   @@map("arato_faturas_stripe_teste")
+}
+
+model AratoFornecedor {
+  id         String                  @id @default(uuid())
+  empresa_id String
+  nome       String
+  documento  String?
+  email      String?
+  telefone   String?
+  ativo      Boolean                 @default(true)
+  empresa    Empresa                 @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
+  titulos    AratoTituloFinanceiro[]
+
+  @@unique([empresa_id, id])
+  @@map("arato_fornecedores")
+}
+
+model AratoContaFinanceira {
+  id            String                  @id @default(uuid())
+  empresa_id    String
+  nome          String
+  tipo          String
+  banco         String?
+  agencia       String?
+  numero        String?
+  saldo_inicial Decimal                 @default(0) @db.Decimal(12, 2)
+  ativo         Boolean                 @default(true)
+  empresa       Empresa                 @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
+  titulos       AratoTituloFinanceiro[]
+  cartoes       AratoCartao[]
+
+  @@unique([empresa_id, id])
+  @@map("arato_contas_financeiras")
+}
+
+model AratoCartao {
+  id                  String               @id @default(uuid())
+  empresa_id          String
+  nome                String
+  quatro_digitos      String?
+  dia_fechamento      Int
+  dia_vencimento      Int
+  conta_financeira_id String
+  ativo               Boolean              @default(true)
+  empresa             Empresa              @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
+  conta_financeira    AratoContaFinanceira @relation(fields: [empresa_id, conta_financeira_id], references: [empresa_id, id])
+  faturas             AratoFaturaCartao[]
+
+  @@unique([empresa_id, id])
+  @@map("arato_cartoes")
+}
+
+model AratoFaturaCartao {
+  id          String                  @id @default(uuid())
+  empresa_id  String
+  cartao_id   String
+  competencia String
+  fechamento  DateTime                @db.Date
+  vencimento  DateTime                @db.Date
+  titulo_id   String?
+  cartao      AratoCartao             @relation(fields: [empresa_id, cartao_id], references: [empresa_id, id])
+  compras     AratoTituloFinanceiro[] @relation("ComprasNaFatura")
+  titulo      AratoTituloFinanceiro?  @relation("TituloDaFatura", fields: [empresa_id, titulo_id], references: [empresa_id, id])
+
+  @@unique([empresa_id, id])
+  @@unique([empresa_id, cartao_id, competencia], map: "arato_fatura_cartao_competencia")
+  @@unique([empresa_id, titulo_id])
+  @@map("arato_faturas_cartao")
 }

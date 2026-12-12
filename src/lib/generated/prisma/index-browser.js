@@ -1260,6 +1260,16 @@ exports.Prisma.AratoTituloFinanceiroScalarFieldEnum = {
   vencimento: 'vencimento',
   baixado_em: 'baixado_em',
   observacoes: 'observacoes',
+  fornecedor_id: 'fornecedor_id',
+  conta_financeira_id: 'conta_financeira_id',
+  forma_pagamento: 'forma_pagamento',
+  forma_baixa: 'forma_baixa',
+  baixa_usuario_id: 'baixa_usuario_id',
+  data_compra: 'data_compra',
+  parcelamento_id: 'parcelamento_id',
+  parcela_numero: 'parcela_numero',
+  parcelas_total: 'parcelas_total',
+  fatura_cartao_id: 'fatura_cartao_id',
   asaas_pagamento_id: 'asaas_pagamento_id',
   asaas_link: 'asaas_link',
   asaas_solicitado_em: 'asaas_solicitado_em',
@@ -1327,6 +1337,49 @@ exports.Prisma.AratoFaturaStripeTesteScalarFieldEnum = {
   link: 'link',
   status: 'status',
   solicitado_em: 'solicitado_em'
+};
+
+exports.Prisma.AratoFornecedorScalarFieldEnum = {
+  id: 'id',
+  empresa_id: 'empresa_id',
+  nome: 'nome',
+  documento: 'documento',
+  email: 'email',
+  telefone: 'telefone',
+  ativo: 'ativo'
+};
+
+exports.Prisma.AratoContaFinanceiraScalarFieldEnum = {
+  id: 'id',
+  empresa_id: 'empresa_id',
+  nome: 'nome',
+  tipo: 'tipo',
+  banco: 'banco',
+  agencia: 'agencia',
+  numero: 'numero',
+  saldo_inicial: 'saldo_inicial',
+  ativo: 'ativo'
+};
+
+exports.Prisma.AratoCartaoScalarFieldEnum = {
+  id: 'id',
+  empresa_id: 'empresa_id',
+  nome: 'nome',
+  quatro_digitos: 'quatro_digitos',
+  dia_fechamento: 'dia_fechamento',
+  dia_vencimento: 'dia_vencimento',
+  conta_financeira_id: 'conta_financeira_id',
+  ativo: 'ativo'
+};
+
+exports.Prisma.AratoFaturaCartaoScalarFieldEnum = {
+  id: 'id',
+  empresa_id: 'empresa_id',
+  cartao_id: 'cartao_id',
+  competencia: 'competencia',
+  fechamento: 'fechamento',
+  vencimento: 'vencimento',
+  titulo_id: 'titulo_id'
 };
 
 exports.Prisma.SortOrder = {
@@ -1641,7 +1694,11 @@ exports.Prisma.ModelName = {
   AratoImplantacao: 'AratoImplantacao',
   AratoTituloFinanceiro: 'AratoTituloFinanceiro',
   AratoContrato: 'AratoContrato',
-  AratoFaturaStripeTeste: 'AratoFaturaStripeTeste'
+  AratoFaturaStripeTeste: 'AratoFaturaStripeTeste',
+  AratoFornecedor: 'AratoFornecedor',
+  AratoContaFinanceira: 'AratoContaFinanceira',
+  AratoCartao: 'AratoCartao',
+  AratoFaturaCartao: 'AratoFaturaCartao'
 };
 
 /**

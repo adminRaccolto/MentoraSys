@@ -6,23 +6,40 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { esquemaTituloArato, type TituloArato } from "@/lib/arato/financeiro";
+import { esquemaTituloArato, formasArato, rotuloFormaArato, type TituloArato } from "@/lib/arato/financeiro";
 
 const campo = "w-full rounded-md border border-[#cedbd1] bg-white px-3 py-2";
 const rotulo = "grid gap-1 font-medium";
 
-export default function EditorTitulo({ inicial, hoje, mensalidade = false, voltar }: { inicial: TituloArato; hoje: string; mensalidade?: boolean; voltar: string }) {
+type Cadastro = { id: string; nome: string; ativo: boolean };
+
+export default function EditorTitulo({ inicial, protegido = false, vencimentoEditavel = false, voltar, fornecedores, contas, cartoes }: {
+  inicial: TituloArato; protegido?: boolean; vencimentoEditavel?: boolean; voltar: string;
+  fornecedores: Cadastro[]; contas: Cadastro[]; cartoes: Cadastro[];
+}) {
   const router = useRouter();
   const [aberto, setAberto] = useState(true);
-  const { register, control, handleSubmit, formState, setError } = useForm({
+  const { register, control, handleSubmit, formState, setError, setValue } = useForm({
     defaultValues: inicial,
     resolver: zodResolver(esquemaTituloArato),
   });
   const tipo = useWatch({ control, name: "tipo" });
+  const forma = useWatch({ control, name: "forma_pagamento" });
+  const fornecedor = useWatch({ control, name: "fornecedor_id" });
+  function opcoes(itens: Cadastro[], atual?: string) {
+    return itens.filter(item => item.ativo || item.id === atual).map(item => <option key={item.id} value={item.id}>{item.nome}{item.ativo ? "" : " (inativo)"}</option>);
+  }
 
   function fechar() {
     setAberto(false);
     router.replace(voltar, { scroll: false });
+  }
+
+  function mudarTipo(evento: React.ChangeEvent<HTMLSelectElement>) {
+    if (evento.target.value === "RECEBER") {
+      setValue("parcelas", 1);
+      if (forma === "CREDITO") setValue("forma_pagamento", "");
+    }
   }
 
   async function salvar(valores: TituloArato) {
@@ -30,7 +47,7 @@ export default function EditorTitulo({ inicial, hoje, mensalidade = false, volta
       const resposta = await fetch("/api/arato/financeiro", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(valores),
+        body: JSON.stringify(valores.tipo === "RECEBER" ? { ...valores, parcelas: 1 } : valores),
       });
       const resultado = await resposta.json();
       if (!resposta.ok || !resultado.ok) {
@@ -51,13 +68,13 @@ export default function EditorTitulo({ inicial, hoje, mensalidade = false, volta
           <DialogTitle>{inicial.versao ? "Editar lançamento" : "Novo lançamento"}</DialogTitle>
           <DialogDescription>Registre o valor e acompanhe sua situação no financeiro do Arato.</DialogDescription>
         </DialogHeader>
-        <form className="grid gap-4" onSubmit={handleSubmit(salvar, () => setError("root", { message: "Confira a descrição, o valor e as datas do lançamento." }))}>
+        <form className="grid gap-4" onSubmit={handleSubmit(salvar, erros => setError("root", { message: Object.values(erros).find(item => item?.message)?.message ?? "Confira os campos do lançamento." }))}>
           <div className={rotulo}>
             <label htmlFor="arato-titulo-tipo">Tipo</label>
-            {mensalidade ? (
-              <input id="arato-titulo-tipo" className={campo} value="A receber · Mensalidade de contrato" readOnly />
+            {protegido ? (
+              <input id="arato-titulo-tipo" className={campo} value={inicial.tipo === "PAGAR" ? "A pagar" : "A receber"} readOnly />
             ) : (
-              <select id="arato-titulo-tipo" className={campo} {...register("tipo")}>
+              <select id="arato-titulo-tipo" className={campo} {...register("tipo", { onChange: mudarTipo })}>
                 <option value="RECEBER">A receber</option>
                 <option value="PAGAR">A pagar</option>
               </select>
@@ -65,28 +82,56 @@ export default function EditorTitulo({ inicial, hoje, mensalidade = false, volta
           </div>
           <label className={rotulo}>
             Descrição
-            <input className={campo} readOnly={mensalidade} required maxLength={150} {...register("descricao")} />
+            <input className={campo} readOnly={protegido} required maxLength={150} {...register("descricao")} />
           </label>
-          <label className={rotulo}>
-            {tipo === "RECEBER" ? "Cliente" : "Fornecedor"}
-            <input className={campo} readOnly={mensalidade} required maxLength={150} {...register("contraparte")} />
-          </label>
+          {!protegido && tipo === "PAGAR" && (
+            <label className={rotulo}>Fornecedor cadastrado
+              <select className={campo} {...register("fornecedor_id")}><option value="">Informar nome no título</option>{opcoes(fornecedores, inicial.fornecedor_id)}</select>
+            </label>
+          )}
+          {(tipo === "RECEBER" || !fornecedor || protegido) && (
+            <label className={rotulo}>
+              {tipo === "RECEBER" ? "Cliente" : "Fornecedor"}
+              <input className={campo} readOnly={protegido} required maxLength={150} {...register("contraparte")} />
+            </label>
+          )}
           <div className="grid gap-3 sm:grid-cols-2">
             <label className={rotulo}>
               Valor (R$)
               <input className={campo} type="number" inputMode="decimal" step="0.01" min="0.01" max="100000000"
-                readOnly={mensalidade} required {...register("valor", { valueAsNumber: true })} />
+                readOnly={protegido} required {...register("valor", { valueAsNumber: true })} />
             </label>
             <label className={rotulo}>
-              Vencimento
-              <input className={campo} required type="date" {...register("vencimento")} />
+              {forma === "CREDITO" ? "Data da compra" : "Primeiro vencimento"}
+              <input className={campo} required readOnly={protegido && !vencimentoEditavel} type="date" {...register("vencimento")} />
             </label>
           </div>
-          <label className={rotulo}>
-            {tipo === "RECEBER" ? "Data do recebimento" : "Data do pagamento"}
-            <input className={campo} type="date" max={hoje} {...register("baixado_em")} />
-            <span className="font-normal text-[#435b52]">Deixe em branco enquanto estiver em aberto.</span>
-          </label>
+          {!protegido && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className={rotulo}>Forma de pagamento prevista
+                <select className={campo} {...register("forma_pagamento")}><option value="">A definir</option>
+                  {formasArato.filter(item => item !== "CREDITO" || (tipo === "PAGAR" && !inicial.versao)).map(item => (
+                    <option key={item} value={item}>{rotuloFormaArato[item]}</option>
+                  ))}
+                </select>
+              </label>
+              {forma === "CREDITO" ? (
+                <label className={rotulo}>Cartão
+                  <select required className={campo} {...register("cartao_id")}><option value="">Selecione</option>{opcoes(cartoes)}</select>
+                </label>
+              ) : (
+                <label className={rotulo}>Conta financeira prevista
+                  <select className={campo} {...register("conta_financeira_id")}><option value="">Definir na baixa</option>{opcoes(contas, inicial.conta_financeira_id)}</select>
+                </label>
+              )}
+              {tipo === "PAGAR" && !inicial.versao && (
+                <label className={rotulo}>Parcelas mensais
+                  <input className={campo} type="number" min={1} max={120} required {...register("parcelas", { valueAsNumber: true })} />
+                  <span className="font-normal text-[#435b52]">Informe o valor total da compra.</span>
+                </label>
+              )}
+            </div>
+          )}
           <label className={rotulo}>
             Observações
             <textarea className={campo} rows={2} maxLength={2000} {...register("observacoes")} />

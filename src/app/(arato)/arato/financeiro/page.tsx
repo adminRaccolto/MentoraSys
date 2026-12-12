@@ -5,10 +5,11 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 
 import { exigirAcessoArato } from "@/lib/arato/empresa";
-import { hojeCuiaba } from "@/lib/arato/financeiro";
+import { hojeCuiaba, rotuloFormaArato, type TituloArato } from "@/lib/arato/financeiro";
 import { formatarDataArato, moedaArato } from "@/lib/arato/apresentacao";
 import type { Prisma } from "@/lib/generated/prisma";
 import { prisma } from "@/lib/prisma";
+import BaixarTitulo from "./baixar-titulo";
 import EditorTitulo from "./editor-titulo";
 
 export const metadata: Metadata = { title: "Financeiro" };
@@ -29,12 +30,13 @@ const campo = "min-h-10 rounded-md border border-[#cedbd1] bg-white px-3";
 const dia = (data: Date) => data.toISOString().slice(0, 10);
 
 export default async function FinanceiroArato({ searchParams }: {
-  searchParams: Promise<{ tipo?: string; novo?: string; editar?: string; pagina?: string; situacao?: string; busca?: string; de?: string; ate?: string; data?: string }>;
+  searchParams: Promise<{ tipo?: string; novo?: string; editar?: string; baixa?: string; estorno?: string; conta?: string; pagina?: string; situacao?: string; busca?: string; de?: string; ate?: string; data?: string }>;
 }) {
   const empresa = await exigirAcessoArato();
   const params = await searchParams;
   const tipo = opcoes.find(item => item.valor === params.tipo)?.valor ?? "RECEBER";
-  const idEdicao = z.uuid().safeParse(params.editar);
+  const idEdicao = z.uuid().safeParse(params.editar ?? params.baixa ?? params.estorno);
+  const contaFiltro = z.uuid().safeParse(params.conta).data;
   const porPagina = 30;
   const hoje = hojeCuiaba();
   const dataHoje = new Date(`${hoje}T00:00:00Z`);
@@ -58,7 +60,7 @@ export default async function FinanceiroArato({ searchParams }: {
     lte: ate ? new Date(`${ate}T00:00:00Z`) : undefined,
   } : undefined;
   const escopo: Prisma.AratoTituloFinanceiroWhereInput = {
-    empresa_id: empresa.id, tipo,
+    empresa_id: empresa.id, tipo, fatura_cartao_id: null, conta_financeira_id: contaFiltro,
     vencimento: dataFiltro === "vencimento" ? intervalo : undefined,
     baixado_em: dataFiltro === "liquidacao" ? { ...intervalo, not: null } : undefined,
     OR: busca ? [
@@ -67,18 +69,24 @@ export default async function FinanceiroArato({ searchParams }: {
     ] : undefined,
   };
   const where: Prisma.AratoTituloFinanceiroWhereInput = { AND: [escopo, situacao ? grupo[situacao] : {}] };
-  const [totais, resumo, total, registro] = await Promise.all([
+  const [totais, resumo, total, registro, contas, fornecedores, cartoes] = await Promise.all([
     prisma.aratoTituloFinanceiro.groupBy({
-      where: { empresa_id: empresa.id, AND: [normal, { baixado_em: null }] },
+      where: { empresa_id: empresa.id, fatura_cartao_id: null, AND: [normal, { baixado_em: null }] },
       by: ["tipo"], _sum: { valor: true },
     }),
     Promise.all(situacoes.map(item => prisma.aratoTituloFinanceiro.aggregate({
       where: { AND: [escopo, grupo[item.id]] }, _sum: { valor: true }, _count: { _all: true },
     }))),
     prisma.aratoTituloFinanceiro.count({ where }),
-    idEdicao.success ? prisma.aratoTituloFinanceiro.findFirst({ where: { id: idEdicao.data, empresa_id: empresa.id } }) : null,
+    idEdicao.success ? prisma.aratoTituloFinanceiro.findFirst({
+      where: { id: idEdicao.data, empresa_id: empresa.id, fatura_cartao_id: null },
+      include: { fatura_originada: { select: { id: true } } },
+    }) : null,
+    prisma.aratoContaFinanceira.findMany({ where: { empresa_id: empresa.id }, select: { id: true, nome: true, ativo: true }, orderBy: { nome: "asc" } }),
+    idEdicao.success || params.novo === "1" ? prisma.aratoFornecedor.findMany({ where: { empresa_id: empresa.id }, select: { id: true, nome: true, ativo: true }, orderBy: { nome: "asc" } }) : [],
+    params.novo === "1" ? prisma.aratoCartao.findMany({ where: { empresa_id: empresa.id, ativo: true }, select: { id: true, nome: true, ativo: true }, orderBy: { nome: "asc" } }) : [],
   ]);
-  if (params.editar && !registro) notFound();
+  if ((params.editar || params.baixa || params.estorno) && !registro) notFound();
 
   const paginas = Math.max(1, Math.ceil(total / porPagina));
   const pagina = Math.max(1, Math.min(paginas, Number.parseInt(params.pagina ?? "", 10) || 1));
@@ -88,6 +96,7 @@ export default async function FinanceiroArato({ searchParams }: {
     skip: (pagina - 1) * porPagina,
     take: porPagina,
   });
+  const contasPorId = new Map(contas.map(conta => [conta.id, conta.nome]));
   const origens = await prisma.aratoTituloFinanceiro.findMany({
     where: { empresa_id: empresa.id, id: { in: titulos.flatMap(titulo => titulo.repasse_origem_id ?? []) }, baixado_em: { not: null }, AND: [normal] },
     select: { id: true },
@@ -97,11 +106,25 @@ export default async function FinanceiroArato({ searchParams }: {
     const filtro = new URLSearchParams({ tipo: tipoDestino, pagina: String(destino) });
     if (status) filtro.set("situacao", status);
     if (busca) filtro.set("busca", busca);
+    if (contaFiltro) filtro.set("conta", contaFiltro);
     if (dataFiltro === "liquidacao") filtro.set("data", dataFiltro);
     if (de) filtro.set("de", de);
     if (ate) filtro.set("ate", ate);
     return `/arato/financeiro?${filtro}`;
   }
+
+  function baixaManual(titulo: (typeof titulos)[number]) {
+    return !titulo.fatura_cartao_id && !titulo.stripe_solicitado_em && !titulo.stripe_fatura_id && !titulo.asaas_solicitado_em && !titulo.asaas_pagamento_id;
+  }
+  function baixaDisponivel(titulo: (typeof titulos)[number]) {
+    return !titulo.baixado_em && baixaManual(titulo);
+  }
+  function formaDoTitulo(titulo: (typeof titulos)[number]) {
+    const forma = titulo.forma_baixa ?? titulo.forma_pagamento;
+    return forma ? rotuloFormaArato[forma] ?? forma : titulo.stripe_fatura_id ? "Stripe" : titulo.asaas_pagamento_id ? "Cobrança legada" : "—";
+  }
+  const edicaoProtegida = Boolean(registro && (registro.baixado_em || registro.contrato_id || registro.repasse_origem_id
+    || registro.fatura_originada || registro.stripe_solicitado_em || registro.asaas_solicitado_em || registro.asaas_pagamento_id));
 
   return (
     <>
@@ -110,7 +133,12 @@ export default async function FinanceiroArato({ searchParams }: {
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Financeiro</h1>
           <p className="mt-2 text-[#435b52]">Acompanhe mensalidades a receber e custos das ferramentas do Arato.</p>
         </div>
-        <Link href={`${link(pagina)}&novo=1`} className="rounded-md bg-[#234d43] px-4 py-2 text-sm font-medium text-white">Novo lançamento</Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/arato/financeiro/cadastros?aba=fornecedores" className="rounded-md border bg-white px-3 py-2 text-sm">Fornecedores</Link>
+          <Link href="/arato/financeiro/cadastros?aba=contas" className="rounded-md border bg-white px-3 py-2 text-sm">Contas financeiras</Link>
+          <Link href="/arato/financeiro/cadastros?aba=cartoes" className="rounded-md border bg-white px-3 py-2 text-sm">Cartões e faturas</Link>
+          <Link href={`${link(pagina)}&novo=1`} className="rounded-md bg-[#234d43] px-4 py-2 text-sm font-medium text-white">Novo lançamento</Link>
+        </div>
       </div>
 
       <nav aria-label="Contas do Arato" className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -131,6 +159,12 @@ export default async function FinanceiroArato({ searchParams }: {
         <label className="grid gap-1 text-sm">Buscar título
           <input name="busca" defaultValue={busca} maxLength={100} placeholder="Descrição ou contraparte" className={campo} />
         </label>
+        <label className="grid gap-1 text-sm">Conta financeira
+          <select name="conta" defaultValue={contaFiltro ?? ""} className={campo}>
+            <option value="">Todas</option>
+            {contas.map(conta => <option key={conta.id} value={conta.id}>{conta.nome}</option>)}
+          </select>
+        </label>
         <label className="grid gap-1 text-sm">Situação
           <select name="situacao" defaultValue={situacao} className={campo}>
             <option value="">Todas</option>
@@ -150,7 +184,7 @@ export default async function FinanceiroArato({ searchParams }: {
           <input name="ate" type="date" defaultValue={ate} className={campo} />
         </label>
         <button type="submit" className="min-h-10 rounded-md bg-[#234d43] px-4 text-sm text-white">Filtrar</button>
-        {(busca || situacao || de || ate || dataFiltro === "liquidacao") && <Link href={`/arato/financeiro?tipo=${tipo}`} className="px-2 py-2 text-sm underline">Limpar</Link>}
+        {(busca || situacao || contaFiltro || de || ate || dataFiltro === "liquidacao") && <Link href={`/arato/financeiro?tipo=${tipo}`} className="px-2 py-2 text-sm underline">Limpar</Link>}
       </form>
       {intervaloInvalido && <p role="alert" className="mt-3 text-sm text-red-700">A data inicial deve ser anterior ou igual à data final.</p>}
       <nav aria-label="Resumo dos títulos" className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -167,10 +201,10 @@ export default async function FinanceiroArato({ searchParams }: {
         <p className="mt-5 rounded-xl border border-[#dbe5de] bg-white p-6 text-[#435b52]">Nenhum lançamento para os filtros selecionados.</p>
       ) : (
         <div className="mt-5 overflow-x-auto rounded-xl border border-[#dbe5de] bg-white" role="region" aria-label="Lançamentos financeiros" tabIndex={0}>
-          <table className="w-full min-w-[40rem] text-left text-sm">
+          <table className="w-full min-w-[69rem] text-left text-sm">
             <thead className="bg-[#eaf1eb]">
               <tr>
-                {["Descrição", "Vencimento", "Valor", "Situação", tipo === "RECEBER" ? "Recebimento" : "Pagamento"].map(nome =>
+                {["Descrição", "Vencimento", "Valor", "Conta", "Forma de pagamento", "Situação", "Data da baixa", "Ações"].map(nome =>
                   <th scope="col" key={nome} className="px-4 py-3 font-semibold">{nome}</th>)}
               </tr>
             </thead>
@@ -180,9 +214,12 @@ export default async function FinanceiroArato({ searchParams }: {
                   <th scope="row" className="px-4 py-3 font-semibold">
                     <Link href={`${link(pagina)}&editar=${titulo.id}`} className="underline">{titulo.descricao}</Link>
                     <span className="block font-normal text-[#435b52]">{titulo.contraparte}</span>
+                    {titulo.parcela_numero && <span className="block text-xs font-normal text-[#435b52]">Parcela {titulo.parcela_numero}/{titulo.parcelas_total}</span>}
                   </th>
                   <td className="whitespace-nowrap px-4 py-3">{formatarDataArato(dia(titulo.vencimento))}</td>
                   <td className="whitespace-nowrap px-4 py-3">{moedaArato.format(Number(titulo.valor))}</td>
+                  <td className="px-4 py-3">{titulo.conta_financeira_id ? contasPorId.get(titulo.conta_financeira_id) ?? "—" : "—"}</td>
+                  <td className="px-4 py-3">{formaDoTitulo(titulo)}</td>
                   <td className="px-4 py-3">{titulo.stripe_status === "revisar_pagamento" ? "Revisar pagamento"
                     : titulo.stripe_status === "cancelada" ? "Cobrança cancelada"
                     : titulo.repasse_origem_id && !repassesConfirmados.has(titulo.repasse_origem_id) ? "Revisar repasse"
@@ -190,6 +227,11 @@ export default async function FinanceiroArato({ searchParams }: {
                     ? (titulo.tipo === "RECEBER" ? "Recebido" : "Pago")
                     : dia(titulo.vencimento) < hoje ? "Vencido" : "Em aberto"}</td>
                   <td className="whitespace-nowrap px-4 py-3">{formatarDataArato(titulo.baixado_em ? dia(titulo.baixado_em) : null)}</td>
+                  <td className="px-4 py-3">{baixaDisponivel(titulo) &&
+                    <Link href={`${link(pagina)}&baixa=${titulo.id}`} className="font-medium underline">{titulo.tipo === "PAGAR" ? "Pagar" : "Receber"}</Link>}
+                    {titulo.baixado_em && baixaManual(titulo) &&
+                      <Link href={`${link(pagina)}&estorno=${titulo.id}`} className="text-sm underline">Estornar baixa</Link>}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -203,18 +245,37 @@ export default async function FinanceiroArato({ searchParams }: {
           {pagina < paginas && <Link className="underline" href={link(pagina + 1)}>Próxima</Link>}
         </nav>
       )}
-      {registro && (
-        <EditorTitulo key={registro.id} hoje={hoje} voltar={link(pagina)} mensalidade={Boolean(registro.contrato_id)} inicial={{
-          id: registro.id, versao: registro.atualizado_em.toISOString(), tipo: registro.tipo,
-          descricao: registro.descricao, contraparte: registro.contraparte, valor: Number(registro.valor),
-          vencimento: dia(registro.vencimento), baixado_em: registro.baixado_em ? dia(registro.baixado_em) : "",
-          observacoes: registro.observacoes ?? "",
-        }} />
+      {registro && params.baixa && baixaDisponivel(registro) && (
+        <BaixarTitulo id={registro.id} versao={registro.atualizado_em.toISOString()} descricao={registro.descricao}
+          valor={Number(registro.valor)} tipo={registro.tipo} hoje={hoje} conta={registro.conta_financeira_id}
+          forma={registro.forma_pagamento} contas={contas.filter(conta => conta.ativo)} voltar={link(pagina)} />
+      )}
+      {registro && params.baixa && !baixaDisponivel(registro) && (
+        <p role="status" className="mt-4 text-sm">O título já foi baixado ou é controlado por uma integração.</p>
+      )}
+      {registro && params.estorno && registro.baixado_em && baixaManual(registro) && (
+        <BaixarTitulo id={registro.id} versao={registro.atualizado_em.toISOString()} descricao={registro.descricao}
+          valor={Number(registro.valor)} tipo={registro.tipo} hoje={hoje} conta={registro.conta_financeira_id}
+          forma={registro.forma_baixa} contas={[]} voltar={link(pagina)} estorno />
+      )}
+      {registro && params.estorno && (!registro.baixado_em || !baixaManual(registro)) && (
+        <p role="status" className="mt-4 text-sm">Esta baixa já mudou ou é controlada por uma integração.</p>
+      )}
+      {registro && !params.baixa && !params.estorno && (
+        <EditorTitulo key={registro.id} voltar={link(pagina)} protegido={edicaoProtegida}
+          vencimentoEditavel={Boolean(registro.contrato_id && baixaDisponivel(registro))}
+          fornecedores={fornecedores} contas={contas} cartoes={cartoes} inicial={{
+            id: registro.id, versao: registro.atualizado_em.toISOString(), tipo: registro.tipo,
+            descricao: registro.descricao, contraparte: registro.contraparte, valor: Number(registro.valor),
+            vencimento: dia(registro.vencimento), observacoes: registro.observacoes ?? "",
+            fornecedor_id: registro.fornecedor_id ?? "", conta_financeira_id: registro.conta_financeira_id ?? "",
+            forma_pagamento: (registro.forma_pagamento ?? "") as TituloArato["forma_pagamento"], parcelas: 1, cartao_id: "",
+          }} />
       )}
       {!registro && params.novo === "1" && (
-        <EditorTitulo hoje={hoje} voltar={link(pagina)} inicial={{
+        <EditorTitulo voltar={link(pagina)} fornecedores={fornecedores} contas={contas} cartoes={cartoes} inicial={{
           id: randomUUID(), versao: null, tipo, descricao: "", contraparte: "", valor: 0,
-          vencimento: hoje, baixado_em: "", observacoes: "",
+          vencimento: hoje, observacoes: "", fornecedor_id: "", conta_financeira_id: "", forma_pagamento: "", parcelas: 1, cartao_id: "",
         }} />
       )}
     </>
